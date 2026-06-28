@@ -26,6 +26,7 @@ import org.flowable.eventsubscription.service.impl.persistence.entity.EventSubsc
  */
 public abstract class AbstractEventHandler implements EventHandler {
     
+    // 处理事件
     @Override
     public void handleEvent(EventSubscriptionEntity eventSubscription, Object payload, CommandContext commandContext) {
         String executionId = eventSubscription.getExecutionId();

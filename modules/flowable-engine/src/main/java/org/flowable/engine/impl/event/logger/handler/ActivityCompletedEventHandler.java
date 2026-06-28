@@ -24,6 +24,7 @@ import org.flowable.engine.impl.persistence.entity.EventLogEntryEntity;
  */
 public class ActivityCompletedEventHandler extends AbstractDatabaseEventLoggerEventHandler {
 
+    // 生成事件
     @Override
     public EventLogEntryEntity generateEventLogEntry(CommandContext commandContext) {
         FlowableActivityEvent activityEvent = (FlowableActivityEvent) event;

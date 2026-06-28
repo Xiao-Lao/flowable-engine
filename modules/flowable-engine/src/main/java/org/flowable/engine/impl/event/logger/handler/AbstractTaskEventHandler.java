@@ -23,6 +23,7 @@ import org.flowable.task.service.impl.persistence.entity.TaskEntity;
  */
 public abstract class AbstractTaskEventHandler extends AbstractDatabaseEventLoggerEventHandler {
 
+    // 处理任务
     protected Map<String, Object> handleCommonTaskFields(TaskEntity task) {
         Map<String, Object> data = new HashMap<>();
         putInMapIfNotNull(data, Fields.ID, task.getId());

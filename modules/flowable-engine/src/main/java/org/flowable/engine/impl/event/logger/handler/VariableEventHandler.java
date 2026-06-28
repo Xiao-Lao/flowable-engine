@@ -53,6 +53,7 @@ public abstract class VariableEventHandler extends AbstractDatabaseEventLoggerEv
     public static final String TYPE_UUID = "uuid";
     public static final String TYPE_JSON = "json";
 
+    // 创建Data
     protected Map<String, Object> createData(FlowableVariableEvent variableEvent) {
         Map<String, Object> data = new HashMap<>();
         putInMapIfNotNull(data, Fields.NAME, variableEvent.getVariableName());
