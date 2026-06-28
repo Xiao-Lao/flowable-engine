@@ -191,6 +191,7 @@ public class CollectionUtil {
         return notAllOf(collection, value);
     }
 
+    // 将输入对象统一转换为Java集合，支持字符串/数组/集合等多种形式
     protected static Collection getTargetCollection(Object collection, Object value) {
         Collection targetCollection;
         if (!DMNParseUtil.isCollection(collection)) {

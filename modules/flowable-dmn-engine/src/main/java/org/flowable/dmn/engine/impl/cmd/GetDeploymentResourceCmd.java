@@ -37,6 +37,7 @@ public class GetDeploymentResourceCmd implements Command<InputStream>, Serializa
         this.resourceName = resourceName;
     }
 
+    // 根据部署ID和资源名获取资源字节流
     @Override
     public InputStream execute(CommandContext commandContext) {
         if (deploymentId == null) {

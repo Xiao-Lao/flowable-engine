@@ -29,6 +29,7 @@ public enum DecisionTableOrientation {
         return value;
     }
 
+    // 根据字符串值查找对应的决策表方向枚举
     public static DecisionTableOrientation fromValue(String value) {
         for (DecisionTableOrientation c : DecisionTableOrientation.values()) {
             if (c.value.equals(value)) {

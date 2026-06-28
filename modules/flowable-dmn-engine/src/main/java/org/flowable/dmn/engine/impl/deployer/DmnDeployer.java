@@ -41,6 +41,7 @@ public class DmnDeployer implements Deployer {
     protected DecisionRequirementsDiagramHelper decisionRequirementsDiagramHelper;
     protected boolean usePrefixId;
 
+    // 执行部署流程：解析资源、设置版本号、持久化决策定义并更新缓存
     @Override
     public void deploy(DmnDeploymentEntity deployment, Map<String, Object> deploymentSettings) {
         LOGGER.debug("Processing deployment {}", deployment.getName());

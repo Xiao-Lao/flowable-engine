@@ -33,6 +33,7 @@ public class DmnDecisionRuleResult {
         return ruleResults;
     }
 
+    // 从所有规则结果中提取指定输出字段的值列表
     public List<Object> getOutputValues(String outputName) {
         List<Object> outputValues = new ArrayList<>();
         for (Map<String, Object> ruleOutputValues : ruleResults) {
@@ -41,6 +42,7 @@ public class DmnDecisionRuleResult {
         return outputValues;
     }
 
+    // 获取第一条规则的执行结果
     public Map<String, Object> getFirstRuleResult() {
         if (ruleResults.size() > 0) {
             return ruleResults.get(0);
@@ -49,6 +51,7 @@ public class DmnDecisionRuleResult {
         }
     }
 
+    // 获取唯一的规则结果，如果有多条结果则抛出异常
     public Map<String, Object> getSingleRuleResult() {
         if (ruleResults.isEmpty()) {
             return null;

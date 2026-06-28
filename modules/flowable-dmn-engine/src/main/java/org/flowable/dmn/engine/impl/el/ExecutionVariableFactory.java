@@ -35,6 +35,7 @@ public class ExecutionVariableFactory {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ExecutionVariableFactory.class);
 
+    // 根据类型声明(boolean/string/number/date)将表达式结果转换为对应的Java类型
     public static Object getExecutionVariable(String type, Object expressionResult) {
 
         if (type == null || expressionResult == null) {
@@ -91,6 +92,7 @@ public class ExecutionVariableFactory {
         return executionVariable;
     }
 
+    // 批量将表达式结果列表按指定类型转换
     public static List<Object> getExecutionVariables(String type, List<Object> expressionResults) {
         if (type == null || expressionResults == null) {
             return null;

@@ -18,6 +18,7 @@ package org.flowable.dmn.engine.impl.el;
  */
 public class ELOutputEntryExpressionPreParser {
 
+    // 将DMN输出条目表达式包装为EL表达式格式(#{})
     public static String parse(String expression) {
 
         if ((expression.contains("#{") || expression.contains("${")) && expression.contains("}")) {

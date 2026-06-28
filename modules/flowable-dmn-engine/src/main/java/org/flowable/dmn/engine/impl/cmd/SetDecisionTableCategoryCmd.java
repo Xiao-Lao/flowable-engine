@@ -34,6 +34,7 @@ public class SetDecisionTableCategoryCmd implements Command<Void> {
         this.category = category;
     }
 
+    // 更新决策表分类并清除缓存
     @Override
     public Void execute(CommandContext commandContext) {
 

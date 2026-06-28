@@ -32,6 +32,7 @@ public class RuleExpressionOutput {
         this.expression = expression;
     }
 
+    // 将变量包装为容器后求值EL表达式，返回输出值
     public Object getValue(Map<String, Object> variables) {
         Object value = expression.getValue(new VariableContainerWrapper(variables));
         return value;

@@ -82,6 +82,7 @@ public class DmnDeploymentHelper {
      * Gets the most recent persisted decision that matches this one for tenant and key. If none is found, returns null. This method assumes that the tenant and key are properly set on the
      * decision entity.
      */
+    // 查找已持久化的同一key最新版本决策，用于版本号递增
     public DecisionEntity getMostRecentVersionOfDecision(DecisionEntity decision) {
         String key = decision.getKey();
         String tenantId = decision.getTenantId();
@@ -102,6 +103,7 @@ public class DmnDeploymentHelper {
      * Gets the persisted version of the already-deployed decision. Note that this is different from {@link #getMostRecentVersionOfDecision} as it looks specifically for a decision
      * that is already persisted and attached to a particular deployment, rather than the latest version across all deployments.
      */
+    // 查找已持久化到特定部署的决策实例，用于重新部署场景
     public DecisionEntity getPersistedInstanceOfDecision(DecisionEntity decision) {
         String deploymentId = decision.getDeploymentId();
         if (StringUtils.isEmpty(decision.getDeploymentId())) {
@@ -124,6 +126,7 @@ public class DmnDeploymentHelper {
      *
      * When this method creates a new diagram, it also persists it via the ResourceEntityManager and adds it to the resources of the deployment.
      */
+    // 为新部署且支持图形的决策自动生成并持久化需求图
     public void createAndPersistNewDiagramsIfNeeded(ParsedDeployment parsedDeployment, DecisionRequirementsDiagramHelper decisionRequirementsDiagramHelper) {
         for (DecisionEntity decision : parsedDeployment.getAllDecisions()) {
             if (decisionRequirementsDiagramHelper.shouldCreateDiagram(decision, parsedDeployment.getDeployment())) {

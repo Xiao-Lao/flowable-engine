@@ -90,6 +90,7 @@ public class DmnExtensionAttribute {
         return clone;
     }
 
+    // 从另一个扩展属性拷贝所有字段
     public void setValues(DmnExtensionAttribute otherAttribute) {
         setName(otherAttribute.getName());
         setValue(otherAttribute.getValue());

@@ -35,6 +35,7 @@ public class DefaultDmnEngineAgenda extends AbstractAgenda implements DmnEngineA
         super(commandContext);
     }
 
+    // 将DMN操作加入议程队列等待执行
     public void addOperation(DmnOperation operation) {
         operations.addLast(operation);
 
@@ -49,11 +50,13 @@ public class DefaultDmnEngineAgenda extends AbstractAgenda implements DmnEngineA
         return null;
     }
 
+    // 规划决策服务执行操作加入议程
     @Override
     public void planExecuteDecisionServiceOperation(ExecuteDecisionContext executeDecisionContext, DecisionService decisionService) {
         addOperation(new ExecuteDecisionServiceOperation(commandContext, executeDecisionContext, decisionService));
     }
 
+    // 规划单个决策表执行操作加入议程
     @Override
     public void planExecuteDecisionOperation(ExecuteDecisionContext executeDecisionContext, Decision decision) {
         addOperation(new ExecuteDecisionOperation(commandContext, executeDecisionContext, decision));

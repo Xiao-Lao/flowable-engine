@@ -36,6 +36,7 @@ public class SetDeploymentParentDeploymentIdCmd implements Command<Void>, Serial
         this.newParentDeploymentId = newParentDeploymentId;
     }
 
+    // 更新部署的父部署ID，用于建立部署层级关系
     @Override
     public Void execute(CommandContext commandContext) {
         if (deploymentId == null) {

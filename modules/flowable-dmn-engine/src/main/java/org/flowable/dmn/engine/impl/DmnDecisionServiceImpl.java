@@ -51,6 +51,7 @@ public class DmnDecisionServiceImpl extends CommonEngineServiceImpl<DmnEngineCon
         return new ExecuteDecisionBuilderImpl(this);
     }
 
+    // 执行单个决策表并返回多行结果
     @Override
     public List<Map<String, Object>> executeDecision(ExecuteDecisionBuilder builder) {
         ExecuteDecisionContext executeDecisionContext = builder.buildExecuteDecisionContext();
@@ -64,6 +65,7 @@ public class DmnDecisionServiceImpl extends CommonEngineServiceImpl<DmnEngineCon
         return decisionResult;
     }
 
+    // 执行决策服务并返回按决策ID分组的结果
     @Override
     public Map<String, List<Map<String, Object>>> executeDecisionService(ExecuteDecisionBuilder builder) {
         ExecuteDecisionContext executeDecisionContext = builder.buildExecuteDecisionContext();
@@ -77,6 +79,7 @@ public class DmnDecisionServiceImpl extends CommonEngineServiceImpl<DmnEngineCon
         return decisionResult;
     }
 
+    // 执行决策并合并所有输出决策的单行结果为一个Map
     @Override
     public Map<String, Object> executeWithSingleResult(ExecuteDecisionBuilder builder) {
         ExecuteDecisionContext executeDecisionContext = builder.buildExecuteDecisionContext();
@@ -104,6 +107,7 @@ public class DmnDecisionServiceImpl extends CommonEngineServiceImpl<DmnEngineCon
         return singleDecisionResult;
     }
 
+    // 执行单个决策表并返回单行结果
     @Override
     public Map<String, Object> executeDecisionWithSingleResult(ExecuteDecisionBuilder builder) {
         ExecuteDecisionContext executeDecisionContext = builder.buildExecuteDecisionContext();
@@ -125,6 +129,7 @@ public class DmnDecisionServiceImpl extends CommonEngineServiceImpl<DmnEngineCon
         return singleDecisionResult;
     }
 
+    // 执行决策服务并合并所有输出决策的单行结果
     @Override
     public Map<String, Object> executeDecisionServiceWithSingleResult(ExecuteDecisionBuilder builder) {
         ExecuteDecisionContext executeDecisionContext = builder.buildExecuteDecisionContext();
@@ -149,6 +154,7 @@ public class DmnDecisionServiceImpl extends CommonEngineServiceImpl<DmnEngineCon
         return singleDecisionResult;
     }
 
+    // 执行决策并返回完整审计跟踪记录
     @Override
     public DecisionExecutionAuditContainer executeWithAuditTrail(ExecuteDecisionBuilder builder) {
         ExecuteDecisionContext executeDecisionContext = builder.buildExecuteDecisionContext();
@@ -162,6 +168,7 @@ public class DmnDecisionServiceImpl extends CommonEngineServiceImpl<DmnEngineCon
         return decisionExecution;
     }
 
+    // 执行单个决策表并返回完整审计跟踪记录
     @Override
     public DecisionExecutionAuditContainer executeDecisionWithAuditTrail(ExecuteDecisionBuilder builder) {
         ExecuteDecisionContext executeDecisionContext = builder.buildExecuteDecisionContext();
@@ -175,6 +182,7 @@ public class DmnDecisionServiceImpl extends CommonEngineServiceImpl<DmnEngineCon
         return decisionExecution;
     }
 
+    // 执行决策服务并返回包含子决策的完整审计记录
     @Override
     public DecisionServiceExecutionAuditContainer executeDecisionServiceWithAuditTrail(ExecuteDecisionBuilder builder) {
         ExecuteDecisionContext executeDecisionContext = builder.buildExecuteDecisionContext();
@@ -190,6 +198,7 @@ public class DmnDecisionServiceImpl extends CommonEngineServiceImpl<DmnEngineCon
 
 
 
+    // 根据执行类型(决策表或决策服务)组装评估结果
     protected Map<String, List<Map<String, Object>>> composeEvaluateDecisionResult(ExecuteDecisionContext executeDecisionContext) {
         Map<String, List<Map<String, Object>>> result;
 
@@ -211,6 +220,7 @@ public class DmnDecisionServiceImpl extends CommonEngineServiceImpl<DmnEngineCon
         return executeDecisionContext.getDecisionExecution().getDecisionResult();
     }
 
+    // 从决策服务审计容器中提取各输出决策的结果并组装为Map
     protected Map<String, List<Map<String, Object>>> composeDecisionServiceResult(ExecuteDecisionContext executeDecisionContext) {
         // check if execution was Decision or DecisionService
         if (executeDecisionContext.getDmnElement() instanceof DecisionService decisionService) {
@@ -235,6 +245,7 @@ public class DmnDecisionServiceImpl extends CommonEngineServiceImpl<DmnEngineCon
         }
     }
 
+    // 结束审计记录并持久化历史决策执行数据
     protected DecisionExecutionAuditContainer finalizeDecisionExecutionAudit(ExecuteDecisionContext executeDecisionContext) {
         DecisionExecutionAuditContainer decisionExecution = executeDecisionContext.getDecisionExecution();
 

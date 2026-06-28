@@ -39,6 +39,7 @@ public class GetDeploymentDmnResourceCmd implements Command<InputStream>, Serial
         this.decisionTableId = decisionTableId;
     }
 
+    // 根据决策ID获取其DMN XML资源的字节流
     @Override
     public InputStream execute(CommandContext commandContext) {
         DecisionEntity decisionTable = CommandContextUtil.getDmnEngineConfiguration().getDeploymentManager().findDeployedDecisionById(decisionTableId);

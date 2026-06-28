@@ -53,6 +53,7 @@ public class ExecuteDecisionWithAuditTrailCmd extends AbstractExecuteDecisionCmd
         executeDecisionContext.setTenantId(tenantId);
     }
 
+    // 执行决策，解析失败时将异常记录到审计容器而不是抛出
     @Override
     public Void execute(CommandContext commandContext) {
         if (executeDecisionContext.getDecisionKey() == null) {

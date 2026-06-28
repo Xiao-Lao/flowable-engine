@@ -27,6 +27,7 @@ import tools.jackson.databind.ObjectMapper;
  */
 public interface RuleEngineExecutor {
     
+    // 执行决策表规则并返回审计容器
     DecisionExecutionAuditContainer execute(Decision decision, ExecuteDecisionContext executeDecisionInfo);
     
     Map<String, AbstractHitPolicy> getHitPolicyBehaviors();

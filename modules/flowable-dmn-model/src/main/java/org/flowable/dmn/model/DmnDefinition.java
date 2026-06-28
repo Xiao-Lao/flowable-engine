@@ -94,6 +94,7 @@ public class DmnDefinition extends NamedElement {
         this.decisions.add(decision);
     }
 
+    // 根据ID查找决策定义
     public Decision getDecisionById(String id) {
         for (Decision decision : decisions) {
             if (id.equals(decision.getId())) {
@@ -111,6 +112,7 @@ public class DmnDefinition extends NamedElement {
         this.decisionServices.add(decisionService);
     }
 
+    // 根据ID查找决策服务定义
     public DecisionService getDecisionServiceById(String id) {
         for (DecisionService decisionService : decisionServices) {
             if (id.equals((decisionService.getId()))) {
@@ -131,10 +133,12 @@ public class DmnDefinition extends NamedElement {
         this.diDiagrams.put(diDiagram.getId(), diDiagram);
     }
 
+    // 添加元素的图形位置信息
     public void addGraphicInfo(String key, GraphicInfo graphicInfo) {
         locationMap.put(key, graphicInfo);
     }
 
+    // 按图表ID添加元素的图形位置信息，同时更新全局位置表
     public void addGraphicInfoByDiagramId(String diagramId, String key, GraphicInfo graphicInfo) {
         locationByDiagramIdMap.computeIfAbsent(diagramId, k -> new LinkedHashMap<>());
         locationByDiagramIdMap.get(diagramId).put(key, graphicInfo);
@@ -185,10 +189,12 @@ public class DmnDefinition extends NamedElement {
         flowLocationByDiagramIdMap.remove(diagramId);
     }
 
+    // 添加连线的图形路径点信息
     public void addFlowGraphicInfoList(String key, List<GraphicInfo> graphicInfoList) {
         flowLocationMap.put(key, graphicInfoList);
     }
 
+    // 按图表ID添加连线的图形路径点信息，同时更新全局连线表
     public void addFlowGraphicInfoListByDiagramId(String diagramId, String key, List<GraphicInfo> graphicInfoList) {
         flowLocationByDiagramIdMap.computeIfAbsent(diagramId, k -> new LinkedHashMap<>());
         flowLocationByDiagramIdMap.get(diagramId).put(key, graphicInfoList);
@@ -203,10 +209,12 @@ public class DmnDefinition extends NamedElement {
         return labelLocationByDiagramIdMap.get(diagramId);
     }
 
+    // 添加标签的图形位置信息
     public void addLabelGraphicInfo(String key, GraphicInfo graphicInfo) {
         labelLocationMap.put(key, graphicInfo);
     }
 
+    // 按图表ID添加标签的图形位置信息，同时更新全局标签表
     public void addLabelGraphicInfoByDiagramId(String diagramId, String key, GraphicInfo graphicInfo) {
         labelLocationByDiagramIdMap.computeIfAbsent(diagramId, k -> new LinkedHashMap<>());
         labelLocationByDiagramIdMap.get(diagramId).put(key, graphicInfo);
@@ -233,10 +241,12 @@ public class DmnDefinition extends NamedElement {
         return decisionServiceDividerLocationMap.get(key);
     }
 
+    // 添加决策服务分隔线的图形路径点信息
     public void addDecisionServiceDividerGraphicInfoList(String key, List<GraphicInfo> graphicInfoList) {
         decisionServiceDividerLocationMap.put(key, graphicInfoList);
     }
 
+    // 按图表ID添加决策服务分隔线的图形路径点信息
     public void addDecisionServiceDividerGraphicInfoListByDiagramId(String diagramId, String key, List<GraphicInfo> graphicInfoList) {
         decisionServiceDividerLocationByDiagramIdMap.computeIfAbsent(diagramId, k -> new LinkedHashMap<>());
         decisionServiceDividerLocationByDiagramIdMap.get(diagramId).put(key, graphicInfoList);
@@ -260,6 +270,7 @@ public class DmnDefinition extends NamedElement {
         return namespaceMap;
     }
 
+    // 添加命名空间前缀与URI的映射
     public void addNamespace(String prefix, String uri) {
         namespaceMap.put(prefix, uri);
     }

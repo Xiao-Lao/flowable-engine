@@ -35,6 +35,7 @@ public class DecisionUtil {
         return getDecisionTableEntity(decisionTableId, false);
     }
 
+    // 获取决策实体，支持仅查缓存或包含部署解析
     public static DecisionEntity getDecisionTableEntity(String decisionTableId, boolean checkCacheOnly) {
         if (checkCacheOnly) {
             DecisionCacheEntry cacheEntry = CommandContextUtil.getDmnEngineConfiguration().getDefinitionCache().get(decisionTableId);
@@ -48,6 +49,7 @@ public class DecisionUtil {
         }
     }
 
+    // 根据决策ID获取完整的DMN定义模型
     public static DmnDefinition getDmnDefinitionByDecisionId(String decisionId) {
         DeploymentManager deploymentManager = CommandContextUtil.getDmnEngineConfiguration().getDeploymentManager();
 
@@ -74,6 +76,7 @@ public class DecisionUtil {
         return decisionTable;
     }
 
+    // 根据决策ID获取其所属的决策服务定义
     public static DecisionService getDecisionService(String decisionId) {
         DmnDefinition dmnDefinition = getDmnDefinitionByDecisionId(decisionId);
         DecisionService decisionService = dmnDefinition.getDecisionServiceById(decisionId);

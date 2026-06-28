@@ -21,9 +21,12 @@ import java.util.Collection;
  */
 public interface DmnHistoryService {
 
+    // 创建历史决策执行查询器
     DmnHistoricDecisionExecutionQuery createHistoricDecisionExecutionQuery();
 
+    // 创建原生SQL历史决策执行查询器
     NativeHistoricDecisionExecutionQuery createNativeHistoricDecisionExecutionQuery();
 
+    // 根据实例ID集合和作用域类型批量删除历史决策执行记录
     void bulkDeleteHistoricDecisionExecutionsByInstanceIdsAndScopeType(Collection<String> instanceIds, String scopeType);
 }

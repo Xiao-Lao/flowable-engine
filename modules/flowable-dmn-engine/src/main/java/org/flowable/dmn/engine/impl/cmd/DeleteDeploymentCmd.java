@@ -31,6 +31,7 @@ public class DeleteDeploymentCmd implements Command<Void>, Serializable {
         this.deploymentId = deploymentId;
     }
 
+    // 删除指定部署及其关联的缓存和资源
     @Override
     public Void execute(CommandContext commandContext) {
         if (deploymentId == null) {

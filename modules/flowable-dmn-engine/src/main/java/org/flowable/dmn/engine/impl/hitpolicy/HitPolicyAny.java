@@ -31,6 +31,7 @@ public class HitPolicyAny extends AbstractHitPolicy implements ComposeDecisionRe
         return HitPolicy.ANY.getValue();
     }
 
+    // ANY策略：校验所有有效规则的输出是否一致，不一致则根据严格模式抛异常或警告
     @Override
     public void composeDecisionResults(final ELExecutionContext executionContext) {
 

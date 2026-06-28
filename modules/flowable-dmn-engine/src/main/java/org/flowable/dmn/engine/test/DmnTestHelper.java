@@ -50,6 +50,7 @@ public abstract class DmnTestHelper {
 
     // Test annotation support /////////////////////////////////////////////
 
+    // 根据@DmnDeployment注解自动部署测试资源，返回部署ID
     public static String annotationDeploymentSetUp(DmnEngine dmnEngine, Class<?> testClass, String methodName) {
         String deploymentId = null;
         Method method = null;
@@ -88,6 +89,7 @@ public abstract class DmnTestHelper {
         return deploymentId;
     }
 
+    // 从注解指定的资源创建部署，未指定则按约定路径查找
     protected static String deployResourceFromAnnotation(DmnEngine dmnEngine, Class<?> testClass, String methodName,
             Method method, String[] resources) {
         String deploymentId;
@@ -123,6 +125,7 @@ public abstract class DmnTestHelper {
      * get a resource location by convention based on a class (type) and a relative resource name. The return value will be the full classpath location of the type, plus a suffix built from the name
      * parameter: <code>DmnDeployer.DMN_RESOURCE_SUFFIXES</code>. The first resource matching a suffix will be returned.
      */
+    // 根据类名和方法名拼接资源路径，尝试匹配支持的DMN资源后缀
     public static String getDmnDecisionResource(Class<?> type, String name) {
         for (String suffix : DmnResourceUtil.DMN_RESOURCE_SUFFIXES) {
             String resource = type.getName().replace('.', '/') + "." + name + "." + suffix;
@@ -139,6 +142,7 @@ public abstract class DmnTestHelper {
     // Engine startup and shutdown helpers
     // ///////////////////////////////////////////////////
 
+    // 获取或创建DMN引擎实例，缓存以避免重复构建
     public static DmnEngine getDmnEngine(String configurationResource) {
         DmnEngine dmnEngine = dmnEngines.get(configurationResource);
         if (dmnEngine == null) {

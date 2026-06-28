@@ -154,5 +154,6 @@ public interface ExecuteDecisionBuilder {
      */
     Map<String, Object> executeDecisionServiceWithSingleResult();
 
+    // 构建决策执行上下文对象，封装所有已设置的参数
     ExecuteDecisionContext buildExecuteDecisionContext();
 }

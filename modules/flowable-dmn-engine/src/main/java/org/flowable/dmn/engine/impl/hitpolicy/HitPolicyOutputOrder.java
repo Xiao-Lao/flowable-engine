@@ -37,6 +37,7 @@ public class HitPolicyOutputOrder extends AbstractHitPolicy implements ComposeDe
         return HitPolicy.OUTPUT_ORDER.getValue();
     }
 
+    // OUTPUT_ORDER策略：按输出值预定义顺序排序所有有效规则结果
     @Override
     public void composeDecisionResults(final ELExecutionContext executionContext) {
         List<Map<String, Object>> ruleResults = new ArrayList<>(executionContext.getRuleResults().values());

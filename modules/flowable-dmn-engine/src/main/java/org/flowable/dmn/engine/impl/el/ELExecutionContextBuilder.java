@@ -39,6 +39,7 @@ public class ELExecutionContextBuilder {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ELExecutionContextBuilder.class);
 
+    // 为决策服务执行构建EL执行上下文并初始化审计容器
     public static ELExecutionContext build(DecisionService decisionService, ExecuteDecisionContext executeDecisionInfo) {
         ELExecutionContext executionContext = new ELExecutionContext();
         executionContext.setInstanceId(executeDecisionInfo.getInstanceId());
@@ -50,6 +51,7 @@ public class ELExecutionContextBuilder {
         return executionContext;
     }
 
+    // 为决策表执行构建EL执行上下文，设置输出值、聚合器并预处理输入变量
     public static ELExecutionContext build(Decision decision, ExecuteDecisionContext executeDecisionInfo) {
         ELExecutionContext executionContext = new ELExecutionContext();
         executionContext.setInstanceId(executeDecisionInfo.getInstanceId());
@@ -86,6 +88,7 @@ public class ELExecutionContextBuilder {
         return executionContext;
     }
 
+    // 预处理输入变量：补充缺失变量的默认值，并将Joda/Java8日期、数值类型转换为统一格式
     protected static void preProcessInputVariables(DecisionTable decisionTable, Map<String, Object> inputVariables, ExecuteDecisionContext executeDecisionInfo) {
 
         if (inputVariables == null) {
