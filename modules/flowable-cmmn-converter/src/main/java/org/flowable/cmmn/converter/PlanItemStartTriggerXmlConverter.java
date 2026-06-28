@@ -27,11 +27,13 @@ public class PlanItemStartTriggerXmlConverter extends CaseElementXmlConverter {
         return CmmnXmlConstants.ELEMENT_PLAN_ITEM_START_TRIGGER;
     }
     
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return false;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         if (conversionHelper.getCurrentCmmnElement() instanceof TimerEventListener timerEventListener) {

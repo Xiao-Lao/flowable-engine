@@ -27,6 +27,7 @@ public abstract class CaseElementXmlConverter extends BaseCmmnXmlConverter {
     @Override
     public abstract String getXMLElementName();
     
+    // 将XML流解析为CMMN模型对象
     @Override
     public BaseElement convertToCmmnModel(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         BaseElement baseElement = super.convertToCmmnModel(xtr, conversionHelper);

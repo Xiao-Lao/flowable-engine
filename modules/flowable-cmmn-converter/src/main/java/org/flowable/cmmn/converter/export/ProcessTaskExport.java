@@ -26,11 +26,13 @@ public class ProcessTaskExport extends AbstractChildTaskExport<ProcessTask> {
         return ProcessTask.class;
     }
 
+    // 获取获取计划项定义XMLElementValue的字符串值
     @Override
     protected String getPlanItemDefinitionXmlElementValue(ProcessTask planItemDefinition) {
         return ELEMENT_PROCESS_TASK;
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionSpecificAttributes(ProcessTask processTask, XMLStreamWriter xtw) throws Exception {
         super.writePlanItemDefinitionSpecificAttributes(processTask, xtw);
@@ -47,6 +49,7 @@ public class ProcessTaskExport extends AbstractChildTaskExport<ProcessTask> {
         }
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionBody(CmmnModel model, ProcessTask processTask, XMLStreamWriter xtw, CmmnXmlConverterOptions options) throws Exception {
         super.writePlanItemDefinitionBody(model, processTask, xtw, options);

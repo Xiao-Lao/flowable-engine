@@ -16,6 +16,7 @@ import java.util.List;
 
 public interface CandidateManager {
 
+    // 根据候选用户获取其所属的用户组列表，用于任务候选人权限判断
     List<String> getGroupsForCandidateUser(String candidateUser);
 
 }

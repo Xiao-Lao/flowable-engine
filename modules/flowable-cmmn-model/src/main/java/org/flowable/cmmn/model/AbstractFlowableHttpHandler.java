@@ -61,6 +61,7 @@ public abstract class AbstractFlowableHttpHandler extends BaseElement {
         this.instance = instance;
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public abstract AbstractFlowableHttpHandler clone();
 

@@ -28,11 +28,13 @@ public class MilestoneXmlConverter extends PlanItemDefinitionXmlConverter {
         return CmmnXmlConstants.ELEMENT_MILESTONE;
     }
     
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return true;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         Milestone mileStone = new Milestone();

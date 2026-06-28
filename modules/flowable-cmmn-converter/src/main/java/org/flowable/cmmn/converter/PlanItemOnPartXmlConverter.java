@@ -27,11 +27,13 @@ public class PlanItemOnPartXmlConverter extends BaseCmmnXmlConverter {
         return CmmnXmlConstants.ELEMENT_PLAN_ITEM_ON_PART;
     }
     
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return true;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         SentryOnPart sentryOnPart = new SentryOnPart();

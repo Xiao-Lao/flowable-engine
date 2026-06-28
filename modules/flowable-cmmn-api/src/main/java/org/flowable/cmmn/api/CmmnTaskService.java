@@ -35,8 +35,10 @@ import org.flowable.variable.api.persistence.entity.VariableInstance;
  */
 public interface CmmnTaskService {
     
+    // 创建一个新的独立任务实例
     Task newTask();
     
+    // 使用指定ID创建一个新的独立任务
     Task newTask(String taskId);
 
     /**
@@ -46,35 +48,49 @@ public interface CmmnTaskService {
      */
     TaskBuilder createTaskBuilder();
     
+    // 保存或更新任务实例
     void saveTask(Task task);
 
+    // 批量保存任务实例
     void bulkSaveTasks(Collection<Task> taskList);
 
+    // 完成指定任务
     void complete(String taskId);
     
+    // 以指定用户身份完成任务
     void complete(String taskId, String userId);
     
+    // 以指定用户身份完成任务并设置流程变量
     void complete(String taskId, Map<String, Object> variables);
     
+    // 完成任务并同时设置流程变量和瞬态变量
     void complete(String taskId, String userId, Map<String, Object> variables);
     
+    // 完成任务并同时设置流程变量和瞬态变量
     void complete(String taskId, Map<String, Object> variables, Map<String, Object> transientVariables);
     
+    // 完成任务并同时设置流程变量和瞬态变量
     void complete(String taskId, String userId, Map<String, Object> variables, Map<String, Object> transientVariables);
     
+    // 通过表单完成任务，同时提交表单数据和结果
     void completeTaskWithForm(String taskId, String formDefinitionId, String outcome, Map<String, Object> variables);
     
+    // 通过表单完成任务，同时提交表单数据和结果
     void completeTaskWithForm(String taskId, String formDefinitionId, String outcome, String userId, Map<String, Object> variables);
 
+    // 通过表单完成任务，同时提交表单数据和结果
     void completeTaskWithForm(String taskId, String formDefinitionId, String outcome,
             Map<String, Object> variables, Map<String, Object> transientVariables);
     
+    // 通过表单完成任务，同时提交表单数据和结果
     void completeTaskWithForm(String taskId, String formDefinitionId, String outcome,
             String userId, Map<String, Object> variables, Map<String, Object> transientVariables);
 
+    // 通过表单完成任务，同时提交表单数据和结果
     void completeTaskWithForm(String taskId, String formDefinitionId, String outcome,
             Map<String, Object> variables, boolean localScope);
     
+    // 通过表单完成任务，同时提交表单数据和结果
     void completeTaskWithForm(String taskId, String formDefinitionId, String outcome,
             String userId, Map<String, Object> variables, boolean localScope);
 
@@ -436,8 +452,10 @@ public interface CmmnTaskService {
      */
     void removeVariablesLocal(String taskId, Collection<String> variableNames);
 
+    // 获取任务关联的表单模型
     FormInfo getTaskFormModel(String taskId);
     
+    // 获取任务表单模型，可选择是否忽略变量填充
     FormInfo getTaskFormModel(String taskId, boolean ignoreVariables);
     
     /**
@@ -466,6 +484,7 @@ public interface CmmnTaskService {
      */
     void setDueDate(String taskId, Date dueDate);
     
+    // 创建任务查询对象
     TaskQuery createTaskQuery();
     
     /**

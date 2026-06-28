@@ -22,6 +22,7 @@ import org.flowable.cmmn.model.Criterion;
  */
 public abstract class CriterionXmlConverter extends CaseElementXmlConverter {
     
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         Criterion criterion = new Criterion();

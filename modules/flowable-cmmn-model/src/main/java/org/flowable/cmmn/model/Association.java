@@ -63,6 +63,7 @@ public class Association extends CmmnElement {
         this.transitionEvent = transitionEvent;
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public Association clone() {
         Association clone = new Association();

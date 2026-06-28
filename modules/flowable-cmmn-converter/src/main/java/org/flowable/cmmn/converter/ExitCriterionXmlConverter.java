@@ -29,11 +29,13 @@ public class ExitCriterionXmlConverter extends CriterionXmlConverter {
         return CmmnXmlConstants.ELEMENT_EXIT_CRITERION;
     }
     
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return true;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         Criterion exitCriterion = (Criterion) super.convert(xtr, conversionHelper);

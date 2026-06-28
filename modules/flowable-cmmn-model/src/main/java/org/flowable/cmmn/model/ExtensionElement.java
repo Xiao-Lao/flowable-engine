@@ -61,6 +61,7 @@ public class ExtensionElement extends BaseElement {
         return childElements;
     }
 
+    // 添加子元素
     public void addChildElement(ExtensionElement childElement) {
         if (childElement != null && childElement.getName() != null) {
             List<ExtensionElement> elementList = null;
@@ -72,10 +73,12 @@ public class ExtensionElement extends BaseElement {
         }
     }
 
+    // 设置ChildElements
     public void setChildElements(Map<String, List<ExtensionElement>> childElements) {
         this.childElements = childElements;
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public ExtensionElement clone() {
         ExtensionElement clone = new ExtensionElement();

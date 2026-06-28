@@ -27,14 +27,17 @@ import org.flowable.cmmn.model.SentryOnPart;
  */
 public class CriterionUtil {
 
+    // 获取generate进入准则Id的字符串值
     public static String generateEntryCriterionId(HasEntryCriteria hasEntryCriteria) {
         return "entryCriterion_" + hasEntryCriteria.getId() + "_" + (hasEntryCriteria.getEntryCriteria().size() + 1);
     }
 
+    // 获取generate退出准则Id的字符串值
     public static String generateExitCriterionId(HasExitCriteria hasExitCriteria) {
         return "exitCriterion_" + hasExitCriteria.getId() + "_" + (hasExitCriteria.getExitCriteria().size() + 1);
     }
 
+    // 判断计划项是否有依赖于指定计划项的进入准则
     public static boolean planItemHasOneEntryCriterionDependingOnPlanItem(PlanItem planItemToCheck, PlanItem planItem, String event) {
         List<Criterion> entryCriteria = planItemToCheck.getEntryCriteria();
         if (!entryCriteria.isEmpty()) {
@@ -47,6 +50,7 @@ public class CriterionUtil {
         return false;
     }
 
+    // 按准则HasOnPartDependingOnPlanItem筛选
     public static boolean criterionHasOnPartDependingOnPlanItem(Criterion criterion, PlanItem planItem, String event) {
         Sentry sentry = criterion.getSentry();
         if (sentry != null) {

@@ -68,6 +68,7 @@ public class ServiceTask extends TaskWithFieldExtensions {
         this.storeResultVariableAsTransient = storeResultVariableAsTransient;
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public ServiceTask clone() {
         ServiceTask clone = new ServiceTask();

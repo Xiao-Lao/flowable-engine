@@ -21,17 +21,28 @@ import org.flowable.common.engine.api.query.Query;
  */
 public interface MilestoneInstanceQuery extends Query<MilestoneInstanceQuery, MilestoneInstance> {
     
+    // 按里程碑InstanceId筛选
     MilestoneInstanceQuery milestoneInstanceId(String milestoneInstanceId);
+    // 按里程碑实例名称筛选
     MilestoneInstanceQuery milestoneInstanceName(String name);
+    // 按案例实例ID筛选
     MilestoneInstanceQuery milestoneInstanceCaseInstanceId(String caseInstanceId);
+    // 按案例定义ID筛选
     MilestoneInstanceQuery milestoneInstanceCaseDefinitionId(String caseDefinitionId);
+    // 筛选在指定时间之前达到的里程碑
     MilestoneInstanceQuery milestoneInstanceReachedBefore(Date reachedBefore);
+    // 筛选在指定时间之后达到的里程碑
     MilestoneInstanceQuery milestoneInstanceReachedAfter(Date reachedAfter);
+    // 按租户ID筛选
     MilestoneInstanceQuery milestoneInstanceTenantId(String tenantId);
+    // 按租户ID模糊筛选
     MilestoneInstanceQuery milestoneInstanceTenantIdLike(String tenantIdLike);
+    // 筛选无租户ID的记录
     MilestoneInstanceQuery milestoneInstanceWithoutTenantId();
     
+    // 按里程碑Name排序
     MilestoneInstanceQuery orderByMilestoneName();
+    // 按时间戳排序
     MilestoneInstanceQuery orderByTimeStamp();
     
 }

@@ -26,6 +26,7 @@ import org.flowable.cmmn.model.FieldExtension;
  */
 public class FieldExport {
 
+    // 将字段扩展信息写入XML输出流
     public static boolean writeFieldExtensions(List<FieldExtension> fieldExtensions, boolean didWriteExtensionElement, XMLStreamWriter xtw) throws
         XMLStreamException {
         if (fieldExtensions.size() > 0) {

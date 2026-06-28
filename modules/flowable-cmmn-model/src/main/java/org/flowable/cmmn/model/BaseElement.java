@@ -57,6 +57,7 @@ public class BaseElement implements HasExtensionAttributes {
         return extensionElements;
     }
 
+    // 添加扩展元素
     public void addExtensionElement(ExtensionElement extensionElement) {
         if (extensionElement != null && extensionElement.getName() != null) {
             List<ExtensionElement> elementList = null;
@@ -68,6 +69,7 @@ public class BaseElement implements HasExtensionAttributes {
         }
     }
 
+    // 设置扩展元素s
     public void setExtensionElements(Map<String, List<ExtensionElement>> extensionElements) {
         this.extensionElements = extensionElements;
     }
@@ -77,6 +79,7 @@ public class BaseElement implements HasExtensionAttributes {
         return attributes;
     }
 
+    // 根据命名空间和名称获取属性值
     @Override
     public String getAttributeValue(String namespace, String name) {
         List<ExtensionAttribute> attributes = getAttributes().get(name);
@@ -90,6 +93,7 @@ public class BaseElement implements HasExtensionAttributes {
         return null;
     }
 
+    // 添加扩展属性
     @Override
     public void addAttribute(ExtensionAttribute attribute) {
         if (attribute != null && attribute.getName() != null) {
@@ -102,6 +106,7 @@ public class BaseElement implements HasExtensionAttributes {
         }
     }
 
+    // 设置Attributes
     @Override
     public void setAttributes(Map<String, List<ExtensionAttribute>> attributes) {
         this.attributes = attributes;

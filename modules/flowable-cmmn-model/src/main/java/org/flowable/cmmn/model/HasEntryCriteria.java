@@ -21,6 +21,7 @@ public interface HasEntryCriteria {
 
     String getId();
     
+    // 添加准则
     void addEntryCriterion(Criterion entryCriterion);
     
     List<Criterion> getEntryCriteria();

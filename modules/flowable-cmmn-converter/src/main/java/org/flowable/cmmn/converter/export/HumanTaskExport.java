@@ -28,11 +28,13 @@ public class HumanTaskExport extends AbstractPlanItemDefinitionExport<HumanTask>
         return HumanTask.class;
     }
 
+    // 获取获取计划项定义XMLElementValue的字符串值
     @Override
     protected String getPlanItemDefinitionXmlElementValue(HumanTask planItemDefinition) {
         return ELEMENT_HUMAN_TASK;
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionSpecificAttributes(HumanTask humanTask, XMLStreamWriter xtw) throws Exception {
         super.writePlanItemDefinitionSpecificAttributes(humanTask, xtw);
@@ -90,12 +92,14 @@ public class HumanTaskExport extends AbstractPlanItemDefinitionExport<HumanTask>
         }
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected boolean writePlanItemDefinitionExtensionElements(CmmnModel model, HumanTask humanTask, boolean didWriteExtensionElement, XMLStreamWriter xtw) throws Exception {
         boolean extensionElementsWritten = super.writePlanItemDefinitionExtensionElements(model, humanTask, didWriteExtensionElement, xtw);
         return FlowableListenerExport.writeFlowableListeners(xtw, CmmnXmlConstants.ELEMENT_TASK_LISTENER, humanTask.getTaskListeners(), extensionElementsWritten);
     }
 
+    // 获取转换ListToCommaSeparatedString的字符串值
     protected static String convertListToCommaSeparatedString(List<String> values) {
         StringBuilder valueBuilder = new StringBuilder();
         for (String value : values) {

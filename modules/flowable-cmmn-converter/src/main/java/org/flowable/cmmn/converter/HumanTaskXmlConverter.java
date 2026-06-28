@@ -29,6 +29,7 @@ public class HumanTaskXmlConverter extends TaskXmlConverter {
         return CmmnXmlConstants.ELEMENT_HUMAN_TASK;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         HumanTask task = new HumanTask();

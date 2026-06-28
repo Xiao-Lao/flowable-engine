@@ -26,23 +26,27 @@ public class DecisionTaskExport extends AbstractPlanItemDefinitionExport<Decisio
         return DecisionTask.class;
     }
 
+    // 获取获取计划项定义XMLElementValue的字符串值
     @Override
     protected String getPlanItemDefinitionXmlElementValue(DecisionTask decisionTask) {
         return ELEMENT_DECISION_TASK;
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionSpecificAttributes(DecisionTask decisionTask, XMLStreamWriter xtw) throws Exception {
         super.writePlanItemDefinitionSpecificAttributes(decisionTask, xtw);
         TaskExport.writeCommonTaskAttributes(decisionTask, xtw);
     }
     
+    // 将计划项信息写入XML输出流
     @Override
     protected boolean writePlanItemDefinitionExtensionElements(CmmnModel model, DecisionTask decisionTask, boolean didWriteExtensionElement, XMLStreamWriter xtw) throws Exception {
         boolean extensionElementWritten = super.writePlanItemDefinitionExtensionElements(model, decisionTask, didWriteExtensionElement, xtw);
         return TaskExport.writeTaskFieldExtensions(decisionTask, extensionElementWritten, xtw);
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionBody(CmmnModel model, DecisionTask decisionTask, XMLStreamWriter xtw, CmmnXmlConverterOptions options) throws Exception {
         super.writePlanItemDefinitionBody(model, decisionTask, xtw, options);

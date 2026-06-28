@@ -26,11 +26,13 @@ import org.flowable.cmmn.model.ServiceTask;
 
 public abstract class AbstractServiceTaskExport<T extends ServiceTask> extends AbstractPlanItemDefinitionExport<T> {
 
+    // 获取获取计划项定义XMLElementValue的字符串值
     @Override
     public String getPlanItemDefinitionXmlElementValue(ServiceTask serviceTask) {
         return ELEMENT_TASK;
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     public void writePlanItemDefinitionSpecificAttributes(T serviceTask, XMLStreamWriter xtw) throws Exception {
         super.writePlanItemDefinitionSpecificAttributes(serviceTask, xtw);
@@ -92,6 +94,7 @@ public abstract class AbstractServiceTaskExport<T extends ServiceTask> extends A
         }
     }
     
+    // 将计划项信息写入XML输出流
     @Override
     protected boolean writePlanItemDefinitionExtensionElements(CmmnModel model, T serviceTask, boolean didWriteExtensionElement, XMLStreamWriter xtw)
             throws Exception {
@@ -99,12 +102,14 @@ public abstract class AbstractServiceTaskExport<T extends ServiceTask> extends A
         return TaskExport.writeTaskFieldExtensions(serviceTask, extensionElementWritten, xtw);
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionBody(CmmnModel model, T serviceTask, XMLStreamWriter xtw, CmmnXmlConverterOptions options) throws Exception {
         super.writePlanItemDefinitionBody(model, serviceTask, xtw, options);
     }
 
     public static class ServiceTaskExport extends AbstractServiceTaskExport<ServiceTask> {
+        // 获取导出able计划项定义Class
         @Override
         protected Class<? extends ServiceTask> getExportablePlanItemDefinitionClass() {
             return ServiceTask.class;
@@ -113,6 +118,7 @@ public abstract class AbstractServiceTaskExport<T extends ServiceTask> extends A
 
     public static class HttpServiceTaskExport extends AbstractServiceTaskExport<HttpServiceTask> {
 
+        // 获取导出able计划项定义Class
         @Override
         protected Class<? extends HttpServiceTask> getExportablePlanItemDefinitionClass() {
             return HttpServiceTask.class;
@@ -120,11 +126,13 @@ public abstract class AbstractServiceTaskExport<T extends ServiceTask> extends A
     }
 
     public static class ScriptServiceTaskExport extends AbstractServiceTaskExport<ScriptServiceTask> {
+        // 获取导出able计划项定义Class
         @Override
         protected Class<? extends ScriptServiceTask> getExportablePlanItemDefinitionClass() {
             return ScriptServiceTask.class;
         }
 
+        // 将计划项信息写入XML输出流
         @Override
         protected boolean writePlanItemDefinitionExtensionElements(CmmnModel model, ScriptServiceTask serviceTask, boolean didWriteExtensionElement,
                 XMLStreamWriter xtw) throws Exception {
@@ -137,11 +145,13 @@ public abstract class AbstractServiceTaskExport<T extends ServiceTask> extends A
 
     public static class FormAwareServiceTaskExport extends AbstractServiceTaskExport<FormAwareServiceTask> {
 
+        // 获取导出able计划项定义Class
         @Override
         protected Class<? extends FormAwareServiceTask> getExportablePlanItemDefinitionClass() {
             return FormAwareServiceTask.class;
         }
 
+        // 将计划项信息写入XML输出流
         @Override
         public void writePlanItemDefinitionSpecificAttributes(FormAwareServiceTask formAwareServiceTask, XMLStreamWriter xtw) throws Exception {
             super.writePlanItemDefinitionSpecificAttributes(formAwareServiceTask, xtw);

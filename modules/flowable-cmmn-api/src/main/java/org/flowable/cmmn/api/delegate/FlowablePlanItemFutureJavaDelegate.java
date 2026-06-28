@@ -29,6 +29,7 @@ import org.flowable.common.engine.api.async.AsyncTaskInvoker;
  */
 public interface FlowablePlanItemFutureJavaDelegate<Input, Output> extends PlanItemFutureJavaDelegate<Output> {
 
+    // 执行计划项的业务逻辑，由CMMN引擎在计划项状态转换时调用
     @Override
     default CompletableFuture<Output> execute(DelegatePlanItemInstance planItemInstance, AsyncTaskInvoker taskInvoker) {
         Input inputData = prepareExecutionData(planItemInstance);

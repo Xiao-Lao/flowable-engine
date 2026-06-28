@@ -17,6 +17,7 @@ package org.flowable.cmmn.model;
  */
 public class FlowableHttpRequestHandler extends AbstractFlowableHttpHandler {
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public FlowableHttpRequestHandler clone() {
         FlowableHttpRequestHandler clone = new FlowableHttpRequestHandler();

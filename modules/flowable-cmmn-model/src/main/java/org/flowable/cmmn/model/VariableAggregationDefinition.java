@@ -71,6 +71,7 @@ public class VariableAggregationDefinition {
         this.definitions = definitions;
     }
 
+    // 添加聚合定义项
     public void addDefinition(Variable definition) {
         if (definitions == null) {
             definitions = new ArrayList<>();
@@ -95,6 +96,7 @@ public class VariableAggregationDefinition {
         this.createOverviewVariable = createOverviewVariable;
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public VariableAggregationDefinition clone() {
         VariableAggregationDefinition aggregation = new VariableAggregationDefinition();
@@ -159,6 +161,7 @@ public class VariableAggregationDefinition {
             this.sourceExpression = sourceExpression;
         }
 
+        // 深拷贝当前对象，用于避免修改原始模型
         @Override
         public Variable clone() {
             Variable definition = new Variable();

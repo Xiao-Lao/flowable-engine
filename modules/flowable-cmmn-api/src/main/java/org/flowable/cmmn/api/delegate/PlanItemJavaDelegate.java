@@ -22,6 +22,7 @@ package org.flowable.cmmn.api.delegate;
  */
 public interface PlanItemJavaDelegate {
     
+    // 执行计划项的业务逻辑，由CMMN引擎在计划项状态转换时调用
     void execute(DelegatePlanItemInstance planItemInstance);
 
 }

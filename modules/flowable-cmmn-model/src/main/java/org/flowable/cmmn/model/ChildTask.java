@@ -46,6 +46,7 @@ public class ChildTask extends Task implements HasInParameters, HasOutParameters
         return inParameters;
     }
 
+    // 添加输入参数
     @Override
     public void addInParameter(IOParameter inParameter) {
         inParameters.add(inParameter);
@@ -61,6 +62,7 @@ public class ChildTask extends Task implements HasInParameters, HasOutParameters
         return outParameters;
     }
 
+    // 添加输出参数
     @Override
     public void addOutParameter(IOParameter outParameter) {
         outParameters.add(outParameter);

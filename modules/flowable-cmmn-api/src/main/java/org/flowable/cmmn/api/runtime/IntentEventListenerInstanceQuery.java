@@ -19,16 +19,26 @@ import org.flowable.common.engine.api.query.Query;
  */
 public interface IntentEventListenerInstanceQuery extends Query<IntentEventListenerInstanceQuery, IntentEventListenerInstance> {
 
+    // 按ID筛选
     IntentEventListenerInstanceQuery id(String id);
+    // 按案例实例ID筛选
     IntentEventListenerInstanceQuery caseInstanceId(String caseInstanceId);
+    // 按案例定义ID筛选
     IntentEventListenerInstanceQuery caseDefinitionId(String caseDefinitionId);
+    // 按元素ID筛选
     IntentEventListenerInstanceQuery elementId(String elementId);
+    // 按计划项定义ID筛选
     IntentEventListenerInstanceQuery planItemDefinitionId(String planItemDefinitionId);
+    // 按名称筛选
     IntentEventListenerInstanceQuery name(String name);
+    // 按阶段实例ID筛选
     IntentEventListenerInstanceQuery stageInstanceId(String stageInstanceId);
+    // 筛选可用状态的实例
     IntentEventListenerInstanceQuery stateAvailable();
+    // 筛选已挂起状态的实例
     IntentEventListenerInstanceQuery stateSuspended();
 
+    // 按名称排序
     IntentEventListenerInstanceQuery orderByName();
     
 }

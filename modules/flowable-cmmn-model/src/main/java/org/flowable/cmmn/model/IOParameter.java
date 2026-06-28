@@ -81,6 +81,7 @@ public class IOParameter extends BaseElement {
         isTransient = aTransient;
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public IOParameter clone() {
         IOParameter clone = new IOParameter();

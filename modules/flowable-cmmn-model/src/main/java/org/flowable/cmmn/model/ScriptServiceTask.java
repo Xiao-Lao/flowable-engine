@@ -75,6 +75,7 @@ public class ScriptServiceTask extends ServiceTask implements HasInParameters {
         return inParameters;
     }
 
+    // 添加输入参数
     @Override
     public void addInParameter(IOParameter inParameter) {
         if (inParameters == null) {
@@ -88,6 +89,7 @@ public class ScriptServiceTask extends ServiceTask implements HasInParameters {
         this.inParameters = inParameters;
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public ScriptServiceTask clone() {
         ScriptServiceTask clone = new ScriptServiceTask();

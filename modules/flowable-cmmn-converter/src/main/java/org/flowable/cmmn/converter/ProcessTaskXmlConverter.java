@@ -28,6 +28,7 @@ public class ProcessTaskXmlConverter extends TaskXmlConverter {
         return CmmnXmlConstants.ELEMENT_PROCESS_TASK;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         ProcessTask processTask = new ProcessTask();

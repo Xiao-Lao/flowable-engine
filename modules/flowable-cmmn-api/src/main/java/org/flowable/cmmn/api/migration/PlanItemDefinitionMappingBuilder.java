@@ -20,52 +20,64 @@ import java.util.Map;
  */
 public class PlanItemDefinitionMappingBuilder {
 
+    // 创建Activate计划项定义MappingFor
     public static ActivatePlanItemDefinitionMapping createActivatePlanItemDefinitionMappingFor(String planItemDefinitionId) {
         return new ActivatePlanItemDefinitionMapping(planItemDefinitionId);
     }
     
+    // 创建Activate计划项定义MappingFor
     public static ActivatePlanItemDefinitionMapping createActivatePlanItemDefinitionMappingFor(String planItemDefinitionId, Map<String, Object> withLocalVariables) {
         return new ActivatePlanItemDefinitionMapping(planItemDefinitionId, withLocalVariables);
     }
 
+    // 创建Activate计划项定义MappingFor
     public static ActivatePlanItemDefinitionMapping createActivatePlanItemDefinitionMappingFor(String planItemDefinitionId, String condition) {
         return new ActivatePlanItemDefinitionMapping(planItemDefinitionId, condition);
     }
 
+    // 创建Terminate计划项定义MappingFor
     public static TerminatePlanItemDefinitionMapping createTerminatePlanItemDefinitionMappingFor(String planItemDefinitionId) {
         return new TerminatePlanItemDefinitionMapping(planItemDefinitionId);
     }
 
+    // 创建Terminate计划项定义MappingFor
     public static TerminatePlanItemDefinitionMapping createTerminatePlanItemDefinitionMappingFor(String planItemDefinitionId, String condition) {
         return new TerminatePlanItemDefinitionMapping(planItemDefinitionId, condition);
     }
 
+    // 创建MoveToAvailable计划项定义MappingFor
     public static MoveToAvailablePlanItemDefinitionMapping createMoveToAvailablePlanItemDefinitionMappingFor(String planItemDefinitionId) {
         return new MoveToAvailablePlanItemDefinitionMapping(planItemDefinitionId);
     }
 
+    // 创建MoveToAvailable计划项定义MappingFor
     public static MoveToAvailablePlanItemDefinitionMapping createMoveToAvailablePlanItemDefinitionMappingFor(String planItemDefinitionId, String condition) {
         return new MoveToAvailablePlanItemDefinitionMapping(planItemDefinitionId, condition);
     }
 
+    // 创建MoveToAvailable计划项定义MappingFor
     public static MoveToAvailablePlanItemDefinitionMapping createMoveToAvailablePlanItemDefinitionMappingFor(
             String planItemDefinitionId, Map<String, Object> withLocalVariables) {
         
         return new MoveToAvailablePlanItemDefinitionMapping(planItemDefinitionId, withLocalVariables);
     }
     
+    // 创建WaitingFor重复计划项定义MappingFor
     public static WaitingForRepetitionPlanItemDefinitionMapping createWaitingForRepetitionPlanItemDefinitionMappingFor(String planItemDefinitionId) {
         return new WaitingForRepetitionPlanItemDefinitionMapping(planItemDefinitionId);
     }
 
+    // 创建WaitingFor重复计划项定义MappingFor
     public static WaitingForRepetitionPlanItemDefinitionMapping createWaitingForRepetitionPlanItemDefinitionMappingFor(String planItemDefinitionId, String condition) {
         return new WaitingForRepetitionPlanItemDefinitionMapping(planItemDefinitionId, condition);
     }
 
+    // 创建RemoveWaitingFor重复计划项定义MappingFor
     public static RemoveWaitingForRepetitionPlanItemDefinitionMapping createRemoveWaitingForRepetitionPlanItemDefinitionMappingFor(String planItemDefinitionId) {
         return new RemoveWaitingForRepetitionPlanItemDefinitionMapping(planItemDefinitionId);
     }
 
+    // 创建RemoveWaitingFor重复计划项定义MappingFor
     public static RemoveWaitingForRepetitionPlanItemDefinitionMapping createRemoveWaitingForRepetitionPlanItemDefinitionMappingFor(String planItemDefinitionId, String condition) {
         return new RemoveWaitingForRepetitionPlanItemDefinitionMapping(planItemDefinitionId, condition);
     }

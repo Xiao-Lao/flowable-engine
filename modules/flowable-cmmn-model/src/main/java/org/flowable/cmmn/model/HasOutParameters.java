@@ -18,6 +18,7 @@ public interface HasOutParameters {
 
     List<IOParameter> getOutParameters();
 
+    // 添加输出参数
     void addOutParameter(IOParameter outParameter);
 
     void setOutParameters(List<IOParameter> outParameters);

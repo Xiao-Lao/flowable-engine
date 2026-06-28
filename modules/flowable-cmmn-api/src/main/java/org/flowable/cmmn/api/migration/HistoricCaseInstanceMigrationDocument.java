@@ -23,6 +23,7 @@ public interface HistoricCaseInstanceMigrationDocument {
 
     String getMigrateToCaseDefinitionTenantId();
 
+    // 获取asJsonString的字符串值
     String asJsonString();
 
 }

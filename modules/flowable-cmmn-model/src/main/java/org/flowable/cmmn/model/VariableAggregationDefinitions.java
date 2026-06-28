@@ -38,6 +38,7 @@ public class VariableAggregationDefinitions {
         this.aggregations = aggregations;
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public VariableAggregationDefinitions clone() {
         VariableAggregationDefinitions aggregations = new VariableAggregationDefinitions();

@@ -21,11 +21,13 @@ import org.flowable.cmmn.model.ExternalWorkerServiceTask;
 
 public class ExternalWorkerServiceTaskExport extends AbstractPlanItemDefinitionExport<ExternalWorkerServiceTask> {
 
+    // 获取获取计划项定义XMLElementValue的字符串值
     @Override
     public String getPlanItemDefinitionXmlElementValue(ExternalWorkerServiceTask casePageTask) {
         return ELEMENT_TASK;
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     public void writePlanItemDefinitionSpecificAttributes(ExternalWorkerServiceTask externalWorkerServiceTask, XMLStreamWriter xtw) throws Exception {
         super.writePlanItemDefinitionSpecificAttributes(externalWorkerServiceTask, xtw);
@@ -45,6 +47,7 @@ public class ExternalWorkerServiceTaskExport extends AbstractPlanItemDefinitionE
 
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected boolean writePlanItemDefinitionExtensionElements(CmmnModel model, ExternalWorkerServiceTask planItemDefinition, boolean didWriteExtensionElement, XMLStreamWriter xtw) throws Exception {
         boolean extensionElementWritten = super.writePlanItemDefinitionExtensionElements(model, planItemDefinition, didWriteExtensionElement, xtw);
@@ -53,6 +56,7 @@ public class ExternalWorkerServiceTaskExport extends AbstractPlanItemDefinitionE
         return extensionElementWritten;
     }
 
+    // 获取导出able计划项定义Class
     @Override
     protected Class<? extends ExternalWorkerServiceTask> getExportablePlanItemDefinitionClass() {
         return ExternalWorkerServiceTask.class;

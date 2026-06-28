@@ -59,6 +59,7 @@ public class CmmnDiEdge extends BaseElement {
         this.targetDockerInfo = targetDockerInfo;
     }
 
+    // 添加路径点坐标
     public void addWaypoint(GraphicInfo graphicInfo) {
         this.waypoints.add(graphicInfo);
     }

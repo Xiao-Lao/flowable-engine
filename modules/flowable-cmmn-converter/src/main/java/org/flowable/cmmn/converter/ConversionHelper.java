@@ -74,6 +74,7 @@ public class ConversionHelper {
     protected List<CmmnDiShape> diShapes = new ArrayList<>();
     protected List<CmmnDiEdge> diEdges = new ArrayList<>();
 
+    // 添加案例定义到模型中Element
     public void addCaseElement(CaseElement caseElement) {
         if (!caseElements.containsKey(currentCase)) {
             caseElements.put(currentCase, new ArrayList<>());
@@ -85,22 +86,27 @@ public class ConversionHelper {
         return caseElements;
     }
 
+    // 设置当前案例的元素集合
     public void setCaseElements(Map<Case, List<CaseElement>> caseElements) {
         this.caseElements = caseElements;
     }
 
+    // 添加阶段
     public void addStage(Stage stage) {
         stages.add(stage);
     }
 
+    // 添加计划片段
     public void addPlanFragment(PlanFragment planFragment) {
         planFragments.add(planFragment);
     }
 
+    // 添加准则
     public void addEntryCriterion(Criterion entryCriterion) {
         entryCriteria.add(entryCriterion);
     }
 
+    // 添加准则
     public void addEntryCriterionToCurrentElement(Criterion entryCriterion) {
         addEntryCriterion(entryCriterion);
 
@@ -127,10 +133,12 @@ public class ConversionHelper {
         }
     }
 
+    // 添加准则
     public void addExitCriterion(Criterion exitCriterion) {
         exitCriteria.add(exitCriterion);
     }
 
+    // 为当前元素添加退出准则
     public void addExitCriteriaToCurrentElement(Criterion exitCriterion) {
         addExitCriterion(exitCriterion);
 
@@ -156,59 +164,71 @@ public class ConversionHelper {
         hasExitCriteria.getExitCriteria().add(exitCriterion);
     }
 
+    // 添加哨兵
     public void addSentry(Sentry sentry) {
         sentries.add(sentry);
     }
 
+    // 添加哨兵
     public void addSentryToCurrentPlanFragment(Sentry sentry) {
         addSentry(sentry);
         setCurrentSentry(sentry);
         getCurrentPlanFragment().addSentry(sentry);
     }
 
+    // 添加哨兵
     public void addSentryOnPart(SentryOnPart sentryOnPart) {
         sentryOnParts.add(sentryOnPart);
     }
 
+    // 添加哨兵
     public void addSentryOnPartToCurrentSentry(SentryOnPart sentryOnPart) {
         addSentryOnPart(sentryOnPart);
         getCurrentSentry().addSentryOnPart(sentryOnPart);
         setCurrentSentryOnPart(sentryOnPart);
     }
 
+    // 添加哨兵
     public void addSentryIfPart(SentryIfPart sentryIfPart) {
         sentryIfParts.add(sentryIfPart);
     }
 
+    // 添加哨兵
     public void addSentryIfPartToCurrentSentry(SentryIfPart sentryIfPart) {
         addSentryIfPart(sentryIfPart);
         getCurrentSentry().setSentryIfPart(sentryIfPart);
     }
 
+    // 添加计划项
     public void addPlanItem(PlanItem planItem) {
         planItems.add(planItem);
     }
 
+    // 添加计划项
     public void addPlanItemToCurrentPlanFragment(PlanItem planItem) {
         addPlanItem(planItem);
         getCurrentPlanFragment().addPlanItem(planItem);
         setCurrentPlanItem(planItem);
     }
 
+    // 添加计划项
     public void addPlanItemDefinition(PlanItemDefinition planItemDefinition) {
         planItemDefinitions.add(planItemDefinition);
     }
 
+    // 添加CMMN图形形状
     public void addDiShape(CmmnDiShape diShape) {
         diShapes.add(diShape);
         setCurrentDiShape(diShape);
     }
 
+    // 添加CMMN图形连线
     public void addDiEdge(CmmnDiEdge diEdge) {
         diEdges.add(diEdge);
         setCurrentDiEdge(diEdge);
     }
 
+    // 查找计划项
     public Optional<PlanItem> findPlanItem(String planItemId) {
         return planItems.stream()
                         .filter(planItem -> planItem.getId().equals(planItemId))
@@ -245,6 +265,7 @@ public class ConversionHelper {
         }
     }
 
+    // 移除指定的计划片段
     public void removeCurrentPlanFragment() {
         this.planFragmentsStack.removeLast();
     }
@@ -260,6 +281,7 @@ public class ConversionHelper {
         }
     }
 
+    // 移除指定的阶段
     public void removeCurrentStage() {
         this.stagesStack.removeLast();
         removeCurrentPlanFragment();
@@ -269,6 +291,7 @@ public class ConversionHelper {
         currentCmmnElements.add(currentCmmnElement);
     }
 
+    // 移除指定的CMMN元素
     public void removeCurrentCmmnElement() {
         currentCmmnElements.removeLast();
     }

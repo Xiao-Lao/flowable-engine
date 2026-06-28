@@ -25,6 +25,7 @@ public class FlowableXMLStreamReader extends StreamReaderDelegate {
         super(reader);
     }
 
+    // 获取TextCharacters
     @Override
     public int getTextCharacters(int sourceStart, char[] target, int targetStart, int length) throws XMLStreamException {
         try {

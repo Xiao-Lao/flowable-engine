@@ -18,8 +18,10 @@ import org.flowable.cmmn.api.runtime.CaseInstance;
 
 public interface CaseInstanceMigrationCallback {
     
+    // 按案例实例Migrated筛选
     void caseInstanceMigrated(CaseInstance caseInstance, CaseDefinition caseDefToMigrateTo, CaseInstanceMigrationDocument document);
     
+    // 历史案例实例迁移完成后的回调
     void historicCaseInstanceMigrated(HistoricCaseInstance caseInstance, CaseDefinition caseDefToMigrateTo, HistoricCaseInstanceMigrationDocument document);
     
 }

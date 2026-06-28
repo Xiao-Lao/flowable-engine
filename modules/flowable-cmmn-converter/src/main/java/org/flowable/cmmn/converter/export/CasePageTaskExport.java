@@ -21,11 +21,13 @@ import org.flowable.cmmn.model.CasePageTask;
 
 public class CasePageTaskExport extends AbstractPlanItemDefinitionExport<CasePageTask> {
 
+    // 获取获取计划项定义XMLElementValue的字符串值
     @Override
     public String getPlanItemDefinitionXmlElementValue(CasePageTask casePageTask) {
         return ELEMENT_TASK;
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     public void writePlanItemDefinitionSpecificAttributes(CasePageTask casePageTask, XMLStreamWriter xtw) throws Exception {
         super.writePlanItemDefinitionSpecificAttributes(casePageTask, xtw);
@@ -69,11 +71,13 @@ public class CasePageTaskExport extends AbstractPlanItemDefinitionExport<CasePag
         }
     }
 
+    // 获取导出able计划项定义Class
     @Override
     protected Class<? extends CasePageTask> getExportablePlanItemDefinitionClass() {
         return CasePageTask.class;
     }
     
+    // 获取转换ListToCommaSeparatedString的字符串值
     protected static String convertListToCommaSeparatedString(List<String> values) {
         StringBuilder valueBuilder = new StringBuilder();
         for (String value : values) {

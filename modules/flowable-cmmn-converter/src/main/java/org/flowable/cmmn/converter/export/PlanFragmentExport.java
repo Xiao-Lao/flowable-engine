@@ -39,16 +39,19 @@ public class PlanFragmentExport extends AbstractPlanItemDefinitionExport<PlanFra
         return PlanFragment.class;
     }
 
+    // 获取获取计划项定义XMLElementValue的字符串值
     @Override
     protected String getPlanItemDefinitionXmlElementValue(PlanFragment planFragment) {
         return ELEMENT_PLAN_FRAGMENT;
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionSpecificAttributes(PlanFragment planFragment, XMLStreamWriter xtw) throws Exception {
         super.writePlanItemDefinitionSpecificAttributes(planFragment, xtw);
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionBody(CmmnModel model, PlanFragment planFragment, XMLStreamWriter xtw, CmmnXmlConverterOptions options) throws Exception {
         super.writePlanItemDefinitionBody(model, planFragment, xtw, options);
