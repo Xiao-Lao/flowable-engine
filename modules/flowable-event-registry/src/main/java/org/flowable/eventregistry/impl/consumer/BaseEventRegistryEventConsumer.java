@@ -54,6 +54,7 @@ public abstract class BaseEventRegistryEventConsumer implements EventRegistryEve
         this.commandExecutor = engineConfiguration.getCommandExecutor();
     }
 
+    // 接收注册中心事件，校验事件对象类型后委托给子类处理EventInstance
     @Override
     public EventRegistryProcessingInfo eventReceived(EventRegistryEvent event) {
         if (event.getEventObject() != null && event.getEventObject() instanceof EventInstance) {
@@ -73,6 +74,7 @@ public abstract class BaseEventRegistryEventConsumer implements EventRegistryEve
      * Generates all possible correlation keys for the given correlation parameters.
      * The first element in the list will only have used one parameter. The last element in the list has included all parameters.
      */
+    // 生成所有可能的关联键组合（幂集），支持1-N个关联参数的各种子集匹配
     protected Collection<CorrelationKey> generateCorrelationKeys(Collection<EventPayloadInstance> correlationParameterInstances) {
 
         if (correlationParameterInstances.isEmpty()) {
@@ -130,6 +132,7 @@ public abstract class BaseEventRegistryEventConsumer implements EventRegistryEve
         return correlationKeys;
     }
 
+    // 将关联参数转换为键值对后通过事件注册中心生成唯一关联键
     protected String generateCorrelationKey(Collection<EventPayloadInstance> correlationParameterInstances) {
         Map<String, Object> data = new HashMap<>();
         EventRegistryEngineConfiguration eventRegistryConfiguration = getEventRegistryEngineConfiguration();
@@ -140,6 +143,7 @@ public abstract class BaseEventRegistryEventConsumer implements EventRegistryEve
         return getEventRegistry().generateKey(data);
     }
 
+    // 从关联键集合中找出包含最多参数的关联键，用于精确匹配
     protected CorrelationKey getCorrelationKeyWithAllParameters(Collection<CorrelationKey> correlationKeys, EventInstance eventInstance) {
         CorrelationKey result = null;
         for (CorrelationKey correlationKey : correlationKeys) {
@@ -153,6 +157,7 @@ public abstract class BaseEventRegistryEventConsumer implements EventRegistryEve
         return result;
     }
 
+    // 根据事件key和关联键查找匹配的事件订阅，支持多租户回退和默认租户去重
     protected List<EventSubscription> findEventSubscriptions(String scopeType, EventInstance eventInstance,  Collection<CorrelationKey> correlationKeys) {
         return commandExecutor.execute(commandContext -> {
 

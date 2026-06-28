@@ -116,6 +116,7 @@ public class OutboundChannelDefinitionBuilderImpl implements OutboundChannelMode
         return new OutboundKafkaChannelBuilderImpl(eventRepository, this, channelDefinition);
     }
     
+    // 将构建的出站通道模型转换为JSON并执行部署
     @Override
     public EventDeployment deploy() {
         if (resourceName == null) {

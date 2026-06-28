@@ -34,6 +34,7 @@ public class SystemOutboundEventProcessor<T> implements OutboundEventProcessor {
         this.outboundEventProcessingPipeline = outboundEventProcessingPipeline;
     }
 
+    // 使用固定的处理管道和适配器发送系统级出站事件，忽略channelModels参数
     @Override
     public void sendEvent(EventInstance eventInstance, Collection<ChannelModel> channelModels) {
         T rawEvent = outboundEventProcessingPipeline.run(eventInstance);

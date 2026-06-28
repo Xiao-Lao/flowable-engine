@@ -39,6 +39,7 @@ public class EventDeploymentEntityManagerImpl
         insert(deployment, true);
     }
 
+    // 插入部署实体同时级联插入其包含的所有资源实体
     @Override
     public void insert(EventDeploymentEntity deployment, boolean fireEvent) {
         super.insert(deployment, fireEvent);
@@ -49,6 +50,7 @@ public class EventDeploymentEntityManagerImpl
         }
     }
 
+    // 删除部署及其关联的事件定义、通道定义和资源文件
     @Override
     public void deleteDeployment(String deploymentId) {
         deleteEventDefinitionsForDeployment(deploymentId);

@@ -60,6 +60,7 @@ public class DelegateExpressionInboundChannelModelProcessor implements ChannelMo
         }
     }
 
+    // 通过EL表达式解析入站通道适配器并绑定到通道模型和事件注册中心
     protected void registerChannelModel(DelegateExpressionInboundChannelModel channelModel, String tenantId, EventRegistry eventRegistry) {
         String delegateExpression = channelModel.getAdapterDelegateExpression();
         if (StringUtils.isNotEmpty(delegateExpression)) {

@@ -36,6 +36,7 @@ public class JsonFieldToMapPayloadExtractor implements InboundEventPayloadExtrac
         this.payloadValueTransformer = payloadValueTransformer;
     }
 
+    // 根据事件模型定义的载荷字段从JSON中提取对应值，支持fullPayload模式
     @Override
     public Collection<EventPayloadInstance> extractPayload(EventModel eventModel, JsonNode payload, String parentDeploymentId, String tenantId) {
         return eventModel.getPayload().stream()

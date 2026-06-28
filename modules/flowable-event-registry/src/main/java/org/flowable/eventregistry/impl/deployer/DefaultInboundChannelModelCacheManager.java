@@ -34,6 +34,7 @@ public class DefaultInboundChannelModelCacheManager implements InboundChannelMod
         this.engineConfiguration = engineConfiguration;
     }
 
+    // 注册入站通道模型，比较版本和JSON内容决定是否需要重新注册，支持回滚
     @Override
     public ChannelRegistration registerChannelModel(InboundChannelModel channelModel, ChannelDefinition channelDefinition) {
         String json = engineConfiguration.getChannelJsonConverter().convertToJson(channelModel);

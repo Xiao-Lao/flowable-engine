@@ -28,6 +28,7 @@ import org.w3c.dom.Document;
  */
 public class StringToXmlDocumentDeserializer implements InboundEventDeserializer<Document> {
 
+    // 将原始事件字符串解析为XML Document，禁用外部实体以防XXE攻击
     @Override
     public Document deserialize(Object rawEvent) {
         try {

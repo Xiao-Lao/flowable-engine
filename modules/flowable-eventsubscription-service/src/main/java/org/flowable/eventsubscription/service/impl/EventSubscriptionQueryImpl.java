@@ -210,6 +210,7 @@ public class EventSubscriptionQueryImpl extends AbstractQuery<EventSubscriptionQ
         return this;
     }
     
+    // 按案例实例ID查询，内部映射为scopeId + CMMN作用域类型
     @Override
     public EventSubscriptionQueryImpl caseInstanceId(String caseInstanceId) {
         if (caseInstanceId == null) {
@@ -227,6 +228,7 @@ public class EventSubscriptionQueryImpl extends AbstractQuery<EventSubscriptionQ
         return this;
     }
     
+    // 按计划项实例ID查询，内部映射为subScopeId + CMMN作用域类型
     @Override
     public EventSubscriptionQueryImpl planItemInstanceId(String planItemInstanceId) {
         if (planItemInstanceId == null) {
@@ -244,6 +246,7 @@ public class EventSubscriptionQueryImpl extends AbstractQuery<EventSubscriptionQ
         return this;
     }
     
+    // 按案例定义ID查询，内部映射为scopeDefinitionId + CMMN作用域类型
     @Override
     public EventSubscriptionQueryImpl caseDefinitionId(String caseDefinitionId) {
         if (caseDefinitionId == null) {
@@ -468,6 +471,7 @@ public class EventSubscriptionQueryImpl extends AbstractQuery<EventSubscriptionQ
         return this;
     }
 
+    // 开始OR查询分支，后续条件以OR逻辑组合
     @Override
     public EventSubscriptionQuery or() {
         if (inOrStatement) {
@@ -480,6 +484,7 @@ public class EventSubscriptionQueryImpl extends AbstractQuery<EventSubscriptionQ
         return this;
     }
 
+    // 结束当前OR查询分支
     @Override
     public EventSubscriptionQuery endOr() {
         if (!inOrStatement) {
@@ -528,11 +533,13 @@ public class EventSubscriptionQueryImpl extends AbstractQuery<EventSubscriptionQ
 
     // results //////////////////////////////////////////
 
+    // 执行计数查询，返回符合条件的事件订阅数量
     @Override
     public long executeCount(CommandContext commandContext) {
         return eventSubscriptionServiceConfiguration.getEventSubscriptionEntityManager().findEventSubscriptionCountByQueryCriteria(this);
     }
 
+    // 执行列表查询，返回符合条件的事件订阅集合
     @Override
     public List<EventSubscription> executeList(CommandContext commandContext) {
         return eventSubscriptionServiceConfiguration.getEventSubscriptionEntityManager().findEventSubscriptionsByQueryCriteria(this);

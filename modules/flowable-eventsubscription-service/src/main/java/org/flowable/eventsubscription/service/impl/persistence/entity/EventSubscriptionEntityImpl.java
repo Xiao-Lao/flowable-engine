@@ -52,6 +52,7 @@ public abstract class EventSubscriptionEntityImpl extends AbstractEventSubscript
         this.created = eventSubscriptionServiceConfiguration.getClock().getCurrentTime();
     }
 
+    // 收集所有可变字段的快照，用于MyBatis脏检查判断是否需要更新数据库
     @Override
     public Object getPersistentState() {
         HashMap<String, Object> persistentState = new HashMap<>();

@@ -56,6 +56,7 @@ public class EventRegistryEngineImpl implements EventRegistryEngine {
         EventRegistryEngines.registerEventRegistryEngine(this);
     }
     
+    // 启动时加载并部署所有最新版本的通道定义，触发适配器初始化
     @Override
     public void handleDeployedChannelDefinitions() {
         // Fetching and deploying all existing channel definitions at bootup
@@ -67,6 +68,7 @@ public class EventRegistryEngineImpl implements EventRegistryEngine {
         }
     }
 
+    // 关闭引擎：注销引擎、停止变更检测、释放资源、触发生命周期回调
     @Override
     public void close() {
         EventRegistryEngines.unregister(this);

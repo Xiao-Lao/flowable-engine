@@ -63,6 +63,7 @@ public class EventSubscriptionEntityManagerImpl
         return dataManager.createGenericEventSubscriptionEntity();
     }
 
+    // 根据事件类型（signal/message/compensate/generic）分发创建对应的事件订阅实体
     @Override
     public EventSubscription createEventSubscription(EventSubscriptionBuilder eventSubscriptionBuilder) {
         if (SignalEventSubscriptionEntity.EVENT_TYPE.equals(eventSubscriptionBuilder.getEventType())) {
@@ -79,11 +80,13 @@ public class EventSubscriptionEntityManagerImpl
         }
     }
 
+    // 查找执行实例下所有补偿事件订阅
     @Override
     public List<CompensateEventSubscriptionEntity> findCompensateEventSubscriptionsByExecutionId(String executionId) {
         return findCompensateEventSubscriptionsByExecutionIdAndActivityId(executionId, null);
     }
 
+    // 查找执行实例下的补偿事件订阅，可选按活动ID过滤
     @Override
     public List<CompensateEventSubscriptionEntity> findCompensateEventSubscriptionsByExecutionIdAndActivityId(String executionId, String activityId) {
         List<EventSubscriptionEntity> eventSubscriptions = findEventSubscriptionsByExecutionAndType(executionId, "compensate");
@@ -214,6 +217,7 @@ public class EventSubscriptionEntityManagerImpl
         dataManager.updateEventSubscriptionScopeDefinitionId(oldScopeDefinitionId, newScopeDefinitionId, eventType, scopeDefinitionKey, configuration);
     }
 
+    // 对事件订阅加锁，设置锁持有者和过期时间，防止并发重复消费
     @Override
     public boolean lockEventSubscription(String eventSubscriptionId) {
         EventSubscriptionServiceConfiguration serviceConfiguration = getServiceConfiguration();
@@ -264,6 +268,7 @@ public class EventSubscriptionEntityManagerImpl
         dataManager.deleteEventSubscriptionsForScopeDefinitionAndScopeStartEvent(scopeDefinitionId, eventType, configuration);
     }
 
+    // 创建并持久化信号事件订阅，优先使用builder设置的eventName，否则从Signal模型取名称
     protected SignalEventSubscriptionEntity insertSignalEvent(EventSubscriptionBuilder eventSubscriptionBuilder) {
         SignalEventSubscriptionEntity subscriptionEntity = createSignalEventSubscription();
         subscriptionEntity.setExecutionId(eventSubscriptionBuilder.getExecutionId());
@@ -305,6 +310,7 @@ public class EventSubscriptionEntityManagerImpl
         return subscriptionEntity;
     }
     
+    // 创建并持久化消息事件订阅
     protected MessageEventSubscriptionEntity insertMessageEvent(EventSubscriptionBuilder eventSubscriptionBuilder) {
         MessageEventSubscriptionEntity subscriptionEntity = createMessageEventSubscription();
         subscriptionEntity.setExecutionId(eventSubscriptionBuilder.getExecutionId());
@@ -325,6 +331,7 @@ public class EventSubscriptionEntityManagerImpl
         return subscriptionEntity;
     }
     
+    // 创建并持久化补偿事件订阅
     protected CompensateEventSubscriptionEntity insertCompensationEvent(EventSubscriptionBuilder eventSubscriptionBuilder) {
         CompensateEventSubscriptionEntity eventSubscription = createCompensateEventSubscription();
         eventSubscription.setExecutionId(eventSubscriptionBuilder.getExecutionId());
@@ -340,6 +347,7 @@ public class EventSubscriptionEntityManagerImpl
         return eventSubscription;
     }
 
+    // 创建并持久化通用事件订阅（非signal/message/compensate类型）
     protected GenericEventSubscriptionEntity insertGenericEvent(EventSubscriptionBuilder eventSubscriptionBuilder) {
         GenericEventSubscriptionEntity eventSubscription = createGenericEventSubscription();
         eventSubscription.setEventType(eventSubscriptionBuilder.getEventType());
@@ -365,6 +373,7 @@ public class EventSubscriptionEntityManagerImpl
         return eventSubscription;
     }
 
+    // 将通用事件订阅列表转换为信号事件订阅列表
     protected List<SignalEventSubscriptionEntity> toSignalEventSubscriptionEntityList(List<EventSubscriptionEntity> result) {
         List<SignalEventSubscriptionEntity> signalEventSubscriptionEntities = new ArrayList<>(result.size());
         for (EventSubscriptionEntity eventSubscriptionEntity : result) {
@@ -373,6 +382,7 @@ public class EventSubscriptionEntityManagerImpl
         return signalEventSubscriptionEntities;
     }
 
+    // 将通用事件订阅列表转换为消息事件订阅列表
     protected List<MessageEventSubscriptionEntity> toMessageEventSubscriptionEntityList(List<EventSubscriptionEntity> result) {
         List<MessageEventSubscriptionEntity> messageEventSubscriptionEntities = new ArrayList<>(result.size());
         for (EventSubscriptionEntity eventSubscriptionEntity : result) {

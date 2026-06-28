@@ -76,6 +76,7 @@ public class CachingAndArtifactsManager {
         }
     }
     
+    // 注册通道模型：设置入站适配器、管理通道缓存、调用通道处理器，失败时回滚并恢复前一版本
     public void registerChannelModel(ChannelModel channelModel, ChannelDefinition channelDefinition, EventRegistryEngineConfiguration eventRegistryEngineConfiguration) {
         String channelDefinitionKey = channelModel.getKey();
         if (StringUtils.isEmpty(channelDefinitionKey)) {

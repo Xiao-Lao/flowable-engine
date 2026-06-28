@@ -36,6 +36,7 @@ import org.w3c.dom.Element;
  */
 public class EventPayloadToXmlStringSerializer implements OutboundEventSerializer {
 
+    // 将事件实例的载荷序列化为XML文档字符串，以eventKey为根元素
     @Override
     public String serialize(EventInstance eventInstance) {
         try {

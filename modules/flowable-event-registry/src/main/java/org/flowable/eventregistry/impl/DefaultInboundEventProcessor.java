@@ -33,6 +33,7 @@ public class DefaultInboundEventProcessor implements InboundEventProcessor {
         this.eventRegistry = eventRegistry;
     }
 
+    // 通过通道的入站处理管道执行事件转换，然后将结果事件逐个分发给消费者
     @Override
     public void eventReceived(InboundChannelModel channelModel, InboundEvent event) {
         InboundEventProcessingPipeline inboundEventProcessingPipeline = (InboundEventProcessingPipeline) channelModel.getInboundEventProcessingPipeline();

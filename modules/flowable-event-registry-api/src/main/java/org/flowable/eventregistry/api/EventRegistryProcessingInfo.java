@@ -20,10 +20,12 @@ public class EventRegistryProcessingInfo {
 
     protected List<EventConsumerInfo> eventConsumerInfos;
     
+    // 判断事件是否已被至少一个消费者处理
     public boolean eventHandled() {
         return eventConsumerInfos != null && !eventConsumerInfos.isEmpty();
     }
     
+    // 记录一条事件消费信息，首次调用时延迟初始化列表
     public void addEventConsumerInfo(EventConsumerInfo eventInfo) {
         if (eventConsumerInfos == null) {
             eventConsumerInfos = new ArrayList<>();

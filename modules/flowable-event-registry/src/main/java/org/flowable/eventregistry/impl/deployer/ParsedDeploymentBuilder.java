@@ -49,6 +49,7 @@ public class ParsedDeploymentBuilder {
         this.channelDefinitionParseFactory = channelDefinitionParseFactory;
     }
 
+    // 解析部署中的所有资源文件，按后缀名分别创建事件定义和通道定义
     public ParsedDeployment build() {
         List<EventDefinitionEntity> eventDefinitions = new ArrayList<>();
         List<ChannelDefinitionEntity> channelDefinitions = new ArrayList<>();

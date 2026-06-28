@@ -117,6 +117,7 @@ public class MybatisEventSubscriptionDataManager extends AbstractEventSubscripti
         return ENTITY_SUBCLASSES;
     }
 
+    // 禁止直接创建基类实体，必须通过子类工厂方法创建具体类型的事件订阅
     @Override
     public EventSubscriptionEntity create() {
         // only allowed to create subclasses
@@ -231,6 +232,7 @@ public class MybatisEventSubscriptionDataManager extends AbstractEventSubscripti
         return getList("selectEventSubscriptionsByProcessInstanceTypeAndActivity", params, eventSubscriptionsByProcInstTypeAndActivityMatcher, true);
     }
 
+    // 按执行ID查找事件订阅，若执行在同一命令中刚插入则仅查缓存
     @Override
     public List<EventSubscriptionEntity> findEventSubscriptionsByExecution(final String executionId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -243,6 +245,7 @@ public class MybatisEventSubscriptionDataManager extends AbstractEventSubscripti
         return getList(dbSqlSession, "selectEventSubscriptionsByExecution", executionId, eventSubscriptionsByExecutionIdMatcher, true);
     }
     
+    // 按子作用域ID查找事件订阅，若作用域在同一命令中刚插入则仅查缓存
     @Override
     public List<EventSubscriptionEntity> findEventSubscriptionsBySubScopeId(final String subScopeId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -366,6 +369,7 @@ public class MybatisEventSubscriptionDataManager extends AbstractEventSubscripti
         getDbSqlSession().directUpdate("updateManualScopeStartEventSubscriptionWithScopeDefinitionId", params);
     }
 
+    // 对事件订阅加锁，返回是否成功（乐观锁机制，只在未被锁定时才能成功）
     @Override
     public boolean updateEventSubscriptionLockTime(String eventSubscriptionId, Date lockDate, String lockOwner, Date currentTime) {
         HashMap<String, Object> params = new HashMap<>();
@@ -388,6 +392,7 @@ public class MybatisEventSubscriptionDataManager extends AbstractEventSubscripti
         getDbSqlSession().delete("deleteEventSubscriptionsForProcessDefinition", processDefinitionId, EventSubscriptionEntityImpl.class);
     }
     
+    // 按执行ID删除事件订阅，若执行在同一命令中刚插入则仅删缓存
     @Override
     public void deleteEventSubscriptionsByExecutionId(String executionId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
