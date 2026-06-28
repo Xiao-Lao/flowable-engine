@@ -35,6 +35,7 @@ public class GetSubTasksCmd implements Command<List<Task>>, Serializable {
         this.parentTaskId = parentTaskId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public List<Task> execute(CommandContext commandContext) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);

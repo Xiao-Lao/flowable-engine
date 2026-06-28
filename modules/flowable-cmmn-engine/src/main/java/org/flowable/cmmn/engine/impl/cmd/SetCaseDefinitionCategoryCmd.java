@@ -35,6 +35,7 @@ public class SetCaseDefinitionCategoryCmd implements Command<Void> {
         this.category = category;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
 

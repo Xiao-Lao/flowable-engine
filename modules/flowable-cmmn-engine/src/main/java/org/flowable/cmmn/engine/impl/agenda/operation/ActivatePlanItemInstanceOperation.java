@@ -35,6 +35,7 @@ public class ActivatePlanItemInstanceOperation extends AbstractPlanItemInstanceO
         this.entryCriterionId = entryCriterionId;
     }
 
+    // 运行核心逻辑
     @Override
     public void run() {
         // When it's an asynchronous task, a new activate operation is planned asynchronously.
@@ -56,6 +57,7 @@ public class ActivatePlanItemInstanceOperation extends AbstractPlanItemInstanceO
         }
     }
 
+    // 评估手动激活规则
     protected boolean evaluateManualActivationRule() {
         PlanItemControl planItemControl = planItemInstanceEntity.getPlanItem().getItemControl();
         if (planItemControl != null && planItemControl.getManualActivationRule() != null) {
@@ -70,6 +72,7 @@ public class ActivatePlanItemInstanceOperation extends AbstractPlanItemInstanceO
         return false;
     }
 
+    // 判断是否为异步
     public boolean isAsync() {
         if (planItemInstanceEntity.getPlanItem().getPlanItemDefinition() instanceof Task task) {
             if (task.isAsync()) {

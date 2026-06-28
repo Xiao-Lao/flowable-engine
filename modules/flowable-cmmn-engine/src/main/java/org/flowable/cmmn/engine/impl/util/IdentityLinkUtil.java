@@ -34,6 +34,7 @@ import tools.jackson.databind.node.ObjectNode;
  */
 public class IdentityLinkUtil {
 
+    // 创建案例实例身份关联
     public static IdentityLinkEntity createCaseInstanceIdentityLink(CaseInstanceEntity caseInstanceEntity, String userId, String groupId, String type,
             CmmnEngineConfiguration cmmnEngineConfiguration) {
         
@@ -44,12 +45,14 @@ public class IdentityLinkUtil {
         return identityLinkEntity;
     }
     
+    // 删除任务身份关联
     public static void deleteTaskIdentityLinks(TaskEntity taskEntity, String userId, String groupId, String type, CmmnEngineConfiguration cmmnEngineConfiguration) {
         List<IdentityLinkEntity> removedIdentityLinkEntities = cmmnEngineConfiguration.getIdentityLinkServiceConfiguration()
                 .getIdentityLinkService().deleteTaskIdentityLink(taskEntity.getId(), taskEntity.getIdentityLinks(), userId, groupId, type);
         handleTaskIdentityLinkDeletions(taskEntity, removedIdentityLinkEntities, true, cmmnEngineConfiguration);
     }
 
+    // 删除案例实例身份关联
     public static void deleteCaseInstanceIdentityLinks(CaseInstance caseInstance, String userId, String groupId, String type, CmmnEngineConfiguration cmmnEngineConfiguration) {
         List<IdentityLinkEntity> removedIdentityLinkEntities = cmmnEngineConfiguration.getIdentityLinkServiceConfiguration()
                 .getIdentityLinkService().deleteScopeIdentityLink(caseInstance.getId(), ScopeTypes.CMMN, userId, groupId, type);
@@ -65,6 +68,7 @@ public class IdentityLinkUtil {
         }
     }
     
+    // 创建计划项实例身份关联
     public static IdentityLinkEntity createPlanItemInstanceIdentityLink(PlanItemInstance planItemInstance, String userId, 
             String groupId, String type, CmmnEngineConfiguration cmmnEngineConfiguration) {
         
@@ -112,6 +116,7 @@ public class IdentityLinkUtil {
         taskEntity.getIdentityLinks().removeAll(identityLinks);
     }
 
+    // 记录任务身份关联事件日志
     protected static void logTaskIdentityLinkEvent(String eventType, TaskEntity taskEntity, IdentityLinkEntity identityLinkEntity,
             CmmnEngineConfiguration cmmnEngineConfiguration) {
         

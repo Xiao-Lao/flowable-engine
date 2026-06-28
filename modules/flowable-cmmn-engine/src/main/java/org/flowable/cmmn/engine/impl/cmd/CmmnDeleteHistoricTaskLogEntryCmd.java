@@ -30,6 +30,7 @@ public class CmmnDeleteHistoricTaskLogEntryCmd implements Command<Void> {
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         cmmnEngineConfiguration.getTaskServiceConfiguration().getInternalHistoryTaskManager().deleteHistoryUserTaskLog(logNumber);

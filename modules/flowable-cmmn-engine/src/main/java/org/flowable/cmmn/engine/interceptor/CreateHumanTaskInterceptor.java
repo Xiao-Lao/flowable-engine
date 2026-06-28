@@ -14,7 +14,9 @@ package org.flowable.cmmn.engine.interceptor;
 
 public interface CreateHumanTaskInterceptor {
 
+    // 创建人工任务前的处理逻辑
     void beforeCreateHumanTask(CreateHumanTaskBeforeContext context);
     
+    // 创建人工任务后的处理逻辑
     void afterCreateHumanTask(CreateHumanTaskAfterContext context);
 }

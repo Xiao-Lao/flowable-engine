@@ -52,6 +52,7 @@ public class CmmnDeploymentEntityImpl extends AbstractCmmnEngineNoRevisionEntity
 
     }
 
+    // 添加资源
     @Override
     public void addResource(CmmnResourceEntity resource) {
         if (resources == null) {
@@ -60,6 +61,7 @@ public class CmmnDeploymentEntityImpl extends AbstractCmmnEngineNoRevisionEntity
         resources.put(resource.getName(), resource);
     }
 
+    // 获取资源
     @Override
     public Map<String, EngineResource> getResources() {
         if (resources == null && id != null) {
@@ -72,6 +74,7 @@ public class CmmnDeploymentEntityImpl extends AbstractCmmnEngineNoRevisionEntity
         return resources;
     }
 
+    // 获取持久状态
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -172,6 +175,7 @@ public class CmmnDeploymentEntityImpl extends AbstractCmmnEngineNoRevisionEntity
         this.parentDeploymentId = parentDeploymentId;
     }
 
+    // 设置资源
     @Override
     public void setResources(Map<String, EngineResource> resources) {
         this.resources = resources;

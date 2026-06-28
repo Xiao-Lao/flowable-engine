@@ -30,12 +30,14 @@ public abstract class AbstractCaseInstanceOperation extends CmmnOperation {
         this.caseInstanceEntity = caseInstanceEntity;
     }
     
+    // 运行核心逻辑
     @Override
     public void run() {
         getCaseInstanceEntity();
         getCaseInstanceId();
     }
 
+    // 获取案例实例ID
     @Override
     public String getCaseInstanceId() {
         if (caseInstanceEntityId == null) {
@@ -48,6 +50,7 @@ public abstract class AbstractCaseInstanceOperation extends CmmnOperation {
         this.caseInstanceEntityId = caseInstanceEntityId;
     }
 
+    // 获取案例实例实体
     public CaseInstanceEntity getCaseInstanceEntity() {
         if (caseInstanceEntity == null) {
             caseInstanceEntity = CommandContextUtil.getCaseInstanceEntityManager(commandContext).findById(caseInstanceEntityId);

@@ -55,6 +55,7 @@ public class DefaultInternalCmmnJobManager extends ScopeAwareInternalJobManager 
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 解析变量作用域内部
     @Override
     protected VariableScope resolveVariableScopeInternal(Job job) {
         if (job.getSubScopeId() != null) {
@@ -96,17 +97,20 @@ public class DefaultInternalCmmnJobManager extends ScopeAwareInternalJobManager 
         return null;
     }
 
+    // 处理作业插入内部
     @Override
     protected boolean handleJobInsertInternal(Job job) {
         // Currently, nothing extra needed (but counting relationships can be added later here).
         return true;
     }
 
+    // 处理作业删除内部
     @Override
     protected void handleJobDeleteInternal(Job job) {
         // Currently, nothing extra needed (but counting relationships can be added later here).        
     }
 
+    // 锁定作业作用域内部
     @Override
     protected void lockJobScopeInternal(Job job) {
         CaseInstanceEntityManager caseInstanceEntityManager = cmmnEngineConfiguration.getCaseInstanceEntityManager();
@@ -139,6 +143,7 @@ public class DefaultInternalCmmnJobManager extends ScopeAwareInternalJobManager 
         }
     }
 
+    // 清除作业作用域锁定内部
     @Override
     protected void clearJobScopeLockInternal(Job job) {
         CaseInstanceEntityManager caseInstanceEntityManager = cmmnEngineConfiguration.getCaseInstanceEntityManager();

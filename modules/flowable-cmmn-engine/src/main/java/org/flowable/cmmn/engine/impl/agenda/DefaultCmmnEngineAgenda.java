@@ -80,6 +80,7 @@ public class DefaultCmmnEngineAgenda extends AbstractAgenda implements CmmnEngin
         return super.isEmpty() && evaluateCriteriaOperations.isEmpty();
     }
 
+    // 获取下一个操作
     @Override
     public Runnable getNextOperation() {
         if (operations.isEmpty() && !evaluateCriteriaOperations.isEmpty()) {
@@ -88,6 +89,7 @@ public class DefaultCmmnEngineAgenda extends AbstractAgenda implements CmmnEngin
         return super.getNextOperation();
     }
 
+    // 添加操作
     public void addOperation(CmmnOperation operation) {
 
         operation.onPlanned();
@@ -113,41 +115,49 @@ public class DefaultCmmnEngineAgenda extends AbstractAgenda implements CmmnEngin
         return CommandContextUtil.getCmmnEngineConfiguration(commandContext).getAgendaFutureMaxWaitTimeoutProvider();
     }
 
+    // 规划初始化计划模型操作
     @Override
     public void planInitPlanModelOperation(CaseInstanceEntity caseInstanceEntity) {
         addOperation(new InitPlanModelInstanceOperation(commandContext, caseInstanceEntity));
     }
 
+    // 规划重新激活案例实例操作
     @Override
     public void planReactivateCaseInstanceOperation(CaseInstanceEntity caseInstanceEntity) {
         addOperation(new ReactivateCaseInstanceOperation(commandContext, caseInstanceEntity));
     }
 
+    // 规划重新激活计划模型操作
     @Override
     public void planReactivatePlanModelOperation(CaseInstanceEntity caseInstanceEntity, List<PlanItem> directlyReactivatedPlanItems) {
         addOperation(new ReactivatePlanModelInstanceOperation(commandContext, caseInstanceEntity, directlyReactivatedPlanItems));
     }
 
+    // 规划初始化阶段操作
     @Override
     public void planInitStageOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new InitStageInstanceOperation(commandContext, planItemInstanceEntity));
     }
     
+    // 规划评估条件操作
     @Override
     public void planEvaluateCriteriaOperation(String caseInstanceEntityId) {
         internalPlanEvaluateCriteria(caseInstanceEntityId, null, false);
     }
     
+    // 规划评估条件操作
     @Override
     public void planEvaluateCriteriaOperation(String caseInstanceEntityId, boolean evaluateCaseInstanceCompleted) {
         internalPlanEvaluateCriteria(caseInstanceEntityId, null, evaluateCaseInstanceCompleted);
     }
 
+    // 规划评估条件操作
     @Override
     public void planEvaluateCriteriaOperation(String caseInstanceEntityId, PlanItemLifeCycleEvent lifeCycleEvent) {
         internalPlanEvaluateCriteria(caseInstanceEntityId, lifeCycleEvent, false);
     }
     
+    // 规划评估条件操作
     @Override
     public void planEvaluateCriteriaOperation(String caseInstanceEntityId, MigrationContext migrationContext) {
         EvaluateCriteriaOperation evaluateCriteriaOperation = new EvaluateCriteriaOperation(commandContext, caseInstanceEntityId, null);
@@ -156,17 +166,20 @@ public class DefaultCmmnEngineAgenda extends AbstractAgenda implements CmmnEngin
         addOperation(evaluateCriteriaOperation);
     }
     
+    // 内部规划评估条件
     protected void internalPlanEvaluateCriteria(String caseInstanceEntityId, PlanItemLifeCycleEvent planItemLifeCycleEvent, boolean evaluateCaseInstanceCompleted) {
         EvaluateCriteriaOperation evaluateCriteriaOperation = new EvaluateCriteriaOperation(commandContext, caseInstanceEntityId, planItemLifeCycleEvent);
         evaluateCriteriaOperation.setEvaluateStagesAndCaseInstanceCompletion(evaluateCaseInstanceCompleted);
         addOperation(evaluateCriteriaOperation);
     }
     
+    // 规划创建计划项实例操作
     @Override
     public void planCreatePlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new CreatePlanItemInstanceOperation(commandContext, planItemInstanceEntity));
     }
     
+    // 规划创建计划项实例无评估操作
     @Override
     public void planCreatePlanItemInstanceWithoutEvaluationOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new CreatePlanItemInstanceWithoutEvaluationOperation(commandContext, planItemInstanceEntity));
@@ -177,137 +190,164 @@ public class DefaultCmmnEngineAgenda extends AbstractAgenda implements CmmnEngin
         addOperation(new CreateRepeatedPlanItemInstanceOperation(commandContext, planItemInstanceEntity));
     }
 
+    // 规划重新激活计划项实例操作
     @Override
     public void planReactivatePlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new ReactivatePlanItemInstanceOperation(commandContext, planItemInstanceEntity));
     }
 
+    // 规划创建计划项实例重复操作
     @Override
     public void planCreatePlanItemInstanceForRepetitionOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new CreatePlanItemInstanceForRepetitionOperation(commandContext, planItemInstanceEntity));
     }
 
+    // 规划发起计划项实例操作
     @Override
     public void planInitiatePlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new InitiatePlanItemInstanceOperation(commandContext, planItemInstanceEntity));
     }
 
+    // 规划驳回计划项实例操作
     @Override
     public void planDismissPlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new DismissPlanItemInstanceOperation(commandContext, planItemInstanceEntity));
     }
 
+    // 规划激活计划项实例操作
     @Override
     public void planActivatePlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity, String entryCriterionId) {
         addOperation(new ActivatePlanItemInstanceOperation(commandContext, planItemInstanceEntity, entryCriterionId));
     }
 
+    // 规划评估激活计划项实例操作
     @Override
     public void planEvaluateToActivatePlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new EvaluateToActivatePlanItemInstanceOperation(commandContext, planItemInstanceEntity));
     }
 
+    // 规划启动计划项实例操作
     @Override
     public void planStartPlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity, String entryCriterionId) {
         addOperation(new StartPlanItemInstanceOperation(commandContext, planItemInstanceEntity, entryCriterionId));
     }
     
+    // 规划启动计划项实例操作
     @Override
     public void planStartPlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity, String entryCriterionId,
             ChildTaskActivityBehavior.VariableInfo childTaskVariableInfo) {
         addOperation(new StartPlanItemInstanceOperation(commandContext, planItemInstanceEntity, entryCriterionId, childTaskVariableInfo));
     }
     
+    // 规划启动计划项实例操作
     @Override
     public void planStartPlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity, String entryCriterionId, MigrationContext migrationContext) {
         addOperation(new StartPlanItemInstanceOperation(commandContext, planItemInstanceEntity, entryCriterionId, migrationContext));
     }
 
+    // 规划启用计划项实例操作
     @Override
     public void planEnablePlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity, String entryCriterionId) {
         addOperation(new EnablePlanItemInstanceOperation(commandContext, planItemInstanceEntity, entryCriterionId));
     }
 
+    // 规划激活异步计划项实例操作
     @Override
     public void planActivateAsyncPlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity, String entryCriterionId) {
         addOperation(new ActivateAsyncPlanItemInstanceOperation(commandContext, planItemInstanceEntity, entryCriterionId));
     }
 
+    // 规划异步离开活跃计划项实例操作
     @Override
     public void planAsyncLeaveActivePlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity, String transition, Map<String, String> transitionMetadata) {
         addOperation(new AsyncLeaveActivePlanItemInstanceOperation(commandContext, planItemInstanceEntity, transition, transitionMetadata));
     }
 
+    // 规划禁用计划项实例操作
     @Override
     public void planDisablePlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new DisablePlanItemInstanceOperation(commandContext, planItemInstanceEntity));        
     }
 
+    // 规划完成计划项实例操作
     @Override
     public void planCompletePlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new CompletePlanItemInstanceOperation(commandContext, planItemInstanceEntity));
     }
 
+    // 规划发生计划项实例操作
     @Override
     public void planOccurPlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new OccurPlanItemInstanceOperation(commandContext, planItemInstanceEntity));
     }
 
+    // 规划退出计划项实例操作
     @Override
     public void planExitPlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity, String exitCriterionId, String exitType, String exitEventType) {
         addOperation(new ExitPlanItemInstanceOperation(commandContext, planItemInstanceEntity, exitCriterionId, exitType, exitEventType));
     }
     
+    // 规划挂起计划项实例操作
     @Override
     public void planSuspendPlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new SuspendPlanItemInstanceOperation(commandContext, planItemInstanceEntity));
     }
 
+    // 规划终止计划项实例操作
     @Override
     public void planTerminatePlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity, String exitType, String exitEventType) {
         addOperation(new TerminatePlanItemInstanceOperation(commandContext, planItemInstanceEntity, exitType, exitEventType));
     }
 
+    // 规划失败计划项实例操作
     @Override
     public void planFailPlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new FailPlanItemInstanceOperation(commandContext, planItemInstanceEntity));
     }
 
+    // 规划失败计划项实例操作
     @Override
     public void planFailPlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity, BusinessError businessError) {
         addOperation(new FailPlanItemInstanceOperation(commandContext, planItemInstanceEntity, businessError));
     }
     
+    // 规划变更计划项实例可用操作
     @Override
     public void planChangePlanItemInstanceToAvailableOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new ChangePlanItemInstanceToAvailableOperation(commandContext, planItemInstanceEntity));
     }
     
+    // 规划恢复计划项实例操作
     @Override
     public void planResumePlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new ResumePlanItemInstanceOperation(commandContext, planItemInstanceEntity));
     }
 
+    // 规划触发计划项实例操作
     @Override
     public void planTriggerPlanItemInstanceOperation(PlanItemInstanceEntity planItemInstanceEntity) {
         addOperation(new TriggerPlanItemInstanceOperation(commandContext, planItemInstanceEntity));
     }
 
+    // 规划完成案例实例操作
     @Override
     public void planCompleteCaseInstanceOperation(CaseInstanceEntity caseInstanceEntity) {
         addOperation(new CompleteCaseInstanceOperation(commandContext, caseInstanceEntity));
     }
 
+    // 规划手动终止案例实例操作
     @Override
     public void planManualTerminateCaseInstanceOperation(String caseInstanceEntityId) {
         addOperation(new TerminateCaseInstanceOperation(commandContext, caseInstanceEntityId, true, null, null, null));
     }
 
+    // 规划终止案例实例操作
     @Override
     public void planTerminateCaseInstanceOperation(String caseInstanceEntityId, String exitCriterionId, String exitType, String exitEventType) {
         addOperation(new TerminateCaseInstanceOperation(commandContext, caseInstanceEntityId, false, exitCriterionId, exitType, exitEventType));
     }
 
+    // 规划评估变量事件监听器操作
     @Override
     public void planEvaluateVariableEventListenersOperation(String caseInstanceEntityId) {
         addOperation(new EvaluateVariableEventListenersOperation(commandContext, caseInstanceEntityId));

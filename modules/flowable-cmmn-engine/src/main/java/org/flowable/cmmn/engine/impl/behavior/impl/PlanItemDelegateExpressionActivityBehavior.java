@@ -47,6 +47,7 @@ public class PlanItemDelegateExpressionActivityBehavior extends CoreCmmnTriggera
         this.fieldExtensions = fieldExtensions;
     }
     
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         Expression expressionObject = CommandContextUtil.getCmmnEngineConfiguration(commandContext).getExpressionManager().createExpression(expression);
@@ -81,6 +82,7 @@ public class PlanItemDelegateExpressionActivityBehavior extends CoreCmmnTriggera
         }
     }
 
+    // 触发后续操作
     @Override
     public void trigger(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         Expression expressionObject = CommandContextUtil.getCmmnEngineConfiguration(commandContext).getExpressionManager().createExpression(expression);

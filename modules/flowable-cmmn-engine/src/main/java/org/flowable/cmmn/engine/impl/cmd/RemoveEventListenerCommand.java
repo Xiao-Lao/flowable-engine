@@ -32,6 +32,7 @@ public class RemoveEventListenerCommand implements Command<Void> {
         this.listener = listener;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         if (listener == null) {

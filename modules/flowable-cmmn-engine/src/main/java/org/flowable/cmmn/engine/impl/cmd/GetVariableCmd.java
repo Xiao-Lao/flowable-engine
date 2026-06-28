@@ -33,6 +33,7 @@ public class GetVariableCmd implements Command<Object> {
         this.variableName = variableName;
     }
     
+    // 执行核心操作逻辑
     @Override
     public Object execute(CommandContext commandContext) {
         if (caseInstanceId == null) {

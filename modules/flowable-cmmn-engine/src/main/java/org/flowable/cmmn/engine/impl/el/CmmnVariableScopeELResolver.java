@@ -34,6 +34,7 @@ public class CmmnVariableScopeELResolver extends VariableContainerELResolver {
     public static final String CASE_INSTANCE_KEY = "caseInstance";
     public static final String TASK_KEY = "task";
 
+    // 获取值
     @Override
     public Object getValue(ELContext context, Object base, Object property) {
         if (base == null) {

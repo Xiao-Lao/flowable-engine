@@ -51,6 +51,7 @@ public class GetTaskFormModelCmd implements Command<FormInfo>, Serializable {
         this.ignoreVariables = ignoreVariables;
     }
 
+    // 执行核心操作逻辑
     @Override
     public FormInfo execute(CommandContext commandContext) {
         FormService formService = CommandContextUtil.getFormService();

@@ -41,6 +41,7 @@ public class CompleteCaseInstanceOperation extends AbstractDeleteCaseInstanceOpe
         return CaseInstanceState.COMPLETED;
     }
     
+    // 变更状态子级计划项实例
     @Override
     public void changeStateForChildPlanItemInstance(PlanItemInstanceEntity planItemInstanceEntity) {
         // terminate all child plan items not yet in an end state of the case itself (same way as with a stage for instance)

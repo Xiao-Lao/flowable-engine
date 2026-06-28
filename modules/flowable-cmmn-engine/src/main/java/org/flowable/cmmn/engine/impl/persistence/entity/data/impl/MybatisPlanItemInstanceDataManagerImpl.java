@@ -71,6 +71,7 @@ public class MybatisPlanItemInstanceDataManagerImpl extends AbstractCmmnDataMana
         return planItemInstanceEntityImpl;
     }
     
+    // 查找ID
     @Override
     public PlanItemInstanceEntity findById(String planItemInstanceId) {
         // Could have been cached before
@@ -87,16 +88,19 @@ public class MybatisPlanItemInstanceDataManagerImpl extends AbstractCmmnDataMana
         return super.findById(planItemInstanceId);
     }
     
+    // 查找案例实例ID
     @Override
     public List<PlanItemInstanceEntity> findByCaseInstanceId(String caseInstanceId) {
         return getList("selectPlanItemInstancesByCaseInstanceId", caseInstanceId, planItemInstanceByCaseInstanceIdCachedEntityMatcher, true);
     }
 
+    // 查找阶段计划项实例ID
     @Override
     public List<PlanItemInstanceEntity> findByStagePlanItemInstanceId(String stagePlanItemInstanceId) {
         return getList("selectPlanItemInstancesByStagePlanItemInstanceId", stagePlanItemInstanceId, planItemInstanceByStagePlanItemInstanceIdCachedEntityMatcher, true);
     }
 
+    // 查找案例实例ID和计划项ID
     @Override
     public List<PlanItemInstanceEntity> findByCaseInstanceIdAndPlanItemId(String caseInstanceId, String planitemId) {
         Map<String, Object> params = new HashMap<>();
@@ -105,11 +109,13 @@ public class MybatisPlanItemInstanceDataManagerImpl extends AbstractCmmnDataMana
         return getList("selectPlanItemInstancesByCaseInstanceIdAndPlanItemId", params, planItemInstanceByCaseInstanceIdAndPlanItemIdCachedEntityMatcher);
     }
     
+    // 查找引用ID
     @Override
     public List<PlanItemInstanceEntity> findByReferenceId(String referenceId) {
         return getList("selectPlanItemInstancesByReferenceId", referenceId, planItemInstanceByReferenceIdCachedEntityMatcher, true);
     }
 
+    // 查找阶段实例ID和计划项ID
     @Override
     public List<PlanItemInstanceEntity> findByStageInstanceIdAndPlanItemId(String stageInstanceId, String planItemId) {
         Map<String, Object> params = new HashMap<>();
@@ -118,6 +124,7 @@ public class MybatisPlanItemInstanceDataManagerImpl extends AbstractCmmnDataMana
         return getList("selectPlanItemInstancesByStageInstanceIdAndPlanItemId", params, planItemInstanceByStageInstanceIdAndPlanItemIdCachedEntityMatcher);
     }
 
+    // 查找案例实例ID和类型和状态
     @Override
     public List<PlanItemInstanceEntity> findByCaseInstanceIdAndTypeAndState(String caseInstanceId, List<String> planItemDefinitionTypes,
             List<String> states, boolean ended) {
@@ -130,12 +137,14 @@ public class MybatisPlanItemInstanceDataManagerImpl extends AbstractCmmnDataMana
                 planItemInstanceByCaseInstanceIdAndTypeAndStateCachedEntityMatcher);
     }
 
+    // 统计条件数量
     @Override
     public long countByCriteria(PlanItemInstanceQueryImpl planItemInstanceQuery) {
         setSafeInValueLists(planItemInstanceQuery);
         return (Long) getDbSqlSession().selectOne("selectPlanItemInstanceCountByQueryCriteria", planItemInstanceQuery);
     }
 
+    // 查找条件
     @Override
     @SuppressWarnings("unchecked")
     public List<PlanItemInstance> findByCriteria(PlanItemInstanceQueryImpl planItemInstanceQuery) {
@@ -143,6 +152,7 @@ public class MybatisPlanItemInstanceDataManagerImpl extends AbstractCmmnDataMana
         return getDbSqlSession().selectList("selectPlanItemInstancesByQueryCriteria", planItemInstanceQuery, getManagedEntityClass());
     }
 
+    // 查找变量条件
     @Override
     @SuppressWarnings("unchecked")
     public List<PlanItemInstance> findWithVariablesByCriteria(PlanItemInstanceQueryImpl planItemInstanceQuery) {
@@ -150,11 +160,13 @@ public class MybatisPlanItemInstanceDataManagerImpl extends AbstractCmmnDataMana
         return getDbSqlSession().selectList("selectPlanItemInstancesWithLocalVariablesByQueryCriteria", planItemInstanceQuery, getManagedEntityClass());
     }
 
+    // 删除案例定义ID
     @Override
     public void deleteByCaseDefinitionId(String caseDefinitionId) {
         getDbSqlSession().delete("deletePlanItemInstanceByCaseDefinitionId", caseDefinitionId, getManagedEntityClass());
     }
     
+    // 删除阶段实例ID
     @Override
     public void deleteByStageInstanceId(String stageInstanceId) {
         List<PlanItemInstanceEntityImpl> planItemInstanceEntities = getEntityCache().findInCache(PlanItemInstanceEntityImpl.class);
@@ -166,6 +178,7 @@ public class MybatisPlanItemInstanceDataManagerImpl extends AbstractCmmnDataMana
         getDbSqlSession().delete("deletePlanItemInstancesByStageInstanceId", stageInstanceId, getManagedEntityClass());
     }
     
+    // 删除案例实例ID
     @Override
     public void deleteByCaseInstanceId(String caseInstanceId) {
         bulkDelete("deletePlanItemInstancesByCaseInstanceId", planItemInstanceByCaseInstanceIdCachedEntityMatcher, caseInstanceId);

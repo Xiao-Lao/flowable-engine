@@ -17,10 +17,14 @@ package org.flowable.cmmn.engine.impl.persistence.entity;
  */
 public interface CountingPlanItemInstanceEntity {
     
+    // 判断是否为数量已启用
     boolean isCountEnabled();
+    // 设置数量已启用
     void setCountEnabled(boolean isCountEnabled);
     
+    // 获取变量数量
     int getVariableCount();
+    // 设置变量数量
     void setVariableCount(int variableCount);
     
     int getSentryPartInstanceCount();

@@ -25,14 +25,18 @@ public interface CmmnDeploymentEntityManager extends EntityManager<CmmnDeploymen
 
     CmmnDeploymentEntity findLatestDeploymentByName(String deploymentName);
     
+    // 获取部署资源名称
     List<String> getDeploymentResourceNames(String deploymentId);
 
     void deleteDeploymentAndRelatedData(String deploymentId, boolean cascade);
     
+    // 创建部署查询
     CmmnDeploymentQuery createDeploymentQuery();
     
+    // 查找部署查询条件
     List<CmmnDeployment> findDeploymentsByQueryCriteria(CmmnDeploymentQuery deploymentQuery);
     
+    // 查找部署数量查询条件
     long findDeploymentCountByQueryCriteria(CmmnDeploymentQuery deploymentQuery);
 
 }

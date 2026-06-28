@@ -36,6 +36,7 @@ public class TerminatePlanItemInstanceCmd extends AbstractNeedsPlanItemInstanceC
         super(planItemInstanceId, variables, formVariables, formOutcome, formInfo, localVariables, transientVariables);
     }
 
+    // 内部执行
     @Override
     protected void internalExecute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         CommandContextUtil.getAgenda(commandContext).planTerminatePlanItemInstanceOperation(planItemInstanceEntity, null, null);

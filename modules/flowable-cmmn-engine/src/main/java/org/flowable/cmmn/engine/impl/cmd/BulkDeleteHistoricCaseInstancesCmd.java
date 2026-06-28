@@ -31,6 +31,7 @@ public class BulkDeleteHistoricCaseInstancesCmd implements Command<Object>, Seri
         this.caseInstanceIds = caseInstanceIds;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Object execute(CommandContext commandContext) {
         if (caseInstanceIds == null) {

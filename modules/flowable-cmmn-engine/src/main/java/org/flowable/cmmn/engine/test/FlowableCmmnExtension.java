@@ -129,6 +129,7 @@ public class FlowableCmmnExtension implements ParameterResolver, BeforeEachCallb
         cmmnEngine.getCmmnEngineConfiguration().getClock().reset();
     }
 
+    // 判断是否支持参数
     @Override
     public boolean supportsParameter(ParameterContext parameterContext, ExtensionContext context) {
         Class<?> parameterType = parameterContext.getParameter().getType();
@@ -136,6 +137,7 @@ public class FlowableCmmnExtension implements ParameterResolver, BeforeEachCallb
             || parameterContext.isAnnotated(CmmnDeploymentId.class);
     }
 
+    // 解析参数
     @Override
     public Object resolveParameter(ParameterContext parameterContext, ExtensionContext context) {
         FlowableCmmnTestHelper flowableTestHelper = getTestHelper(context);
@@ -158,6 +160,7 @@ public class FlowableCmmnExtension implements ParameterResolver, BeforeEachCallb
         }
     }
 
+    // 获取配置资源
     protected String getConfigurationResource(ExtensionContext context) {
         return AnnotationSupport.findAnnotation(context.getTestClass(), CmmnConfigurationResource.class)
             .map(CmmnConfigurationResource::value)

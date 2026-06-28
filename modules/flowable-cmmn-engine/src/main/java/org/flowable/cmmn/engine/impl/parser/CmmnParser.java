@@ -17,6 +17,7 @@ package org.flowable.cmmn.engine.impl.parser;
  */
 public interface CmmnParser {
     
+    // 解析输入数据
     CmmnParseResult parse(CmmnParseContext context);
     
 }

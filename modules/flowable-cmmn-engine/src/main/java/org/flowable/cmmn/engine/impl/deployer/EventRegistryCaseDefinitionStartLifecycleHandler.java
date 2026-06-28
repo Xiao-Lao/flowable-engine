@@ -36,6 +36,7 @@ public class EventRegistryCaseDefinitionStartLifecycleHandler implements CaseDef
         this.manualCorrelation = manualCorrelation;
     }
 
+    // 执行部署操作
     @Override
     public void deploy(CaseDefinitionStartDeployContext context) {
         // Manual-correlation mode: subscriptions are added explicitly by the application at runtime,

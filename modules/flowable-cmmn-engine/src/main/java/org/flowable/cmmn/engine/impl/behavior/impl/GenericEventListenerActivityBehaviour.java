@@ -32,11 +32,13 @@ import org.flowable.common.engine.impl.interceptor.CommandContext;
  */
 public class GenericEventListenerActivityBehaviour extends CoreCmmnTriggerableActivityBehavior implements PlanItemActivityBehavior {
 
+    // 当状态转换时的回调处理
     @Override
     public void onStateTransition(CommandContext commandContext, DelegatePlanItemInstance planItemInstance, String transition) {
 
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         RepetitionRule repetitionRule = ExpressionUtil.getRepetitionRule(planItemInstanceEntity);
@@ -54,6 +56,7 @@ public class GenericEventListenerActivityBehaviour extends CoreCmmnTriggerableAc
         }
     }
 
+    // 触发后续操作
     @Override
     public void trigger(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         execute(commandContext, planItemInstanceEntity);

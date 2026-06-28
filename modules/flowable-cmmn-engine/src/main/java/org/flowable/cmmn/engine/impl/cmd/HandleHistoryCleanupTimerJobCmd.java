@@ -38,6 +38,7 @@ public class HandleHistoryCleanupTimerJobCmd implements Command<Object>, Seriali
 
     private static final long serialVersionUID = 1L;
     
+    // 执行核心操作逻辑
     @Override
     public Object execute(CommandContext commandContext) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
@@ -69,6 +70,7 @@ public class HandleHistoryCleanupTimerJobCmd implements Command<Object>, Seriali
         return null;
     }
 
+    // 调度定时器作业
     protected void scheduleTimerJob(CmmnEngineConfiguration cmmnEngineConfiguration) {
         TimerJobService timerJobService = cmmnEngineConfiguration.getJobServiceConfiguration().getTimerJobService();
         TimerJobEntity timerJob = timerJobService.createTimerJob();

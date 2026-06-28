@@ -32,6 +32,7 @@ public class ReactivatePlanItemInstanceOperation extends AbstractChangePlanItemI
         super(commandContext, planItemInstanceEntity);
     }
 
+    // 内部执行
     @Override
     protected void internalExecute() {
         CmmnHistoryManager cmmnHistoryManager = CommandContextUtil.getCmmnHistoryManager(commandContext);
@@ -44,6 +45,7 @@ public class ReactivatePlanItemInstanceOperation extends AbstractChangePlanItemI
         }
     }
 
+    // 获取新状态
     @Override
     public String getNewState() {
         if (isEventListenerWithAvailableCondition(planItemInstanceEntity.getPlanItem())) {

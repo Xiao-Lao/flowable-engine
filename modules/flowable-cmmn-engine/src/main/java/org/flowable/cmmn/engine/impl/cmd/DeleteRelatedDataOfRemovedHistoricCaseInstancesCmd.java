@@ -31,6 +31,7 @@ public class DeleteRelatedDataOfRemovedHistoricCaseInstancesCmd implements Comma
 
     private static final long serialVersionUID = 1L;
     
+    // 执行核心操作逻辑
     @Override
     public Object execute(CommandContext commandContext) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);

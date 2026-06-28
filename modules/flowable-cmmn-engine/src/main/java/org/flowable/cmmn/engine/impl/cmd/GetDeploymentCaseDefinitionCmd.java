@@ -32,6 +32,7 @@ public class GetDeploymentCaseDefinitionCmd implements Command<CaseDefinition>, 
         this.caseDefinitionId = caseDefinitionId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public CaseDefinition execute(CommandContext commandContext) {
         return CommandContextUtil.getCmmnEngineConfiguration().getDeploymentManager().findDeployedCaseDefinitionById(caseDefinitionId);

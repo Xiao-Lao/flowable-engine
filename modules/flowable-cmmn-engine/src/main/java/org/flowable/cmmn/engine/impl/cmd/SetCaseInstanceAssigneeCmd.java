@@ -34,6 +34,7 @@ public class SetCaseInstanceAssigneeCmd extends AbstractCaseInstanceIdentityLink
         this.assigneeUserId = assigneeUserId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         // remove ALL assignee identity links (there should only be one of course)

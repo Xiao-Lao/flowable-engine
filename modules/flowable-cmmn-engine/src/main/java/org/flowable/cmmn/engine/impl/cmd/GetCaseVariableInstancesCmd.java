@@ -34,6 +34,7 @@ public class GetCaseVariableInstancesCmd implements Command<Map<String, Variable
         this.caseInstanceId = caseInstanceId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Map<String, VariableInstance> execute(CommandContext commandContext) {
 

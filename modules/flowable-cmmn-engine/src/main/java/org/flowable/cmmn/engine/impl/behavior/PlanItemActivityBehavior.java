@@ -29,6 +29,7 @@ import org.flowable.common.engine.impl.interceptor.CommandContext;
  */
 public interface PlanItemActivityBehavior extends CmmnTriggerableActivityBehavior {
  
+    // 当状态转换时的回调处理
     void onStateTransition(CommandContext commandContext, DelegatePlanItemInstance planItemInstance, String transition);
     
 }

@@ -32,6 +32,7 @@ import org.flowable.common.engine.impl.interceptor.CommandContext;
  */
 public class CaseInstanceLifeCycleListenerUtil {
 
+    // 调用生命周期监听器
     public static void callLifecycleListeners(CommandContext commandContext, CaseInstance caseInstance, String oldState, String newState) {
         if (Objects.equals(oldState, newState)) {
             return;
@@ -62,6 +63,7 @@ public class CaseInstanceLifeCycleListenerUtil {
         }
     }
 
+    // 执行生命周期监听器
     protected static void executeLifecycleListener(CaseInstance caseInstance, String oldState, String newState,
         CaseInstanceLifecycleListener lifecycleListener) {
         if (lifecycleListenerMatches(lifecycleListener, oldState, newState)) {
@@ -77,6 +79,7 @@ public class CaseInstanceLifeCycleListenerUtil {
         return StringUtils.isEmpty(listenerExpectedState) || Objects.equals(actualState, listenerExpectedState);
     }
 
+    // 获取案例模型
     protected static Case getCaseModel(String caseDefinitionId) {
         CmmnDeploymentManager deploymentManager = CommandContextUtil.getCmmnEngineConfiguration().getDeploymentManager();
         CaseDefinition caseDefinitionEntity = deploymentManager.findDeployedCaseDefinitionById(caseDefinitionId);

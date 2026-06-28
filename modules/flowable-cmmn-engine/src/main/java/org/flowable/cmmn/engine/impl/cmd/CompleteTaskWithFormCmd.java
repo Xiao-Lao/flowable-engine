@@ -59,11 +59,13 @@ public class CompleteTaskWithFormCmd extends NeedsActiveTaskCmd<Void> {
         this.variables = variables;
     }
     
+    // 构造函数，初始化相关组件和配置
     public CompleteTaskWithFormCmd(String taskId, String formDefinitionId, String outcome, String userId, Map<String, Object> variables) {
         this(taskId, formDefinitionId, outcome, variables);
         this.userId = userId;
     }
 
+    // 构造函数，初始化相关组件和配置
     public CompleteTaskWithFormCmd(String taskId, String formDefinitionId, String outcome,
             Map<String, Object> variables, boolean localScope) {
 
@@ -71,6 +73,7 @@ public class CompleteTaskWithFormCmd extends NeedsActiveTaskCmd<Void> {
         this.localScope = localScope;
     }
     
+    // 构造函数，初始化相关组件和配置
     public CompleteTaskWithFormCmd(String taskId, String formDefinitionId, String outcome,
             String userId, Map<String, Object> variables, boolean localScope) {
 
@@ -78,6 +81,7 @@ public class CompleteTaskWithFormCmd extends NeedsActiveTaskCmd<Void> {
         this.userId = userId;
     }
 
+    // 构造函数，初始化相关组件和配置
     public CompleteTaskWithFormCmd(String taskId, String formDefinitionId, String outcome,
             Map<String, Object> variables, Map<String, Object> transientVariables) {
 
@@ -85,6 +89,7 @@ public class CompleteTaskWithFormCmd extends NeedsActiveTaskCmd<Void> {
         this.transientVariables = transientVariables;
     }
     
+    // 构造函数，初始化相关组件和配置
     public CompleteTaskWithFormCmd(String taskId, String formDefinitionId, String outcome,
             String userId, Map<String, Object> variables, Map<String, Object> transientVariables) {
 
@@ -92,6 +97,7 @@ public class CompleteTaskWithFormCmd extends NeedsActiveTaskCmd<Void> {
         this.userId = userId;
     }
 
+    // 构造函数，初始化相关组件和配置
     public CompleteTaskWithFormCmd(String taskId, String formDefinitionId, String outcome, Map<String,
             Object> variables, Map<String, Object> variablesLocal, Map<String, Object> transientVariables, Map<String, Object> transientVariablesLocal) {
         this(taskId, formDefinitionId, outcome, variables, transientVariables);
@@ -99,6 +105,7 @@ public class CompleteTaskWithFormCmd extends NeedsActiveTaskCmd<Void> {
         this.transientVariablesLocal = transientVariablesLocal;
     }
     
+    // 构造函数，初始化相关组件和配置
     public CompleteTaskWithFormCmd(String taskId, String formDefinitionId, String outcome, String userId,
             Map<String,Object> variables, Map<String, Object> variablesLocal, Map<String, Object> transientVariables, 
             Map<String, Object> transientVariablesLocal) {
@@ -107,6 +114,7 @@ public class CompleteTaskWithFormCmd extends NeedsActiveTaskCmd<Void> {
         this.userId = userId;
     }
 
+    // 执行核心操作逻辑
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
         if (StringUtils.isNotEmpty(task.getProcessInstanceId())) {
@@ -174,6 +182,7 @@ public class CompleteTaskWithFormCmd extends NeedsActiveTaskCmd<Void> {
         return false;
     }
 
+    // 完成任务
     protected void completeTask(CommandContext commandContext, TaskEntity task, Map<String, Object> taskVariables) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
         String planItemInstanceId = task.getSubScopeId();

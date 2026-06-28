@@ -33,6 +33,7 @@ public class RemoveCaseInstanceAssigneeCmd extends AbstractCaseInstanceIdentityL
         this.caseInstanceId = caseInstanceId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         // remove ALL assignee identity links (there should only be one of course)

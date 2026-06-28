@@ -27,6 +27,7 @@ public class SignalEventListenerInstanceImpl implements SignalEventListenerInsta
         this.innerPlanItemInstance = planItemInstance;
     }
 
+    // 计划项实例
     public static SignalEventListenerInstance fromPlanItemInstance(PlanItemInstance planItemInstance) {
         if (planItemInstance == null) {
             return null;

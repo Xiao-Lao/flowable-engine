@@ -76,6 +76,7 @@ public class CmmnDeployer implements EngineDeployer {
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 执行部署操作
     @Override
     public void deploy(EngineDeployment deployment, Map<String, Object> deploymentSettings) {
         LOGGER.debug("Processing deployment {}", deployment.getName());
@@ -109,6 +110,7 @@ public class CmmnDeployer implements EngineDeployer {
         updateCachingAndArtifacts(parseResult);
     }
 
+    // 判断是否为CMMN资源
     public static boolean isCmmnResource(String resourceName) {
         for (String suffix : CMMN_RESOURCE_SUFFIXES) {
             if (resourceName.endsWith(suffix)) {
@@ -181,6 +183,7 @@ public class CmmnDeployer implements EngineDeployer {
         }
     }
 
+    // 持久化案例定义
     protected void persistCaseDefinitions(CmmnParseResult parseResult) {
         CaseDefinitionEntityManager caseDefinitionManager = cmmnEngineConfiguration.getCaseDefinitionEntityManager();
         for (CaseDefinitionEntity caseDefinition : parseResult.getAllCaseDefinitions()) {
@@ -232,6 +235,7 @@ public class CmmnDeployer implements EngineDeployer {
         }
     }
 
+    // 获取案例模型
     protected CmmnModel getCaseModel(CmmnParseResult parseResult, CaseDefinitionEntity caseDefinition) {
         CmmnModel caseModel = parseResult.getCmmnModelForCaseDefinition(caseDefinition);
         if (caseModel == null) {
@@ -263,6 +267,7 @@ public class CmmnDeployer implements EngineDeployer {
         }
     }
 
+    // 复制部署值案例定义
     protected void copyDeploymentValuesToCaseDefinitions(EngineDeployment deployment, List<CaseDefinitionEntity> caseDefinitionEntities) {
         String tenantId = deployment.getTenantId();
         String deploymentId = deployment.getId();
@@ -275,6 +280,7 @@ public class CmmnDeployer implements EngineDeployer {
         }
     }
 
+    // 设置资源名称案例定义
     protected void setResourceNamesOnCaseDefinitions(CmmnParseResult parseResult) {
         for (CaseDefinitionEntity caseDefinitionEntity : parseResult.getAllCaseDefinitions()) {
             String resourceName = parseResult.getResourceForCaseDefinition(caseDefinitionEntity).getName();
@@ -399,11 +405,13 @@ public class CmmnDeployer implements EngineDeployer {
         protected final EngineResource resource;
         protected final boolean newDeployment;
 
+        // CMMN解析上下文实现
         public CmmnParseContextImpl(EngineResource resource, boolean newDeployment) {
             this.resource = resource;
             this.newDeployment = newDeployment;
         }
 
+        // 资源
         @Override
         public EngineResource resource() {
             return resource;
@@ -425,6 +433,7 @@ public class CmmnDeployer implements EngineDeployer {
             return newDeployment && !cmmnEngineConfiguration.isDisableCmmnXmlValidation();
         }
 
+        // 校验CMMN模型
         @Override
         public boolean validateCmmnModel() {
             // On redeploy, we assume it is validated at the first deploy

@@ -78,6 +78,7 @@ public class CaseDefinitionEntityManagerImpl
         return dataManager.findCaseDefinitionByParentDeploymentAndKeyAndTenantId(parentDeploymentId, caseDefinitionKey, tenantId);
     }
 
+    // 查找案例定义键和版本和租户ID
     @Override
     public CaseDefinition findCaseDefinitionByKeyAndVersionAndTenantId(String caseDefinitionKey, Integer caseDefinitionVersion, String tenantId) {
         if (tenantId == null || CmmnEngineConfiguration.NO_TENANT_ID.equals(tenantId)) {
@@ -139,6 +140,7 @@ public class CaseDefinitionEntityManagerImpl
         delete(caseDefinitionEntity);
     }
     
+    // 创建案例定义查询
     @Override
     public CaseDefinitionQuery createCaseDefinitionQuery() {
         return new CaseDefinitionQueryImpl(engineConfiguration.getCommandExecutor());

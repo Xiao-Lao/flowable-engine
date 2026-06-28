@@ -26,6 +26,7 @@ public class CompleteCaseInstanceCmd extends AbstractNeedsCaseInstanceCmd {
         super(caseInstanceId);
     }
     
+    // 内部执行
     @Override
     protected void internalExecute(CommandContext commandContext, CaseInstanceEntity caseInstanceEntity) {
         if (!caseInstanceEntity.isCompletable()) {

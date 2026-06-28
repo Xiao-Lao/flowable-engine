@@ -40,6 +40,7 @@ import org.flowable.cmmn.model.PlanItem;
  */
 public interface CmmnTriggerableActivityBehavior extends CmmnActivityBehavior {
     
+    // 触发后续操作
     void trigger(DelegatePlanItemInstance planItemInstance);
 
 }

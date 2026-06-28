@@ -34,6 +34,7 @@ public class CmmnParseHandlers {
     public CmmnParseHandlers() {
     }
 
+    // 构造函数，初始化相关组件和配置
     public CmmnParseHandlers(List<CmmnParseHandler> cmmnParseHandlers) {
         cmmnParseHandlers.forEach(this::addHandler);
     }
@@ -42,6 +43,7 @@ public class CmmnParseHandlers {
         cmmnParseHandlers.forEach(this::addHandler);
     }
 
+    // 添加处理器
     public void addHandler(CmmnParseHandler cmmnParseHandler) {
         for (Class<? extends BaseElement> type : cmmnParseHandler.getHandledTypes()) {
             parseHandlers
@@ -50,6 +52,7 @@ public class CmmnParseHandlers {
         }
     }
 
+    // 解析元素
     public void parseElement(CmmnParser cmmnParser, CmmnParseResult cmmnParseResult, BaseElement baseElement) {
 
         List<CmmnParseHandler> handlers = null;

@@ -65,6 +65,7 @@ public class TimerEventListenerActivityBehaviour extends CoreCmmnActivityBehavio
         this.timerEventListener = timerEventListener;
     }
 
+    // 当状态转换时的回调处理
     @Override
     public void onStateTransition(CommandContext commandContext, DelegatePlanItemInstance planItemInstance, String transition) {
         if ((PlanItemTransition.CREATE.equals(transition) && StringUtils.isEmpty(timerEventListener.getAvailableConditionExpression()))
@@ -85,16 +86,19 @@ public class TimerEventListenerActivityBehaviour extends CoreCmmnActivityBehavio
         }
     }
     
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         CommandContextUtil.getAgenda(commandContext).planOccurPlanItemInstanceOperation(planItemInstanceEntity);
     }
     
+    // 触发后续操作
     @Override
     public void trigger(DelegatePlanItemInstance planItemInstance) {
         execute(planItemInstance);
     }
 
+    // 处理创建转换
     protected void handleCreateTransition(CommandContext commandContext, PlanItemInstanceEntity planItemInstance) {
 
         if (timerJobForPlanItemInstanceExists(commandContext, planItemInstance)) {
@@ -177,6 +181,7 @@ public class TimerEventListenerActivityBehaviour extends CoreCmmnActivityBehavio
         return jobsByScopeIdAndSubScopeId != null && !jobsByScopeIdAndSubScopeId.isEmpty();
     }
 
+    // 调度定时器作业
     protected void scheduleTimerJob(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity,
             Object timerValue, Date timerDueDate, boolean isRepeating) {
         
@@ -219,6 +224,7 @@ public class TimerEventListenerActivityBehaviour extends CoreCmmnActivityBehavio
         }
     }
 
+    // 移除定时器作业
     protected void removeTimerJob(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         TimerJobEntityManager timerJobEntityManager = CommandContextUtil.getCmmnEngineConfiguration(commandContext).getJobServiceConfiguration().getTimerJobEntityManager();
         List<TimerJobEntity> timerJobsEntities = timerJobEntityManager
@@ -228,6 +234,7 @@ public class TimerEventListenerActivityBehaviour extends CoreCmmnActivityBehavio
         }
     }
     
+    // 移除已挂起作业
     protected void removeSuspendedJob(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         SuspendedJobEntityManager suspendedJobEntityManager = CommandContextUtil.getCmmnEngineConfiguration(commandContext).getJobServiceConfiguration().getSuspendedJobEntityManager();
         List<SuspendedJobEntity> suspendedJobsEntities = suspendedJobEntityManager
@@ -237,6 +244,7 @@ public class TimerEventListenerActivityBehaviour extends CoreCmmnActivityBehavio
         }
     }
 
+    // 解析定时器表达式
     protected Object resolveTimerExpression(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         ExpressionManager expressionManager = CommandContextUtil.getExpressionManager(commandContext);
         Expression expression = expressionManager.createExpression(timerEventListener.getTimerExpression());

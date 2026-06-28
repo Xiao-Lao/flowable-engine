@@ -24,6 +24,7 @@ public interface CmmnClassDelegateFactory {
 
     CmmnClassDelegate create(String className, List<FieldExtension> fieldExtensions);
 
+    // 创建生命周期监听器
     CmmnClassDelegate createLifeCycleListener(String className, String sourceState, String targetState, List<FieldExtension> fieldExtensions);
 
     default Object defaultInstantiateDelegate(Class<?> clazz, ServiceTask serviceTask) {

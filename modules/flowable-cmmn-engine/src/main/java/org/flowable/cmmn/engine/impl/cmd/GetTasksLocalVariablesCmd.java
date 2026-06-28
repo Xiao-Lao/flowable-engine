@@ -39,6 +39,7 @@ public class GetTasksLocalVariablesCmd implements Command<List<VariableInstance>
         this.taskIds = taskIds;
     }
 
+    // 执行核心操作逻辑
     @Override
     public List<VariableInstance> execute(CommandContext commandContext) {
         if (taskIds == null) {

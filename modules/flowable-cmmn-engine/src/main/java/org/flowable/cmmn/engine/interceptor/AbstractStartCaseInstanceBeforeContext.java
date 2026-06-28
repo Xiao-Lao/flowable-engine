@@ -68,6 +68,7 @@ public class AbstractStartCaseInstanceBeforeContext {
         return variables;
     }
 
+    // 设置变量
     public void setVariables(Map<String, Object> variables) {
         this.variables = variables;
     }

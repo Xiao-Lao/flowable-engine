@@ -25,10 +25,13 @@ import org.flowable.common.engine.impl.persistence.entity.data.DataManager;
  */
 public interface HistoricMilestoneInstanceDataManager extends DataManager<HistoricMilestoneInstanceEntity> {
     
+    // 查找历史里程碑实例查询条件
     List<HistoricMilestoneInstance> findHistoricMilestoneInstancesByQueryCriteria(HistoricMilestoneInstanceQueryImpl query);
 
+    // 查找历史里程碑实例数量查询条件
     long findHistoricMilestoneInstancesCountByQueryCriteria(HistoricMilestoneInstanceQueryImpl query);
     
+    // 批量删除历史里程碑实例案例实例ID列表
     void bulkDeleteHistoricMilestoneInstancesForCaseInstanceIds(Collection<String> caseInstanceIds);
     
     void deleteHistoricMilestoneInstancesForNonExistingCaseInstances();

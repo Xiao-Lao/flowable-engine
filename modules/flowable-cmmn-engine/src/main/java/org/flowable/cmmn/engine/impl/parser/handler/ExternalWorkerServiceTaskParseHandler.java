@@ -28,6 +28,7 @@ public class ExternalWorkerServiceTaskParseHandler extends AbstractPlanItemParse
         return Collections.singletonList(ExternalWorkerServiceTask.class);
     }
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, ExternalWorkerServiceTask externalWorkerServiceTask) {
         planItem.setBehavior(cmmnParser.getActivityBehaviorFactory().createExternalWorkerActivityBehaviour(planItem, externalWorkerServiceTask));

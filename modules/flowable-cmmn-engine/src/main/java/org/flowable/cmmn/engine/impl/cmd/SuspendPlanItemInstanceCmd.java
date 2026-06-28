@@ -22,6 +22,7 @@ public class SuspendPlanItemInstanceCmd extends AbstractNeedsPlanItemInstanceCmd
         super(planItemInstanceId);
     }
 
+    // 内部执行
     @Override
     protected void internalExecute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         CommandContextUtil.getAgenda(commandContext).planSuspendPlanItemInstanceOperation(planItemInstanceEntity);

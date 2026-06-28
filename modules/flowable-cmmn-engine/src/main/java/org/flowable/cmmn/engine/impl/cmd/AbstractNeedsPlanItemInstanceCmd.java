@@ -58,6 +58,7 @@ public abstract class AbstractNeedsPlanItemInstanceCmd implements Command<Void>,
         this.transientVariables = transientVariables;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         if (planItemInstanceId == null) {
@@ -103,6 +104,7 @@ public abstract class AbstractNeedsPlanItemInstanceCmd implements Command<Void>,
         return null;
     }
     
+    // 内部执行
     protected abstract void internalExecute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity);
 
     public String getPlanItemInstanceId() {
@@ -117,6 +119,7 @@ public abstract class AbstractNeedsPlanItemInstanceCmd implements Command<Void>,
         return variables;
     }
 
+    // 设置变量
     public void setVariables(Map<String, Object> variables) {
         this.variables = variables;
     }
@@ -125,6 +128,7 @@ public abstract class AbstractNeedsPlanItemInstanceCmd implements Command<Void>,
         return transientVariables;
     }
 
+    // 设置瞬态变量
     public void setTransientVariables(Map<String, Object> transientVariables) {
         this.transientVariables = transientVariables;
     }

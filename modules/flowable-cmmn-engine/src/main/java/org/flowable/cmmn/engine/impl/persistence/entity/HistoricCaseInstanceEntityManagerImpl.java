@@ -40,6 +40,7 @@ public class HistoricCaseInstanceEntityManagerImpl
         return dataManager.create(caseInstance);
     }
 
+    // 创建历史案例实例查询
     @Override
     public HistoricCaseInstanceQuery createHistoricCaseInstanceQuery() {
         return new HistoricCaseInstanceQueryImpl(engineConfiguration.getCommandExecutor(), engineConfiguration);

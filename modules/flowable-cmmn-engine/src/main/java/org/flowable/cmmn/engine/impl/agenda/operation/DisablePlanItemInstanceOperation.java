@@ -37,6 +37,7 @@ public class DisablePlanItemInstanceOperation extends AbstractChangePlanItemInst
         return PlanItemInstanceState.DISABLED;
     }
     
+    // 内部执行
     @Override
     protected void internalExecute() {
         planItemInstanceEntity.setLastDisabledTime(getCurrentTime(commandContext));

@@ -71,6 +71,7 @@ public abstract class AbstractMovePlanItemInstanceToTerminalStateOperation exten
         super(commandContext, planItemInstanceEntity);
     }
 
+    // 运行核心逻辑
     @Override
     public void run() {
 
@@ -141,6 +142,7 @@ public abstract class AbstractMovePlanItemInstanceToTerminalStateOperation exten
         }
     }
 
+    // 判断是否为异步离开
     protected boolean isAsyncLeave(PlanItemInstanceEntity planItemInstanceEntity, PlanItemDefinition planItemDefinition) {
         return !PlanItemInstanceState.ASYNC_ACTIVE_LEAVE.equals(planItemInstanceEntity.getState())
                 && StateTransition.isPossible(planItemInstanceEntity, PlanItemTransition.ASYNC_LEAVE_ACTIVE)
@@ -152,6 +154,7 @@ public abstract class AbstractMovePlanItemInstanceToTerminalStateOperation exten
         return repetitionRule != null ? repetitionRule.getAggregations() : null;
     }
     
+    // 解析事件定义键
     protected String resolveEventDefinitionKey(String eventType, PlanItemInstanceEntity planItemInstanceEntity, CmmnEngineConfiguration cmmnEngineConfiguration) {
         Object key = cmmnEngineConfiguration.getExpressionManager().createExpression(eventType).getValue(planItemInstanceEntity);
 
@@ -199,6 +202,7 @@ public abstract class AbstractMovePlanItemInstanceToTerminalStateOperation exten
         return false;
     }
 
+    // 判断是否为无阶段或父级是否非已终止
     public boolean isWithoutStageOrParentIsNotTerminated(PlanItemInstanceEntity planItemInstanceEntity) {
         return planItemInstanceEntity.getStagePlanItemInstanceEntity() == null
                 || !PlanItemInstanceState.isInTerminalState(planItemInstanceEntity.getStagePlanItemInstanceEntity());
@@ -226,6 +230,7 @@ public abstract class AbstractMovePlanItemInstanceToTerminalStateOperation exten
             && planItem.getItemControl().getRepetitionRule().hasCollectionVariable();
     }
     
+    // 判断是否存在最大实例数量
     public boolean hasMaxInstanceCount(PlanItem planItem) {
         return planItem != null
             && planItem.getItemControl() != null
@@ -233,6 +238,7 @@ public abstract class AbstractMovePlanItemInstanceToTerminalStateOperation exten
             && planItem.getItemControl().getRepetitionRule().getMaxInstanceCount() != null;
     }
 
+    // 判断是否存在重复规则进入条件
     public boolean hasRepetitionRuleEntryCriteria(PlanItem planItem) {
         return planItem != null
             && !planItem.getEntryCriteria().isEmpty()
@@ -240,6 +246,7 @@ public abstract class AbstractMovePlanItemInstanceToTerminalStateOperation exten
             && planItem.getItemControl().getRepetitionRule() != null;
     }
     
+    // 判断是否存在重复规则
     public boolean hasRepetitionRule(PlanItem planItem) {
         return planItem != null
             && planItem.getItemControl() != null
@@ -311,6 +318,7 @@ public abstract class AbstractMovePlanItemInstanceToTerminalStateOperation exten
 
     }
 
+    // 聚合变量所有实例
     protected void aggregateVariablesForAllInstances(PlanItemInstanceEntity planItemInstanceEntity, VariableAggregationDefinitions aggregations) {
 
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
@@ -398,8 +406,10 @@ public abstract class AbstractMovePlanItemInstanceToTerminalStateOperation exten
      */
     protected abstract boolean shouldAggregateForMultipleInstances();
 
+    // 判断是否为评估重复规则
     public abstract boolean isEvaluateRepetitionRule();
 
+    // 获取异步离开转换元数据
     protected abstract Map<String, String> getAsyncLeaveTransitionMetadata();
 
 }

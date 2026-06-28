@@ -105,24 +105,28 @@ public class HistoricPlanItemInstanceQueryImpl extends AbstractQuery<HistoricPla
         super(commandExecutor);
     }
 
+    // 规划项实例ID
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceId(String planItemInstanceId) {
         this.planItemInstanceId = planItemInstanceId;
         return this;
     }
 
+    // 规划项实例名称
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceName(String planItemInstanceName) {
         this.planItemInstanceName = planItemInstanceName;
         return this;
     }
 
+    // 规划项实例状态
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceState(String state) {
         this.state = state;
         return this;
     }
 
+    // 规划项实例案例定义ID
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceCaseDefinitionId(String caseDefinitionId) {
         this.caseDefinitionId = caseDefinitionId;
@@ -135,12 +139,14 @@ public class HistoricPlanItemInstanceQueryImpl extends AbstractQuery<HistoricPla
         return this;
     }
 
+    // 规划项实例案例实例ID
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceCaseInstanceId(String caseInstanceId) {
         this.caseInstanceId = caseInstanceId;
         return this;
     }
 
+    // 规划项实例案例实例ID列表
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceCaseInstanceIds(Set<String> caseInstanceIds) {
         if (caseInstanceIds == null) {
@@ -153,24 +159,28 @@ public class HistoricPlanItemInstanceQueryImpl extends AbstractQuery<HistoricPla
         return this;
     }
 
+    // 规划项实例阶段实例ID
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceStageInstanceId(String stageInstanceId) {
         this.stageInstanceId = stageInstanceId;
         return this;
     }
 
+    // 规划项实例元素ID
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceElementId(String elementId) {
         this.elementId = elementId;
         return this;
     }
 
+    // 规划项实例定义ID
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceDefinitionId(String planItemDefinitionId) {
         this.planItemDefinitionId = planItemDefinitionId;
         return this;
     }
 
+    // 规划项实例定义类型
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceDefinitionType(String planItemDefinitionType) {
         if (planItemDefinitionType == null) {
@@ -180,6 +190,7 @@ public class HistoricPlanItemInstanceQueryImpl extends AbstractQuery<HistoricPla
         return this;
     }
 
+    // 规划项实例定义类型
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceDefinitionTypes(List<String> planItemDefinitionTypes) {
         if (planItemDefinitionTypes == null) {
@@ -192,36 +203,42 @@ public class HistoricPlanItemInstanceQueryImpl extends AbstractQuery<HistoricPla
         return this;
     }
 
+    // 规划项实例启动用户ID
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceStartUserId(String startUserId) {
         this.startUserId = startUserId;
         return this;
     }
 
+    // 规划项实例办理人
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceAssignee(String assignee) {
         this.assignee = assignee;
         return this;
     }
 
+    // 规划项实例已完成
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceCompletedBy(String completedBy) {
         this.completedBy = completedBy;
         return this;
     }
 
+    // 规划项实例引用ID
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceReferenceId(String referenceId) {
         this.referenceId = referenceId;
         return this;
     }
 
+    // 规划项实例引用类型
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceReferenceType(String referenceType) {
         this.referenceType = referenceType;
         return this;
     }
 
+    // 规划项实例进入条件ID
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceEntryCriterionId(String entryCriterionId) {
         if (entryCriterionId == null) {
@@ -231,6 +248,7 @@ public class HistoricPlanItemInstanceQueryImpl extends AbstractQuery<HistoricPla
         return this;
     }
 
+    // 规划项实例退出条件ID
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceExitCriterionId(String exitCriterionId) {
         if (exitCriterionId == null) {
@@ -240,6 +258,7 @@ public class HistoricPlanItemInstanceQueryImpl extends AbstractQuery<HistoricPla
         return this;
     }
     
+    // 规划项实例表单键
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceFormKey(String formKey) {
         if (formKey == null) {
@@ -249,6 +268,7 @@ public class HistoricPlanItemInstanceQueryImpl extends AbstractQuery<HistoricPla
         return this;
     }
     
+    // 规划项实例额外值
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceExtraValue(String extraValue) {
         if (extraValue == null) {
@@ -276,18 +296,21 @@ public class HistoricPlanItemInstanceQueryImpl extends AbstractQuery<HistoricPla
         return this;
     }
     
+    // 仅阶段
     @Override
     public HistoricPlanItemInstanceQuery onlyStages() {
         this.onlyStages = true;
         return this;
     }
 
+    // 规划项实例租户ID
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceTenantId(String tenantId) {
         this.tenantId = tenantId;
         return this;
     }
 
+    // 规划项实例无租户ID
     @Override
     public HistoricPlanItemInstanceQuery planItemInstanceWithoutTenantId() {
         this.withoutTenantId = true;
@@ -471,12 +494,14 @@ public class HistoricPlanItemInstanceQueryImpl extends AbstractQuery<HistoricPla
         return this;
     }
 
+    // 区域设置
     @Override
     public HistoricPlanItemInstanceQuery locale(String locale) {
         this.locale = locale;
         return this;
     }
 
+    // 本地化回退
     @Override
     public HistoricPlanItemInstanceQuery withLocalizationFallback() {
         this.withLocalizationFallback = true;
@@ -560,6 +585,7 @@ public class HistoricPlanItemInstanceQueryImpl extends AbstractQuery<HistoricPla
         return CommandContextUtil.getHistoricPlanItemInstanceEntityManager(commandContext).countByCriteria(this);
     }
 
+    // 执行列表
     @Override
     public List<HistoricPlanItemInstance> executeList(CommandContext commandContext) {
         List<HistoricPlanItemInstance> historicPlanItems;

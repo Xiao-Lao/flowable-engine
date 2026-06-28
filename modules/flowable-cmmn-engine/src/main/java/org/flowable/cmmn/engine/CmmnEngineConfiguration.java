@@ -743,6 +743,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return new CmmnEnginePostEngineBuildConsumer();
     }
 
+    // 执行初始化
     @Override
     protected void init() {
         initEngineConfigurations();
@@ -909,6 +910,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         this.astFunctionCreators = astFunctionCreators;
     }
 
+    // 初始化表达式管理器
     public void initExpressionManager() {
         if (expressionManager == null) {
             CmmnExpressionManager cmmnExpressionManager = new CmmnExpressionManager(beans);
@@ -1010,6 +1012,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
 
+    // 初始化服务
     protected void initServices() {
         initService(cmmnRuntimeService);
         initService(dynamicCmmnService);
@@ -1093,12 +1096,14 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
 
+    // 初始化类委托工厂
     protected void initClassDelegateFactory() {
         if (classDelegateFactory == null) {
             classDelegateFactory = new DefaultCmmnClassDelegateFactory(expressionManager);
         }
     }
 
+    // 初始化活动行为工厂
     protected void initActivityBehaviorFactory() {
         if (activityBehaviorFactory == null) {
             DefaultCmmnActivityBehaviorFactory defaultCmmnActivityBehaviorFactory = new DefaultCmmnActivityBehaviorFactory();
@@ -1108,12 +1113,14 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
 
+    // 初始化监听器工厂
     protected void initListenerFactory() {
         if (listenerFactory == null) {
             listenerFactory = new DefaultCmmnListenerFactory(classDelegateFactory, expressionManager);
         }
     }
 
+    // 初始化监听器通知辅助
     protected void initListenerNotificationHelper() {
         if (listenerNotificationHelper == null) {
             listenerNotificationHelper = new CmmnListenerNotificationHelper();
@@ -1152,6 +1159,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return defaultDeployers;
     }
 
+    // 初始化案例定义缓存
     protected void initCaseDefinitionCache() {
         if (caseDefinitionCache == null) {
             if (caseDefinitionCacheLimit <= 0) {
@@ -1162,6 +1170,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
 
+    // 初始化部署管理器
     protected void initDeploymentManager() {
         if (deploymentManager == null) {
             deploymentManager = new CmmnDeploymentManager();
@@ -1199,6 +1208,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
 
+    // 获取默认CMMN解析处理器
     public List<CmmnParseHandler> getDefaultCmmnParseHandlers() {
         List<CmmnParseHandler> cmmnParseHandlers = new ArrayList<>();
         cmmnParseHandlers.add(new CaseParseHandler());
@@ -1259,18 +1269,21 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return cmmnParseHandlers;
     }
 
+    // 初始化案例定义图辅助
     public void initCaseDefinitionDiagramHelper() {
         if (caseDefinitionDiagramHelper == null) {
             caseDefinitionDiagramHelper = new CaseDefinitionDiagramHelper();
         }
     }
 
+    // 初始化案例实例辅助
     public void initCaseInstanceHelper() {
         if (caseInstanceHelper == null) {
             caseInstanceHelper = new CaseInstanceHelperImpl(this);
         }
     }
     
+    // 初始化候选管理器
     public void initCandidateManager() {
         if (candidateManager == null) {
             candidateManager = new DefaultCandidateManager(this);
@@ -1296,12 +1309,14 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
 
+    // 初始化历史管理器
     public void initHistoryManager() {
         if (cmmnHistoryManager == null) {
             cmmnHistoryManager = new DefaultCmmnHistoryManager(this);
         }
     }
 
+    // 初始化变更租户ID管理器
     public void initChangeTenantIdManager() {
         if (changeTenantEntityTypes == null) {
             changeTenantEntityTypes = new LinkedHashSet<>();
@@ -1317,12 +1332,14 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
     
+    // 初始化动态状态管理器
     public void initDynamicStateManager() {
         if (dynamicStateManager == null) {
             dynamicStateManager = new DefaultCmmnDynamicStateManager(this);
         }
     }
 
+    // 初始化案例实例迁移管理器
     public void initCaseInstanceMigrationManager() {
         if (caseInstanceMigrationManager == null) {
             caseInstanceMigrationManager = new CaseInstanceMigrationManagerImpl(this);
@@ -1439,6 +1456,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
 
+    // 初始化变量类型
     public void initVariableTypes() {
         if (variableTypes == null) {
             variableTypes = new DefaultVariableTypes();
@@ -1500,6 +1518,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
 
+    // 配置变量服务配置
     public void configureVariableServiceConfiguration() {
         this.variableServiceConfiguration = instantiateVariableServiceConfiguration();
 
@@ -1521,6 +1540,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         this.variableServiceConfiguration.setConfigurators(variableServiceConfigurators);
     }
 
+    // 初始化变量服务配置
     public void initVariableServiceConfiguration() {
         this.variableServiceConfiguration.setEventDispatcher(this.eventDispatcher);
         this.variableServiceConfiguration.setVariableTypes(this.variableTypes);
@@ -1534,6 +1554,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return new VariableServiceConfiguration(ScopeTypes.CMMN);
     }
 
+    // 初始化任务服务配置
     public void initTaskServiceConfiguration() {
         this.taskServiceConfiguration = instantiateTaskServiceConfiguration();
         this.taskServiceConfiguration.setClock(this.clock);
@@ -1582,6 +1603,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return new TaskServiceConfiguration(ScopeTypes.CMMN);
     }
 
+    // 初始化身份关联服务配置
     public void initIdentityLinkServiceConfiguration() {
         this.identityLinkServiceConfiguration = instantiateIdentityLinkServiceConfiguration();
         this.identityLinkServiceConfiguration.setClock(this.clock);
@@ -1600,6 +1622,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return new IdentityLinkServiceConfiguration(ScopeTypes.CMMN);
     }
     
+    // 初始化实体关联服务配置
     public void initEntityLinkServiceConfiguration() {
         if (this.enableEntityLinks) {
             this.entityLinkServiceConfiguration = instantiateEntityLinkServiceConfiguration();
@@ -1648,6 +1671,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
 
+    // 初始化作业处理器
     public void initJobHandlers() {
         jobHandlers = new HashMap<>();
         jobHandlers.put(TriggerTimerEventJobHandler.TYPE, new TriggerTimerEventJobHandler());
@@ -1674,6 +1698,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
     
+    // 初始化历史作业处理器
     protected void initHistoryJobHandlers() {
         if (isAsyncHistoryEnabled) {
             historyJobHandlers = new HashMap<>();
@@ -1689,6 +1714,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
     public void initFailedJobCommandFactory() {
         if (this.failedJobCommandFactory == null) {
             this.failedJobCommandFactory = new FailedJobCommandFactory() {
+                // 获取命令
                 @Override
                 public Command<Object> getCommand(String jobId, Throwable exception) {
                     return new JobRetryCmd(jobId, exception);
@@ -1697,6 +1723,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
 
+    // 配置作业服务配置
     public void configureJobServiceConfiguration() {
         if (jobServiceConfiguration == null) {
             this.jobServiceConfiguration = instantiateJobServiceConfiguration();
@@ -1746,6 +1773,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
 
+    // 初始化作业服务配置
     public void initJobServiceConfiguration() {
         this.jobServiceConfiguration.setEventDispatcher(this.eventDispatcher);
         this.jobServiceConfiguration.setBusinessCalendarManager(this.businessCalendarManager);
@@ -1772,6 +1800,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return new JobServiceConfiguration(ScopeTypes.CMMN);
     }
     
+    // 添加作业处理器
     public void addJobHandler(JobHandler jobHandler) {
         this.jobHandlers.put(jobHandler.getType(), jobHandler);
         if (this.jobServiceConfiguration != null) {
@@ -1779,6 +1808,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
     
+    // 添加历史作业处理器
     public void addHistoryJobHandler(HistoryJobHandler historyJobHandler) {
         this.historyJobHandlers.put(historyJobHandler.getType(), historyJobHandler);
         if (this.jobServiceConfiguration != null) {
@@ -1786,6 +1816,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
 
+    // 初始化异步任务执行器
     protected void initAsyncTaskExecutor() {
         if (this.asyncTaskExecutor == null) {
             DefaultAsyncTaskExecutor defaultAsyncTaskExecutor = new DefaultAsyncTaskExecutor(getOrCreateAsyncExecutorTaskExecutorConfiguration());
@@ -1821,6 +1852,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
 
+    // 初始化异步执行器
     public void initAsyncExecutor() {
         initAsyncTaskExecutor();
         if (asyncExecutor == null) {
@@ -1842,6 +1874,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         jobServiceConfiguration.setAsyncExecutor(asyncExecutor);
     }
     
+    // 初始化异步历史任务执行器
     protected void initAsyncHistoryTaskExecutor() {
         if (this.asyncHistoryTaskExecutor == null) {
             DefaultAsyncTaskExecutor defaultAsyncTaskExecutor = new DefaultAsyncTaskExecutor(getOrCreateAsyncHistoryExecutorTaskExecutorConfiguration());
@@ -1858,6 +1891,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
 
+    // 初始化异步历史执行器
     public void initAsyncHistoryExecutor() {
         if (isAsyncHistoryEnabled) {
             initAsyncHistoryTaskExecutor();
@@ -1897,6 +1931,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         }
     }
 
+    // 获取或创建异步历史执行器配置
     protected AsyncJobExecutorConfiguration getOrCreateAsyncHistoryExecutorConfiguration() {
         if (asyncHistoryExecutorConfiguration == null) {
             asyncHistoryExecutorConfiguration = new AsyncJobExecutorConfiguration();
@@ -1905,6 +1940,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return asyncHistoryExecutorConfiguration;
     }
 
+    // 初始化批量服务配置
     public void initBatchServiceConfiguration() {
         if (batchServiceConfiguration == null) {
             this.batchServiceConfiguration = instantiateBatchServiceConfiguration();
@@ -1924,6 +1960,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return new BatchServiceConfiguration(ScopeTypes.CMMN);
     }
 
+    // 关闭并释放资源
     @Override
     public void close() {
         super.close();
@@ -2430,6 +2467,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return this;
     }
 
+    // 添加自定义事件监听器类型工厂
     public CmmnEngineConfiguration addCustomEventListenerTypeFactory(String listenerType, CustomEventListenerXmlFactory factory) {
         if (customEventListenerTypeFactories == null) {
             customEventListenerTypeFactories = new HashMap<>();
@@ -2550,6 +2588,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return planItemInstanceLifecycleListeners;
     }
 
+    // 设置计划项实例生命周期监听器
     public CmmnEngineConfiguration setPlanItemInstanceLifecycleListeners(Map<String, List<PlanItemInstanceLifecycleListener>> planItemInstanceLifecycleListeners) {
         this.planItemInstanceLifecycleListeners = planItemInstanceLifecycleListeners;
         return this;
@@ -3167,6 +3206,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return jobHandlers;
     }
 
+    // 设置作业处理器
     public CmmnEngineConfiguration setJobHandlers(Map<String, JobHandler> jobHandlers) {
         this.jobHandlers = jobHandlers;
         return this;
@@ -3362,6 +3402,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return this;
     }
 
+    // 获取或创建异步执行器任务执行器配置
     protected AsyncTaskExecutorConfiguration getOrCreateAsyncExecutorTaskExecutorConfiguration() {
         if (asyncExecutorTaskExecutorConfiguration == null) {
             asyncExecutorTaskExecutorConfiguration = new AsyncTaskExecutorConfiguration();
@@ -3392,6 +3433,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return getOrCreateAsyncExecutorTaskExecutorConfiguration().getMaxPoolSize();
     }
 
+    // 设置异步执行器最大池大小
     public CmmnEngineConfiguration setAsyncExecutorMaxPoolSize(int asyncExecutorMaxPoolSize) {
         getOrCreateAsyncExecutorTaskExecutorConfiguration().setMaxPoolSize(asyncExecutorMaxPoolSize);
         return this;
@@ -3746,6 +3788,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return this;
     }
 
+    // 获取或创建异步历史执行器任务执行器配置
     protected AsyncTaskExecutorConfiguration getOrCreateAsyncHistoryExecutorTaskExecutorConfiguration() {
         if (asyncHistoryExecutorTaskExecutorConfiguration == null) {
             asyncHistoryExecutorTaskExecutorConfiguration = new AsyncTaskExecutorConfiguration();
@@ -3776,6 +3819,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return getOrCreateAsyncHistoryExecutorTaskExecutorConfiguration().getMaxPoolSize();
     }
 
+    // 设置异步历史执行器最大池大小
     public CmmnEngineConfiguration setAsyncHistoryExecutorMaxPoolSize(int asyncHistoryExecutorMaxPoolSize) {
         getOrCreateAsyncHistoryExecutorTaskExecutorConfiguration().setMaxPoolSize(asyncHistoryExecutorMaxPoolSize);
         return this;
@@ -4063,6 +4107,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return historyJobHandlers;
     }
 
+    // 设置历史作业处理器
     public CmmnEngineConfiguration setHistoryJobHandlers(Map<String, HistoryJobHandler> historyJobHandlers) {
         this.historyJobHandlers = historyJobHandlers;
         return this;
@@ -4086,6 +4131,7 @@ public class CmmnEngineConfiguration extends AbstractBuildableEngineConfiguratio
         return this;
     }
     
+    // 添加已启用作业分类
     public CmmnEngineConfiguration addEnabledJobCategory(String jobCategory) {
         if (enabledJobCategories == null) {
             enabledJobCategories = new ArrayList<>();

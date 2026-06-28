@@ -42,6 +42,7 @@ public class PlanItemInstancesWrapper {
 
     protected List<PlanItemInstanceEntity> planItemInstances;
 
+    // 构造函数，初始化相关组件和配置
     public PlanItemInstancesWrapper(VariableContainer variableContainer) {
         this.variableContainer = variableContainer;
 
@@ -69,16 +70,19 @@ public class PlanItemInstancesWrapper {
         return count() > 0;
     }
 
+    // 确保计划项实例已初始化
     protected void ensurePlanItemInstanceInitialized() {
         if (planItemInstances == null) {
             planItemInstances = collectAllChildPlanItemInstances(caseInstanceEntity);
         }
     }
 
+    // 定义ID
     public PlanItemInstancesWrapper definitionId(String...ids) {
         return definitionIds(ids);
     }
 
+    // 定义ID列表
     public PlanItemInstancesWrapper definitionIds(String...ids) {
         List<String> list = Arrays.asList(ids);
         return filter(planItemInstanceEntity -> planItemInstanceEntity.getPlanItem() != null
@@ -90,15 +94,18 @@ public class PlanItemInstancesWrapper {
        return getDefinitionIds();
     }
 
+    // 获取定义ID列表
     public List<String> getDefinitionIds() {
         ensurePlanItemInstanceInitialized();
         return planItemInstances.stream().map(planItemInstanceEntity -> planItemInstanceEntity.getPlanItem().getPlanItemDefinition().getId()).collect(Collectors.toList());
     }
 
+    // 名称
     public PlanItemInstancesWrapper name(String...names) {
         return names(names);
     }
 
+    // 名称
     public PlanItemInstancesWrapper names(String...names) {
 
         List<String> list = Arrays.asList(names);
@@ -111,11 +118,13 @@ public class PlanItemInstancesWrapper {
         return getDefinitionNames();
     }
 
+    // 获取定义名称
     public List<String> getDefinitionNames() {
         ensurePlanItemInstanceInitialized();
         return planItemInstances.stream().map(planItemInstanceEntity -> planItemInstanceEntity.getPlanItem().getPlanItemDefinition().getName()).collect(Collectors.toList());
     }
 
+    // 当前阶段
     public PlanItemInstancesWrapper currentStage() {
         PlanItemInstanceContainer stageContainer = null;
         if (variableContainer instanceof PlanItemInstanceEntity planItemInstanceEntity) {
@@ -183,6 +192,7 @@ public class PlanItemInstancesWrapper {
         return getPlanItemInstancesWithState(PlanItemInstanceState.ASYNC_ACTIVE_LEAVE);
     }
 
+    // 仅终态
     public PlanItemInstancesWrapper onlyTerminal() {
         return filter(planItemInstanceEntity -> planItemInstanceEntity.getPlanItem() != null
                 && planItemInstanceEntity.getPlanItem().getPlanItemDefinition() != null
@@ -205,6 +215,7 @@ public class PlanItemInstancesWrapper {
         return new PlanItemInstancesWrapper(variableContainer, caseInstanceEntity, filteredPlanItemInstances);
     }
 
+    // 获取列表
     public List<PlanItemInstanceEntity> getList() {
         ensurePlanItemInstanceInitialized();
         return planItemInstances;
@@ -216,12 +227,14 @@ public class PlanItemInstancesWrapper {
         return filter(planItemInstanceEntity -> Objects.equals(state, planItemInstanceEntity.getState()));
     }
 
+    // 收集所有子级计划项实例
     protected List<PlanItemInstanceEntity> collectAllChildPlanItemInstances(PlanItemInstanceContainer planItemInstanceContainer) {
         List<PlanItemInstanceEntity> childPlanItemInstances = new ArrayList<>();
         collectAllChildPlanItemInstances(CommandContextUtil.getCommandContext(), planItemInstanceContainer, childPlanItemInstances);
         return childPlanItemInstances;
     }
 
+    // 收集所有子级计划项实例
     protected void collectAllChildPlanItemInstances(CommandContext commandContext,
             PlanItemInstanceContainer planItemInstanceContainer, List<PlanItemInstanceEntity> childPlanItemInstances) {
 

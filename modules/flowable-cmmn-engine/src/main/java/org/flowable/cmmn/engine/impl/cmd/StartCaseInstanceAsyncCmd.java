@@ -33,6 +33,7 @@ public class StartCaseInstanceAsyncCmd implements Command<CaseInstance>, Seriali
         this.caseInstanceBuilder = caseInstanceBuilder;
     }
 
+    // 执行核心操作逻辑
     @Override
     public CaseInstance execute(CommandContext commandContext) {
         if (caseInstanceBuilder != null) {

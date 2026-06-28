@@ -37,6 +37,7 @@ public class DefaultCmmnClassDelegateFactory implements CmmnClassDelegateFactory
         return new CmmnClassDelegate(className, fieldExtensions);
     }
 
+    // 创建生命周期监听器
     @Override
     public CmmnClassDelegate createLifeCycleListener(String className, String sourceState, String targetState, List<FieldExtension> fieldExtensions) {
         CmmnClassDelegate cmmnClassDelegate = create(className, fieldExtensions);

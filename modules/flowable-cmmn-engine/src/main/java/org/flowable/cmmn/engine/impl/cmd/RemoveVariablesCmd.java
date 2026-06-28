@@ -34,6 +34,7 @@ public class RemoveVariablesCmd implements Command<Void> {
         this.variableNames = variableNames;
     }
     
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         if (caseInstanceId == null) {

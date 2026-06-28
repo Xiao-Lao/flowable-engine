@@ -46,6 +46,7 @@ public class DeleteTaskCmd implements Command<Void>, Serializable {
         this.deleteReason = deleteReason;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         if (taskId != null) {
@@ -61,6 +62,7 @@ public class DeleteTaskCmd implements Command<Void>, Serializable {
         return null;
     }
 
+    // 删除任务
     protected void deleteTask(CommandContext commandContext, String taskId) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
         TaskHelper.deleteTask(taskId, deleteReason, cascade, cmmnEngineConfiguration);

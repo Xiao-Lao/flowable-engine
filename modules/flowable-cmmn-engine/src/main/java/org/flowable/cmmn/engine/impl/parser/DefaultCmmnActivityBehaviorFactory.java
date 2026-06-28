@@ -71,11 +71,13 @@ public class DefaultCmmnActivityBehaviorFactory implements CmmnActivityBehaviorF
     protected CmmnClassDelegateFactory classDelegateFactory;
     protected ExpressionManager expressionManager;
 
+    // 创建阶段活动行为
     @Override
     public StageActivityBehavior createStageActivityBehavior(PlanItem planItem, Stage stage) {
         return new StageActivityBehavior(stage);
     }
 
+    // 创建里程碑活动行为
     @Override
     public MilestoneActivityBehavior createMilestoneActivityBehavior(PlanItem planItem, Milestone milestone) {
         String name = null;
@@ -87,58 +89,69 @@ public class DefaultCmmnActivityBehaviorFactory implements CmmnActivityBehaviorF
         return new MilestoneActivityBehavior(expressionManager.createExpression(name), milestone.getMilestoneVariable(), milestone.getBusinessStatus());
     }
 
+    // 创建任务活动行为
     @Override
     public TaskActivityBehavior createTaskActivityBehavior(PlanItem planItem, Task task) {
         return new TaskActivityBehavior(task.isBlocking(), task.getBlockingExpression());
     }
 
+    // 创建人工任务活动行为
     @Override
     public HumanTaskActivityBehavior createHumanTaskActivityBehavior(PlanItem planItem, HumanTask humanTask) {
         return new HumanTaskActivityBehavior(humanTask);
     }
 
+    // 创建案例任务活动行为
     @Override
     public CaseTaskActivityBehavior createCaseTaskActivityBehavior(PlanItem planItem, CaseTask caseTask) {
         Expression caseRefExpression = createExpression(caseTask.getCaseRefExpression());
         return new CaseTaskActivityBehavior(caseRefExpression, caseTask);
     }
 
+    // 创建流程任务活动行为
     @Override
     public ProcessTaskActivityBehavior createProcessTaskActivityBehavior(PlanItem planItem, ProcessTask processTask) {
         Expression processRefExpression = createExpression(processTask.getProcessRefExpression());
         return new ProcessTaskActivityBehavior(processTask.getProcess(), processRefExpression, processTask);
     }
 
+    // 创建CMMN类委托
     @Override
     public CmmnClassDelegate createCmmnClassDelegate(PlanItem planItem, ServiceTask task) {
         return classDelegateFactory.create(task.getImplementation(), task.getFieldExtensions());
     }
 
+    // 创建计划项表达式活动行为
     @Override
     public PlanItemExpressionActivityBehavior createPlanItemExpressionActivityBehavior(PlanItem planItem, ServiceTask task) {
         return new PlanItemExpressionActivityBehavior(task.getImplementation(), task.getResultVariableName(), task.isStoreResultVariableAsTransient());
     }
 
+    // 创建计划项委托表达式活动行为
     @Override
     public PlanItemDelegateExpressionActivityBehavior createPlanItemDelegateExpressionActivityBehavior(PlanItem planItem, ServiceTask task) {
         return new PlanItemDelegateExpressionActivityBehavior(task.getImplementation(), task.getFieldExtensions());
     }
 
+    // 创建定时事件监听器活动行为
     @Override
     public TimerEventListenerActivityBehaviour createTimerEventListenerActivityBehavior(PlanItem planItem, TimerEventListener timerEventListener) {
         return new TimerEventListenerActivityBehaviour(timerEventListener);
     }
 
+    // 创建用户事件监听器活动行为
     @Override
     public UserEventListenerActivityBehaviour createUserEventListenerActivityBehavior(PlanItem planItem, UserEventListener userEventListener) {
         return new UserEventListenerActivityBehaviour(userEventListener);
     }
     
+    // 创建信号事件监听器活动行为
     @Override
     public SignalEventListenerActivityBehaviour createSignalEventListenerActivityBehavior(PlanItem planItem, SignalEventListener signalEventListener) {
         return new SignalEventListenerActivityBehaviour(signalEventListener);
     }
     
+    // 创建泛型事件监听器活动行为
     @Override
     public GenericEventListenerActivityBehaviour createGenericEventListenerActivityBehavior(PlanItem planItem, GenericEventListener genericEventListener) {
         return new GenericEventListenerActivityBehaviour();
@@ -159,11 +172,13 @@ public class DefaultCmmnActivityBehaviorFactory implements CmmnActivityBehaviorF
         return new IntentEventListenerActivityBehaviour(intentEventListener);
     }
 
+    // 创建决策任务活动行为
     @Override
     public DecisionTaskActivityBehavior createDecisionTaskActivityBehavior(PlanItem planItem, DecisionTask decisionTask) {
         return new DecisionTaskActivityBehavior(createExpression(decisionTask.getDecisionRefExpression()), decisionTask);
     }
 
+    // 创建HTTP活动行为
     @Override
     public CmmnActivityBehavior createHttpActivityBehavior(PlanItem planItem, ServiceTask task) {
         try {
@@ -208,6 +223,7 @@ public class DefaultCmmnActivityBehaviorFactory implements CmmnActivityBehaviorF
         return classDelegateFactory.create(CmmnMailActivityDelegate.class.getName(), task.getFieldExtensions());
     }
 
+    // 创建发送事件活动行为
     @Override
     public SendEventActivityBehavior createSendEventActivityBehavior(PlanItem planItem, SendEventServiceTask sendEventServiceTask) {
         return new SendEventActivityBehavior(sendEventServiceTask);
@@ -218,6 +234,7 @@ public class DefaultCmmnActivityBehaviorFactory implements CmmnActivityBehaviorF
         return new ExternalWorkerTaskActivityBehavior(externalWorkerServiceTask);
     }
 
+    // 创建脚本任务活动行为
     @Override
     public ScriptTaskActivityBehavior createScriptTaskActivityBehavior(PlanItem planItem, ScriptServiceTask task) {
         return new ScriptTaskActivityBehavior(task);
@@ -240,6 +257,7 @@ public class DefaultCmmnActivityBehaviorFactory implements CmmnActivityBehaviorF
         this.expressionManager = expressionManager;
     }
 
+    // 创建表达式
     protected Expression createExpression(String refExpressionString) {
         Expression expression = null;
         if (StringUtils.isNotEmpty(refExpressionString)) {

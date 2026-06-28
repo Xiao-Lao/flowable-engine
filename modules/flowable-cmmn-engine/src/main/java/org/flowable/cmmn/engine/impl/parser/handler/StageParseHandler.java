@@ -31,6 +31,7 @@ public class StageParseHandler extends AbstractPlanItemParseHandler<Stage> {
         return Collections.singletonList(Stage.class);
     }
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, Stage stage) {
         planItem.setBehavior(cmmnParser.getActivityBehaviorFactory().createStageActivityBehavior(planItem, stage));

@@ -58,11 +58,13 @@ public class EventRegistryEventListenerActivityBehaviour extends CoreCmmnTrigger
         this.eventDefinitionKeyExpression = eventDefinitionKeyExpression;
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
 
     }
 
+    // 解析事件定义键
     protected String resolveEventDefinitionKey(PlanItemInstanceEntity planItemInstanceEntity) {
         Object key = null;
 
@@ -77,6 +79,7 @@ public class EventRegistryEventListenerActivityBehaviour extends CoreCmmnTrigger
         return key.toString();
     }
 
+    // 触发后续操作
     @Override
     public void trigger(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         EventInstance eventInstance = (EventInstance) planItemInstanceEntity.getTransientVariable(EventConstants.EVENT_INSTANCE);
@@ -110,6 +113,7 @@ public class EventRegistryEventListenerActivityBehaviour extends CoreCmmnTrigger
         }
     }
 
+    // 处理事件实例
     protected void handleEventInstance(PlanItemInstanceEntity planItemInstanceEntity, EventInstance eventInstance, CommandContext commandContext) {
         PlanItemDefinition planItemDefinition = planItemInstanceEntity.getPlanItemDefinition();
         if (planItemDefinition != null) {
@@ -119,6 +123,7 @@ public class EventRegistryEventListenerActivityBehaviour extends CoreCmmnTrigger
         }
     }
 
+    // 当状态转换时的回调处理
     @Override
     public void onStateTransition(CommandContext commandContext, DelegatePlanItemInstance planItemInstance, String transition) {
         if (PlanItemTransition.TERMINATE.equals(transition)

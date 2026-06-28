@@ -110,6 +110,7 @@ public class AbstractCaseStartEventSubscriptionCmd {
         return caseDefinition;
     }
 
+    // 获取案例定义ID
     protected CaseDefinition getCaseDefinitionById(String caseDefinitionId, CommandContext commandContext) {
         CmmnRepositoryService repositoryService = CommandContextUtil.getCmmnEngineConfiguration(commandContext).getCmmnRepositoryService();
 
@@ -123,12 +124,14 @@ public class AbstractCaseStartEventSubscriptionCmd {
         return caseDefinition;
     }
 
+    // 获取案例
     protected Case getCase(String caseDefinitionId, CommandContext commandContext) {
         CmmnRepositoryService repositoryService = CommandContextUtil.getCmmnEngineConfiguration(commandContext).getCmmnRepositoryService();
         CmmnModel cmmnModel = repositoryService.getCmmnModel(caseDefinitionId);
         return cmmnModel.getPrimaryCase();
     }
 
+    // 获取事件模型
     protected EventModel getEventModel(String eventDefinitionKey, String tenantId, CommandContext commandContext) {
         EventModel eventModel = CommandContextUtil.getEventRepositoryService(commandContext).getEventModelByKey(eventDefinitionKey, tenantId);
         if (eventModel == null) {

@@ -31,6 +31,7 @@ public class ProcessTaskParseHandler extends AbstractPlanItemParseHandler<Proces
         return Collections.singletonList(ProcessTask.class);
     }
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, ProcessTask processTask) {
         planItem.setBehavior(cmmnParser.getActivityBehaviorFactory().createProcessTaskActivityBehavior(planItem, processTask));

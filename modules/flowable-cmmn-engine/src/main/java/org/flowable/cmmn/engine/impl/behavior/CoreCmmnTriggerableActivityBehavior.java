@@ -29,11 +29,13 @@ import org.flowable.common.engine.impl.interceptor.CommandContext;
  */
 public abstract class CoreCmmnTriggerableActivityBehavior extends CoreCmmnActivityBehavior implements CmmnTriggerableActivityBehavior {
 
+    // 触发后续操作
     @Override
     public void trigger(DelegatePlanItemInstance planItemInstance) {
         trigger(CommandContextUtil.getCommandContext(), (PlanItemInstanceEntity) planItemInstance);
     }
     
+    // 触发后续操作
     public abstract void trigger(CommandContext commandContext, PlanItemInstanceEntity planItemInstance);
     
 }

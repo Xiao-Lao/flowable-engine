@@ -47,6 +47,7 @@ public class ScriptTypeTaskListener implements TaskListener {
         this.language = language;
     }
 
+    // 发送通知
     @Override
     public void notify(DelegateTask delegateTask) {
         validateParameters();
@@ -76,6 +77,7 @@ public class ScriptTypeTaskListener implements TaskListener {
         }
     }
 
+    // 校验参数
     protected void validateParameters() {
         if (script == null) {
             throw new IllegalArgumentException("The field 'script' should be set on the TaskListener");

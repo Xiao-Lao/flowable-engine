@@ -26,12 +26,14 @@ import org.flowable.common.engine.impl.interceptor.CommandContext;
 
 public class PlanItemInstanceUtil {
     
+    // 复制和插入计划项实例
     public static PlanItemInstanceEntity copyAndInsertPlanItemInstance(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntityToCopy,
             boolean addToParent, boolean silentNameExpressionEvaluation) {
         
         return copyAndInsertPlanItemInstance(commandContext, planItemInstanceEntityToCopy, null, addToParent, silentNameExpressionEvaluation);
     }
 
+    // 复制和插入计划项实例
     public static PlanItemInstanceEntity copyAndInsertPlanItemInstance(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntityToCopy,
         Map<String, Object> localVariables, boolean addToParent, boolean silentNameExpressionEvaluation) {
 

@@ -25,6 +25,7 @@ import org.flowable.variable.service.impl.persistence.entity.VariableInstanceEnt
 
 public abstract class AbstractSetVariableAsyncCmd {
     
+    // 添加变量
     protected void addVariable(boolean isLocal, String scopeId, String subScopeId, String varName, Object varValue, 
             String tenantId, VariableService variableService) {
         
@@ -37,6 +38,7 @@ public abstract class AbstractSetVariableAsyncCmd {
         variableService.insertVariableInstanceWithValue(variableInstance, varValue, tenantId);
     }
     
+    // 创建集合异步变量作业
     protected void createSetAsyncVariablesJob(CaseInstanceEntity caseInstanceEntity, CmmnEngineConfiguration cmmnEngineConfiguration) {
         JobServiceConfiguration jobServiceConfiguration = cmmnEngineConfiguration.getJobServiceConfiguration();
         JobService jobService = jobServiceConfiguration.getJobService();
@@ -56,6 +58,7 @@ public abstract class AbstractSetVariableAsyncCmd {
         jobService.scheduleAsyncJob(job);
     }
     
+    // 创建集合异步变量作业
     protected void createSetAsyncVariablesJob(PlanItemInstanceEntity planItemInstanceEntity, CmmnEngineConfiguration cmmnEngineConfiguration) {
         JobServiceConfiguration jobServiceConfiguration = cmmnEngineConfiguration.getJobServiceConfiguration();
         JobService jobService = jobServiceConfiguration.getJobService();

@@ -28,6 +28,7 @@ public class DefaultCandidateManager implements CandidateManager {
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 获取组候选用户
     @Override
     public List<String> getGroupsForCandidateUser(String candidateUser) {
         List<String> groupIds = new ArrayList<>();

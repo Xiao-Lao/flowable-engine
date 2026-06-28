@@ -37,6 +37,7 @@ import org.flowable.task.service.impl.persistence.entity.TaskEntity;
  */
 public class CmmnListenerNotificationHelper {
 
+    // 执行任务监听器
     public void executeTaskListeners(TaskEntity taskEntity, String eventType) {
         if (taskEntity.getScopeDefinitionId() != null) {
             CmmnModel cmmnModel = CaseDefinitionUtil.getCmmnModel(taskEntity.getScopeDefinitionId());
@@ -47,6 +48,7 @@ public class CmmnListenerNotificationHelper {
         }
     }
 
+    // 执行任务监听器
     public void executeTaskListeners(HumanTask humanTask, TaskEntity taskEntity, String eventType) {
         for (FlowableListener listener : humanTask.getTaskListeners()) {
             String event = listener.getEvent();
@@ -65,6 +67,7 @@ public class CmmnListenerNotificationHelper {
         }
     }
 
+    // 创建任务监听器
     protected TaskListener createTaskListener(FlowableListener listener) {
         TaskListener taskListener = null;
 
@@ -83,6 +86,7 @@ public class CmmnListenerNotificationHelper {
         return taskListener;
     }
 
+    // 创建生命周期监听器
     protected PlanItemInstanceLifecycleListener createLifecycleListener(FlowableListener listener) {
         PlanItemInstanceLifecycleListener lifecycleListener = null;
 
@@ -100,6 +104,7 @@ public class CmmnListenerNotificationHelper {
         return lifecycleListener;
     }
 
+    // 执行生命周期监听器
     public void executeLifecycleListeners(CommandContext commandContext, DelegatePlanItemInstance planItemInstance, String oldState, String newState) {
         if (Objects.equals(oldState, newState)) {
             return;
@@ -134,6 +139,7 @@ public class CmmnListenerNotificationHelper {
         }
     }
 
+    // 执行监听器
     public void executeListeners(List<PlanItemInstanceLifecycleListener> listeners, DelegatePlanItemInstance planItemInstance, String oldState, String newState) {
         if (listeners != null) {
             for (PlanItemInstanceLifecycleListener listener : listeners) {
@@ -142,6 +148,7 @@ public class CmmnListenerNotificationHelper {
         }
     }
 
+    // 执行生命周期监听器
     public void executeLifecycleListener(DelegatePlanItemInstance planItemInstance, String oldState, String newState,
             PlanItemInstanceLifecycleListener lifecycleListener, FlowableListener flowableListener) {
         if (lifecycleListenerMatches(lifecycleListener, oldState, newState)) {
@@ -159,6 +166,7 @@ public class CmmnListenerNotificationHelper {
         return StringUtils.isEmpty(listenerExpectedState) || Objects.equals(actualState, listenerExpectedState);
     }
 
+    // 创建案例生命周期监听器
     protected CaseInstanceLifecycleListener createCaseLifecycleListener(FlowableListener listener) {
         CaseInstanceLifecycleListener lifecycleListener = null;
 

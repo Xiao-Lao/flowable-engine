@@ -50,6 +50,7 @@ public class MybatisCmmnDeploymentDataManager extends AbstractCmmnDataManager<Cm
         return null;
     }
 
+    // 获取部署资源名称
     @Override
     public List<String> getDeploymentResourceNames(String deploymentId) {
         return getDbSqlSession().getSqlSession().selectList("selectCmmnResourceNamesByDeploymentId", deploymentId);
@@ -61,6 +62,7 @@ public class MybatisCmmnDeploymentDataManager extends AbstractCmmnDataManager<Cm
         return getDbSqlSession().selectList("selectCmmnDeploymentsByQueryCriteria", deploymentQuery);
     }
     
+    // 查找部署数量查询条件
     @Override
     public long findDeploymentCountByQueryCriteria(CmmnDeploymentQueryImpl deploymentQuery) {
         return (Long) getDbSqlSession().selectOne("selectCmmnDeploymentCountByQueryCriteria", deploymentQuery);

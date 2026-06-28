@@ -38,6 +38,7 @@ public class StartPlanItemInstanceOperation extends AbstractChangePlanItemInstan
         this.entryCriterionId = entryCriterionId;
     }
     
+    // 构造函数，初始化相关组件和配置
     public StartPlanItemInstanceOperation(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity, 
                     String entryCriterionId, ChildTaskActivityBehavior.VariableInfo childTaskVariableInfo) {
         
@@ -45,6 +46,7 @@ public class StartPlanItemInstanceOperation extends AbstractChangePlanItemInstan
         this.childTaskVariableInfo = childTaskVariableInfo;
     }
     
+    // 构造函数，初始化相关组件和配置
     public StartPlanItemInstanceOperation(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity, 
             String entryCriterionId, MigrationContext migrationContext) {
         
@@ -62,6 +64,7 @@ public class StartPlanItemInstanceOperation extends AbstractChangePlanItemInstan
         return PlanItemTransition.START;
     }
     
+    // 内部执行
     @Override
     protected void internalExecute() {
         // Sentries are not needed to be kept around, as the plan item is being started
@@ -73,6 +76,7 @@ public class StartPlanItemInstanceOperation extends AbstractChangePlanItemInstan
         CommandContextUtil.getCmmnHistoryManager(commandContext).recordPlanItemInstanceStarted(planItemInstanceEntity);
     }
 
+    // 执行活动行为
     protected void executeActivityBehavior() {
         CmmnActivityBehavior activityBehavior = (CmmnActivityBehavior) planItemInstanceEntity.getPlanItem().getBehavior();
         if (migrationContext != null && activityBehavior instanceof CmmnActivityWithMigrationContextBehavior) {

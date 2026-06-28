@@ -47,6 +47,7 @@ public class GetDecisionsForCaseDefinitionCmd implements Command<List<DmnDecisio
         this.caseDefinitionId = caseDefinitionId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public List<DmnDecision> execute(CommandContext commandContext) {
         CaseDefinition caseDefinition = CaseDefinitionUtil.getCaseDefinition(caseDefinitionId);

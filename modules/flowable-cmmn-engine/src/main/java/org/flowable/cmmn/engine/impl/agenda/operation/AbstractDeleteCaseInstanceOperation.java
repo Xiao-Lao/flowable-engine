@@ -38,6 +38,7 @@ public abstract class AbstractDeleteCaseInstanceOperation extends AbstractChange
         super(commandContext, caseInstanceEntity);
     }
 
+    // 内部执行
     @Override
     public void internalExecute() {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
@@ -50,6 +51,7 @@ public abstract class AbstractDeleteCaseInstanceOperation extends AbstractChange
         }
     }
 
+    // 删除案例实例
     protected void deleteCaseInstance() {
         updateChildPlanItemInstancesState();
         
@@ -77,6 +79,7 @@ public abstract class AbstractDeleteCaseInstanceOperation extends AbstractChange
         CommandContextUtil.getCaseInstanceEntityManager(commandContext).delete(caseInstanceEntity.getId(), false, getDeleteReason());
     }
 
+    // 更新子级计划项实例状态
     protected void updateChildPlanItemInstancesState() {
         List<PlanItemInstanceEntity> childPlanItemInstances = caseInstanceEntity.getChildPlanItemInstances();
         if (childPlanItemInstances != null) {

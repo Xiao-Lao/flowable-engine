@@ -30,6 +30,7 @@ public class CreateRepeatedPlanItemInstanceOperation extends AbstractChangePlanI
         super(commandContext, planItemInstanceEntity);
     }
 
+    // 内部执行
     @Override
     protected void internalExecute() {
         CommandContextUtil.getCmmnHistoryManager(commandContext).recordPlanItemInstanceCreated(planItemInstanceEntity);

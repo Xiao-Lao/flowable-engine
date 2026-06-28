@@ -35,6 +35,7 @@ public class ResourceNameUtil {
         return cmmnFileResource;
     }
 
+    // 获取案例图资源名称
     public static String getCaseDiagramResourceName(String cmmnFileResource, String caseKey, String diagramSuffix) {
         String cmmnFileResourceBase = stripCmmnFileSuffix(cmmnFileResource);
         return cmmnFileResourceBase + caseKey + "." + diagramSuffix;

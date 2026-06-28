@@ -39,6 +39,7 @@ public class CmmnMigrationServiceImpl extends CommonEngineServiceImpl<CmmnEngine
         super(configuration);
     }
 
+    // 创建案例实例迁移构建器
     @Override
     public CaseInstanceMigrationBuilder createCaseInstanceMigrationBuilder() {
         return new CaseInstanceMigrationBuilderImpl(this);
@@ -49,6 +50,7 @@ public class CmmnMigrationServiceImpl extends CommonEngineServiceImpl<CmmnEngine
         return createCaseInstanceMigrationBuilder().fromCaseInstanceMigrationDocument(document);
     }
     
+    // 创建历史案例实例迁移构建器
     @Override
     public HistoricCaseInstanceMigrationBuilder createHistoricCaseInstanceMigrationBuilder() {
         return new HistoricCaseInstanceMigrationBuilderImpl(this);
@@ -59,76 +61,90 @@ public class CmmnMigrationServiceImpl extends CommonEngineServiceImpl<CmmnEngine
         return createHistoricCaseInstanceMigrationBuilder().fromHistoricCaseInstanceMigrationDocument(document);
     }
 
+    // 校验迁移案例实例
     @Override
     public CaseInstanceMigrationValidationResult validateMigrationForCaseInstance(String caseInstanceId, CaseInstanceMigrationDocument caseInstanceMigrationDocument) {
         return commandExecutor.execute(new CaseInstanceMigrationValidationCmd(caseInstanceId, caseInstanceMigrationDocument, configuration));
     }
 
+    // 校验迁移案例实例案例定义
     @Override
     public CaseInstanceMigrationValidationResult validateMigrationForCaseInstancesOfCaseDefinition(String caseDefinitionId, CaseInstanceMigrationDocument caseInstanceMigrationDocument) {
         return commandExecutor.execute(new CaseInstanceMigrationValidationCmd(caseInstanceMigrationDocument, caseDefinitionId, configuration));
     }
 
+    // 校验迁移案例实例案例定义
     @Override
     public CaseInstanceMigrationValidationResult validateMigrationForCaseInstancesOfCaseDefinition(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId, CaseInstanceMigrationDocument caseInstanceMigrationDocument) {
         return commandExecutor.execute(new CaseInstanceMigrationValidationCmd(caseDefinitionKey, caseDefinitionVersion, 
                 caseDefinitionTenantId, caseInstanceMigrationDocument, configuration));
     }
 
+    // 迁移案例实例
     @Override
     public void migrateCaseInstance(String caseInstanceId, CaseInstanceMigrationDocument caseInstanceMigrationDocument) {
         commandExecutor.execute(new CaseInstanceMigrationCmd(caseInstanceId, caseInstanceMigrationDocument, configuration));
     }
     
+    // 迁移历史案例实例
     @Override
     public void migrateHistoricCaseInstance(String caseInstanceId, HistoricCaseInstanceMigrationDocument historicCaseInstanceMigrationDocument) {
         commandExecutor.execute(new HistoricCaseInstanceMigrationCmd(caseInstanceId, historicCaseInstanceMigrationDocument, configuration));
     }
 
+    // 迁移案例实例案例定义
     @Override
     public void migrateCaseInstancesOfCaseDefinition(String caseDefinitionId, CaseInstanceMigrationDocument caseInstanceMigrationDocument) {
         commandExecutor.execute(new CaseInstanceMigrationCmd(caseInstanceMigrationDocument, caseDefinitionId, configuration));
     }
     
+    // 迁移历史案例实例案例定义
     @Override
     public void migrateHistoricCaseInstancesOfCaseDefinition(String caseDefinitionId, HistoricCaseInstanceMigrationDocument historicCaseInstanceMigrationDocument) {
         commandExecutor.execute(new HistoricCaseInstanceMigrationCmd(historicCaseInstanceMigrationDocument, caseDefinitionId, configuration));
     }
 
+    // 迁移案例实例案例定义
     @Override
     public void migrateCaseInstancesOfCaseDefinition(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId, CaseInstanceMigrationDocument caseInstanceMigrationDocument) {
         commandExecutor.execute(new CaseInstanceMigrationCmd(caseDefinitionKey, caseDefinitionVersion, caseDefinitionTenantId, 
                 caseInstanceMigrationDocument, configuration));
     }
     
+    // 迁移历史案例实例案例定义
     @Override
     public void migrateHistoricCaseInstancesOfCaseDefinition(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId, HistoricCaseInstanceMigrationDocument historicCaseInstanceMigrationDocument) {
         commandExecutor.execute(new HistoricCaseInstanceMigrationCmd(caseDefinitionKey, caseDefinitionVersion, caseDefinitionTenantId, 
                 historicCaseInstanceMigrationDocument, configuration));
     }
 
+    // 批量迁移案例实例案例定义
     @Override
     public Batch batchMigrateCaseInstancesOfCaseDefinition(String caseDefinitionId, CaseInstanceMigrationDocument caseInstanceMigrationDocument) {
         return commandExecutor.execute(new CaseInstanceMigrationBatchCmd(caseInstanceMigrationDocument, caseDefinitionId, configuration));
     }
     
+    // 批量迁移历史案例实例案例定义
     @Override
     public Batch batchMigrateHistoricCaseInstancesOfCaseDefinition(String caseDefinitionId, HistoricCaseInstanceMigrationDocument historicCaseInstanceMigrationDocument) {
         return commandExecutor.execute(new HistoricCaseInstanceMigrationBatchCmd(historicCaseInstanceMigrationDocument, caseDefinitionId, configuration));
     }
 
+    // 批量迁移案例实例案例定义
     @Override
     public Batch batchMigrateCaseInstancesOfCaseDefinition(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId, CaseInstanceMigrationDocument caseInstanceMigrationDocument) {
         return commandExecutor.execute(new CaseInstanceMigrationBatchCmd(caseDefinitionKey, caseDefinitionVersion, 
                 caseDefinitionTenantId, caseInstanceMigrationDocument, configuration));
     }
     
+    // 批量迁移历史案例实例案例定义
     @Override
     public Batch batchMigrateHistoricCaseInstancesOfCaseDefinition(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId, HistoricCaseInstanceMigrationDocument historicCaseInstanceMigrationDocument) {
         return commandExecutor.execute(new HistoricCaseInstanceMigrationBatchCmd(caseDefinitionKey, caseDefinitionVersion, 
                 caseDefinitionTenantId, historicCaseInstanceMigrationDocument, configuration));
     }
 
+    // 获取结果批量案例实例迁移
     @Override
     public CaseInstanceBatchMigrationResult getResultsOfBatchCaseInstanceMigration(String migrationBatchId) {
         return commandExecutor.execute(new GetCaseInstanceMigrationBatchResultCmd(migrationBatchId));

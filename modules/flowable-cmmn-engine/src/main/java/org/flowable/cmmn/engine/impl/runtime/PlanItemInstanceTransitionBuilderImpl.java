@@ -52,6 +52,7 @@ public class PlanItemInstanceTransitionBuilderImpl implements PlanItemInstanceTr
         this.planItemInstanceId = planItemInstanceId;
     }
 
+    // 变量
     @Override
     public PlanItemInstanceTransitionBuilder variable(String variableName, Object variableValue) {
         if (variables == null) {
@@ -61,6 +62,7 @@ public class PlanItemInstanceTransitionBuilderImpl implements PlanItemInstanceTr
         return this;
     }
 
+    // 变量
     @Override
     public PlanItemInstanceTransitionBuilder variables(Map<String, Object> variables) {
         if (this.variables == null) {
@@ -91,6 +93,7 @@ public class PlanItemInstanceTransitionBuilderImpl implements PlanItemInstanceTr
         return this;
     }
 
+    // 本地变量
     @Override
     public PlanItemInstanceTransitionBuilder localVariable(String variableName, Object variableValue) {
         if (localVariables == null) {
@@ -100,6 +103,7 @@ public class PlanItemInstanceTransitionBuilderImpl implements PlanItemInstanceTr
         return this;
     }
 
+    // 本地变量
     @Override
     public PlanItemInstanceTransitionBuilder localVariables(Map<String, Object> localVariables) {
         if (this.localVariables == null) {
@@ -111,6 +115,7 @@ public class PlanItemInstanceTransitionBuilderImpl implements PlanItemInstanceTr
         return this;
     }
 
+    // 瞬态变量
     @Override
     public PlanItemInstanceTransitionBuilder transientVariable(String variableName, Object variableValue) {
         if (transientVariables == null) {
@@ -120,6 +125,7 @@ public class PlanItemInstanceTransitionBuilderImpl implements PlanItemInstanceTr
         return this;
     }
 
+    // 瞬态变量
     @Override
     public PlanItemInstanceTransitionBuilder transientVariables(Map<String, Object> transientVariables) {
         if (this.transientVariables == null) {
@@ -131,6 +137,7 @@ public class PlanItemInstanceTransitionBuilderImpl implements PlanItemInstanceTr
         return this;
     }
 
+    // 子级任务变量
     @Override
     public PlanItemInstanceTransitionBuilder childTaskVariable(String variableName, Object variableValue) {
         if (childTaskVariables == null) {
@@ -140,6 +147,7 @@ public class PlanItemInstanceTransitionBuilderImpl implements PlanItemInstanceTr
         return this;
     }
 
+    // 子级任务变量
     @Override
     public PlanItemInstanceTransitionBuilder childTaskVariables(Map<String, Object> childTaskVariables) {
         if (this.childTaskVariables == null) {
@@ -170,6 +178,7 @@ public class PlanItemInstanceTransitionBuilderImpl implements PlanItemInstanceTr
         return this;
     }
 
+    // 触发后续操作
     @Override
     public void trigger() {
         validateChildTaskVariablesNotSet();
@@ -191,6 +200,7 @@ public class PlanItemInstanceTransitionBuilderImpl implements PlanItemInstanceTr
                 formInfo, localVariables, transientVariables));
     }
 
+    // 执行启动逻辑
     @Override
     public void start() {
         commandExecutor.execute(new StartPlanItemInstanceCmd(planItemInstanceId, variables, formVariables, formOutcome, 
@@ -198,18 +208,21 @@ public class PlanItemInstanceTransitionBuilderImpl implements PlanItemInstanceTr
                 childTaskFormOutcome, childTaskFormInfo));
     }
     
+    // 执行挂起逻辑
     @Override
     public void suspend() {
         validateChildTaskVariablesNotSet();
         commandExecutor.execute(new SuspendPlanItemInstanceCmd(planItemInstanceId));
     }
     
+    // 执行恢复逻辑
     @Override
     public void resume() {
         validateChildTaskVariablesNotSet();
         commandExecutor.execute(new ResumePlanItemInstanceCmd(planItemInstanceId));
     }
 
+    // 执行终止逻辑
     @Override
     public void terminate() {
         validateChildTaskVariablesNotSet();
@@ -217,6 +230,7 @@ public class PlanItemInstanceTransitionBuilderImpl implements PlanItemInstanceTr
                 formInfo, localVariables, transientVariables));
     }
 
+    // 完成阶段
     @Override
     public void completeStage() {
         validateChildTaskVariablesNotSet();
@@ -231,6 +245,7 @@ public class PlanItemInstanceTransitionBuilderImpl implements PlanItemInstanceTr
                 formInfo, localVariables, transientVariables, true));
     }
 
+    // 校验子级任务变量非集合
     protected void validateChildTaskVariablesNotSet() {
         if (childTaskVariables != null) {
             throw new FlowableIllegalArgumentException("Child task variables can only be set when starting a plan item instance");

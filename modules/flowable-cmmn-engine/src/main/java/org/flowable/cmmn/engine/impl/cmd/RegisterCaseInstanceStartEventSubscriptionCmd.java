@@ -45,6 +45,7 @@ public class RegisterCaseInstanceStartEventSubscriptionCmd extends AbstractCaseS
         this.builder = builder;
     }
 
+    // 执行核心操作逻辑
     @Override
     public EventSubscription execute(CommandContext commandContext) {
         CaseDefinition caseDefinition = getLatestCaseDefinitionByKey(builder.getCaseDefinitionKey(), builder.getTenantId(), commandContext);
@@ -69,6 +70,7 @@ public class RegisterCaseInstanceStartEventSubscriptionCmd extends AbstractCaseS
         return eventSubscription;
     }
 
+    // 插入事件注册表事件
     protected EventSubscription insertEventRegistryEvent(String eventDefinitionKey, boolean doNotUpdateToLatestVersionAutomatically,
         CaseDefinition caseDefinition, String correlationKey, CommandContext commandContext) {
         

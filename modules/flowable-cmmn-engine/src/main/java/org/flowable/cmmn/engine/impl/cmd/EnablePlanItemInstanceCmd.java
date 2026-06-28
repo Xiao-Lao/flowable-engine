@@ -37,6 +37,7 @@ public class EnablePlanItemInstanceCmd extends AbstractNeedsPlanItemInstanceCmd 
         super(planItemInstanceId, variables, formVariables, formOutcome, formInfo, localVariables, transientVariables);
     }
 
+    // 内部执行
     @Override
     protected void internalExecute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         if (!PlanItemInstanceState.AVAILABLE.equals(planItemInstanceEntity.getState())

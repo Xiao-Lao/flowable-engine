@@ -28,6 +28,7 @@ public class CasePageTaskParseHandler extends AbstractPlanItemParseHandler<CaseP
         return Collections.singletonList(CasePageTask.class);
     }
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, CasePageTask casePageTask) {
         planItem.setBehavior(cmmnParser.getActivityBehaviorFactory().createCasePageTaskActivityBehaviour(planItem, casePageTask));

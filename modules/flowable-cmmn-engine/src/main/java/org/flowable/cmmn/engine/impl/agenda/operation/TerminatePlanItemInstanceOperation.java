@@ -60,6 +60,7 @@ public class TerminatePlanItemInstanceOperation extends AbstractMovePlanItemInst
         return false;
     }
 
+    // 内部执行
     @Override
     protected void internalExecute() {
         planItemInstanceEntity.setEndedTime(getCurrentTime(commandContext));
@@ -67,6 +68,7 @@ public class TerminatePlanItemInstanceOperation extends AbstractMovePlanItemInst
         CommandContextUtil.getCmmnHistoryManager(commandContext).recordPlanItemInstanceTerminated(planItemInstanceEntity);
     }
 
+    // 获取异步离开转换元数据
     @Override
     protected Map<String, String> getAsyncLeaveTransitionMetadata() {
         Map<String, String> metadata = new HashMap<>();

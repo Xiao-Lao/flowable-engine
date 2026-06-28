@@ -27,6 +27,7 @@ import org.flowable.cmmn.model.ServiceTask;
  */
 public abstract class AbstractServiceTaskParseHandler<T extends ServiceTask> extends AbstractPlanItemParseHandler<T> {
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, ServiceTask serviceTask) {
         CmmnActivityBehaviorFactory activityBehaviorFactory = cmmnParser.getActivityBehaviorFactory();

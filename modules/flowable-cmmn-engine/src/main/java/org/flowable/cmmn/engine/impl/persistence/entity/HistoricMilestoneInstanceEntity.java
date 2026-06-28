@@ -24,11 +24,16 @@ import org.flowable.common.engine.impl.persistence.entity.Entity;
  */
 public interface HistoricMilestoneInstanceEntity extends Entity, HasRevision, HistoricMilestoneInstance {
     
+    // 设置名称
     void setName(String name);
     void setTimeStamp(Date timeStamp);
+    // 设置案例实例ID
     void setCaseInstanceId(String caseInstanceId);
+    // 设置案例定义ID
     void setCaseDefinitionId(String caseDefinitionId);
+    // 设置元素ID
     void setElementId(String elementId);
+    // 设置租户ID
     void setTenantId(String tenantId);
 
 }

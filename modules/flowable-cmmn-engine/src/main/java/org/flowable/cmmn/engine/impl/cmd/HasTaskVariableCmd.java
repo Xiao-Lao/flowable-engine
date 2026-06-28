@@ -41,6 +41,7 @@ public class HasTaskVariableCmd implements Command<Boolean>, Serializable {
         this.isLocal = isLocal;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Boolean execute(CommandContext commandContext) {
         if (taskId == null) {

@@ -37,6 +37,7 @@ import org.flowable.cmmn.model.PlanItem;
  */
 public interface CmmnActivityBehavior {
     
+    // 执行核心操作逻辑
     void execute(DelegatePlanItemInstance delegatePlanItemInstance);
     
 }

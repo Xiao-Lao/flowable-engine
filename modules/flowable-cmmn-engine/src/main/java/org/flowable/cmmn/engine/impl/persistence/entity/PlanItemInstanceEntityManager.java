@@ -34,39 +34,55 @@ public interface PlanItemInstanceEntityManager extends EntityManager<PlanItemIns
      */
     PlanItemInstanceEntityBuilder createPlanItemInstanceEntityBuilder();
 
+    // 创建计划项实例查询
     PlanItemInstanceQuery createPlanItemInstanceQuery();
 
+    // 统计条件数量
     long countByCriteria(PlanItemInstanceQuery planItemInstanceQuery);
     
+    // 查找条件
     List<PlanItemInstance> findByCriteria(PlanItemInstanceQuery planItemInstanceQuery);
 
+    // 查找变量条件
     List<PlanItemInstance> findWithVariablesByCriteria(PlanItemInstanceQueryImpl planItemInstanceQuery);
 
+    // 查找案例实例ID
     List<PlanItemInstanceEntity> findByCaseInstanceId(String caseInstanceId);
 
+    // 查找阶段计划项实例ID
     List<PlanItemInstanceEntity> findByStagePlanItemInstanceId(String stagePlanItemInstanceId);
     
+    // 查找案例实例ID和计划项ID
     List<PlanItemInstanceEntity> findByCaseInstanceIdAndPlanItemId(String caseInstanceId, String planItemId);
     
+    // 查找引用ID
     List<PlanItemInstanceEntity> findByReferenceId(String referenceId);
 
+    // 查找阶段实例ID和计划项ID
     List<PlanItemInstanceEntity> findByStageInstanceIdAndPlanItemId(String stageInstanceId, String planItemId);
 
+    // 查找案例实例ID和类型和状态
     List<PlanItemInstanceEntity> findByCaseInstanceIdAndTypeAndState(String caseInstanceId, List<String> planItemDefinitionTypes,
             List<String> states, boolean ended);
 
+    // 更新人工任务计划项实例办理人
     PlanItemInstanceEntity updateHumanTaskPlanItemInstanceAssignee(TaskEntity taskEntity, String assignee);
 
+    // 更新人工任务计划项实例已完成
     PlanItemInstanceEntity updateHumanTaskPlanItemInstanceCompletedBy(TaskEntity taskEntity, String assignee);
     
+    // 更新计划项实例案例定义ID
     void updatePlanItemInstancesCaseDefinitionId(String caseInstanceId, String caseDefinitionId);
 
     void deleteSentryRelatedData(String planItemId);
 
+    // 删除案例定义ID
     void deleteByCaseDefinitionId(String caseDefinitionId);
 
+    // 删除阶段实例ID
     void deleteByStageInstanceId(String stageInstanceId);
 
+    // 删除案例实例ID
     void deleteByCaseInstanceId(String caseInstanceId);
 
 }

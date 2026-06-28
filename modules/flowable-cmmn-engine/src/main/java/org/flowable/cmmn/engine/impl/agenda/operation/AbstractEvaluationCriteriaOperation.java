@@ -75,6 +75,7 @@ public abstract class AbstractEvaluationCriteriaOperation extends AbstractCaseIn
     /** only the last evaluation planned on the agenda operation will have this true. */
     protected boolean evaluateStagesAndCaseInstanceCompletion;
 
+    // 抽象评估条件操作
     public AbstractEvaluationCriteriaOperation(CommandContext commandContext, String caseInstanceId, CaseInstanceEntity caseInstanceEntity, PlanItemLifeCycleEvent planItemLifeCycleEvent) {
         super(commandContext, caseInstanceId, caseInstanceEntity);
         this.planItemLifeCycleEvent = planItemLifeCycleEvent;
@@ -386,6 +387,7 @@ public abstract class AbstractEvaluationCriteriaOperation extends AbstractCaseIn
         return false;
     }
 
+    // 评估计划模型完成
     protected boolean evaluatePlanModelComplete() {
         boolean isAutoComplete = ExpressionUtil.evaluateAutoComplete(commandContext, caseInstanceEntity,
             CaseDefinitionUtil.getCase(caseInstanceEntity.getCaseDefinitionId()).getPlanModel());
@@ -412,6 +414,7 @@ public abstract class AbstractEvaluationCriteriaOperation extends AbstractCaseIn
         return completionEvaluationResult.shouldBeCompleted();
     }
 
+    // 评估规划项可用条件
     protected boolean evaluatePlanItemsWithAvailableCondition(PlanItemInstanceContainer planItemInstanceContainer) {
         if (!planItemInstanceContainer.getPlanItems().isEmpty()) {
 
@@ -440,6 +443,7 @@ public abstract class AbstractEvaluationCriteriaOperation extends AbstractCaseIn
         return false;
     }
 
+    // 评估进入条件
     protected Criterion evaluateEntryCriteria(PlanItemInstanceEntity planItemInstanceEntity, PlanItem planItem) {
         if (planItem != null) {
             List<Criterion> criteria = planItem.getEntryCriteria();
@@ -582,6 +586,7 @@ public abstract class AbstractEvaluationCriteriaOperation extends AbstractCaseIn
         return null;
     }
 
+    // 评估可用条件
     protected boolean evaluateAvailableCondition(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         PlanItem planItem = planItemInstanceEntity.getPlanItem();
         if (isEventListenerWithAvailableCondition(planItem)) {
@@ -669,6 +674,7 @@ public abstract class AbstractEvaluationCriteriaOperation extends AbstractCaseIn
         return false;
     }
 
+    // 查找已变更事件监听器实例
     protected List<PlanItemInstanceEntity> findChangedEventListenerInstances(PlanItemInstanceContainer planItemInstanceContainer, String state, boolean conditionValueToChange) {
         return planItemInstanceContainer.getChildPlanItemInstances().stream()
             .filter(planItemInstance -> state.equals(planItemInstance.getState())

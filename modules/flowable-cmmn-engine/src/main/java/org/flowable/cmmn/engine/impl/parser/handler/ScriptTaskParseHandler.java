@@ -31,6 +31,7 @@ public class ScriptTaskParseHandler extends AbstractPlanItemParseHandler<ScriptS
         return Collections.singletonList(ScriptServiceTask.class);
     }
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, ScriptServiceTask scriptServiceTask) {
         planItem.setBehavior(cmmnParser.getActivityBehaviorFactory().createScriptTaskActivityBehavior(planItem, scriptServiceTask));

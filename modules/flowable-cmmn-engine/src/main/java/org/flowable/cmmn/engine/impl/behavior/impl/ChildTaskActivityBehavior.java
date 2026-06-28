@@ -49,17 +49,20 @@ public abstract class ChildTaskActivityBehavior extends CoreCmmnTriggerableActiv
         this.isBlockingExpression = isBlockingExpression;
     }
 
+    // 构造函数，初始化相关组件和配置
     public ChildTaskActivityBehavior(boolean isBlocking, String isBlockingExpression, List<IOParameter> inParameters, List<IOParameter> outParameters) {
         this(isBlocking, isBlockingExpression);
         this.inParameters = inParameters;
         this.outParameters = outParameters;
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         execute(commandContext, planItemInstanceEntity, null);
     }
 
+    // 执行核心操作逻辑
     public abstract void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity, VariableInfo variableInfo);
 
     protected boolean evaluateIsBlocking(DelegatePlanItemInstance planItemInstance) {
@@ -71,6 +74,7 @@ public abstract class ChildTaskActivityBehavior extends CoreCmmnTriggerableActiv
         return blocking;
     }
 
+    // 触发后续操作
     @Override
     public void trigger(CommandContext commandContext, PlanItemInstanceEntity planItemInstance) {
         if (!PlanItemInstanceState.ACTIVE.equals(planItemInstance.getState())) {
@@ -86,6 +90,7 @@ public abstract class ChildTaskActivityBehavior extends CoreCmmnTriggerableActiv
         IOParameterUtil.processInParameters(inParameters, planItemInstanceEntity, inParametersMap, expressionManager);
     }
 
+    // 获取业务键
     protected String getBusinessKey(CmmnEngineConfiguration cmmnEngineConfiguration, PlanItemInstanceEntity planItemInstanceEntity, ChildTask childTask) {
         String businessKey = null;
         ExpressionManager expressionManager = cmmnEngineConfiguration.getExpressionManager();
@@ -116,10 +121,12 @@ public abstract class ChildTaskActivityBehavior extends CoreCmmnTriggerableActiv
         protected String formOutcome;
         protected FormInfo formInfo;
 
+        // 变量信息
         public VariableInfo(Map<String, Object> variables) {
             this.variables = variables;
         }
 
+        // 变量信息
         public VariableInfo(Map<String, Object> variables, Map<String, Object> formVariables, String formOutcome, FormInfo formInfo) {
             this(variables);
             this.formVariables = formVariables;
@@ -131,6 +138,7 @@ public abstract class ChildTaskActivityBehavior extends CoreCmmnTriggerableActiv
             return variables;
         }
 
+        // 设置变量
         public void setVariables(Map<String, Object> variables) {
             this.variables = variables;
         }

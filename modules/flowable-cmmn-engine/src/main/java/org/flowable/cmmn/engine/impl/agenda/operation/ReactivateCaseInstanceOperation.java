@@ -37,6 +37,7 @@ public class ReactivateCaseInstanceOperation extends AbstractCaseInstanceOperati
         super(commandContext, null, caseInstanceEntity);
     }
 
+    // 运行核心逻辑
     @Override
     public void run() {
         super.run();
@@ -118,6 +119,7 @@ public class ReactivateCaseInstanceOperation extends AbstractCaseInstanceOperati
         return reactivatedPlanItemInstance;
     }
 
+    // 搜索计划项实例
     protected PlanItemInstanceEntity searchPlanItemInstance(String planItemDefinitionId, List<PlanItemInstanceEntity> planItemInstances) {
         for (PlanItemInstanceEntity planItemInstance : planItemInstances) {
             if (planItemInstance.getPlanItemDefinitionId().equals(planItemDefinitionId)) {

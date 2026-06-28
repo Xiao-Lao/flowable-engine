@@ -34,6 +34,7 @@ public class DelegateExpressionTaskListener implements TaskListener {
         this.fieldExtensions = fieldExtensions;
     }
 
+    // 发送通知
     @Override
     public void notify(DelegateTask delegateTask) {
         Object delegate = DelegateExpressionUtil.resolveDelegateExpression(expression, delegateTask, fieldExtensions);

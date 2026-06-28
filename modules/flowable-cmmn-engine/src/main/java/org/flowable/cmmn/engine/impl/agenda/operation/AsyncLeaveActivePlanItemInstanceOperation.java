@@ -52,6 +52,7 @@ public class AsyncLeaveActivePlanItemInstanceOperation extends AbstractChangePla
         this.transitionMetadata = transitionMetadata;
     }
 
+    // 内部执行
     @Override
     protected void internalExecute() {
         PlanItemDefinition planItemDefinition = planItemInstanceEntity.getPlanItem().getPlanItemDefinition();
@@ -62,6 +63,7 @@ public class AsyncLeaveActivePlanItemInstanceOperation extends AbstractChangePla
         }
     }
 
+    // 创建异步作业
     protected void createAsyncJob(Task task) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
         JobService jobService = cmmnEngineConfiguration.getJobServiceConfiguration().getJobService();
@@ -79,6 +81,7 @@ public class AsyncLeaveActivePlanItemInstanceOperation extends AbstractChangePla
         }
     }
 
+    // 创建作业配置
     protected String createJobConfiguration() {
         ObjectMapper objectMapper = CommandContextUtil.getCmmnEngineConfiguration(commandContext).getObjectMapper();
         ObjectNode objectNode = objectMapper.createObjectNode();

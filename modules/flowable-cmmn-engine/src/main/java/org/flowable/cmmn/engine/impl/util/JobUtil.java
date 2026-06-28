@@ -32,6 +32,7 @@ import org.flowable.job.service.impl.persistence.entity.JobEntity;
  */
 public class JobUtil {
 
+    // 创建作业
     public static JobEntity createJob(CaseInstanceEntity caseInstance, BaseElement baseElement, String jobHandlerType,
             CmmnEngineConfiguration cmmnEngineConfiguration) {
         JobEntity job = createJob((VariableContainer) caseInstance, baseElement, jobHandlerType, cmmnEngineConfiguration);
@@ -42,6 +43,7 @@ public class JobUtil {
         return job;
     }
 
+    // 创建作业
     public static JobEntity createJob(PlanItemInstanceEntity planItemInstance, BaseElement baseElement, String jobHandlerType, CmmnEngineConfiguration cmmnEngineConfiguration) {
         JobEntity job = createJob((VariableContainer) planItemInstance, baseElement, jobHandlerType, cmmnEngineConfiguration);
         job.setScopeId(planItemInstance.getCaseInstanceId());
@@ -51,6 +53,7 @@ public class JobUtil {
         return job;
     }
 
+    // 创建作业
     protected static JobEntity createJob(VariableContainer variableContainer, BaseElement baseElement, String jobHandlerType, CmmnEngineConfiguration cmmnEngineConfiguration) {
         JobService jobService = cmmnEngineConfiguration.getJobServiceConfiguration().getJobService();
         JobEntity job = jobService.createJob();

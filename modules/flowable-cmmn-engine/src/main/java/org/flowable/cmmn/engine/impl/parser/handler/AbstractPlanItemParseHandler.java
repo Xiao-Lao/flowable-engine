@@ -23,6 +23,7 @@ import org.flowable.common.engine.api.FlowableException;
  */
 public abstract class AbstractPlanItemParseHandler<T extends BaseElement> extends AbstractCmmnParseHandler<T> {
 
+    // 执行解析
     @Override
     protected void executeParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, T element) {
         if (!(element instanceof PlanItem planItem)) {
@@ -32,6 +33,7 @@ public abstract class AbstractPlanItemParseHandler<T extends BaseElement> extend
         executePlanItemParse(cmmnParser, cmmnParseResult, planItem, (T) planItem.getPlanItemDefinition());
     }
 
+    // 执行计划项解析
     protected abstract void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, T planItemDefinition);
 
 }

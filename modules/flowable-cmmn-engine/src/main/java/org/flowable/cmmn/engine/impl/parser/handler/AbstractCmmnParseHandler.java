@@ -25,11 +25,13 @@ import org.flowable.cmmn.model.PlanItem;
  */
 public abstract class AbstractCmmnParseHandler<T extends BaseElement> implements CmmnParseHandler {
 
+    // 解析输入数据
     @Override
     public void parse(CmmnParser cmmnParser, CmmnParseResult cmmnParseResult, BaseElement element) {
         executeParse((CmmnParserImpl) cmmnParser, cmmnParseResult, (T) element);
     }
 
+    // 执行解析
     protected abstract void executeParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, T element);
 
     protected void processPlanFragment(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanFragment planFragment) {

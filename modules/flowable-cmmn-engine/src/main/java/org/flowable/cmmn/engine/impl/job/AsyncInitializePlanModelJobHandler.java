@@ -32,6 +32,7 @@ public class AsyncInitializePlanModelJobHandler implements JobHandler {
         return TYPE;
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(JobEntity job, String caseInstanceId, VariableScope variableScope, CommandContext commandContext) {
         CaseInstanceEntity caseInstance = CommandContextUtil.getCaseInstanceEntityManager(commandContext).findById(caseInstanceId);

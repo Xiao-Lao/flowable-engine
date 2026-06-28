@@ -45,6 +45,7 @@ public class SaveTaskCmd implements Command<Void>, Serializable {
         this.task = (TaskEntity) task;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         if (task == null) {

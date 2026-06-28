@@ -42,17 +42,20 @@ public class MybatisHistoricMilestoneInstanceDataManager extends AbstractCmmnDat
         return new HistoricMilestoneInstanceEntityImpl();
     }
     
+    // 查找历史里程碑实例查询条件
     @SuppressWarnings("unchecked")
     @Override
     public List<HistoricMilestoneInstance> findHistoricMilestoneInstancesByQueryCriteria(HistoricMilestoneInstanceQueryImpl query) {
         return getDbSqlSession().selectList("selectHistoricMilestoneInstancesByQueryCriteria", query, getManagedEntityClass());
     }
     
+    // 查找历史里程碑实例数量查询条件
     @Override
     public long findHistoricMilestoneInstancesCountByQueryCriteria(HistoricMilestoneInstanceQueryImpl query) {
         return (Long) getDbSqlSession().selectOne("selectHistoricMilestoneInstanceCountByQueryCriteria", query);
     }
     
+    // 批量删除历史里程碑实例案例实例ID列表
     @Override
     public void bulkDeleteHistoricMilestoneInstancesForCaseInstanceIds(Collection<String> caseInstanceIds) {
         getDbSqlSession().delete("bulkDeleteHistoricMilestoneInstancesByCaseInstanceIds", createSafeInValuesList(caseInstanceIds), getManagedEntityClass());

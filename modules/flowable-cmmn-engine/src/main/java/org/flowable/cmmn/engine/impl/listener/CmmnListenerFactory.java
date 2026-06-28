@@ -22,24 +22,34 @@ import org.flowable.task.service.delegate.TaskListener;
  */
 public interface CmmnListenerFactory {
 
+    // 创建类委托任务监听器
     TaskListener createClassDelegateTaskListener(FlowableListener listener);
 
+    // 创建表达式任务监听器
     TaskListener createExpressionTaskListener(FlowableListener listener);
 
+    // 创建委托表达式任务监听器
     TaskListener createDelegateExpressionTaskListener(FlowableListener listener);
 
+    // 创建脚本类型任务监听器
     TaskListener createScriptTypeTaskListener(FlowableListener listener);
 
+    // 创建类委托生命周期监听器
     PlanItemInstanceLifecycleListener createClassDelegateLifeCycleListener(FlowableListener listener);
 
+    // 创建表达式生命周期监听器
     PlanItemInstanceLifecycleListener createExpressionLifeCycleListener(FlowableListener listener);
 
+    // 创建委托表达式生命周期监听器
     PlanItemInstanceLifecycleListener createDelegateExpressionLifeCycleListener(FlowableListener listener);
 
+    // 创建类委托案例生命周期监听器
     CaseInstanceLifecycleListener createClassDelegateCaseLifeCycleListener(FlowableListener listener);
 
+    // 创建表达式案例生命周期监听器
     CaseInstanceLifecycleListener createExpressionCaseLifeCycleListener(FlowableListener listener);
 
+    // 创建委托表达式案例生命周期监听器
     CaseInstanceLifecycleListener createDelegateExpressionCaseLifeCycleListener(FlowableListener listener);
 
 }

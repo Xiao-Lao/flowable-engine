@@ -38,6 +38,7 @@ public class DeleteIdentityLinkForCaseInstanceCmd implements Command<Object>, Se
     protected String groupId;
     protected String type;
 
+    // 构造函数，初始化相关组件和配置
     public DeleteIdentityLinkForCaseInstanceCmd(String caseInstanceId, String userId, String groupId, String type) {
         
         validateParams(userId, groupId, caseInstanceId, type);
@@ -47,6 +48,7 @@ public class DeleteIdentityLinkForCaseInstanceCmd implements Command<Object>, Se
         this.type = type;
     }
 
+    // 校验参数
     protected void validateParams(String userId, String groupId, String caseInstanceId, String type) {
         if (caseInstanceId == null) {
             throw new FlowableIllegalArgumentException("caseInstanceId is null");
@@ -61,6 +63,7 @@ public class DeleteIdentityLinkForCaseInstanceCmd implements Command<Object>, Se
         }
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);

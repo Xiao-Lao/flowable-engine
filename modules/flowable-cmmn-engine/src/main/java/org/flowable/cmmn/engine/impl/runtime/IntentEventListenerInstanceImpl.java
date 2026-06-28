@@ -24,6 +24,7 @@ public class IntentEventListenerInstanceImpl implements IntentEventListenerInsta
         this.innerPlanItemInstance = planItemInstance;
     }
 
+    // 计划项实例
     public static IntentEventListenerInstance fromPlanItemInstance(PlanItemInstance planItemInstance) {
         if (planItemInstance == null) {
             return null;

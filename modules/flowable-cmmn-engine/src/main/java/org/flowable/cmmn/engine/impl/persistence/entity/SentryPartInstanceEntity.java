@@ -22,13 +22,19 @@ import org.flowable.common.engine.impl.persistence.entity.Entity;
  */
 public interface SentryPartInstanceEntity extends HasRevision, Entity {
     
+    // 获取案例定义ID
     String getCaseDefinitionId();
+    // 设置案例定义ID
     void setCaseDefinitionId(String caseDefinitionId);
     
+    // 获取案例实例ID
     String getCaseInstanceId();
+    // 设置案例实例ID
     void setCaseInstanceId(String caseInstanceId);
     
+    // 获取计划项实例ID
     String getPlanItemInstanceId();
+    // 设置计划项实例ID
     void setPlanItemInstanceId(String planItemId);
     
     String getOnPartId();

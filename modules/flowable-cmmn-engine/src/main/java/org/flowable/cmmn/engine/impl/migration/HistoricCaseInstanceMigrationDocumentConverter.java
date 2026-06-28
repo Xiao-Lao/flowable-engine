@@ -26,6 +26,7 @@ public class HistoricCaseInstanceMigrationDocumentConverter implements CaseInsta
 
     protected static ObjectMapper objectMapper = JsonMapper.shared();
     
+    // 转换JSON
     public static JsonNode convertToJson(HistoricCaseInstanceMigrationDocument historicCaseInstanceMigrationDocument) {
         ObjectNode documentNode = objectMapper.createObjectNode();
 
@@ -58,6 +59,7 @@ public class HistoricCaseInstanceMigrationDocumentConverter implements CaseInsta
         }
     }
 
+    // 转换JSON
     public static HistoricCaseInstanceMigrationDocument convertFromJson(String jsonCaseInstanceMigrationDocument) {
 
         try {
@@ -80,6 +82,7 @@ public class HistoricCaseInstanceMigrationDocumentConverter implements CaseInsta
 
     }
     
+    // 获取JSON属性
     protected static String getJsonProperty(String propertyName, JsonNode jsonNode) {
         if (jsonNode.has(propertyName) && !jsonNode.get(propertyName).isNull()) {
             return jsonNode.get(propertyName).asString();

@@ -56,6 +56,7 @@ public class OccurPlanItemInstanceOperation extends AbstractMovePlanItemInstance
         return true;
     }
 
+    // 内部执行
     @Override
     protected void internalExecute() {
         planItemInstanceEntity.setEndedTime(getCurrentTime(commandContext));

@@ -40,6 +40,7 @@ public class ChildBpmnCaseInstanceStateChangeCallback implements RuntimeInstance
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ChildBpmnCaseInstanceStateChangeCallback.class);
 
+    // 状态已变更
     @Override
     public void stateChanged(CallbackData callbackData) {
         
@@ -102,6 +103,7 @@ public class ChildBpmnCaseInstanceStateChangeCallback implements RuntimeInstance
         }
     }
 
+    // 当错误时的回调处理
     @Override
     public void onError(CallbackData callbackData, BusinessError error) {
         // An uncaught BusinessError from a child CMMN case propagates as a BPMN error on the parent CaseTask.

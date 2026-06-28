@@ -33,6 +33,7 @@ public class SetCaseInstanceBusinessStatusCmd implements Command<Void>, Serializ
     private final String caseInstanceId;
     private final String businessStatus;
 
+    // 构造函数，初始化相关组件和配置
     public SetCaseInstanceBusinessStatusCmd(String caseInstanceId, String businessStatus) {
         if (caseInstanceId == null || caseInstanceId.isEmpty()) {
             throw new FlowableIllegalArgumentException("The case instance id is mandatory, but '" + caseInstanceId + "' has not been provided.");
@@ -42,6 +43,7 @@ public class SetCaseInstanceBusinessStatusCmd implements Command<Void>, Serializ
         this.businessStatus = businessStatus;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         CaseInstanceEntityManager caseInstanceEntityManager = CommandContextUtil.getCaseInstanceEntityManager(commandContext);

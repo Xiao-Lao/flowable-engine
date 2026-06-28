@@ -36,6 +36,7 @@ public class CaseInstanceStartEventSubscriptionBuilderImpl implements CaseInstan
         this.cmmnRuntimeService = cmmnRuntimeService;
     }
 
+    // 案例定义键
     @Override
     public CaseInstanceStartEventSubscriptionBuilder caseDefinitionKey(String caseDefinitionKey) {
         this.caseDefinitionKey = caseDefinitionKey;
@@ -60,6 +61,7 @@ public class CaseInstanceStartEventSubscriptionBuilderImpl implements CaseInstan
         return this;
     }
 
+    // 租户ID
     @Override
     public CaseInstanceStartEventSubscriptionBuilder tenantId(String tenantId) {
         this.tenantId = tenantId;

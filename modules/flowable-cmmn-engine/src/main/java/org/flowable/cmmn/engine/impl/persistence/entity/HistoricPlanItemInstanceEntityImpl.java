@@ -70,6 +70,7 @@ public class HistoricPlanItemInstanceEntityImpl extends AbstractCmmnEngineEntity
     public HistoricPlanItemInstanceEntityImpl() {
     }
 
+    // 构造函数，初始化相关组件和配置
     public HistoricPlanItemInstanceEntityImpl(PlanItemInstance planItemInstance) {
         this.id = planItemInstance.getId();
         this.name = planItemInstance.getName();
@@ -109,6 +110,7 @@ public class HistoricPlanItemInstanceEntityImpl extends AbstractCmmnEngineEntity
         }
     }
 
+    // 获取持久状态
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -149,6 +151,7 @@ public class HistoricPlanItemInstanceEntityImpl extends AbstractCmmnEngineEntity
         return persistentState;
     }
 
+    // 获取名称
     @Override
     public String getName() {
         if (StringUtils.isNotBlank(localizedName)) {
@@ -511,6 +514,7 @@ public class HistoricPlanItemInstanceEntityImpl extends AbstractCmmnEngineEntity
         this.localizedName = localizedName;
     }
 
+    // 获取计划项实例本地变量
     @Override
     public Map<String, Object> getPlanItemInstanceLocalVariables() {
         Map<String, Object> variables = new HashMap<>();
@@ -524,6 +528,7 @@ public class HistoricPlanItemInstanceEntityImpl extends AbstractCmmnEngineEntity
         return variables;
     }
 
+    // 获取查询变量
     @Override
     public List<HistoricVariableInstanceEntity> getQueryVariables() {
         if (queryVariables == null && Context.getCommandContext() != null) {

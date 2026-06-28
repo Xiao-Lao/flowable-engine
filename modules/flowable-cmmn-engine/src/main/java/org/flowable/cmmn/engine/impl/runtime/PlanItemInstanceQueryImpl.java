@@ -116,6 +116,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 案例定义ID
     @Override
     public PlanItemInstanceQuery caseDefinitionId(String caseDefinitionId) {
         if (caseDefinitionId == null) {
@@ -142,6 +143,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 案例实例ID
     @Override
     public PlanItemInstanceQuery caseInstanceId(String caseInstanceId) {
         if (caseInstanceId == null) {
@@ -155,6 +157,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 案例实例ID列表
     @Override
     public PlanItemInstanceQuery caseInstanceIds(Set<String> caseInstanceIds) {
         if (caseInstanceIds == null) {
@@ -172,6 +175,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 阶段实例ID
     @Override
     public PlanItemInstanceQuery stageInstanceId(String stageInstanceId) {
         if (stageInstanceId == null) {
@@ -185,6 +189,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
     
+    // 规划项实例ID
     @Override
     public PlanItemInstanceQuery planItemInstanceId(String planItemInstanceId) {
         if (planItemInstanceId == null) {
@@ -198,6 +203,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
     
+    // 规划项实例元素ID
     @Override
     public PlanItemInstanceQuery planItemInstanceElementId(String elementId) {
         if (elementId == null) {
@@ -211,6 +217,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
     
+    // 规划项定义ID
     @Override
     public PlanItemInstanceQuery planItemDefinitionId(String planItemDefinitionId) {
         if (planItemDefinitionId == null) {
@@ -224,6 +231,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
     
+    // 规划项定义类型
     @Override
     public PlanItemInstanceQuery planItemDefinitionType(String planItemDefinitionType) {
         if (planItemDefinitionType == null) {
@@ -237,6 +245,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 规划项定义类型
     @Override
     public PlanItemInstanceQuery planItemDefinitionTypes(List<String> planItemDefinitionTypes) {
         if (planItemDefinitionTypes == null) {
@@ -253,6 +262,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 规划项实例名称
     @Override
     public PlanItemInstanceQuery planItemInstanceName(String name) {
         if (name == null) {
@@ -266,6 +276,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 规划项实例状态
     @Override
     public PlanItemInstanceQuery planItemInstanceState(String state) {
         if (state == null) {
@@ -688,6 +699,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 规划项实例启动用户ID
     @Override
     public PlanItemInstanceQuery planItemInstanceStartUserId(String startUserId) {
         if (startUserId == null) {
@@ -701,6 +713,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 规划项实例办理人
     @Override
     public PlanItemInstanceQuery planItemInstanceAssignee(String assignee) {
         if (assignee == null) {
@@ -714,6 +727,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 规划项实例已完成
     @Override
     public PlanItemInstanceQuery planItemInstanceCompletedBy(String completedBy) {
         if (completedBy == null) {
@@ -727,6 +741,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 规划项实例引用ID
     @Override
     public PlanItemInstanceQuery planItemInstanceReferenceId(String referenceId) {
         if (inOrStatement) {
@@ -737,6 +752,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
     
+    // 规划项实例引用类型
     @Override
     public PlanItemInstanceQuery planItemInstanceReferenceType(String referenceType) {
         if (inOrStatement) {
@@ -757,6 +773,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
     
+    // 仅阶段
     @Override
     public PlanItemInstanceQuery onlyStages() {
         if (inOrStatement) {
@@ -767,6 +784,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 规划项实例进入条件ID
     @Override
     public PlanItemInstanceQuery planItemInstanceEntryCriterionId(String entryCriterionId) {
         if (entryCriterionId == null) {
@@ -780,6 +798,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 规划项实例退出条件ID
     @Override
     public PlanItemInstanceQuery planItemInstanceExitCriterionId(String exitCriterionId) {
         if (exitCriterionId == null) {
@@ -793,6 +812,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
     
+    // 规划项实例表单键
     @Override
     public PlanItemInstanceQuery planItemInstanceFormKey(String formKey) {
         if (formKey == null) {
@@ -806,6 +826,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
     
+    // 规划项实例额外值
     @Override
     public PlanItemInstanceQuery planItemInstanceExtraValue(String extraValue) {
         if (extraValue == null) {
@@ -845,6 +866,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 规划项实例租户ID
     @Override
     public PlanItemInstanceQuery planItemInstanceTenantId(String tenantId) {
         if (tenantId == null) {
@@ -858,6 +880,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
     
+    // 规划项实例无租户ID
     @Override
     public PlanItemInstanceQuery planItemInstanceWithoutTenantId() {
         if (inOrStatement) {
@@ -1128,6 +1151,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 或
     @Override
     public PlanItemInstanceQuery or() {
         if (inOrStatement) {
@@ -1144,6 +1168,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 结束或
     @Override
     public PlanItemInstanceQuery endOr() {
         if (!inOrStatement) {
@@ -1161,24 +1186,28 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return this;
     }
 
+    // 区域设置
     @Override
     public PlanItemInstanceQuery locale(String locale) {
         this.locale = locale;
         return this;
     }
 
+    // 本地化回退
     @Override
     public PlanItemInstanceQuery withLocalizationFallback() {
         this.withLocalizationFallback = true;
         return this;
     }
 
+    // 执行数量
     @Override
     public long executeCount(CommandContext commandContext) {
         ensureVariablesInitialized();
         return cmmnEngineConfiguration.getPlanItemInstanceEntityManager().countByCriteria(this);
     }
 
+    // 执行列表
     @Override
     public List<PlanItemInstance> executeList(CommandContext commandContext) {
         ensureVariablesInitialized();
@@ -1199,18 +1228,21 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         return planItems;
     }
     
+    // 排序创建时间
     @Override
     public PlanItemInstanceQuery orderByCreateTime() {
         this.orderProperty = PlanItemInstanceQueryProperty.CREATE_TIME;
         return this;
     }
 
+    // 排序结束时间
     @Override
     public PlanItemInstanceQuery orderByEndTime() {
         this.orderProperty = PlanItemInstanceQueryProperty.END_TIME;
         return this;
     }
 
+    // 排序名称
     @Override
     public PlanItemInstanceQuery orderByName() {
         this.orderProperty = PlanItemInstanceQueryProperty.NAME;
@@ -1395,6 +1427,7 @@ public class PlanItemInstanceQueryImpl extends AbstractVariableQueryImpl<PlanIte
         this.safeInvolvedGroups = safeInvolvedGroups;
     }
 
+    // 确保变量已初始化
     @Override
     protected void ensureVariablesInitialized() {
         super.ensureVariablesInitialized();

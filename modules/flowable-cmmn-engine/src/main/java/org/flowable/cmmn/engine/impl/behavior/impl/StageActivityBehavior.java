@@ -38,6 +38,7 @@ public class StageActivityBehavior extends CoreCmmnTriggerableActivityBehavior i
         this.stage = stage;
     }
     
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         if (planItemInstanceEntity.getName() == null && planItemInstanceEntity.getPlanItem().getName() != null) {
@@ -59,6 +60,7 @@ public class StageActivityBehavior extends CoreCmmnTriggerableActivityBehavior i
         CommandContextUtil.getAgenda(commandContext).planInitStageOperation(planItemInstanceEntity);
     }
     
+    // 触发后续操作
     @Override
     public void trigger(CommandContext commandContext, PlanItemInstanceEntity planItemInstance) {
         List<PlanItemInstanceEntity> childPlanItemInstances = planItemInstance.getChildPlanItemInstances();
@@ -72,6 +74,7 @@ public class StageActivityBehavior extends CoreCmmnTriggerableActivityBehavior i
         CommandContextUtil.getAgenda(commandContext).planCompletePlanItemInstanceOperation(planItemInstance);
     }
     
+    // 当状态转换时的回调处理
     @Override
     public void onStateTransition(CommandContext commandContext, DelegatePlanItemInstance planItemInstance, String transition) {
         if (PlanItemTransition.TERMINATE.equals(transition) || PlanItemTransition.EXIT.equals(transition)) {
@@ -79,6 +82,7 @@ public class StageActivityBehavior extends CoreCmmnTriggerableActivityBehavior i
         }
     }
 
+    // 处理子级计划项实例
     protected void handleChildPlanItemInstances(CommandContext commandContext, DelegatePlanItemInstance planItemInstance, String transition) {
         // The stage plan item will be deleted by the regular TerminatePlanItemOperation
         PlanItemInstanceEntity planItemInstanceEntity = (PlanItemInstanceEntity) planItemInstance;

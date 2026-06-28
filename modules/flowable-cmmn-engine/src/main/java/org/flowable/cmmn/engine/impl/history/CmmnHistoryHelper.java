@@ -34,6 +34,7 @@ public class CmmnHistoryHelper {
 
     public static final int MAX_SUB_CASE_INSTANCES = 1000;
 
+    // 批量删除历史案例实例
     public static void bulkDeleteHistoricCaseInstances(Collection<String> caseInstanceIds, CmmnEngineConfiguration cmmnEngineConfiguration) {
         HistoricCaseInstanceEntityManager historicCaseInstanceEntityManager = cmmnEngineConfiguration.getHistoricCaseInstanceEntityManager();
 

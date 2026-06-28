@@ -143,6 +143,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 确保变量已初始化
     @Override
     protected void ensureVariablesInitialized() {
         super.ensureVariablesInitialized();
@@ -152,6 +153,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         }
     }
 
+    // 案例定义ID
     @Override
     public HistoricCaseInstanceQueryImpl caseDefinitionId(String caseDefinitionId) {
         if (caseDefinitionId == null) {
@@ -165,6 +167,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例定义ID列表
     @Override
     public HistoricCaseInstanceQuery caseDefinitionIds(Set<String> caseDefinitionIds) {
         if (caseDefinitionIds == null) {
@@ -178,6 +181,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例定义键
     @Override
     public HistoricCaseInstanceQueryImpl caseDefinitionKey(String caseDefinitionKey) {
         if (caseDefinitionKey == null) {
@@ -217,6 +221,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例定义分类
     @Override
     public HistoricCaseInstanceQueryImpl caseDefinitionCategory(String caseDefinitionCategory) {
         if (caseDefinitionCategory == null) {
@@ -256,6 +261,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例定义名称
     @Override
     public HistoricCaseInstanceQueryImpl caseDefinitionName(String caseDefinitionName) {
         if (caseDefinitionName == null) {
@@ -295,6 +301,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例定义版本
     @Override
     public HistoricCaseInstanceQueryImpl caseDefinitionVersion(Integer caseDefinitionVersion) {
         if (caseDefinitionVersion == null) {
@@ -308,6 +315,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例实例ID
     @Override
     public HistoricCaseInstanceQueryImpl caseInstanceId(String caseInstanceId) {
         if (caseInstanceId == null) {
@@ -321,6 +329,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例实例ID列表
     @Override
     public HistoricCaseInstanceQueryImpl caseInstanceIds(Set<String> caseInstanceIds) {
         if (caseInstanceIds == null) {
@@ -334,6 +343,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
     
+    // 案例实例名称
     @Override
     public HistoricCaseInstanceQueryImpl caseInstanceName(String name) {
         if (inOrStatement) {
@@ -364,6 +374,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例实例业务键
     @Override
     public HistoricCaseInstanceQueryImpl caseInstanceBusinessKey(String businessKey) {
         if (businessKey == null) {
@@ -403,6 +414,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
     
+    // 案例实例根作用域ID
     @Override
     public HistoricCaseInstanceQueryImpl caseInstanceRootScopeId(String rootScopeId) {
         if (rootScopeId == null) {
@@ -416,6 +428,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例实例根作用域ID列表
     @Override
     public HistoricCaseInstanceQuery caseInstanceRootScopeIds(Set<String> rootScopeIds) {
         if (rootScopeIds == null || rootScopeIds.isEmpty()) {
@@ -429,6 +442,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例实例父级作用域ID
     @Override
     public HistoricCaseInstanceQueryImpl caseInstanceParentScopeId(String parentScopeId) {
         if (parentScopeId == null) {
@@ -442,6 +456,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例实例父级作用域ID列表
     @Override
     public HistoricCaseInstanceQuery caseInstanceParentScopeIds(Set<String> parentScopeIds) {
         if (parentScopeIds == null || parentScopeIds.isEmpty()) {
@@ -494,6 +509,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例定义键列表
     @Override
     public HistoricCaseInstanceQueryImpl caseDefinitionKeys(Set<String> caseDefinitionKeys) {
         if (caseDefinitionKeys == null) {
@@ -520,6 +536,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例实例父级ID
     @Override
     public HistoricCaseInstanceQueryImpl caseInstanceParentId(String parentId) {
         if (parentId == null) {
@@ -533,6 +550,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
     
+    // 无案例实例父级
     @Override
     public HistoricCaseInstanceQuery withoutCaseInstanceParent() {
         if (inOrStatement) {
@@ -543,6 +561,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 部署ID
     @Override
     public HistoricCaseInstanceQueryImpl deploymentId(String deploymentId) {
         if (deploymentId == null) {
@@ -556,6 +575,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
     
+    // 部署ID列表
     @Override
     public HistoricCaseInstanceQueryImpl deploymentIds(List<String> deploymentIds) {
         if (deploymentIds == null) {
@@ -670,6 +690,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
     
+    // 状态
     @Override
     public HistoricCaseInstanceQueryImpl state(String state) {
         if (state == null) {
@@ -711,6 +732,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 最后一个已重新激活
     @Override
     public HistoricCaseInstanceQuery lastReactivatedBy(String userId) {
         if (userId == null) {
@@ -725,6 +747,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例实例回调ID
     @Override
     public HistoricCaseInstanceQuery caseInstanceCallbackId(String callbackId) {
         if (callbackId == null) {
@@ -738,6 +761,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例实例回调ID列表
     @Override
     public HistoricCaseInstanceQuery caseInstanceCallbackIds(Set<String> callbackIds) {
         if (callbackIds == null || callbackIds.isEmpty()) {
@@ -751,6 +775,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
     
+    // 案例实例回调类型
     @Override
     public HistoricCaseInstanceQuery caseInstanceCallbackType(String callbackType) {
         if (callbackType == null) {
@@ -764,6 +789,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
     
+    // 父案例实例ID
     @Override
     public HistoricCaseInstanceQuery parentCaseInstanceId(String parentCaseInstanceId) {
         if (parentCaseInstanceId == null) {
@@ -777,6 +803,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 父级处理实例ID
     @Override
     public HistoricCaseInstanceQuery parentProcessInstanceId(String parentProcessInstanceId) {
         if (parentProcessInstanceId == null) {
@@ -790,6 +817,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 无案例实例回调ID
     @Override
     public HistoricCaseInstanceQuery withoutCaseInstanceCallbackId() {
         if (inOrStatement) {
@@ -800,6 +828,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例实例引用ID
     @Override
     public HistoricCaseInstanceQuery caseInstanceReferenceId(String referenceId) {
         if (referenceId == null) {
@@ -813,6 +842,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例实例引用类型
     @Override
     public HistoricCaseInstanceQuery caseInstanceReferenceType(String referenceType) {
         if (referenceType == null) {
@@ -826,6 +856,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例实例租户ID
     @Override
     public HistoricCaseInstanceQueryImpl caseInstanceTenantId(String tenantId) {
         if (tenantId == null) {
@@ -865,6 +896,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 案例实例无租户ID
     @Override
     public HistoricCaseInstanceQueryImpl caseInstanceWithoutTenantId() {
         if (inOrStatement) {
@@ -883,36 +915,42 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 排序案例实例名称
     @Override
     public HistoricCaseInstanceQueryImpl orderByCaseInstanceName() {
         this.orderProperty = HistoricCaseInstanceQueryProperty.CASE_INSTANCE_NAME;
         return this;
     }
 
+    // 排序案例定义ID
     @Override
     public HistoricCaseInstanceQueryImpl orderByCaseDefinitionId() {
         this.orderProperty = HistoricCaseInstanceQueryProperty.CASE_DEFINITION_ID;
         return this;
     }
 
+    // 排序案例定义键
     @Override
     public HistoricCaseInstanceQueryImpl orderByCaseDefinitionKey() {
         this.orderProperty = HistoricCaseInstanceQueryProperty.CASE_DEFINITION_KEY;
         return this;
     }
     
+    // 排序启动时间
     @Override
     public HistoricCaseInstanceQueryImpl orderByStartTime() {
         this.orderProperty = HistoricCaseInstanceQueryProperty.CASE_START_TIME;
         return this;
     }
     
+    // 排序结束时间
     @Override
     public HistoricCaseInstanceQueryImpl orderByEndTime() {
         this.orderProperty = HistoricCaseInstanceQueryProperty.CASE_END_TIME;
         return this;
     }
 
+    // 排序租户ID
     @Override
     public HistoricCaseInstanceQueryImpl orderByTenantId() {
         this.orderProperty = HistoricCaseInstanceQueryProperty.TENANT_ID;
@@ -927,6 +965,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return cmmnEngineConfiguration.getHistoricCaseInstanceEntityManager().countByCriteria(this);
     }
 
+    // 执行列表
     @Override
     public List<HistoricCaseInstance> executeList(CommandContext commandContext) {
         ensureVariablesInitialized();
@@ -959,6 +998,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return results;
     }
 
+    // 添加已缓存变量查询ID
     protected void addCachedVariableForQueryById(CommandContext commandContext, List<HistoricCaseInstance> results) {
 
         // Unlike the CaseInstanceEntityImpl, variables are not stored on the HistoricCaseInstanceEntityImpl.
@@ -1002,6 +1042,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         }
     }
 
+    // 执行删除操作
     @Override
     public void delete() {
         if (commandExecutor != null) {
@@ -1050,6 +1091,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 活跃计划项定义ID
     @Override
     public HistoricCaseInstanceQuery activePlanItemDefinitionId(String planItemDefinitionId) {
         if (planItemDefinitionId == null) {
@@ -1063,6 +1105,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
     
+    // 活跃计划项定义ID列表
     @Override
     public HistoricCaseInstanceQuery activePlanItemDefinitionIds(Set<String> planItemDefinitionIds) {
         if (planItemDefinitionIds == null) {
@@ -1137,6 +1180,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 或
     @Override
     public HistoricCaseInstanceQuery or() {
         if (inOrStatement) {
@@ -1153,6 +1197,7 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         return this;
     }
 
+    // 结束或
     @Override
     public HistoricCaseInstanceQuery endOr() {
         if (!inOrStatement) {
@@ -1294,12 +1339,14 @@ public class HistoricCaseInstanceQueryImpl extends AbstractVariableQueryImpl<His
         }
     }
 
+    // 区域设置
     @Override
     public HistoricCaseInstanceQuery locale(String locale) {
         this.locale = locale;
         return this;
     }
 
+    // 本地化回退
     @Override
     public HistoricCaseInstanceQuery withLocalizationFallback() {
         this.withLocalizationFallback = true;

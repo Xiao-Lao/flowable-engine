@@ -38,21 +38,25 @@ public class DefaultCmmnListenerFactory implements CmmnListenerFactory {
         this.expressionManager = expressionManager;
     }
 
+    // 创建类委托任务监听器
     @Override
     public TaskListener createClassDelegateTaskListener(FlowableListener listener) {
         return classDelegateFactory.createLifeCycleListener(listener.getImplementation(), listener.getSourceState(), listener.getTargetState(), listener.getFieldExtensions());
     }
 
+    // 创建表达式任务监听器
     @Override
     public TaskListener createExpressionTaskListener(FlowableListener listener) {
         return new ExpressionTaskListener(expressionManager.createExpression(listener.getImplementation()));
     }
 
+    // 创建委托表达式任务监听器
     @Override
     public TaskListener createDelegateExpressionTaskListener(FlowableListener listener) {
         return new DelegateExpressionTaskListener(expressionManager.createExpression(listener.getImplementation()), listener.getFieldExtensions());
     }
 
+    // 创建脚本类型任务监听器
     @Override
     public TaskListener createScriptTypeTaskListener(FlowableListener listener) {
         ScriptInfo scriptInfo = listener.getScriptInfo();
@@ -66,37 +70,44 @@ public class DefaultCmmnListenerFactory implements CmmnListenerFactory {
         return scriptListener;
     }
 
+    // 创建表达式
     protected Expression createExpression(Object value) {
         return value instanceof String ? expressionManager.createExpression((String) value) : new FixedValue(value);
     }
 
+    // 创建类委托生命周期监听器
     @Override
     public PlanItemInstanceLifecycleListener createClassDelegateLifeCycleListener(FlowableListener listener) {
         return classDelegateFactory.create(listener.getImplementation(), listener.getFieldExtensions());
     }
 
+    // 创建表达式生命周期监听器
     @Override
     public PlanItemInstanceLifecycleListener createExpressionLifeCycleListener(FlowableListener listener) {
         return new ExpressionPlanItemLifecycleListener(listener.getSourceState(), listener.getTargetState(),
                 expressionManager.createExpression(listener.getImplementation()));
     }
 
+    // 创建委托表达式生命周期监听器
     @Override
     public PlanItemInstanceLifecycleListener createDelegateExpressionLifeCycleListener(FlowableListener listener) {
         return new DelegateExpressionPlanItemLifecycleListener(listener.getSourceState(), listener.getTargetState(),
             expressionManager.createExpression(listener.getImplementation()), listener.getFieldExtensions());
     }
 
+    // 创建类委托案例生命周期监听器
     @Override
     public CaseInstanceLifecycleListener createClassDelegateCaseLifeCycleListener(FlowableListener listener) {
         return classDelegateFactory.create(listener.getImplementation(), listener.getFieldExtensions());
     }
 
+    // 创建表达式案例生命周期监听器
     @Override
     public CaseInstanceLifecycleListener createExpressionCaseLifeCycleListener(FlowableListener listener) {
         return new ExpressionCaseLifecycleListener(listener.getSourceState(), listener.getTargetState(), expressionManager.createExpression(listener.getImplementation()));
     }
 
+    // 创建委托表达式案例生命周期监听器
     @Override
     public CaseInstanceLifecycleListener createDelegateExpressionCaseLifeCycleListener(FlowableListener listener) {
         return new DelegateExpressionCaseLifecycleListener(listener.getSourceState(), listener.getTargetState(),

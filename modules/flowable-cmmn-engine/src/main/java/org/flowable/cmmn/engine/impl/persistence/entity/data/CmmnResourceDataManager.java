@@ -22,10 +22,13 @@ import org.flowable.common.engine.impl.persistence.entity.data.DataManager;
  */
 public interface CmmnResourceDataManager extends DataManager<CmmnResourceEntity> {
 
+    // 删除资源部署ID
     void deleteResourcesByDeploymentId(String deploymentId);
 
+    // 查找资源部署ID和资源名称
     CmmnResourceEntity findResourceByDeploymentIdAndResourceName(String deploymentId, String resourceName);
 
+    // 查找资源部署ID
     List<CmmnResourceEntity> findResourcesByDeploymentId(String deploymentId);
 
 }

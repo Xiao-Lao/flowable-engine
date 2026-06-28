@@ -34,6 +34,7 @@ public class CaseInstanceMigrationStatusJobHandler extends AbstractCaseInstanceM
         return TYPE;
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(JobEntity job, String configuration, VariableScope variableScope, CommandContext commandContext) {
         CmmnEngineConfiguration engineConfiguration = CommandContextUtil.getCmmnEngineConfiguration();
@@ -64,6 +65,7 @@ public class CaseInstanceMigrationStatusJobHandler extends AbstractCaseInstanceM
         }
     }
 
+    // 更新批量状态
     protected void updateBatchStatus(Batch batch, BatchService batchService) {
         ((BatchEntity) batch).setStatus(CaseInstanceBatchMigrationResult.STATUS_COMPLETED);
         batchService.updateBatch(batch);

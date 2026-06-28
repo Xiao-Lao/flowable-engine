@@ -30,21 +30,25 @@ public class CmmnHistoryTaskManager implements InternalHistoryTaskManager {
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 记录任务信息变更
     @Override
     public void recordTaskInfoChange(TaskEntity taskEntity, Date changeTime) {
         cmmnEngineConfiguration.getCmmnHistoryManager().recordTaskInfoChange(taskEntity, changeTime);
     }
 
+    // 记录任务已创建
     @Override
     public void recordTaskCreated(TaskEntity taskEntity) {
         cmmnEngineConfiguration.getCmmnHistoryManager().recordTaskCreated(taskEntity);
     }
 
+    // 记录历史用户任务日志
     @Override
     public void recordHistoryUserTaskLog(HistoricTaskLogEntryBuilder taskLogEntryBuilder) {
         cmmnEngineConfiguration.getCmmnHistoryManager().recordHistoricUserTaskLogEntry(taskLogEntryBuilder);
     }
 
+    // 删除历史用户任务日志
     @Override
     public void deleteHistoryUserTaskLog(long logNumber) {
         cmmnEngineConfiguration.getCmmnHistoryManager().deleteHistoricUserTaskLogEntry(logNumber);

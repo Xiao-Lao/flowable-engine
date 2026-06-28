@@ -18,15 +18,21 @@ import org.flowable.task.service.impl.persistence.entity.TaskEntity;
 
 public interface CmmnIdentityLinkInterceptor {
 
+    // 处理完成任务
     void handleCompleteTask(TaskEntity task);
     
+    // 处理添加身份关联任务
     void handleAddIdentityLinkToTask(TaskEntity taskEntity, IdentityLinkEntity identityLinkEntity);
     
+    // 处理添加办理人身份关联任务
     void handleAddAssigneeIdentityLinkToTask(TaskEntity taskEntity, String assignee);
     
+    // 处理添加所有者身份关联任务
     void handleAddOwnerIdentityLinkToTask(TaskEntity taskEntity, String owner);
     
+    // 处理创建案例实例
     void handleCreateCaseInstance(CaseInstanceEntity caseInstance);
 
+    // 处理重新激活案例实例
     void handleReactivateCaseInstance(CaseInstanceEntity caseInstance);
 }

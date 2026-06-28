@@ -37,6 +37,7 @@ public class GetHistoricIdentityLinksForTaskCmd implements Command<List<Historic
     
     protected String taskId;
 
+    // 构造函数，初始化相关组件和配置
     public GetHistoricIdentityLinksForTaskCmd(String taskId) {
         if (taskId == null) {
             throw new FlowableIllegalArgumentException("taskId is required");
@@ -44,6 +45,7 @@ public class GetHistoricIdentityLinksForTaskCmd implements Command<List<Historic
         this.taskId = taskId;
     }
 
+    // 执行核心操作逻辑
     @SuppressWarnings({ "rawtypes", "unchecked" })
     @Override
     public List<HistoricIdentityLink> execute(CommandContext commandContext) {

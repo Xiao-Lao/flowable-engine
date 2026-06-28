@@ -35,6 +35,7 @@ public class TaskActivityBehavior extends CoreCmmnTriggerableActivityBehavior {
         this.isBlockingExpression = isBlockingExpression;
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         if (!evaluateIsBlocking(planItemInstanceEntity)) {
@@ -51,6 +52,7 @@ public class TaskActivityBehavior extends CoreCmmnTriggerableActivityBehavior {
         return blocking;
     }
 
+    // 触发后续操作
     @Override
     public void trigger(CommandContext commandContext, PlanItemInstanceEntity planItemInstance) {
         if (!PlanItemInstanceState.ACTIVE.equals(planItemInstance.getState())) {

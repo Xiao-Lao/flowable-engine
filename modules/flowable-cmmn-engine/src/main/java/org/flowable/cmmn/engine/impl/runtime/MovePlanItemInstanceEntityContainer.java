@@ -42,10 +42,12 @@ public class MovePlanItemInstanceEntityContainer {
         moveToPlanItemMap.put(planItemId, planItemMoveEntry);
     }
 
+    // 添加移动计划项
     public void addMoveToPlanItem(String planItemId, PlanItem originalPlanItem, PlanItem newPlanItem) {
         moveToPlanItemMap.put(planItemId, new PlanItemMoveEntry(originalPlanItem, newPlanItem));
     }
 
+    // 添加移动计划项定义
     public void addMoveToPlanItemDefinition(String planItemId, PlanItem originalPlanItem) {
         moveToPlanItemMap.put(planItemId, new PlanItemMoveEntry(originalPlanItem, originalPlanItem));
     }
@@ -126,6 +128,7 @@ public class MovePlanItemInstanceEntityContainer {
         return moveToPlanItemMap;
     }
 
+    // 设置移动计划项映射
     public void setMoveToPlanItemMap(Map<String, PlanItemMoveEntry> moveToPlanItemMap) {
         this.moveToPlanItemMap = moveToPlanItemMap;
     }
@@ -143,6 +146,7 @@ public class MovePlanItemInstanceEntityContainer {
         protected PlanItem originalPlanItem;
         protected PlanItem newPlanItem;
 
+        // 规划项移动进入
         public PlanItemMoveEntry(PlanItem originalPlanItem, PlanItem newPlanItem) {
             this.originalPlanItem = originalPlanItem;
             this.newPlanItem = newPlanItem;
