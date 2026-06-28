@@ -36,6 +36,7 @@ public class ComplexGatewayXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_GATEWAY_COMPLEX;
     }
+    // 解析复杂网关的XML属性和子元素，构建对应的模型对象
 
     @Override
     @SuppressWarnings("unchecked")
@@ -48,10 +49,12 @@ public class ComplexGatewayXMLConverter extends BaseBpmnXMLConverter {
         parseChildElements(getXMLElementName(), gateway, model, xtr);
         return gateway;
     }
+    // 输出复杂网关特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
     }
+    // 输出复杂网关特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {

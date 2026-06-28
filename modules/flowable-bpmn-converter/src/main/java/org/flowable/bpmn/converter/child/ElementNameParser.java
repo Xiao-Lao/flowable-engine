@@ -25,6 +25,7 @@ public class ElementNameParser extends BaseChildElementParser {
     public String getElementName() {
         return ATTRIBUTE_ELEMENT_NAME;
     }
+    // 解析元素Name内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

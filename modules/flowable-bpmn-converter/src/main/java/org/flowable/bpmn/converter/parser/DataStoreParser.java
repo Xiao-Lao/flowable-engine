@@ -24,6 +24,7 @@ import org.flowable.bpmn.model.DataStore;
  * @author Tijs Rademakers
  */
 public class DataStoreParser implements BpmnXMLConstants {
+    // 解析数据存储的XML内容并设置到模型对象
 
     public void parse(XMLStreamReader xtr, BpmnModel model) throws Exception {
         String id = xtr.getAttributeValue(null, ATTRIBUTE_ID);

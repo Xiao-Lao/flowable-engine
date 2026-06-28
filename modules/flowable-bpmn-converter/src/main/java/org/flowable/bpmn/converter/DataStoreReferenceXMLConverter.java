@@ -35,6 +35,7 @@ public class DataStoreReferenceXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_DATA_STORE_REFERENCE;
     }
+    // 解析数据存储引用的XML属性和子元素，构建对应的模型对象
 
     @Override
     protected BaseElement convertXMLToElement(XMLStreamReader xtr, BpmnModel model) throws Exception {
@@ -43,6 +44,7 @@ public class DataStoreReferenceXMLConverter extends BaseBpmnXMLConverter {
         parseChildElements(getXMLElementName(), dataStoreRef, model, xtr);
         return dataStoreRef;
     }
+    // 输出数据存储引用特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
@@ -55,6 +57,7 @@ public class DataStoreReferenceXMLConverter extends BaseBpmnXMLConverter {
             xtw.writeAttribute(ATTRIBUTE_ITEM_SUBJECT_REF, dataStoreRef.getItemSubjectRef());
         }
     }
+    // 输出数据存储引用特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {

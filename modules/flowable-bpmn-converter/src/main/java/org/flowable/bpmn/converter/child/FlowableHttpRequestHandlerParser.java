@@ -26,6 +26,7 @@ import org.flowable.bpmn.model.ImplementationType;
  * @author Tijs Rademakers
  */
 public class FlowableHttpRequestHandlerParser extends BaseChildElementParser {
+    // 解析FlowableHttpRequestHandler内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

@@ -35,6 +35,7 @@ public class BusinessRuleTaskXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_TASK_BUSINESSRULE;
     }
+    // 解析业务规则任务的XML属性和子元素，构建对应的模型对象
 
     @Override
     protected BaseElement convertXMLToElement(XMLStreamReader xtr, BpmnModel model) throws Exception {
@@ -51,6 +52,7 @@ public class BusinessRuleTaskXMLConverter extends BaseBpmnXMLConverter {
         parseChildElements(getXMLElementName(), businessRuleTask, model, xtr);
         return businessRuleTask;
     }
+    // 输出业务规则任务特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
@@ -73,6 +75,7 @@ public class BusinessRuleTaskXMLConverter extends BaseBpmnXMLConverter {
             writeQualifiedAttribute(ATTRIBUTE_TASK_RULE_EXCLUDE, ATTRIBUTE_VALUE_TRUE, xtw);
         }
     }
+    // 输出业务规则任务特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {

@@ -31,6 +31,7 @@ public class FlowableMapExceptionParser extends BaseChildElementParser {
     public String getElementName() {
         return MAP_EXCEPTION;
     }
+    // 解析Flowable异常映射内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

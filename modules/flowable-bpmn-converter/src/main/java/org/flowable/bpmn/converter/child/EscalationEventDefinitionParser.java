@@ -29,6 +29,7 @@ public class EscalationEventDefinitionParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_EVENT_ESCALATIONDEFINITION;
     }
+    // 解析升级事件定义内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

@@ -29,6 +29,7 @@ public class CancelEventDefinitionParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_EVENT_CANCELDEFINITION;
     }
+    // 解析取消事件定义内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

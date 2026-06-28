@@ -27,6 +27,7 @@ import org.flowable.bpmn.model.Process;
  * @author Tijs Rademakers
  */
 public class PotentialStarterParser implements BpmnXMLConstants {
+    // 解析潜在发起人的XML内容并设置到模型对象
 
     public void parse(XMLStreamReader xtr, Process activeProcess) throws Exception {
         String resourceElement = XMLStreamReaderUtil.moveDown(xtr);

@@ -23,6 +23,7 @@ import org.flowable.bpmn.model.Import;
  * @author Tijs Rademakers
  */
 public class ImportParser implements BpmnXMLConstants {
+    // 解析导入的XML内容并设置到模型对象
 
     public void parse(XMLStreamReader xtr, BpmnModel model) throws Exception {
         Import importObject = new Import();

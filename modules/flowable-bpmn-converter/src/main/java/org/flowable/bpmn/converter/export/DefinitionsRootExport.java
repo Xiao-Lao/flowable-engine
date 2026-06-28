@@ -32,6 +32,7 @@ public class DefinitionsRootExport implements BpmnXMLConstants {
 
     protected static final List<ExtensionAttribute> defaultAttributes = Arrays.asList(new ExtensionAttribute(TYPE_LANGUAGE_ATTRIBUTE), new ExtensionAttribute(EXPRESSION_LANGUAGE_ATTRIBUTE),
             new ExtensionAttribute(TARGET_NAMESPACE_ATTRIBUTE));
+    // 将Root元素写入XML输出流
 
     @SuppressWarnings("unchecked")
     public static void writeRootElement(BpmnModel model, XMLStreamWriter xtw, String encoding) throws Exception {

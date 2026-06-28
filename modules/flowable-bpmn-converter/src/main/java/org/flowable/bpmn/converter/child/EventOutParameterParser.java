@@ -26,6 +26,7 @@ public class EventOutParameterParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_EVENT_OUT_PARAMETER;
     }
+    // 解析事件输出参数内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

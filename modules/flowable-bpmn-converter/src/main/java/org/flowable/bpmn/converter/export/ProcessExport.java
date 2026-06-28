@@ -35,6 +35,7 @@ public class ProcessExport implements BpmnXMLConstants {
             new ExtensionAttribute(ATTRIBUTE_PROCESS_CANDIDATE_USERS),
             new ExtensionAttribute(ATTRIBUTE_PROCESS_CANDIDATE_GROUPS),
             new ExtensionAttribute(ATTRIBUTE_PROCESS_EAGER_EXECUTION_FETCHING));
+    // 将流程写入XML输出流
 
     @SuppressWarnings("unchecked")
     public static void writeProcess(Process process, BpmnModel model, XMLStreamWriter xtw) throws Exception {

@@ -26,6 +26,7 @@ import org.flowable.bpmn.model.VariableAggregationDefinition;
  * @author Filip Hrisafov
  */
 public class VariableAggregationDefinitionParser extends BaseChildElementParser {
+    // 解析变量聚合定义内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

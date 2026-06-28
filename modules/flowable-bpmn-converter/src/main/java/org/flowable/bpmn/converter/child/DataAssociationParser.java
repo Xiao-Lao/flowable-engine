@@ -25,6 +25,7 @@ import org.slf4j.LoggerFactory;
 public class DataAssociationParser implements BpmnXMLConstants {
 
     protected static final Logger LOGGER = LoggerFactory.getLogger(DataAssociationParser.class.getName());
+    // 从XML中解析数据关联的值
 
     public static void parseDataAssociation(DataAssociation dataAssociation, String elementName, XMLStreamReader xtr) {
         boolean readyWithDataAssociation = false;

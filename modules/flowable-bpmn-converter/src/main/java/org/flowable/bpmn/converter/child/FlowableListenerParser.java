@@ -26,6 +26,7 @@ import org.flowable.bpmn.model.ImplementationType;
  * @author Yvo Swillens
  */
 public abstract class FlowableListenerParser extends BaseChildElementParser {
+    // 解析Flowable监听器内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

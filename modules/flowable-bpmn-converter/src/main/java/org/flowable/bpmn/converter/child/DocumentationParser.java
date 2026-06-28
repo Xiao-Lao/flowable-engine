@@ -29,6 +29,7 @@ public class DocumentationParser extends BaseChildElementParser {
     public String getElementName() {
         return "documentation";
     }
+    // 解析文档说明内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

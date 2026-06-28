@@ -110,6 +110,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_TASK_SERVICE;
     }
+    // 解析服务任务的XML属性和子元素，构建对应的模型对象
 
     @Override
     @SuppressWarnings("unchecked")
@@ -194,6 +195,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
         }
         return serviceTask;
     }
+    // 输出服务任务特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
@@ -216,6 +218,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
             writeServiceTaskAdditionalAttributes((ServiceTask) element, xtw);
         }
     }
+    // 将CMMN案例任务附加属性写入XML
 
     protected void writeCaseServiceTaskAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
         CaseServiceTask caseServiceTask = (CaseServiceTask) element;
@@ -246,6 +249,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
             writeQualifiedAttribute(ATTRIBUTE_ID_VARIABLE_NAME, caseServiceTask.getCaseInstanceIdVariableName(), xtw);
         }
     }
+    // 将Send事件Service附加属性写入XML
 
     protected void writeSendEventServiceAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
         SendEventServiceTask sendEventServiceTask = (SendEventServiceTask) element;
@@ -259,6 +263,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
             writeQualifiedAttribute(ATTRIBUTE_TRIGGERABLE, "true", xtw);
         }
     }
+    // 将ExternalTask附加属性写入XML
 
     protected void writeExternalTaskAdditionalAttributes(ExternalWorkerServiceTask externalWorkerTask, BpmnModel model, XMLStreamWriter xtw) throws Exception {
         writeQualifiedAttribute(ATTRIBUTE_TYPE, ServiceTask.EXTERNAL_WORKER_TASK, xtw);
@@ -277,6 +282,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
             writeQualifiedAttribute(ATTRIBUTE_TASK_EXTERNAL_WORKER_DO_NOT_INCLUDE_VARIABLES, String.valueOf(externalWorkerTask.isDoNotIncludeVariables()), xtw);
         }
     }
+    // 将HTTP服务任务附加属性写入XML
 
 
     protected void writeHttpServiceTaskAdditionalAttributes(HttpServiceTask httpServiceTask, BpmnModel model, XMLStreamWriter xtw) throws Exception {
@@ -287,6 +293,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
 
         writeServiceTaskAdditionalAttributes(httpServiceTask, xtw);
     }
+    // 将FormAware服务任务附加属性写入XML
 
     protected void writeFormAwareServiceTaskAdditionalAttributes(FormAwareServiceTask formAwareServiceTask, XMLStreamWriter xtw) throws Exception {
         if (StringUtils.isNotEmpty(formAwareServiceTask.getFormKey())) {
@@ -297,6 +304,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
             writeQualifiedAttribute(ATTRIBUTE_FORM_FIELD_VALIDATION, formAwareServiceTask.getValidateFormFields(), xtw);
         }
     }
+    // 将服务任务附加属性写入XML
 
     protected void writeServiceTaskAdditionalAttributes(ServiceTask element, XMLStreamWriter xtw) throws Exception {
         ServiceTask serviceTask = element;
@@ -333,6 +341,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
             writeQualifiedAttribute(ATTRIBUTE_TASK_SERVICE_STORE_RESULT_AS_TRANSIENT, "true", xtw);
         }
     }
+    // 将扩展子元素写入XML
 
     @Override
     protected boolean writeExtensionChildElements(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
@@ -347,6 +356,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
             return writeServiceTaskExtensionChildElements((ServiceTask) element, didWriteExtensionStartElement, xtw);
         }
     }
+    // 将服务任务扩展子元素写入XML
 
     protected  boolean writeServiceTaskExtensionChildElements(ServiceTask element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         ServiceTask serviceTask = element;
@@ -365,6 +375,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
 
         return didWriteExtensionStartElement;
     }
+    // 将SendService扩展子元素写入XML
 
     protected boolean writeSendServiceExtensionChildElements(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         SendEventServiceTask sendEventServiceTask = (SendEventServiceTask) element;
@@ -398,6 +409,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
 
         return didWriteExtensionStartElement;
     }
+    // 将ExternalWorkerTask扩展子元素写入XML
 
     protected boolean writeExternalWorkerTaskExtensionChildElements(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         ExternalWorkerServiceTask externalWorkerTask = (ExternalWorkerServiceTask) element;
@@ -406,6 +418,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
 
         return didWriteExtensionStartElement;
     }
+    // 将CMMN案例任务扩展子元素写入XML
 
     protected boolean writeCaseServiceTaskExtensionChildElements(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         CaseServiceTask caseServiceTask = (CaseServiceTask) element;
@@ -413,11 +426,13 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
         didWriteExtensionStartElement = BpmnXMLUtil.writeIOParameters(ELEMENT_OUT_PARAMETERS, caseServiceTask.getOutParameters(), didWriteExtensionStartElement, xtw);
         return didWriteExtensionStartElement;
     }
+    // 输出服务任务特有的XML子元素
 
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
     }
+    // 执行转换处理
     
     protected void convertCaseServiceTaskXMLProperties(CaseServiceTask caseServiceTask, BpmnModel bpmnModel, XMLStreamReader xtr) throws Exception {
         String caseDefinitionKey = BpmnXMLUtil.getAttributeValue(ATTRIBUTE_CASE_TASK_CASE_DEFINITION_KEY, xtr);
@@ -437,6 +452,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
         caseServiceTask.setCaseInstanceIdVariableName(BpmnXMLUtil.getAttributeValue(ATTRIBUTE_ID_VARIABLE_NAME, xtr));
         parseChildElements(getXMLElementName(), caseServiceTask, caseServiceChildParserMap, bpmnModel, xtr);
     }
+    // 执行转换处理
     
     protected void convertSendEventServiceTaskXMLProperties(SendEventServiceTask sendEventServiceTask, BpmnModel bpmnModel, XMLStreamReader xtr) throws Exception {
         String triggerable = BpmnXMLUtil.getAttributeValue(ATTRIBUTE_TRIGGERABLE, xtr);
@@ -476,6 +492,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
 
         }
     }
+    // 执行转换处理
 
     protected void convertExternalWorkerTaskXMLProperties(ExternalWorkerServiceTask externalWorkerServiceTask, BpmnModel bpmnModel, XMLStreamReader xtr) throws Exception {
         externalWorkerServiceTask.setTopic(BpmnXMLUtil.getAttributeValue(ATTRIBUTE_TASK_EXTERNAL_WORKER_TOPIC, xtr));
@@ -485,6 +502,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
 
         parseChildElements(getXMLElementName(), externalWorkerServiceTask, externalWorkerTaskChildParserMap, bpmnModel, xtr);
     }
+    // 执行转换处理
 
     protected void convertHttpServiceTaskXMLProperties(HttpServiceTask httpServiceTask, BpmnModel bpmnModel, XMLStreamReader xtr) throws Exception {
         String parallelInSameTransaction = BpmnXMLUtil.getAttributeValue(BpmnXMLConstants.ATTRIBUTE_TASK_HTTP_PARALLEL_IN_SAME_TRANSACTION, xtr);
@@ -495,6 +513,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
 
         parseChildElements(getXMLElementName(), httpServiceTask, bpmnModel, xtr);
     }
+    // 将CustomProperties写入XML
     
     protected boolean writeCustomProperties(ServiceTask serviceTask, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         for (CustomProperty customProperty : serviceTask.getCustomProperties()) {
@@ -522,6 +541,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
         
         return didWriteExtensionStartElement;
     }
+    // 将HttpTask扩展元素写入XML
     
     protected boolean writeHttpTaskExtensionElements(HttpServiceTask httpServiceTask, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         if (httpServiceTask.getHttpRequestHandler() != null) {
@@ -548,6 +568,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
         
         return didWriteExtensionStartElement;
     }
+    // 从XML中解析操作Ref的值
 
     protected String parseOperationRef(String operationRef, BpmnModel model) {
         String result = null;
@@ -563,6 +584,7 @@ public class ServiceTaskXMLConverter extends BaseBpmnXMLConverter {
         }
         return result;
     }
+    // 将HttpHandlerAttributes写入XML
     
     protected void writeHttpHandlerAttributes(AbstractFlowableHttpHandler httpHandler, XMLStreamWriter xtw) throws Exception {
         if (ImplementationType.IMPLEMENTATION_TYPE_CLASS.equals(httpHandler.getImplementationType())) {

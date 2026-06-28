@@ -206,6 +206,7 @@ public class BpmnXMLConverter implements BpmnXMLConstants {
     public static void addConverter(BaseBpmnXMLConverter converter) {
         addConverter(converter, converter.getBpmnElementType());
     }
+    // 注册自定义元素的XML转换器
 
     public static void addConverter(BaseBpmnXMLConverter converter, Class<? extends BaseElement> elementType) {
         convertersToBpmnMap.put(converter.getXMLElementName(), converter);
@@ -231,6 +232,7 @@ public class BpmnXMLConverter implements BpmnXMLConstants {
     public void setStartEventFormTypes(List<String> startEventFormTypes) {
         this.startEventFormTypes = startEventFormTypes;
     }
+    // 使用BPMN 2.0 XSD校验模型的XML格式合法性
 
     public void validateModel(InputStreamProvider inputStreamProvider) throws Exception {
         Schema schema = createSchema();
@@ -238,6 +240,7 @@ public class BpmnXMLConverter implements BpmnXMLConstants {
         Validator validator = schema.newValidator();
         validator.validate(new StreamSource(inputStreamProvider.getInputStream()));
     }
+    // 使用BPMN 2.0 XSD校验模型的XML格式合法性
 
     public void validateModel(XMLStreamReader xmlStreamReader) throws Exception {
         Schema schema = createSchema();
@@ -245,6 +248,7 @@ public class BpmnXMLConverter implements BpmnXMLConstants {
         Validator validator = schema.newValidator();
         validator.validate(new StAXSource(xmlStreamReader));
     }
+    // 创建实例
 
     protected Schema createSchema() throws SAXException {
         SchemaFactory factory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
@@ -262,10 +266,12 @@ public class BpmnXMLConverter implements BpmnXMLConstants {
         }
         return schema;
     }
+    // 将BPMN XML输入流完整解析为BpmnModel内存模型
 
     public BpmnModel convertToBpmnModel(InputStreamProvider inputStreamProvider, boolean validateSchema, boolean enableSafeBpmnXml) {
         return convertToBpmnModel(inputStreamProvider, validateSchema, enableSafeBpmnXml, DEFAULT_ENCODING);
     }
+    // 将BPMN XML输入流完整解析为BpmnModel内存模型
 
     public BpmnModel convertToBpmnModel(InputStreamProvider inputStreamProvider, boolean validateSchema, boolean enableSafeBpmnXml, String encoding) {
         XMLInputFactory xif = XMLInputFactory.newInstance();
@@ -317,6 +323,7 @@ public class BpmnXMLConverter implements BpmnXMLConstants {
             throw new XMLException(e.getMessage(), e);
         }
     }
+    // 从XMLStreamReader逐元素解析构建BpmnModel
 
     public BpmnModel convertToBpmnModel(XMLStreamReader xtr) {
         BpmnModel model = new BpmnModel();
@@ -481,6 +488,7 @@ public class BpmnXMLConverter implements BpmnXMLConstants {
         }
         return model;
     }
+    // 遍历并序列化流程中的所有流程元素到XML
 
     protected void processFlowElements(Collection<FlowElement> flowElementList, BaseElement parentScope) {
         for (FlowElement flowElement : flowElementList) {
@@ -549,10 +557,12 @@ public class BpmnXMLConverter implements BpmnXMLConstants {
         }
         return flowNode;
     }
+    // 将BpmnModel序列化为BPMN XML字节数组
 
     public byte[] convertToXML(BpmnModel model) {
         return convertToXML(model, DEFAULT_ENCODING);
     }
+    // 将BpmnModel序列化为BPMN XML字节数组
 
     public byte[] convertToXML(BpmnModel model, String encoding) {
         try {
@@ -611,6 +621,7 @@ public class BpmnXMLConverter implements BpmnXMLConstants {
             throw new XMLException("Error writing BPMN XML", e);
         }
     }
+    // 创建实例
 
     protected void createXML(FlowElement flowElement, BpmnModel model, XMLStreamWriter xtw) throws Exception {
 
@@ -706,6 +717,7 @@ public class BpmnXMLConverter implements BpmnXMLConstants {
             converter.convertToXML(xtw, flowElement, model, options);
         }
     }
+    // 创建实例
 
     protected void createXML(Artifact artifact, BpmnModel model, XMLStreamWriter xtw) throws Exception {
 

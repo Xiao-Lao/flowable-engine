@@ -32,6 +32,7 @@ public class MultiInstanceParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_MULTIINSTANCE;
     }
+    // 解析多实例内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

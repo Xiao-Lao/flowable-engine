@@ -141,6 +141,7 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
     private static void addGenericParser(BaseChildElementParser parser) {
         genericChildParserMap.put(parser.getElementName(), parser);
     }
+    // 将事件Registry事件定义写入XML
 
     private static void writeEventRegistryEventDefinition(Event parentEvent, EventDefinition eventDefinition, XMLStreamWriter xtw) throws Exception {
         EventRegistryEventDefinition eventRegistry = (EventRegistryEventDefinition) eventDefinition;
@@ -161,6 +162,7 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
         xtw.writeCharacters(eventRegistry.getEventDefinitionKey());
         xtw.writeEndElement();
     }
+    // 将变量监听器事件定义写入XML
 
     private static void writeVariableListenerEventDefinition(Event parentEvent, EventDefinition eventDefinition, XMLStreamWriter xtw) throws Exception {
         VariableListenerEventDefinition variableListener = (VariableListenerEventDefinition) eventDefinition;
@@ -223,22 +225,26 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
     public static CustomEventDefinitionXmlWriter findCustomEventDefinitionWriter(Class<? extends EventDefinition> eventDefinitionClass) {
         return CUSTOM_EVENT_DEFINITION_WRITERS.get(eventDefinitionClass);
     }
+    // 添加元素并注册
 
     public static void addXMLLocation(BaseElement element, XMLStreamReader xtr) {
         Location location = xtr.getLocation();
         element.setXmlRowNumber(location.getLineNumber());
         element.setXmlColumnNumber(location.getColumnNumber());
     }
+    // 添加元素并注册
 
     public static void addXMLLocation(GraphicInfo graphicInfo, XMLStreamReader xtr) {
         Location location = xtr.getLocation();
         graphicInfo.setXmlRowNumber(location.getLineNumber());
         graphicInfo.setXmlColumnNumber(location.getColumnNumber());
     }
+    // 从XML中解析子元素的值
 
     public static void parseChildElements(String elementName, BaseElement parentElement, XMLStreamReader xtr, BpmnModel model) throws Exception {
         parseChildElements(elementName, parentElement, xtr, null, model);
     }
+    // 从XML中解析子元素的值
 
     public static void parseChildElements(String elementName, BaseElement parentElement, XMLStreamReader xtr,
             Map<String, BaseChildElementParser> childParsers, BpmnModel model) throws Exception {
@@ -282,6 +288,7 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
             }
         }
     }
+    // 从XML中解析扩展元素的值
 
     public static ExtensionElement parseExtensionElement(XMLStreamReader xtr) throws Exception {
         ExtensionElement extensionElement = new ExtensionElement();
@@ -329,6 +336,7 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
         }
         return extensionElement;
     }
+    // 递归执行处理
 
     public static String getAttributeValue(String attributeName, XMLStreamReader xtr) {
         String attributeValue = xtr.getAttributeValue(FLOWABLE_EXTENSIONS_NAMESPACE, attributeName);
@@ -341,6 +349,7 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
 
         return attributeValue;
     }
+    // 从XML中解析InIO参数的值
     
     public static IOParameter parseInIOParameter(XMLStreamReader xtr) {
         IOParameter parameter = null;
@@ -386,6 +395,7 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
 
         return parameter;
     }
+    // 从XML中解析OutIO参数的值
 
     public static IOParameter parseOutIOParameter(XMLStreamReader xtr) {
         IOParameter parameter = null;
@@ -442,22 +452,26 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
         
         return parameter;
     }
+    // 写入XML默认属性（值非空时才输出）
 
     public static void writeDefaultAttribute(String attributeName, String value, XMLStreamWriter xtw) throws Exception {
         if (StringUtils.isNotEmpty(value) && !"null".equalsIgnoreCase(value)) {
             xtw.writeAttribute(attributeName, value);
         }
     }
+    // 写入带flowable命名空间前缀的XML属性
 
     public static void writeQualifiedAttribute(String attributeName, String value, XMLStreamWriter xtw) throws Exception {
         if (StringUtils.isNotEmpty(value)) {
             xtw.writeAttribute(FLOWABLE_EXTENSIONS_PREFIX, FLOWABLE_EXTENSIONS_NAMESPACE, attributeName, value);
         }
     }
+    // 将扩展元素写入XML
 
     public static boolean writeExtensionElements(BaseElement baseElement, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         return writeExtensionElements(baseElement, didWriteExtensionStartElement, null, xtw);
     }
+    // 将扩展元素写入XML
 
     public static boolean writeExtensionElements(BaseElement baseElement, boolean didWriteExtensionStartElement, Map<String, String> namespaceMap, XMLStreamWriter xtw) throws Exception {
         if (!baseElement.getExtensionElements().isEmpty()) {
@@ -478,6 +492,7 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
         }
         return didWriteExtensionStartElement;
     }
+    // 将扩展元素写入XML
 
     protected static void writeExtensionElement(ExtensionElement extensionElement, Map<String, String> namespaceMap, XMLStreamWriter xtw) throws Exception {
         if (StringUtils.isNotEmpty(extensionElement.getName())) {
@@ -540,6 +555,7 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
             xtw.writeEndElement();
         }
     }
+    // 将元素Name扩展元素写入XML
 
     public static boolean writeElementNameExtensionElement(FlowElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         String name = element.getName();
@@ -586,6 +602,7 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
         }
         return didWriteExtensionStartElement;
     }
+    // 将IO参数写入XML
 
     public static boolean writeIOParameters(String elementName, List<IOParameter> parameterList, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
 
@@ -634,6 +651,7 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
 
         return didWriteExtensionStartElement;
     }
+    // 从XML中解析DelimitedList的值
 
     public static List<String> parseDelimitedList(String s) {
         List<String> result = new ArrayList<>();
@@ -669,6 +687,7 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
         }
         return result;
     }
+    // 执行转换处理
 
     public static String convertToDelimitedString(List<String> stringList) {
         StringBuilder resultString = new StringBuilder();
@@ -707,6 +726,7 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
             }
         }
     }
+    // 将CustomAttributes写入XML
 
     public static void writeCustomAttributes(Collection<List<ExtensionAttribute>> attributes, XMLStreamWriter xtw, List<ExtensionAttribute>... blackLists) throws XMLStreamException {
         writeCustomAttributes(attributes, xtw, new LinkedHashMap<>(), blackLists);
@@ -745,6 +765,7 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
             }
         }
     }
+    // 遍历处理集合元素
 
     public static boolean isBlacklisted(ExtensionAttribute attribute, List<ExtensionAttribute>... blackLists) {
         if (blackLists != null) {
@@ -767,6 +788,7 @@ public class BpmnXMLUtil implements BpmnXMLConstants {
         }
         return false;
     }
+    // 从XML中解析Label元素的值
 
     public static void parseLabelElement(XMLStreamReader xtr, BpmnModel model, String BpmnElementId) throws Exception {
         GraphicInfo labelGraphicInfo = new GraphicInfo();

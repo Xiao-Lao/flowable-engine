@@ -26,6 +26,7 @@ import org.flowable.bpmn.model.MultiInstanceLoopCharacteristics;
  * @author Lori Small
  */
 public class FlowableCollectionParser extends BaseChildElementParser {
+    // 解析FlowableCollection内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

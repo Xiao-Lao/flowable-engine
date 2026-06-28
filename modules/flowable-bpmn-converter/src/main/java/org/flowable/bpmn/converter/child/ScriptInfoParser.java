@@ -31,11 +31,13 @@ public class ScriptInfoParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_SCRIPT;
     }
+    // 判断是否接受处理指定的XML元素
 
     @Override
     public boolean accepts(BaseElement element) {
         return element instanceof HasScriptInfo;
     }
+    // 解析脚本信息内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

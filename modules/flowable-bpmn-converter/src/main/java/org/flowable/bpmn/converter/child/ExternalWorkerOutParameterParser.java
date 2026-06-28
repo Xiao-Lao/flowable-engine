@@ -29,6 +29,7 @@ public class ExternalWorkerOutParameterParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_EXTERNAL_WORKER_OUT_PARAMETER;
     }
+    // 解析ExternalWorker输出参数内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

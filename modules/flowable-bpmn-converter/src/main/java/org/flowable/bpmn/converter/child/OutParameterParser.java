@@ -41,6 +41,7 @@ public class OutParameterParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_OUT_PARAMETERS;
     }
+    // 解析输出参数内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

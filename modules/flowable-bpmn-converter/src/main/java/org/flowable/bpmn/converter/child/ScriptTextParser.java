@@ -27,6 +27,7 @@ public class ScriptTextParser extends BaseChildElementParser {
     public String getElementName() {
         return ATTRIBUTE_TASK_SCRIPT_TEXT;
     }
+    // 解析脚本Text内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

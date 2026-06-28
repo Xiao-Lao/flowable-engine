@@ -30,6 +30,7 @@ public abstract class BaseChildElementParser implements BpmnXMLConstants {
     public abstract String getElementName();
 
     public abstract void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception;
+    // 从XML中解析子元素的值
 
     protected void parseChildElements(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model, BaseChildElementParser parser) throws Exception {
         boolean readyWithChildElements = false;
@@ -45,6 +46,7 @@ public abstract class BaseChildElementParser implements BpmnXMLConstants {
             }
         }
     }
+    // 判断是否接受处理指定的XML元素
 
     public boolean accepts(BaseElement element) {
         return element != null;

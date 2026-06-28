@@ -26,131 +26,157 @@ abstract class DelegatingXMLStreamWriter implements XMLStreamWriter {
     public DelegatingXMLStreamWriter(XMLStreamWriter writer) {
         this.writer = writer;
     }
+    // 将Start元素写入XML
 
     @Override
     public void writeStartElement(String localName) throws XMLStreamException {
         writer.writeStartElement(localName);
     }
+    // 将Start元素写入XML
 
     @Override
     public void writeStartElement(String namespaceURI, String localName) throws XMLStreamException {
         writer.writeStartElement(namespaceURI, localName);
     }
+    // 将Start元素写入XML
 
     @Override
     public void writeStartElement(String prefix, String localName, String namespaceURI) throws XMLStreamException {
         writer.writeStartElement(prefix, localName, namespaceURI);
     }
+    // 将Empty元素写入XML
 
     @Override
     public void writeEmptyElement(String namespaceURI, String localName) throws XMLStreamException {
         writer.writeEmptyElement(namespaceURI, localName);
     }
+    // 将Empty元素写入XML
 
     @Override
     public void writeEmptyElement(String prefix, String localName, String namespaceURI) throws XMLStreamException {
         writer.writeEmptyElement(prefix, localName, namespaceURI);
     }
+    // 将Empty元素写入XML
 
     @Override
     public void writeEmptyElement(String localName) throws XMLStreamException {
         writer.writeEmptyElement(localName);
     }
+    // 将End元素写入XML
 
     @Override
     public void writeEndElement() throws XMLStreamException {
         writer.writeEndElement();
     }
+    // 将EndDocument写入XML
 
     @Override
     public void writeEndDocument() throws XMLStreamException {
         writer.writeEndDocument();
     }
+    // 递归执行处理
 
     @Override
     public void close() throws XMLStreamException {
         writer.close();
     }
+    // 递归执行处理
 
     @Override
     public void flush() throws XMLStreamException {
         writer.flush();
     }
+    // 将属性写入XML
 
     @Override
     public void writeAttribute(String localName, String value) throws XMLStreamException {
         writer.writeAttribute(localName, value);
     }
+    // 将属性写入XML
 
     @Override
     public void writeAttribute(String prefix, String namespaceURI, String localName, String value) throws XMLStreamException {
         writer.writeAttribute(prefix, namespaceURI, localName, value);
     }
+    // 将属性写入XML
 
     @Override
     public void writeAttribute(String namespaceURI, String localName, String value) throws XMLStreamException {
         writer.writeAttribute(namespaceURI, localName, value);
     }
+    // 将命名空间写入XML
 
     @Override
     public void writeNamespace(String prefix, String namespaceURI) throws XMLStreamException {
         writer.writeNamespace(prefix, namespaceURI);
     }
+    // 将Default命名空间写入XML
 
     @Override
     public void writeDefaultNamespace(String namespaceURI) throws XMLStreamException {
         writer.writeDefaultNamespace(namespaceURI);
     }
+    // 将Comment写入XML
 
     @Override
     public void writeComment(String data) throws XMLStreamException {
         writer.writeComment(data);
     }
+    // 将ProcessingInstruction写入XML
 
     @Override
     public void writeProcessingInstruction(String target) throws XMLStreamException {
         writer.writeProcessingInstruction(target);
     }
+    // 将ProcessingInstruction写入XML
 
     @Override
     public void writeProcessingInstruction(String target, String data) throws XMLStreamException {
         writer.writeProcessingInstruction(target, data);
     }
+    // 将CData写入XML
 
     @Override
     public void writeCData(String data) throws XMLStreamException {
         writer.writeCData(data);
     }
+    // 将DTD写入XML
 
     @Override
     public void writeDTD(String dtd) throws XMLStreamException {
         writer.writeDTD(dtd);
     }
+    // 将EntityRef写入XML
 
     @Override
     public void writeEntityRef(String name) throws XMLStreamException {
         writer.writeEntityRef(name);
     }
+    // 将StartDocument写入XML
 
     @Override
     public void writeStartDocument() throws XMLStreamException {
         writer.writeStartDocument();
     }
+    // 将StartDocument写入XML
 
     @Override
     public void writeStartDocument(String version) throws XMLStreamException {
         writer.writeStartDocument(version);
     }
+    // 将StartDocument写入XML
 
     @Override
     public void writeStartDocument(String encoding, String version) throws XMLStreamException {
         writer.writeStartDocument(encoding, version);
     }
+    // 将Characters写入XML
 
     @Override
     public void writeCharacters(String text) throws XMLStreamException {
         writer.writeCharacters(text);
     }
+    // 将Characters写入XML
 
     @Override
     public void writeCharacters(char[] text, int start, int len) throws XMLStreamException {

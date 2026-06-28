@@ -22,6 +22,7 @@ import org.flowable.bpmn.model.Lane;
 import org.flowable.bpmn.model.Process;
 
 public class LaneExport implements BpmnXMLConstants {
+    // 将泳道写入XML输出流
 
     public static void writeLanes(Process process, BpmnModel model, XMLStreamWriter xtw) throws Exception {
         if (!process.getLanes().isEmpty()) {

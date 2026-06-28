@@ -20,6 +20,7 @@ import org.flowable.bpmn.model.BpmnModel;
 import org.flowable.bpmn.model.Escalation;
 
 public class EscalationDefinitionExport implements BpmnXMLConstants {
+    // 将升级写入XML输出流
 
     public static void writeEscalations(BpmnModel model, XMLStreamWriter xtw) throws Exception {
 

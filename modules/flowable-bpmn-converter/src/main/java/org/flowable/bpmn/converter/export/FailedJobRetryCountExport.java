@@ -19,6 +19,7 @@ import org.flowable.bpmn.constants.BpmnXMLConstants;
 import org.flowable.bpmn.model.Activity;
 
 public class FailedJobRetryCountExport implements BpmnXMLConstants {
+    // 将失败重试次数写入XML输出流
 
     public static boolean writeFailedJobRetryCount(Activity activity, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         String failedJobRetryCycle = activity.getFailedJobRetryTimeCycleValue();

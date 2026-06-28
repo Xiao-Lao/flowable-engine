@@ -25,6 +25,7 @@ import org.flowable.bpmn.model.UserTask;
  * @author Tim Stephenson
  */
 public class ResourceParser implements BpmnXMLConstants {
+    // 解析资源的XML内容并设置到模型对象
 
     public void parse(XMLStreamReader xtr, BpmnModel model) throws Exception {
         String resourceId = xtr.getAttributeValue(null, ATTRIBUTE_ID);

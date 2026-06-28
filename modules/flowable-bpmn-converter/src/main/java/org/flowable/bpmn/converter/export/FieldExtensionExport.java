@@ -22,6 +22,7 @@ import org.flowable.bpmn.converter.util.BpmnXMLUtil;
 import org.flowable.bpmn.model.FieldExtension;
 
 public class FieldExtensionExport implements BpmnXMLConstants {
+    // 将字段扩展写入XML输出流
 
     public static boolean writeFieldExtensions(List<FieldExtension> fieldExtensionList, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
 

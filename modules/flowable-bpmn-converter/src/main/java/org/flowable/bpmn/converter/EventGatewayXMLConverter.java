@@ -34,6 +34,7 @@ public class EventGatewayXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_GATEWAY_EVENT;
     }
+    // 解析事件网关的XML属性和子元素，构建对应的模型对象
 
     @Override
     protected BaseElement convertXMLToElement(XMLStreamReader xtr, BpmnModel model) throws Exception {
@@ -42,10 +43,12 @@ public class EventGatewayXMLConverter extends BaseBpmnXMLConverter {
         parseChildElements(getXMLElementName(), gateway, model, xtr);
         return gateway;
     }
+    // 输出事件网关特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
     }
+    // 输出事件网关特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {

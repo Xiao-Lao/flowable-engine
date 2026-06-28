@@ -23,6 +23,7 @@ import org.flowable.bpmn.model.Signal;
  * @author Tijs Rademakers
  */
 public class SignalParser implements BpmnXMLConstants {
+    // 解析信号的XML内容并设置到模型对象
 
     public void parse(XMLStreamReader xtr, BpmnModel model) throws Exception {
         String signalId = xtr.getAttributeValue(null, ATTRIBUTE_ID);

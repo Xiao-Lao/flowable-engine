@@ -68,6 +68,7 @@ public class CallActivityXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_CALL_ACTIVITY;
     }
+    // 解析调用活动的XML属性和子元素，构建对应的模型对象
 
     @Override
     @SuppressWarnings("unchecked")
@@ -99,6 +100,7 @@ public class CallActivityXMLConverter extends BaseBpmnXMLConverter {
         parseChildElements(getXMLElementName(), callActivity, childParserMap, model, xtr);
         return callActivity;
     }
+    // 从XML中解析SameDeployment的值
 
     protected boolean parseSameDeployment(XMLStreamReader xtr) {
         String sameDeploymentString = BpmnXMLUtil.getAttributeValue(ATTRIBUTE_SAME_DEPLOYMENT, xtr);
@@ -109,6 +111,7 @@ public class CallActivityXMLConverter extends BaseBpmnXMLConverter {
         String calledElementBindingString = BpmnXMLUtil.getAttributeValue(ATTRIBUTE_CALLED_ELEMENT_BINDING, xtr);
         return StringUtils.isNotEmpty(calledElementBindingString) && "deployment".equalsIgnoreCase(calledElementBindingString);
     }
+    // 输出调用活动特有的XML属性
 
     @Override
     @SuppressWarnings("unchecked")
@@ -152,6 +155,7 @@ public class CallActivityXMLConverter extends BaseBpmnXMLConverter {
         BpmnXMLUtil.writeCustomAttributes(callActivity.getAttributes().values(), xtw, defaultElementAttributes,
                 defaultActivityAttributes, defaultCallActivityAttributes);
     }
+    // 将扩展子元素写入XML
 
     @Override
     protected boolean writeExtensionChildElements(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
@@ -163,6 +167,7 @@ public class CallActivityXMLConverter extends BaseBpmnXMLConverter {
         didWriteExtensionStartElement = MapExceptionExport.writeMapExceptionExtensions(callActivity.getMapExceptions(), didWriteExtensionStartElement, xtw);
         return didWriteExtensionStartElement;
     }
+    // 输出调用活动特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {

@@ -29,6 +29,7 @@ import org.flowable.bpmn.model.VariableAggregationDefinition;
 import org.flowable.bpmn.model.VariableAggregationDefinitions;
 
 public class MultiInstanceExport implements BpmnXMLConstants {
+    // 将多实例写入XML输出流
 
     public static void writeMultiInstance(Activity activity, BpmnModel model, XMLStreamWriter xtw) throws Exception {
         if (activity.getLoopCharacteristics() != null) {

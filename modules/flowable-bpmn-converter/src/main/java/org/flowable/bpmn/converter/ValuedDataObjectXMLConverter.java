@@ -53,6 +53,7 @@ public class ValuedDataObjectXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_DATA_OBJECT;
     }
+    // 解析Valued数据对象的XML属性和子元素，构建对应的模型对象
 
     @Override
     protected BaseElement convertXMLToElement(XMLStreamReader xtr, BpmnModel model) throws Exception {
@@ -120,6 +121,7 @@ public class ValuedDataObjectXMLConverter extends BaseBpmnXMLConverter {
 
         return dataObject;
     }
+    // 输出Valued数据对象特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
@@ -128,6 +130,7 @@ public class ValuedDataObjectXMLConverter extends BaseBpmnXMLConverter {
             writeDefaultAttribute(ATTRIBUTE_DATA_ITEM_REF, dataObject.getItemSubjectRef().getStructureRef(), xtw);
         }
     }
+    // 将扩展子元素写入XML
 
     @Override
     protected boolean writeExtensionChildElements(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
@@ -160,6 +163,7 @@ public class ValuedDataObjectXMLConverter extends BaseBpmnXMLConverter {
 
         return didWriteExtensionStartElement;
     }
+    // 输出Valued数据对象特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
