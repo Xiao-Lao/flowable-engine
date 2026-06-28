@@ -32,16 +32,22 @@ import org.flowable.bpmn.model.BpmnModel;
  */
 public interface DeploymentBuilder {
 
+    // 添加输入流资源到部署包
     DeploymentBuilder addInputStream(String resourceName, InputStream inputStream);
 
+    // 从classpath添加资源到部署包
     DeploymentBuilder addClasspathResource(String resource);
 
+    // 添加字符串内容作为资源到部署包
     DeploymentBuilder addString(String resourceName, String text);
 
+    // 添加字节数组作为资源到部署包
     DeploymentBuilder addBytes(String resourceName, byte[] bytes);
 
+    // 从ZIP输入流批量添加资源到部署包
     DeploymentBuilder addZipInputStream(ZipInputStream zipInputStream);
 
+    // 添加BpmnModel对象作为流程定义资源
     DeploymentBuilder addBpmnModel(String resourceName, BpmnModel bpmnModel);
 
     /**
@@ -49,6 +55,7 @@ public interface DeploymentBuilder {
      * 
      * Not recommended in general.
      */
+    // 禁用XML Schema的校验
     DeploymentBuilder disableSchemaValidation();
 
     /**
@@ -56,36 +63,43 @@ public interface DeploymentBuilder {
      * 
      * Not recommended in general.
      */
+    // 禁用BPMN模型的校验
     DeploymentBuilder disableBpmnValidation();
 
     /**
      * Gives the deployment the given name.
      */
+    // 设置部署的名称
     DeploymentBuilder name(String name);
 
     /**
      * Gives the deployment the given category.
      */
+    // 设置部署的分类
     DeploymentBuilder category(String category);
 
     /**
      * Gives the deployment the given key.
      */
+    // 设置部署的业务键
     DeploymentBuilder key(String key);
     
     /**
      * Gives the deployment the given parent deployment id.
      */
+    // 设置父部署ID
     DeploymentBuilder parentDeploymentId(String parentDeploymentId);
 
     /**
      * Gives the deployment the given tenant id.
      */
+    // 设置部署的租户ID
     DeploymentBuilder tenantId(String tenantId);
 
     /**
      * If set, this deployment will be compared to any previous deployment. This means that every (non-generated) resource will be compared with the provided resources of this deployment.
      */
+    // 启用重复过滤，相同资源不重复部署
     DeploymentBuilder enableDuplicateFiltering();
 
     /**
@@ -102,6 +116,7 @@ public interface DeploymentBuilder {
     /**
      * Deploys all provided sources to the process engine.
      */
+    // 执行部署 - 解析资源、持久化到数据库、触发部署事件
     Deployment deploy();
 
 }

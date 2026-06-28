@@ -54,6 +54,7 @@ public class BaseEntityEventListener extends AbstractFlowableEventListener {
     }
 
     @Override
+    // 事件分发入口 - 过滤实体类型后路由到对应处理方法
     public final void onEvent(FlowableEvent event) {
         if (isValidEvent(event)) {
             // Check if this event
@@ -67,6 +68,7 @@ public class BaseEntityEventListener extends AbstractFlowableEventListener {
                 onUpdate(event);
             } else {
                 // Entity-specific event
+                // 实体相关事件的统一处理入口
                 onEntityEvent(event);
             }
         }
@@ -80,6 +82,7 @@ public class BaseEntityEventListener extends AbstractFlowableEventListener {
     /**
      * @return true, if the event is an {@link FlowableEntityEvent} and (if needed) the entityClass set in this instance, is assignable from the entity class in the event.
      */
+    // 判断事件是否匹配当前监听器关注的实体类型
     protected boolean isValidEvent(FlowableEvent event) {
         boolean valid = false;
         if (event instanceof FlowableEntityEvent) {
@@ -123,6 +126,7 @@ public class BaseEntityEventListener extends AbstractFlowableEventListener {
     /**
      * Called when an event is received, which is not a create, an update or delete.
      */
+    // 实体相关事件的统一处理入口
     protected void onEntityEvent(FlowableEvent event) {
         // Default implementation is a NO-OP
     }

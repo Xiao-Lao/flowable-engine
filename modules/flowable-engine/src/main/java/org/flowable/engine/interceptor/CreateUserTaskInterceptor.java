@@ -14,7 +14,9 @@ package org.flowable.engine.interceptor;
 
 public interface CreateUserTaskInterceptor {
 
+    // 在创建用户任务之前的拦截处理 - 可修改任务属性
     void beforeCreateUserTask(CreateUserTaskBeforeContext context);
     
+    // 在创建用户任务之后的拦截处理
     void afterCreateUserTask(CreateUserTaskAfterContext context);
 }

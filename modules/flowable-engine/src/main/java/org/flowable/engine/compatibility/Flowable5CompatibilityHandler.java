@@ -47,41 +47,56 @@ import tools.jackson.databind.node.ObjectNode;
  */
 public interface Flowable5CompatibilityHandler {
 
+    // 获取V5流程定义对象
     ProcessDefinition getProcessDefinition(String processDefinitionId);
 
+    // 根据key获取V5流程定义
     ProcessDefinition getProcessDefinitionByKey(String processDefinitionKey);
 
+    // 获取V5流程定义的Process对象
     org.flowable.bpmn.model.Process getProcessDefinitionProcessObject(String processDefinitionId);
 
+    // 获取V5流程定义的BPMN模型
     BpmnModel getProcessDefinitionBpmnModel(String processDefinitionId);
 
+    // 获取V5流程定义的动态信息
     ObjectNode getProcessDefinitionInfo(String processDefinitionId);
 
+    // 解析流程定义并加载到缓存
     ProcessDefinitionCacheEntry resolveProcessDefinition(ProcessDefinition processDefinition);
 
+    // 检查V5流程定义是否已挂起
     boolean isProcessDefinitionSuspended(String processDefinitionId);
 
+    // 通过V5引擎添加流程定义的候选启动人
     void addCandidateStarter(String processDefinitionId, String userId, String groupId);
 
+    // 通过V5引擎删除流程定义的候选启动人
     void deleteCandidateStarter(String processDefinitionId, String userId, String groupId);
 
+    // 通过V5引擎挂起流程定义
     void suspendProcessDefinition(String processDefinitionId, String processDefinitionKey, boolean suspendProcessInstances, Date suspensionDate, String tenantId);
 
+    // 通过V5引擎激活流程定义
     void activateProcessDefinition(String processDefinitionId, String processDefinitionKey, boolean activateProcessInstances, Date activationDate, String tenantId);
 
     void setProcessDefinitionCategory(String processDefinitionId, String category);
 
+    // 通过V5引擎执行部署
     Deployment deploy(DeploymentBuilderImpl deploymentBuilder);
 
     void setDeploymentCategory(String deploymentId, String category);
 
     void changeDeploymentTenantId(String deploymentId, String newTenantId);
 
+    // 通过V5引擎删除部署
     void deleteDeployment(String deploymentId, boolean cascade);
 
+    // 通过V5引擎启动流程实例
     ProcessInstance startProcessInstance(String processDefinitionKey, String processDefinitionId, Map<String, Object> variables, Map<String, Object> transientVariables,
             String businessKey, String tenantId, String processInstanceName);
 
+    // 通过V5引擎以消息方式启动流程实例
     ProcessInstance startProcessInstanceByMessage(String messageName, Map<String, Object> variables, Map<String, Object> transientVariables, String businessKey, String tenantId);
     
     ProcessInstance getProcessInstance(String processInstanceId);
@@ -92,6 +107,7 @@ public interface Flowable5CompatibilityHandler {
 
     VariableInstance getExecutionVariableInstance(String executionId, String variableName, boolean isLocal);
 
+    // 获取V5执行实例的变量
     Map<String, Object> getExecutionVariables(String executionId, Collection<String> variableNames, boolean isLocal);
 
     Map<String, VariableInstance> getExecutionVariableInstances(String executionId, Collection<String> variableNames, boolean isLocal);
@@ -110,14 +126,18 @@ public interface Flowable5CompatibilityHandler {
 
     void deleteIdentityLinkForProcessInstance(String processInstanceId, String userId, String groupId, String identityLinkType);
 
+    // 通过V5引擎删除流程实例
     void deleteProcessInstance(String processInstanceId, String deleteReason);
 
     void deleteHistoricProcessInstance(String processInstanceId);
 
+    // 通过V5引擎完成任务
     void completeTask(TaskEntity taskEntity, Map<String, Object> variables, boolean localScope);
 
+    // 通过V5引擎完成任务
     void completeTask(TaskEntity taskEntity, Map<String, Object> variables, Map<String, Object> transientVariables);
 
+    // 通过V5引擎认领任务
     void claimTask(String taskId, String userId);
 
     void setTaskVariables(String taskId, Map<String, ? extends Object> variables, boolean isLocal);
@@ -160,30 +180,40 @@ public interface Flowable5CompatibilityHandler {
 
     void deleteAttachment(String attachmentId);
 
+    // 通过V5引擎触发等待状态
     void trigger(String executionId, Map<String, Object> processVariables, Map<String, Object> transientVariables);
 
     void messageEventReceived(String messageName, String executionId, Map<String, Object> processVariables, boolean async);
 
+    // 通过V5引擎发送信号事件
     void signalEventReceived(String signalName, String executionId, Map<String, Object> processVariables, boolean async, String tenantId);
 
+    // 通过V5引擎处理信号事件订阅
     void signalEventReceived(SignalEventSubscriptionEntity signalEventSubscriptionEntity, Object payload, boolean async);
 
+    // 通过V5引擎执行作业
     void executeJob(Job job);
 
+    // 通过V5引擎以加锁重试方式执行作业
     void executeJobWithLockAndRetry(Job job);
 
+    // 通过V5引擎处理失败作业
     void handleFailedJob(Job job, Throwable exception);
 
     void deleteJob(String jobId);
 
+    // 通过V5引擎离开当前执行节点
     void leaveExecution(DelegateExecution execution);
     
+    // 通过V5引擎离开多实例执行节点
     void leaveMIExecution(DelegateExecution execution, Object v5MultiInstanceActivityBehavior);
 
+    // 通过V5引擎传播BPMN错误
     void propagateError(BpmnError bpmnError, DelegateExecution execution);
 
     boolean mapException(Exception camelException, DelegateExecution execution, List<MapExceptionEntry> mapExceptions);
 
+    // 通过V5引擎获取变量
     Map<String, Object> getVariables(ProcessInstance processInstance);
 
     Object getScriptingEngineValue(String payloadExpressionValue, String languageValue, DelegateExecution execution);

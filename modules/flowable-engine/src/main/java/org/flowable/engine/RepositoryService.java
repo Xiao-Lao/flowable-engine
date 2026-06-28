@@ -51,6 +51,7 @@ import org.flowable.validation.ValidationError;
 public interface RepositoryService {
 
     /** Starts creating a new deployment */
+    // 创建新的部署构建器，用于配置和执行流程定义的部署
     DeploymentBuilder createDeployment();
 
     /**
@@ -61,6 +62,7 @@ public interface RepositoryService {
      * @throws RuntimeException
      *             if there are still runtime or history process instances or jobs.
      */
+    // 删除指定部署，若仍有运行中的流程实例或历史数据则抛异常
     void deleteDeployment(String deploymentId);
 
     /**
@@ -69,6 +71,7 @@ public interface RepositoryService {
      * @param deploymentId
      *            id of the deployment, cannot be null.
      */
+    // 删除指定部署，cascade为true时级联删除关联的流程实例、历史数据和作业
     void deleteDeployment(String deploymentId, boolean cascade);
 
     /**
@@ -77,6 +80,7 @@ public interface RepositoryService {
      * @throws FlowableObjectNotFoundException
      *             if no deployment with the provided id can be found.
      */
+    // 设置部署的分类标签，便于按类别查询和管理部署
     void setDeploymentCategory(String deploymentId, String category);
 
     /**
@@ -85,6 +89,7 @@ public interface RepositoryService {
      * @throws FlowableObjectNotFoundException
      *             if no deployment with the provided id can be found.
      */
+    // 设置部署的业务键，便于按key查询和管理部署
     void setDeploymentKey(String deploymentId, String key);
 
     /**
@@ -93,6 +98,7 @@ public interface RepositoryService {
      * @param deploymentId
      *            id of the deployment, cannot be null.
      */
+    // 获取指定部署包含的所有资源文件名列表
     List<String> getDeploymentResourceNames(String deploymentId);
 
     /**
@@ -105,6 +111,7 @@ public interface RepositoryService {
      * @throws FlowableObjectNotFoundException
      *             when the resource doesn't exist in the given deployment or when no deployment exists for the given deploymentId.
      */
+    // 以字节流方式读取部署中的指定资源文件
     InputStream getResourceAsStream(String deploymentId, String resourceName);
 
     /**
@@ -131,6 +138,7 @@ public interface RepositoryService {
      * @param newTenantId
      *            The new tenant identifier.
      */
+    // 变更部署的租户标识，级联更新所有关联实体（流程定义、实例、任务、作业等）
     void changeDeploymentTenantId(String deploymentId, String newTenantId);
 
     /**
@@ -146,6 +154,7 @@ public interface RepositoryService {
      * @param mergeMode
      *            Mode which is used to merge the deployment into the new tenant, in case the second tenant already has the same deployment key
      */
+    // 变更部署的租户标识，级联更新所有关联实体（流程定义、实例、任务、作业等）
     void changeDeploymentTenantId(String deploymentId, String newTenantId, MergeMode mergeMode);
 
     /**
@@ -161,6 +170,7 @@ public interface RepositoryService {
      * @param deploymentMergeStrategy
      *            Strategy to be used to merge the deployment into the new tenant, in case the second tenant already has this deployment key
      */
+    // 变更部署的租户标识，级联更新所有关联实体（流程定义、实例、任务、作业等）
     void changeDeploymentTenantId(String deploymentId, String newTenantId, DeploymentMergeStrategy deploymentMergeStrategy);
 
     /**
@@ -171,22 +181,27 @@ public interface RepositoryService {
      * @param newParentDeploymentId
      *              The new parent deployment identifier.
      */
+    // 变更部署的父部署ID，用于在不同应用部署间移动部署
     void changeDeploymentParentDeploymentId(String deploymentId, String newParentDeploymentId);
 
     /** Query process definitions. */
+    // 创建流程定义查询对象，支持按各种条件检索流程定义
     ProcessDefinitionQuery createProcessDefinitionQuery();
 
     /**
      * Returns a new {@link org.flowable.common.engine.api.query.NativeQuery} for process definitions.
      */
+    // 创建原生SQL查询对象，用于自定义SQL查询流程定义
     NativeProcessDefinitionQuery createNativeProcessDefinitionQuery();
 
     /** Query deployment. */
+    // 创建部署查询对象，支持按各种条件检索部署记录
     DeploymentQuery createDeploymentQuery();
 
     /**
      * Returns a new {@link org.flowable.common.engine.api.query.NativeQuery} for deployment.
      */
+    // 创建原生SQL查询对象，用于自定义SQL查询部署记录
     NativeDeploymentQuery createNativeDeploymentQuery();
 
     /**
@@ -201,6 +216,7 @@ public interface RepositoryService {
      * @throws FlowableException
      *             if the process definition is already in state suspended.
      */
+    // 按ID挂起流程定义，挂起后不能再基于该定义启动新实例
     void suspendProcessDefinitionById(String processDefinitionId);
 
     /**
@@ -218,6 +234,7 @@ public interface RepositoryService {
      * @throws FlowableException
      *             if the process definition is already in state suspended.
      */
+    // 按ID挂起流程定义，挂起后不能再基于该定义启动新实例
     void suspendProcessDefinitionById(String processDefinitionId, boolean suspendProcessInstances, Date suspensionDate);
 
     /**
@@ -232,6 +249,7 @@ public interface RepositoryService {
      * @throws FlowableException
      *             if the process definition is already in state suspended.
      */
+    // 按key挂起所有版本的流程定义，可选同时挂起关联的流程实例
     void suspendProcessDefinitionByKey(String processDefinitionKey);
 
     /**
@@ -248,16 +266,19 @@ public interface RepositoryService {
      * @throws FlowableException
      *             if the process definition is already in state suspended.
      */
+    // 按key挂起所有版本的流程定义，可选同时挂起关联的流程实例
     void suspendProcessDefinitionByKey(String processDefinitionKey, boolean suspendProcessInstances, Date suspensionDate);
 
     /**
      * Similar to {@link #suspendProcessDefinitionByKey(String)}, but only applicable for the given tenant identifier.
      */
+    // 按key挂起所有版本的流程定义，可选同时挂起关联的流程实例
     void suspendProcessDefinitionByKey(String processDefinitionKey, String tenantId);
 
     /**
      * Similar to {@link #suspendProcessDefinitionByKey(String, boolean, Date)}, but only applicable for the given tenant identifier.
      */
+    // 按key挂起所有版本的流程定义，可选同时挂起关联的流程实例
     void suspendProcessDefinitionByKey(String processDefinitionKey, boolean suspendProcessInstances, Date suspensionDate, String tenantId);
 
     /**
@@ -266,6 +287,7 @@ public interface RepositoryService {
      * @throws FlowableObjectNotFoundException
      *             if no such processDefinition can be found or if the process definition is already in state active.
      */
+    // 按ID激活已挂起的流程定义，恢复启动新实例的能力
     void activateProcessDefinitionById(String processDefinitionId);
 
     /**
@@ -279,6 +301,7 @@ public interface RepositoryService {
      * @throws FlowableException
      *             if the process definition is already in state active.
      */
+    // 按ID激活已挂起的流程定义，恢复启动新实例的能力
     void activateProcessDefinitionById(String processDefinitionId, boolean activateProcessInstances, Date activationDate);
 
     /**
@@ -289,6 +312,7 @@ public interface RepositoryService {
      * @throws FlowableException
      *             if the process definition is already in state active.
      */
+    // 按key激活所有版本的流程定义，可选同时激活关联的流程实例
     void activateProcessDefinitionByKey(String processDefinitionKey);
 
     /**
@@ -302,16 +326,19 @@ public interface RepositoryService {
      * @throws FlowableException
      *             if the process definition is already in state active.
      */
+    // 按key激活所有版本的流程定义，可选同时激活关联的流程实例
     void activateProcessDefinitionByKey(String processDefinitionKey, boolean activateProcessInstances, Date activationDate);
 
     /**
      * Similar to {@link #activateProcessDefinitionByKey(String)}, but only applicable for the given tenant identifier.
      */
+    // 按key激活所有版本的流程定义，可选同时激活关联的流程实例
     void activateProcessDefinitionByKey(String processDefinitionKey, String tenantId);
 
     /**
      * Similar to {@link #activateProcessDefinitionByKey(String, boolean, Date)} , but only applicable for the given tenant identifier.
      */
+    // 按key激活所有版本的流程定义，可选同时激活关联的流程实例
     void activateProcessDefinitionByKey(String processDefinitionKey, boolean activateProcessInstances, Date activationDate, String tenantId);
 
     /**
@@ -320,6 +347,7 @@ public interface RepositoryService {
      * @throws FlowableObjectNotFoundException
      *             if no process definition with the provided id can be found.
      */
+    // 设置流程定义的分类，便于按类别组织和查询流程定义
     void setProcessDefinitionCategory(String processDefinitionId, String category);
 
     /**
@@ -330,6 +358,7 @@ public interface RepositoryService {
      * @throws FlowableObjectNotFoundException
      *             when the process model doesn't exist.
      */
+    // 获取已部署的流程模型文件（如BPMN 2.0 XML）的字节流
     InputStream getProcessModel(String processDefinitionId);
 
     /**
@@ -341,27 +370,32 @@ public interface RepositoryService {
      * @throws FlowableObjectNotFoundException
      *             when the process diagram doesn't exist.
      */
+    // 获取已部署的流程图（如PNG图片）的字节流
     InputStream getProcessDiagram(String processDefinitionId);
 
     /**
      * Returns the {@link ProcessDefinition} including all BPMN information like additional Properties (e.g. documentation).
      */
+    // 获取指定ID的流程定义对象，包含BPMN模型的完整信息
     ProcessDefinition getProcessDefinition(String processDefinitionId);
 
     /**
      * Checks if the process definition should be executed by the V5 engine.
      */
+    // 检查指定流程定义是否需要由V5兼容引擎执行
     Boolean isFlowable5ProcessDefinition(String processDefinitionId);
 
     /**
      * Checks if the process definition is suspended.
      */
+    // 检查指定流程定义当前是否处于挂起状态
     boolean isProcessDefinitionSuspended(String processDefinitionId);
 
     /**
      * Returns the {@link BpmnModel} corresponding with the process definition with the provided process definition id. The {@link BpmnModel} is a pojo versions of the BPMN 2.0 xml and can be used to
      * introspect the process definition using regular Java.
      */
+    // 获取流程定义对应的BpmnModel对象，可用Java方式内省流程结构
     BpmnModel getBpmnModel(String processDefinitionId);
 
     /**
@@ -375,21 +409,25 @@ public interface RepositoryService {
      * @throws FlowableObjectNotFoundException
      *             when the process model or diagram doesn't exist.
      */
+    // 获取流程图中各元素的位置和尺寸信息
     DiagramLayout getProcessDiagramLayout(String processDefinitionId);
 
     /**
      * Returns the app resource object (.app file) for a deployment.
      */
+    // 获取部署中的.app资源文件的原始对象
     Object getAppResourceObject(String deploymentId);
 
     /**
      * Returns the app model object (.app file) for a deployment.
      */
+    // 获取部署中的.app资源文件解析后的AppModel对象
     AppModel getAppResourceModel(String deploymentId);
 
     /**
      * Creates a new model. The model is transient and must be saved using {@link #saveModel(Model)}.
      */
+    // 创建一个新的瞬态模型对象，需调用saveModel持久化
     Model newModel();
 
     /**
@@ -398,12 +436,14 @@ public interface RepositoryService {
      * @param model
      *            model to save, cannot be null.
      */
+    // 保存或更新模型到持久化存储
     void saveModel(Model model);
 
     /**
      * @param modelId
      *            id of model to delete, cannot be null. When an id is passed for a non-existent model, this operation is ignored.
      */
+    // 删除指定ID的模型
     void deleteModel(String modelId);
 
     /**
@@ -412,6 +452,7 @@ public interface RepositoryService {
      * @param modelId
      *            id of model to delete, cannot be null. When an id is passed for a non-existent model, this operation is ignored.
      */
+    // 保存模型的编辑器源数据（如JSON格式的模型定义）
     void addModelEditorSource(String modelId, byte[] bytes);
 
     /**
@@ -420,14 +461,17 @@ public interface RepositoryService {
      * @param modelId
      *            id of model to delete, cannot be null. When an id is passed for an unexisting model, this operation is ignored.
      */
+    // 保存模型的额外编辑器源数据（如缩略图等）
     void addModelEditorSourceExtra(String modelId, byte[] bytes);
 
     /** Query models. */
+    // 创建模型查询对象，支持按各种条件检索模型
     ModelQuery createModelQuery();
 
     /**
      * Returns a new {@link org.flowable.common.engine.api.query.NativeQuery} for process definitions.
      */
+    // 创建原生SQL查询对象，用于自定义SQL查询模型
     NativeModelQuery createNativeModelQuery();
 
     /**
@@ -436,6 +480,7 @@ public interface RepositoryService {
      * @param modelId
      *            id of model
      */
+    // 获取指定ID的模型对象
     Model getModel(String modelId);
 
     /**
@@ -444,6 +489,7 @@ public interface RepositoryService {
      * @param modelId
      *            id of model
      */
+    // 获取模型的编辑器源数据字节数组
     byte[] getModelEditorSource(String modelId);
 
     /**
@@ -452,6 +498,7 @@ public interface RepositoryService {
      * @param modelId
      *            id of model
      */
+    // 获取模型的额外编辑器源数据字节数组
     byte[] getModelEditorSourceExtra(String modelId);
 
     /**
@@ -464,6 +511,7 @@ public interface RepositoryService {
      * @throws FlowableObjectNotFoundException
      *             when the process definition or user doesn't exist.
      */
+    // 授权指定用户为流程定义的候选启动人
     void addCandidateStarterUser(String processDefinitionId, String userId);
 
     /**
@@ -476,6 +524,7 @@ public interface RepositoryService {
      * @throws FlowableObjectNotFoundException
      *             when the process definition or group doesn't exist.
      */
+    // 授权指定用户组为流程定义的候选启动组
     void addCandidateStarterGroup(String processDefinitionId, String groupId);
 
     /**
@@ -488,6 +537,7 @@ public interface RepositoryService {
      * @throws FlowableObjectNotFoundException
      *             when the process definition or user doesn't exist.
      */
+    // 移除用户对流程定义的候选启动权限
     void deleteCandidateStarterUser(String processDefinitionId, String userId);
 
     /**
@@ -500,12 +550,14 @@ public interface RepositoryService {
      * @throws FlowableObjectNotFoundException
      *             when the process definition or group doesn't exist.
      */
+    // 移除用户组对流程定义的候选启动权限
     void deleteCandidateStarterGroup(String processDefinitionId, String groupId);
     
     /**
      * Retrieves the {@link IdentityLink}s associated with the given process definition. Such an {@link IdentityLink} informs how a certain identity (eg. group or user) is authorized for a certain
      * process definition
      */
+    // 获取流程定义关联的所有身份关系，表明哪些用户/组有启动权限
     List<IdentityLink> getIdentityLinksForProcessDefinition(String processDefinitionId);
 
     /**
@@ -517,6 +569,7 @@ public interface RepositoryService {
      * from classpath XMLStreamReader xtr = xif.createXMLStreamReader(in); bpmnModel = new BpmnXMLConverter().convertToBpmnModel(xtr);
      * 
      */
+    // 校验BPMN模型是否符合引擎执行规范，返回验证错误列表
     List<ValidationError> validateProcess(BpmnModel bpmnModel);
 
     /**
@@ -526,6 +579,7 @@ public interface RepositoryService {
      *            id of the process definition, cannot be null.
      *
      */
+    // 获取流程定义中关联的所有DMN决策表
     List<DmnDecision> getDecisionsForProcessDefinition(String processDefinitionId);
 
     /**
@@ -535,6 +589,7 @@ public interface RepositoryService {
      *            id of the process definition, cannot be null.
      *
      */
+    // 获取流程定义中关联的所有表单定义
     List<FormDefinition> getFormDefinitionsForProcessDefinition(String processDefinitionId);
 
 }

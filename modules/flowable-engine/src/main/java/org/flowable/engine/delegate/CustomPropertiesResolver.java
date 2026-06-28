@@ -21,5 +21,6 @@ import java.util.Map;
  */
 public interface CustomPropertiesResolver {
 
+    // 解析并返回自定义属性Map，用于自定义事件处理等场景
     Map<String, Object> getCustomPropertiesMap(DelegateExecution execution);
 }

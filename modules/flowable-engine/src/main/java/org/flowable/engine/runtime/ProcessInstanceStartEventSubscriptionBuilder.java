@@ -39,6 +39,7 @@ public interface ProcessInstanceStartEventSubscriptionBuilder {
      * @param processDefinitionKey the key of the process definition to be started a new instance of when the subscription has a match at runtime
      * @return the builder to be used for method chaining
      */
+    // 设置监听的流程定义key
     ProcessInstanceStartEventSubscriptionBuilder processDefinitionKey(String processDefinitionKey);
 
     /**
@@ -50,6 +51,7 @@ public interface ProcessInstanceStartEventSubscriptionBuilder {
      *
      * @return the builder to be used for method chaining
      */
+    // 禁止自动更新到最新流程定义版本
     ProcessInstanceStartEventSubscriptionBuilder doNotUpdateToLatestVersionAutomatically();
 
     /**
@@ -60,6 +62,7 @@ public interface ProcessInstanceStartEventSubscriptionBuilder {
      * @param parameterValue the value of the correlation parameter
      * @return the builder to be used for method chaining
      */
+    // 添加事件关联参数，用于匹配特定事件
     ProcessInstanceStartEventSubscriptionBuilder addCorrelationParameterValue(String parameterName, Object parameterValue);
 
     /**
@@ -69,6 +72,7 @@ public interface ProcessInstanceStartEventSubscriptionBuilder {
      * @param parameters the map of correlation parameter values to be registered for the subscription
      * @return the builder to be used for method chaining
      */
+    // 批量添加事件关联参数
     ProcessInstanceStartEventSubscriptionBuilder addCorrelationParameterValues(Map<String, Object> parameters);
 
     /**
@@ -77,10 +81,12 @@ public interface ProcessInstanceStartEventSubscriptionBuilder {
      * @param tenantId the id of the tenant
      * @return the builder to be used for method chaining
      */
+    // 设置租户ID
     ProcessInstanceStartEventSubscriptionBuilder tenantId(String tenantId);
 
     /**
      * Creates the event subscription with the registered combination of correlation parameter values and saves it.
      */
+    // 注册启动事件订阅
     EventSubscription subscribe();
 }

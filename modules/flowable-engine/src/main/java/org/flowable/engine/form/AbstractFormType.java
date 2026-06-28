@@ -23,8 +23,10 @@ public abstract class AbstractFormType implements FormType {
 
     private static final long serialVersionUID = 1L;
 
+    // 将表单提交的字符串值转换为流程变量的Java对象
     public abstract Object convertFormValueToModelValue(String propertyValue);
 
+    // 将流程变量的Java对象转换为表单显示的字符串值
     public abstract String convertModelValueToFormValue(Object modelValue);
 
     @Override

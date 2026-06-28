@@ -19,6 +19,7 @@ import org.flowable.engine.runtime.ProcessInstanceQuery;
 
 public interface ProcessInstanceQueryInterceptor {
 
+    // 在流程实例查询执行前的拦截处理
     void beforeProcessInstanceQueryExecute(ProcessInstanceQuery processInstanceQuery);
     
     void afterProcessInstanceQueryExecute(ProcessInstanceQuery processInstanceQuery, List<ProcessInstance> processInstances);

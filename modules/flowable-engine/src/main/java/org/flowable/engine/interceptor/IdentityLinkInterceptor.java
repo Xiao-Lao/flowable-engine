@@ -18,12 +18,16 @@ import org.flowable.task.service.impl.persistence.entity.TaskEntity;
 
 public interface IdentityLinkInterceptor {
 
+    // 在任务完成时处理身份关联（如记录参与者等）
     void handleCompleteTask(TaskEntity task);
     
+    // 在添加任务身份关联时的拦截处理
     void handleAddIdentityLinkToTask(TaskEntity taskEntity, IdentityLinkEntity identityLinkEntity);
     
+    // 在设置任务办理人时添加身份关联
     void handleAddAssigneeIdentityLinkToTask(TaskEntity taskEntity, String assignee);
     
+    // 在设置任务拥有者时添加身份关联
     void handleAddOwnerIdentityLinkToTask(TaskEntity taskEntity, String owner);
     
     void handleCreateProcessInstance(ExecutionEntity processInstanceExecution);

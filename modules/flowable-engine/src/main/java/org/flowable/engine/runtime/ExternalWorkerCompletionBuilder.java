@@ -19,11 +19,15 @@ import java.util.Map;
  */
 public interface ExternalWorkerCompletionBuilder {
 
+    // 批量设置完成时的流程变量
     ExternalWorkerCompletionBuilder variables(Map<String, Object> variables);
 
+    // 设置完成时的流程变量
     ExternalWorkerCompletionBuilder variable(String name, Object value);
 
+    // 完成外部工作者任务
     void complete();
 
+    // 以BPMN错误方式终止外部工作者任务
     void bpmnError(String errorCode);
 }

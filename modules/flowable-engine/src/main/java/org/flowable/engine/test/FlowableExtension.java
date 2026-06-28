@@ -109,6 +109,7 @@ public class FlowableExtension implements ParameterResolver, BeforeEachCallback,
 
     protected final Logger logger = LoggerFactory.getLogger(getClass());
 
+    // 测试前置处理 - 初始化Mock服务任务并部署测试流程定义
     @Override
     public void beforeEach(ExtensionContext context) throws Exception {
         FlowableTestHelper flowableTestHelper = getTestHelper(context);
@@ -133,6 +134,7 @@ public class FlowableExtension implements ParameterResolver, BeforeEachCallback,
 
     }
 
+    // 测试后置清理 - 删除测试部署、重置时钟、清理Mock
     @Override
     public void afterEach(ExtensionContext context) throws Exception {
         FlowableTestHelper flowableTestHelper = getTestHelper(context);
@@ -159,6 +161,7 @@ public class FlowableExtension implements ParameterResolver, BeforeEachCallback,
             || parameterContext.isAnnotated(DeploymentId.class);
     }
 
+    // 解析测试方法参数 - 根据类型注入引擎实例或各服务接口
     @Override
     public Object resolveParameter(ParameterContext parameterContext, ExtensionContext context) {
         FlowableTestHelper flowableTestHelper = getTestHelper(context);

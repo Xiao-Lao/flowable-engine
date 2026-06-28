@@ -17,6 +17,7 @@ package org.flowable.engine.compatibility;
  */
 public interface Flowable5CompatibilityHandlerFactory {
 
+    // 创建V5兼容处理器实例
     Flowable5CompatibilityHandler createFlowable5CompatibilityHandler();
 
 }

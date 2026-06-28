@@ -45,6 +45,7 @@ public interface ProcessInstanceMigrationBuilder {
      * @return
      * @see org.flowable.engine.repository.ProcessDefinition
      */
+    // 指定迁移的目标流程定义
     ProcessInstanceMigrationBuilder migrateToProcessDefinition(String processDefinitionId);
 
     /**
@@ -55,6 +56,7 @@ public interface ProcessInstanceMigrationBuilder {
      * @return
      * @see org.flowable.engine.repository.ProcessDefinition
      */
+    // 指定迁移的目标流程定义
     ProcessInstanceMigrationBuilder migrateToProcessDefinition(String processDefinitionKey, int processDefinitionVersion);
 
     /**
@@ -66,6 +68,7 @@ public interface ProcessInstanceMigrationBuilder {
      * @return
      * @see org.flowable.engine.repository.ProcessDefinition
      */
+    // 指定迁移的目标流程定义
     ProcessInstanceMigrationBuilder migrateToProcessDefinition(String processDefinitionKey, int processDefinitionVersion, String processDefinitionTenantId);
 
     /**
@@ -131,6 +134,7 @@ public interface ProcessInstanceMigrationBuilder {
      * @return
      * @see ActivityMigrationMapping
      */
+    // 添加活动节点迁移映射规则
     ProcessInstanceMigrationBuilder addActivityMigrationMapping(ActivityMigrationMapping mapping);
     
     /**
@@ -149,6 +153,7 @@ public interface ProcessInstanceMigrationBuilder {
      * @param variableValue
      * @return
      */
+    // 设置迁移过程中要添加的流程实例变量
     ProcessInstanceMigrationBuilder withProcessInstanceVariable(String variableName, Object variableValue);
 
     /**
@@ -172,6 +177,7 @@ public interface ProcessInstanceMigrationBuilder {
      *
      * @param processInstanceId
      */
+    // 执行流程实例迁移
     void migrate(String processInstanceId);
 
     /**
@@ -180,6 +186,7 @@ public interface ProcessInstanceMigrationBuilder {
      * @param processInstanceId
      * @return a ProcessInstanceMigrationValidationResult that contains validation error messages - if any
      */
+    // 校验迁移方案的可行性
     ProcessInstanceMigrationValidationResult validateMigration(String processInstanceId);
 
     /**

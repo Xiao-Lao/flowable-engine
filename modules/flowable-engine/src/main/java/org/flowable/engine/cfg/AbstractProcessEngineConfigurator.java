@@ -28,11 +28,13 @@ public abstract class AbstractProcessEngineConfigurator implements EngineConfigu
     }
 
     @Override
+    // 在引擎初始化之前执行自定义配置
     public void beforeInit(AbstractEngineConfiguration engineConfiguration) {
 
     }
 
     @Override
+    // 在引擎初始化过程中执行核心配置
     public void configure(AbstractEngineConfiguration engineConfiguration) {
 
     }

@@ -75,6 +75,7 @@ public class ExecutionTree implements Iterable<ExecutionTreeNode> {
     /**
      * Uses an {@link ExecutionTreeBfsIterator}, but returns the leafs first (so flipped order of BFS)
      */
+    // 创建叶子节点优先的BFS迭代器，用于自底向上遍历执行树
     public ExecutionTreeBfsIterator leafsFirstIterator() {
         return new ExecutionTreeBfsIterator(this.getRoot(), true);
     }

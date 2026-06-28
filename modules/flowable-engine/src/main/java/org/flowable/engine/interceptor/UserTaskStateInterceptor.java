@@ -21,10 +21,12 @@ public interface UserTaskStateInterceptor {
 
     void handleInProgressStart(TaskEntity task, String userId);
     
+    // 在用户任务认领时的拦截处理
     void handleClaim(TaskEntity task, String userId);
     
     void handleUnclaim(TaskEntity task, String userId);
     
+    // 在用户任务完成时的拦截处理
     void handleComplete(TaskEntity task, String userId);
     
     void handleCompleteWithForm(TaskEntity task, FormInfo formInfo, String userId,

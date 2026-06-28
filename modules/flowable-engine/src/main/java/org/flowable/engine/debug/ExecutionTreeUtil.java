@@ -28,6 +28,7 @@ import org.flowable.engine.impl.persistence.entity.ExecutionEntity;
  */
 public class ExecutionTreeUtil {
 
+    // 从指定执行实例构建完整的执行树结构，用于调试和可视化
     public static ExecutionTree buildExecutionTree(DelegateExecution executionEntity) {
 
         // Find highest parent
@@ -59,6 +60,7 @@ public class ExecutionTreeUtil {
         }
     }
 
+    // 从指定执行实例构建完整的执行树结构，用于调试和可视化
     public static ExecutionTree buildExecutionTree(Collection<ExecutionEntity> executions) {
         ExecutionTree executionTree = new ExecutionTree();
 
@@ -86,6 +88,7 @@ public class ExecutionTreeUtil {
         return executionTree;
     }
 
+    // 为整个流程实例构建执行树
     public static ExecutionTree buildExecutionTreeForProcessInstance(Collection<ExecutionEntity> executions) {
         ExecutionTree executionTree = new ExecutionTree();
         if (executions.size() == 0) {

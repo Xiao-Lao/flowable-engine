@@ -29,6 +29,7 @@ import tools.jackson.databind.node.ObjectNode;
 public abstract class BasePropertiesParser implements PropertiesParser, DynamicBpmnConstants, PropertiesParserConstants {
 
     @Override
+    // 解析BPMN元素的属性，提取动态流程定义摘要中的配置信息
     public ObjectNode parseElement(FlowElement flowElement, ObjectNode flowElementNode, ObjectMapper mapper) {
         ObjectNode resultNode = mapper.createObjectNode();
         resultNode.put(ELEMENT_ID, flowElement.getId());

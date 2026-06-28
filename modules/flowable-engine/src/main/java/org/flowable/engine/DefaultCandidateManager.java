@@ -26,6 +26,7 @@ public class DefaultCandidateManager extends AbstractManager implements Candidat
     }
 
     @Override
+    // 根据候选用户ID获取其所属的所有用户组
     public List<String> getGroupsForCandidateUser(String candidateUser) {
         IdentityService identityService = getProcessEngineConfiguration().getIdentityService();
         List<Group> groups = identityService.createGroupQuery().groupMember(candidateUser).list();

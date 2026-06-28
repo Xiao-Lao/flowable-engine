@@ -48,14 +48,17 @@ public abstract class ActivityMigrationMapping {
         return fromCallActivityId;
     }
 
+    // 创建活动迁移映射 - 定义源活动到目标活动的迁移规则
     public static ActivityMigrationMapping.OneToOneMapping createMappingFor(String fromActivityId, String toActivityId) {
         return new OneToOneMapping(fromActivityId, toActivityId);
     }
 
+    // 创建活动迁移映射 - 定义源活动到目标活动的迁移规则
     public static ActivityMigrationMapping.OneToManyMapping createMappingFor(String fromActivityId, List<String> toActivityIds) {
         return new OneToManyMapping(fromActivityId, toActivityIds);
     }
 
+    // 创建活动迁移映射 - 定义源活动到目标活动的迁移规则
     public static ActivityMigrationMapping.ManyToOneMapping createMappingFor(List<String> fromActivityIds, String toActivityId) {
         return new ManyToOneMapping(fromActivityIds, toActivityId);
     }
