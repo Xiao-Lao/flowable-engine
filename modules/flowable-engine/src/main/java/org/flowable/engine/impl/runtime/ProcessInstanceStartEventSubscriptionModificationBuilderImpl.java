@@ -76,6 +76,7 @@ public class ProcessInstanceStartEventSubscriptionModificationBuilderImpl implem
         return tenantId;
     }
 
+    // 判断是否存在关联
     public boolean hasCorrelationParameterValues() {
         return correlationParameterValues.size() > 0;
     }
@@ -84,12 +85,14 @@ public class ProcessInstanceStartEventSubscriptionModificationBuilderImpl implem
         return correlationParameterValues;
     }
 
+    // 迁移流程定义
     @Override
     public void migrateToLatestProcessDefinition() {
         checkValidInformation();
         runtimeService.migrateProcessInstanceStartEventSubscriptionsToProcessDefinitionVersion(this);
     }
 
+    // 迁移流程定义
     @Override
     public void migrateToProcessDefinition(String processDefinitionId) {
         this.newProcessDefinitionId = processDefinitionId;
@@ -97,6 +100,7 @@ public class ProcessInstanceStartEventSubscriptionModificationBuilderImpl implem
         runtimeService.migrateProcessInstanceStartEventSubscriptionsToProcessDefinitionVersion(this);
     }
 
+    // 检查ValidInformation
     protected void checkValidInformation() {
         if (StringUtils.isEmpty(processDefinitionId)) {
             throw new FlowableIllegalArgumentException("The process definition must be provided using the exact id of the version the subscription was registered for.");

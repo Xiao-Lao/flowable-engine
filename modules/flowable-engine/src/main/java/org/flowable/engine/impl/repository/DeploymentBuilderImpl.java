@@ -60,6 +60,7 @@ public class DeploymentBuilderImpl implements DeploymentBuilder, Serializable {
         this.resourceEntityManager = CommandContextUtil.getProcessEngineConfiguration().getResourceEntityManager();
     }
 
+    // 添加InputStream
     @Override
     public DeploymentBuilder addInputStream(String resourceName, InputStream inputStream) {
         if (inputStream == null) {
@@ -73,6 +74,7 @@ public class DeploymentBuilderImpl implements DeploymentBuilder, Serializable {
         return this;
     }
 
+    // 添加资源
     @Override
     public DeploymentBuilder addClasspathResource(String resource) {
         try (final InputStream inputStream = ReflectUtil.getResourceAsStream(resource)) {
@@ -87,6 +89,7 @@ public class DeploymentBuilderImpl implements DeploymentBuilder, Serializable {
 
     }
 
+    // 添加String
     @Override
     public DeploymentBuilder addString(String resourceName, String text) {
         if (text == null) {
@@ -99,6 +102,7 @@ public class DeploymentBuilderImpl implements DeploymentBuilder, Serializable {
         return this;
     }
 
+    // 添加Bytes
     @Override
     public DeploymentBuilder addBytes(String resourceName, byte[] bytes) {
         if (bytes == null) {
@@ -112,6 +116,7 @@ public class DeploymentBuilderImpl implements DeploymentBuilder, Serializable {
         return this;
     }
 
+    // 添加ZipInputStream
     @Override
     public DeploymentBuilder addZipInputStream(ZipInputStream zipInputStream) {
         try {
@@ -133,6 +138,7 @@ public class DeploymentBuilderImpl implements DeploymentBuilder, Serializable {
         return this;
     }
 
+    // 添加BPMN模型
     @Override
     public DeploymentBuilder addBpmnModel(String resourceName, BpmnModel bpmnModel) {
         BpmnXMLConverter bpmnXMLConverter = new BpmnXMLConverter();

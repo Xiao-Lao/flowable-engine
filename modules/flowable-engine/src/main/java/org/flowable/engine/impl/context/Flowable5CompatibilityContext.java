@@ -24,10 +24,12 @@ public class Flowable5CompatibilityContext {
         return fallbackFlowable5CompatibilityHandlerThreadLocal.get();
     }
 
+    // 设置处理器
     public static void setFallbackFlowable5CompatibilityHandler(Flowable5CompatibilityHandler flowable5CompatibilityHandler) {
         fallbackFlowable5CompatibilityHandlerThreadLocal.set(flowable5CompatibilityHandler);
     }
 
+    // 移除处理器
     public static void removeFallbackFlowable5CompatibilityHandler() {
         fallbackFlowable5CompatibilityHandlerThreadLocal.remove();
     }

@@ -51,6 +51,7 @@ public class WSOperation implements OperationImplementation {
         return this.name;
     }
 
+    // 发送For
     @Override
     public MessageInstance sendFor(MessageInstance message, Operation operation, ConcurrentMap<QName, URL> overridenEndpointAddresses) throws Exception {
         Object[] inArguments = this.getInArguments(message);
@@ -68,6 +69,7 @@ public class WSOperation implements OperationImplementation {
         return message.getStructureInstance().toArray();
     }
 
+    // 获取OutArguments
     private Object[] getOutArguments(Operation operation) {
 
         MessageDefinition outMessage = operation.getOutMessage();
@@ -89,6 +91,7 @@ public class WSOperation implements OperationImplementation {
         return results;
     }
 
+    // 创建消息
     private MessageInstance createResponseMessage(Object[] results, Operation operation) {
         MessageInstance message = null;
         MessageDefinition outMessage = operation.getOutMessage();

@@ -32,6 +32,7 @@ public class BpmnOverrideContext {
 
     protected static ResourceBundle.Control resourceBundleControl = new ResourceBundleControl();
 
+    // 获取BpmnOverrideElementProperties
     public static ObjectNode getBpmnOverrideElementProperties(String id, String processDefinitionId) {
         ObjectNode definitionInfoNode = getProcessDefinitionInfoNode(processDefinitionId);
         ObjectNode elementProperties = null;
@@ -41,6 +42,7 @@ public class BpmnOverrideContext {
         return elementProperties;
     }
 
+    // 获取本地化
     public static ObjectNode getLocalizationElementProperties(String language, String id, String processDefinitionId, boolean useFallback) {
         ObjectNode definitionInfoNode = getProcessDefinitionInfoNode(processDefinitionId);
         ObjectNode localizationProperties = null;
@@ -64,10 +66,12 @@ public class BpmnOverrideContext {
         return localizationProperties;
     }
 
+    // 移除BpmnOverrideContext
     public static void removeBpmnOverrideContext() {
         bpmnOverrideContextThreadLocal.remove();
     }
 
+    // 获取流程定义信息
     public static ObjectNode getProcessDefinitionInfoNode(String processDefinitionId) {
         Map<String, ObjectNode> bpmnOverrideMap = getBpmnOverrideContext();
         if (!bpmnOverrideMap.containsKey(processDefinitionId)) {
@@ -81,6 +85,7 @@ public class BpmnOverrideContext {
         return getBpmnOverrideContext().get(processDefinitionId);
     }
 
+    // 获取BpmnOverrideContext
     protected static Map<String, ObjectNode> getBpmnOverrideContext() {
         Map<String, ObjectNode> bpmnOverrideMap = bpmnOverrideContextThreadLocal.get();
         if (bpmnOverrideMap == null) {
@@ -89,6 +94,7 @@ public class BpmnOverrideContext {
         return bpmnOverrideMap;
     }
 
+    // 添加BpmnOverrideElement
     protected static void addBpmnOverrideElement(String id, ObjectNode infoNode) {
         Map<String, ObjectNode> bpmnOverrideMap = bpmnOverrideContextThreadLocal.get();
         if (bpmnOverrideMap == null) {

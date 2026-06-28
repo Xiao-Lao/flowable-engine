@@ -32,6 +32,7 @@ import org.flowable.job.service.impl.asyncexecutor.AsyncExecutor;
 
 public class HistoryTestHelper {
     
+    // 判断是否历史级别
     public static boolean isHistoryLevelAtLeast(HistoryLevel historyLevel, ProcessEngineConfigurationImpl processEngineConfiguration) {
         return isHistoryLevelAtLeast(historyLevel, processEngineConfiguration, 20000);
     }
@@ -110,6 +111,7 @@ public class HistoryTestHelper {
         return !managementService.createHistoryJobQuery().list().isEmpty();
     }
     
+    // 判断是否任务
     public static boolean isHistoricTaskLoggingEnabled(ProcessEngineConfiguration configuration) {
         ProcessEngineConfigurationImpl processEngineConfiguration = (ProcessEngineConfigurationImpl) configuration;
         if (processEngineConfiguration.isEnableHistoricTaskLogging()) {

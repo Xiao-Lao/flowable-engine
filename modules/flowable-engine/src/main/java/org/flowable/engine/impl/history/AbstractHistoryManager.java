@@ -43,6 +43,7 @@ public abstract class AbstractHistoryManager extends AbstractManager implements 
         return processEngineConfiguration.getHistoryConfigurationSettings();
     }
     
+    // 判断是否历史级别
     @Override
     public boolean isHistoryLevelAtLeast(HistoryLevel level) {
         return isHistoryLevelAtLeast(level, null);
@@ -53,6 +54,7 @@ public abstract class AbstractHistoryManager extends AbstractManager implements 
         return getHistoryConfigurationSettings().isHistoryLevelAtLeast(level, processDefinitionId);
     }
 
+    // 判断是否HistoryEnabled
     @Override
     public boolean isHistoryEnabled() {
         return getHistoryConfigurationSettings().isHistoryEnabled();
@@ -63,16 +65,19 @@ public abstract class AbstractHistoryManager extends AbstractManager implements 
         return getHistoryConfigurationSettings().isHistoryEnabled(processDefinitionId);
     }
 
+    // 创建身份关联
     @Override
     public void createIdentityLinkComment(TaskEntity taskEntity, String userId, String groupId, String type, boolean create) {
         createIdentityLinkComment(taskEntity, userId, groupId, type, create, false);
     }
 
+    // 创建身份关联
     @Override
     public void createUserIdentityLinkComment(TaskEntity taskEntity, String userId, String type, boolean create) {
         createIdentityLinkComment(taskEntity, userId, null, type, create, false);
     }
 
+    // 创建身份关联
     @Override
     public void createGroupIdentityLinkComment(TaskEntity taskEntity, String groupId, String type, boolean create) {
         createIdentityLinkComment(taskEntity, null, groupId, type, create, false);
@@ -117,6 +122,7 @@ public abstract class AbstractHistoryManager extends AbstractManager implements 
         }
     }
 
+    // 创建流程实例
     @Override
     public void createProcessInstanceIdentityLinkComment(ExecutionEntity processInstance, String userId, String groupId, String type, boolean create) {
         createProcessInstanceIdentityLinkComment(processInstance, userId, groupId, type, create, false);
@@ -185,6 +191,7 @@ public abstract class AbstractHistoryManager extends AbstractManager implements 
         }
     }
 
+    // 更新Activity
     @Override
     public void updateActivity(ExecutionEntity childExecution, String oldActivityId, FlowElement newFlowElement, TaskEntity task, Date updateTime) {
         if (isHistoryLevelAtLeast(HistoryLevel.ACTIVITY)) {
@@ -203,6 +210,7 @@ public abstract class AbstractHistoryManager extends AbstractManager implements 
         }
     }
 
+    // 获取历史活动实例
     protected HistoricActivityInstanceEntity getHistoricActivityInstanceFromCache(String executionId, String activityId, boolean endTimeMustBeNull) {
         List<HistoricActivityInstanceEntity> cachedHistoricActivityInstances = getEntityCache().findInCache(HistoricActivityInstanceEntity.class);
         for (HistoricActivityInstanceEntity cachedHistoricActivityInstance : cachedHistoricActivityInstances) {
@@ -218,6 +226,7 @@ public abstract class AbstractHistoryManager extends AbstractManager implements 
         return null;
     }
 
+    // 查找历史活动实例
     @Override
     public HistoricActivityInstanceEntity findHistoricActivityInstance(ExecutionEntity execution, boolean endTimeMustBeNull) {
         if (isHistoryLevelAtLeast(HistoryLevel.ACTIVITY, execution.getProcessDefinitionId())) {
@@ -228,6 +237,7 @@ public abstract class AbstractHistoryManager extends AbstractManager implements 
         return null;
     }
 
+    // 获取活动ID
     protected String getActivityIdForExecution(ExecutionEntity execution) {
         String activityId = null;
         if (execution.getCurrentFlowElement() instanceof FlowNode) {
@@ -271,16 +281,19 @@ public abstract class AbstractHistoryManager extends AbstractManager implements 
         return null;
     }
 
+    // 解析ActivityType
     protected String parseActivityType(FlowElement element) {
         String elementType = element.getClass().getSimpleName();
         elementType = elementType.substring(0, 1).toLowerCase() + elementType.substring(1);
         return elementType;
     }
 
+    // 获取实体
     protected EntityCache getEntityCache() {
         return getSession(EntityCache.class);
     }
 
+    // 获取流程定义
     protected String getProcessDefinitionId(VariableInstanceEntity variable, ExecutionEntity sourceActivityExecution) {
         String processDefinitionId = null;
         if (sourceActivityExecution != null) {

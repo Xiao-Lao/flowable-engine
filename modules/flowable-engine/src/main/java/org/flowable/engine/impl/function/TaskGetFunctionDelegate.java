@@ -43,6 +43,7 @@ public class TaskGetFunctionDelegate implements FlowableFunctionDelegate {
         }
     }
 
+    // 获取任务
     public static TaskInfo getTask(String taskId) {
         TaskEntity task = CommandContextUtil.getTaskService().getTask(taskId);
         if (task != null) {

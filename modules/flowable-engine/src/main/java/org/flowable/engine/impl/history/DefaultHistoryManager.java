@@ -73,6 +73,7 @@ public class DefaultHistoryManager extends AbstractHistoryManager {
 
     // Process related history
 
+    // 记录流程实例结束的历史
     @Override
     public void recordProcessInstanceEnd(ExecutionEntity processInstance, String state, String deleteReason, String activityId, Date endTime) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForProcessInstance(processInstance)) {
@@ -109,6 +110,7 @@ public class DefaultHistoryManager extends AbstractHistoryManager {
         }
     }
 
+    // 记录流程实例启动的历史
     @Override
     public void recordProcessInstanceStart(ExecutionEntity processInstance) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForProcessInstance(processInstance)) {
@@ -206,6 +208,7 @@ public class DefaultHistoryManager extends AbstractHistoryManager {
 
     // Activity related history
 
+    // 记录活动开始的历史
     @Override
     public void recordActivityStart(ActivityInstance activityInstance) {
         if (activityInstance != null && getHistoryConfigurationSettings().isHistoryEnabledForActivity(activityInstance)) {
@@ -223,6 +226,7 @@ public class DefaultHistoryManager extends AbstractHistoryManager {
         }
     }
 
+    // 记录活动结束的历史
     @Override
     public void recordActivityEnd(ActivityInstance activityInstance) {
         if (activityInstance != null && getHistoryConfigurationSettings().isHistoryEnabledForActivity(activityInstance)) {
@@ -256,6 +260,7 @@ public class DefaultHistoryManager extends AbstractHistoryManager {
 
     // Task related history
 
+    // 记录任务创建的历史
     @Override
     public void recordTaskCreated(TaskEntity task, ExecutionEntity execution) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForUserTask(execution, task)) {
@@ -277,6 +282,7 @@ public class DefaultHistoryManager extends AbstractHistoryManager {
         }
     }
 
+    // 记录任务结束的历史
     @Override
     public void recordTaskEnd(TaskEntity task, ExecutionEntity execution, String userId, String deleteReason, Date endTime) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForUserTask(execution, task)) {
@@ -450,6 +456,7 @@ public class DefaultHistoryManager extends AbstractHistoryManager {
         }
     }
 
+    // 更新业务键
     @Override
     public void updateProcessBusinessKeyInHistory(ExecutionEntity processInstance) {
         if (processInstance != null) {
@@ -463,6 +470,7 @@ public class DefaultHistoryManager extends AbstractHistoryManager {
         }
     }
     
+    // 更新业务状态
     @Override
     public void updateProcessBusinessStatusInHistory(ExecutionEntity processInstance) {
         if (processInstance != null) {
@@ -476,6 +484,7 @@ public class DefaultHistoryManager extends AbstractHistoryManager {
         }
     }
     
+    // 更新到期日期
     @Override
     public void updateProcessDueDateInHistory(ExecutionEntity processInstance) {
         if (processInstance != null) {
@@ -489,6 +498,7 @@ public class DefaultHistoryManager extends AbstractHistoryManager {
         }
     }
 
+    // 更新ProcessClaimTimeInHistory
     @Override
     public void updateProcessClaimTimeInHistory(ExecutionEntity processInstance) {
         if (processInstance != null) {
@@ -503,6 +513,7 @@ public class DefaultHistoryManager extends AbstractHistoryManager {
         }
     }
 
+    // 更新流程定义
     @Override
     public void updateProcessDefinitionIdInHistory(ProcessDefinitionEntity processDefinitionEntity, ExecutionEntity processInstance) {
         if (isHistoryEnabled(processDefinitionEntity.getId())) {
@@ -542,6 +553,7 @@ public class DefaultHistoryManager extends AbstractHistoryManager {
         }
     }
 
+    // 更新历史活动实例
     @Override
     public void updateHistoricActivityInstance(ActivityInstance activityInstance) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForActivity(activityInstance)) {
@@ -564,11 +576,13 @@ public class DefaultHistoryManager extends AbstractHistoryManager {
         }
     }
 
+    // 删除用户任务
     @Override
     public void deleteHistoryUserTaskLog(long logNumber) {
         processEngineConfiguration.getTaskServiceConfiguration().getHistoricTaskService().deleteHistoricTaskLogEntry(logNumber);
     }
 
+    // 创建历史活动实例
     @Override
     public void createHistoricActivityInstance(ActivityInstance activityInstance) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForActivity(activityInstance)) {
@@ -576,6 +590,7 @@ public class DefaultHistoryManager extends AbstractHistoryManager {
         }
     }
 
+    // 创建历史活动实例
     protected HistoricActivityInstanceEntity createNewHistoricActivityInstance(ActivityInstance activityInstance) {
         HistoricActivityInstanceEntity historicActivityInstanceEntity = getHistoricActivityInstanceEntityManager().create(activityInstance);
 

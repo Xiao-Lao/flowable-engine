@@ -30,6 +30,7 @@ import org.flowable.engine.impl.ProcessEngineImpl;
  */
 public class DbSchemaDrop {
 
+    // 通过命令模式执行操作操作
     public static void main(String[] args) {
         ProcessEngineImpl processEngine = (ProcessEngineImpl) ProcessEngines.getDefaultProcessEngine();
         CommandExecutor commandExecutor = processEngine.getProcessEngineConfiguration().getCommandExecutor();

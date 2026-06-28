@@ -71,6 +71,7 @@ public class ProcessInstanceMigrationDocumentImpl implements ProcessInstanceMigr
         this.migrateToProcessDefinitionId = processDefinitionId;
     }
 
+    // 设置流程定义
     public void setMigrateToProcessDefinition(String processDefinitionKey, Integer processDefinitionVersion) {
         this.migrateToProcessDefinitionKey = processDefinitionKey;
         this.migrateToProcessDefinitionVersion = processDefinitionVersion;
@@ -82,6 +83,7 @@ public class ProcessInstanceMigrationDocumentImpl implements ProcessInstanceMigr
         this.migrateToProcessDefinitionTenantId = processDefinitionTenantId;
     }
 
+    // 设置脚本
     public void setPreUpgradeScript(Script script) {
         if (this.preUpgradeJavaDelegate == null && this.preUpgradeJavaDelegateExpression == null) {
             if (script != null) {
@@ -94,6 +96,7 @@ public class ProcessInstanceMigrationDocumentImpl implements ProcessInstanceMigr
         }
     }
 
+    // 设置委托
     public void setPreUpgradeJavaDelegate(String javaDelegateClassName) {
         if (this.preUpgradeScript == null && this.preUpgradeJavaDelegateExpression == null) {
             if (StringUtils.isNotEmpty(javaDelegateClassName)) {
@@ -106,6 +109,7 @@ public class ProcessInstanceMigrationDocumentImpl implements ProcessInstanceMigr
         }
     }
 
+    // 设置表达式
     public void setPreUpgradeJavaDelegateExpression(String expression) {
         if (this.preUpgradeScript == null && this.preUpgradeJavaDelegate == null) {
             if (StringUtils.isNotEmpty(expression)) {
@@ -118,6 +122,7 @@ public class ProcessInstanceMigrationDocumentImpl implements ProcessInstanceMigr
         }
     }
 
+    // 设置脚本
     public void setPostUpgradeScript(Script script) {
         if (this.postUpgradeJavaDelegate == null && this.postUpgradeJavaDelegateExpression == null) {
             if (script != null) {
@@ -130,6 +135,7 @@ public class ProcessInstanceMigrationDocumentImpl implements ProcessInstanceMigr
         }
     }
 
+    // 设置委托
     public void setPostUpgradeJavaDelegate(String javaDelegateClassName) {
         if (this.postUpgradeScript == null && this.postUpgradeJavaDelegateExpression == null) {
             if (StringUtils.isNotEmpty(javaDelegateClassName)) {
@@ -142,6 +148,7 @@ public class ProcessInstanceMigrationDocumentImpl implements ProcessInstanceMigr
         }
     }
 
+    // 设置表达式
     public void setPostUpgradeJavaDelegateExpression(String expression) {
         if (this.postUpgradeScript == null && this.postUpgradeJavaDelegate == null) {
             if (StringUtils.isNotEmpty(expression)) {
@@ -204,6 +211,7 @@ public class ProcessInstanceMigrationDocumentImpl implements ProcessInstanceMigr
         return postUpgradeJavaDelegateExpression;
     }
 
+    // 设置迁移
     public void setActivityMigrationMappings(List<ActivityMigrationMapping> activityMigrationMappings) {
         List<String> duplicates = findDuplicatedFromActivityIds(activityMigrationMappings);
         if (duplicates.isEmpty()) {
@@ -218,6 +226,7 @@ public class ProcessInstanceMigrationDocumentImpl implements ProcessInstanceMigr
         this.enableActivityMappings = enableActivityMappings;
     }
 
+    // 查找活动ID
     protected static List<String> findDuplicatedFromActivityIds(List<ActivityMigrationMapping> activityMigrationMappings) {
         //Frequency Map
         Map<String, Long> frequencyMap = activityMigrationMappings.stream()
@@ -235,6 +244,7 @@ public class ProcessInstanceMigrationDocumentImpl implements ProcessInstanceMigr
         return duplicatedActivityIds;
     }
 
+    // 构建变量
     protected static Map<String, Map<String, Object>> buildActivitiesLocalVariablesMap(List<ActivityMigrationMapping> activityMigrationMappings) {
 
         Map<String, Map<String, Object>> variablesMap = new HashMap<>();
@@ -274,6 +284,7 @@ public class ProcessInstanceMigrationDocumentImpl implements ProcessInstanceMigr
         return activitiesLocalVariables;
     }
 
+    // 设置流程实例
     public void setProcessInstanceVariables(Map<String, Object> processInstanceVariables) {
         this.processInstanceVariables = processInstanceVariables;
     }

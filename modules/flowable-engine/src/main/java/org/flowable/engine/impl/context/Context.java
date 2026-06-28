@@ -53,10 +53,12 @@ public class Context {
         return TransactionContextHolder.getTransactionContext();
     }
 
+    // 获取处理器
     public static Flowable5CompatibilityHandler getFlowable5CompatibilityHandler() {
         return getProcessEngineConfiguration().getFlowable5CompatibilityHandler();
     }
 
+    // 获取处理器
     public static Flowable5CompatibilityHandler getFallbackFlowable5CompatibilityHandler() {
         return Flowable5CompatibilityContext.getFallbackFlowable5CompatibilityHandler();
     }

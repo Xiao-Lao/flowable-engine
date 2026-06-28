@@ -26,6 +26,7 @@ import org.kie.api.KieBase;
  */
 public class RulesHelper {
 
+    // 查找部署
     public static KieBase findKnowledgeBaseByDeploymentId(String deploymentId) {
         DeploymentCache<Object> knowledgeBaseCache = CommandContextUtil.getProcessEngineConfiguration().getDeploymentManager().getKnowledgeBaseCache();
 

@@ -44,11 +44,13 @@ public class ProcessExpressionManager extends VariableScopeExpressionManager {
         addPreBeanResolver(new DynamicBeanPropertyELResolver(ItemInstance.class, "getFieldValue", "setFieldValue"));
     }
     
+    // 创建表达式
     @Override
     protected Expression createJuelExpression(String expression, ValueExpression valueExpression) {
         return new JuelExpression(this, this.delegateInterceptor, valueExpression, expression);
     }
     
+    // 创建变量
     @Override
     protected ELResolver createVariableElResolver() {
         return new ProcessVariableScopeELResolver();

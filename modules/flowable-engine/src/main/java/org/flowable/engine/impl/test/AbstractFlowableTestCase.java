@@ -91,6 +91,7 @@ public abstract class AbstractFlowableTestCase extends AbstractTestCase {
     protected DynamicBpmnService dynamicBpmnService;
     protected ProcessMigrationService processMigrationService;
 
+    // 初始化服务
     @BeforeEach
     public final void initializeServices(ProcessEngine processEngine) {
         processEngineConfiguration = ((ProcessEngineImpl) processEngine).getProcessEngineConfiguration();
@@ -106,6 +107,7 @@ public abstract class AbstractFlowableTestCase extends AbstractTestCase {
         processMigrationService = processEngine.getProcessMigrationService();
     }
 
+    // 清理部署
     protected static void cleanDeployments(ProcessEngine processEngine) {
         ProcessEngineConfiguration processEngineConfiguration = processEngine.getProcessEngineConfiguration();
         for (String autoDeletedDeploymentId : deploymentIdsForAutoCleanup) {
@@ -114,6 +116,7 @@ public abstract class AbstractFlowableTestCase extends AbstractTestCase {
         deploymentIdsForAutoCleanup.clear();
     }
 
+    // 校验HistoryData
     protected static void validateHistoryData(ProcessEngine processEngine) {
         ProcessEngineConfiguration processEngineConfiguration = processEngine.getProcessEngineConfiguration();
         HistoryService historyService = processEngine.getHistoryService();
@@ -256,6 +259,7 @@ public abstract class AbstractFlowableTestCase extends AbstractTestCase {
         JobTestHelper.waitForJobExecutorOnCondition(processEngineConfiguration, maxMillisToWait, intervalMillis, condition);
     }
 
+    // 执行作业
     public void executeJobExecutorForTime(long maxMillisToWait, long intervalMillis) {
         JobTestHelper.executeJobExecutorForTime(processEngineConfiguration, maxMillisToWait, intervalMillis);
     }
@@ -288,6 +292,7 @@ public abstract class AbstractFlowableTestCase extends AbstractTestCase {
         return model;
     }
     
+    // 创建候选
     public BpmnModel createOneTaskTestProcessWithCandidateStarterGroup() {
         BpmnModel model = new BpmnModel();
         org.flowable.bpmn.model.Process process = createOneTaskProcess();
@@ -297,6 +302,7 @@ public abstract class AbstractFlowableTestCase extends AbstractTestCase {
         return model;
     }
     
+    // 创建任务
     protected org.flowable.bpmn.model.Process createOneTaskProcess() {
         org.flowable.bpmn.model.Process process = new org.flowable.bpmn.model.Process();
         process.setId("oneTaskProcess");
@@ -324,6 +330,7 @@ public abstract class AbstractFlowableTestCase extends AbstractTestCase {
         return process;
     }
 
+    // 创建任务
     public BpmnModel createTwoTasksTestProcess() {
         BpmnModel model = new BpmnModel();
         org.flowable.bpmn.model.Process process = new org.flowable.bpmn.model.Process();
@@ -374,6 +381,7 @@ public abstract class AbstractFlowableTestCase extends AbstractTestCase {
         return processDefinition.getId();
     }
     
+    // 部署候选
     public String deployOneTaskTestProcessWithCandidateStarterGroup() {
         BpmnModel bpmnModel = createOneTaskTestProcessWithCandidateStarterGroup();
         Deployment deployment = repositoryService.createDeployment().addBpmnModel("oneTasktest.bpmn20.xml", bpmnModel).deploy();
@@ -384,6 +392,7 @@ public abstract class AbstractFlowableTestCase extends AbstractTestCase {
         return processDefinition.getId();
     }
 
+    // 部署任务
     public String deployTwoTasksTestProcess() {
         BpmnModel bpmnModel = createTwoTasksTestProcess();
         Deployment deployment = repositoryService.createDeployment().addBpmnModel("twoTasksTestProcess.bpmn20.xml", bpmnModel).deploy();
@@ -418,6 +427,7 @@ public abstract class AbstractFlowableTestCase extends AbstractTestCase {
         }
     }
     
+    // 删除部署
     protected void deleteDeployment(String deploymentId) {
         boolean isAsyncHistoryEnabled = processEngineConfiguration.isAsyncHistoryEnabled();
         HistoryManager asyncHistoryManager = null;
@@ -471,10 +481,12 @@ public abstract class AbstractFlowableTestCase extends AbstractTestCase {
         }
     }
 
+    // 完成任务
     protected void completeTask(Task task) {
         taskService.complete(task.getId());
     }
 
+    // 合并Lists
     protected static <T> List<T> mergeLists(List<T> list1, List<T> list2) {
         Objects.requireNonNull(list1);
         Objects.requireNonNull(list2);
@@ -485,6 +497,7 @@ public abstract class AbstractFlowableTestCase extends AbstractTestCase {
         return source.stream().collect(Collectors.groupingBy(classifier));
     }
 
+    // 获取活动ID
     protected String getJobActivityId(Job job) {
         Map<String, Object> jobConfigurationMap = processEngineConfiguration.getObjectMapper()
                 .readValue(job.getJobHandlerConfiguration(), new TypeReference<>() {
@@ -493,6 +506,7 @@ public abstract class AbstractFlowableTestCase extends AbstractTestCase {
         return (String) jobConfigurationMap.get("activityId");
     }
 
+    // 部署流程定义
     protected ProcessDefinition deployProcessDefinition(String name, String path) {
         Deployment deployment = repositoryService.createDeployment()
             .name(name)
@@ -520,6 +534,7 @@ public abstract class AbstractFlowableTestCase extends AbstractTestCase {
         return processDefinition;
     }
 
+    // 完成流程实例
     protected void completeProcessInstanceTasks(String processInstanceId) {
         List<Task> tasks;
         do {

@@ -274,6 +274,7 @@ public abstract class AbstractDynamicStateManager {
         return moveExecutionEntityContainerList;
     }
     
+    // 解析EnableActivityContainers
     public List<EnableActivityContainer> resolveEnableActivityContainers(ChangeActivityStateBuilderImpl changeActivityStateBuilder) {
         List<EnableActivityContainer> enableActivityContainerList = new ArrayList<>();
         if (!changeActivityStateBuilder.getEnableActivityIdList().isEmpty()) {
@@ -286,6 +287,7 @@ public abstract class AbstractDynamicStateManager {
         return enableActivityContainerList;
     }
 
+    // 解析执行实例
     protected ExecutionEntity resolveActiveExecution(String executionId, CommandContext commandContext) {
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager(commandContext);
         ExecutionEntity execution = executionEntityManager.findById(executionId);
@@ -301,6 +303,7 @@ public abstract class AbstractDynamicStateManager {
         return execution;
     }
 
+    // 解析执行实例
     protected List<ExecutionEntity> resolveActiveExecutions(String processInstanceId, String activityId, CommandContext commandContext) {
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager(commandContext);
         ExecutionEntity processExecution = executionEntityManager.findById(processInstanceId);
@@ -331,6 +334,7 @@ public abstract class AbstractDynamicStateManager {
         return executions;
     }
 
+    // 创建执行实例
     protected MoveExecutionEntityContainer createMoveExecutionEntityContainer(MoveActivityIdContainer activityContainer, List<ExecutionEntity> executions, CommandContext commandContext) {
         MoveExecutionEntityContainer moveExecutionEntityContainer = new MoveExecutionEntityContainer(executions, 
                 activityContainer.getMoveToActivityIds(), activityContainer.getActivityOptions());
@@ -356,6 +360,7 @@ public abstract class AbstractDynamicStateManager {
         return moveExecutionEntityContainer;
     }
 
+    // 准备执行实例
     protected void prepareMoveExecutionEntityContainer(MoveExecutionEntityContainer moveExecutionContainer, ProcessDefinition migrateToProcessDefinition, CommandContext commandContext) {
         ExpressionManager expressionManager = CommandContextUtil.getProcessEngineConfiguration(commandContext).getExpressionManager();
 
@@ -444,6 +449,7 @@ public abstract class AbstractDynamicStateManager {
         moveExecutionContainer.setDirectExecutionMigration(canContainerDirectMigrate && migrateToProcessDefinition != null);
     }
 
+    // 解析流程元素
     protected FlowElement resolveFlowElementFromBpmnModel(BpmnModel bpmnModel, String activityId) {
         FlowElement flowElement = bpmnModel.getFlowElement(activityId);
         if (flowElement == null) {
@@ -670,6 +676,7 @@ public abstract class AbstractDynamicStateManager {
         }
     }
 
+    // 处理子流程
     protected void processPendingEventSubProcessesStartEvents(ProcessInstanceChangeState processInstanceChangeState, CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         ProcessInstanceHelper processInstanceHelper = processEngineConfiguration.getProcessInstanceHelper();
@@ -726,6 +733,7 @@ public abstract class AbstractDynamicStateManager {
         executionEntityManager.deleteProcessInstance(processInstanceId, deleteReason, true);
     }
 
+    // 删除执行实例
     protected ExecutionEntity deleteParentExecutions(String parentExecutionId, Collection<FlowElementMoveEntry> moveToFlowElements, CommandContext commandContext) {
         return deleteParentExecutions(parentExecutionId, moveToFlowElements, null, commandContext);
     }
@@ -755,6 +763,7 @@ public abstract class AbstractDynamicStateManager {
         return parentExecution;
     }
 
+    // 删除执行实例
     protected ExecutionEntity deleteDirectParentExecutions(String parentExecutionId, Collection<FlowElementMoveEntry> moveToFlowElements, 
     		Collection<String> executionIdsNotToDelete, ProcessDefinition procDefToMigrateTo, 
     		MoveExecutionEntityContainer moveExecutionContainer, CommandContext commandContext) {
@@ -791,6 +800,7 @@ public abstract class AbstractDynamicStateManager {
         return parentExecution;
     }
 
+    // 判断是否流程元素
     protected boolean isSubProcessContainerOfAnyFlowElement(String subProcessId, Collection<FlowElementMoveEntry> moveToFlowElements) {
         Optional<SubProcess> isUsed = moveToFlowElements.stream()
             .map(FlowElementMoveEntry::getNewFlowElement)
@@ -802,6 +812,7 @@ public abstract class AbstractDynamicStateManager {
         return isUsed.isPresent();
     }
 
+    // 解析执行实例
     protected ExecutionEntity resolveParentExecutionToDelete(ExecutionEntity execution, Collection<FlowElementMoveEntry> moveToFlowElements) {
         ExecutionEntity parentExecution = execution.getParent();
 
@@ -821,6 +832,7 @@ public abstract class AbstractDynamicStateManager {
         return null;
     }
 
+    // 创建子流程
     protected List<ExecutionEntity> createEmbeddedSubProcessAndExecutions(Collection<FlowElementMoveEntry> moveToFlowElements, List<ExecutionEntity> movingExecutions, 
             MoveExecutionEntityContainer moveExecutionEntityContainer, ProcessInstanceChangeState processInstanceChangeState, CommandContext commandContext) {
 
@@ -952,6 +964,7 @@ public abstract class AbstractDynamicStateManager {
         return newChildExecutions;
     }
 
+    // 判断是否子流程
     protected boolean isSubProcessAncestorOfAnyExecution(String subProcessId, List<ExecutionEntity> executions) {
         for (ExecutionEntity execution : executions) {
             FlowElement executionElement = execution.getCurrentFlowElement();
@@ -963,6 +976,7 @@ public abstract class AbstractDynamicStateManager {
         return false;
     }
 
+    // 判断是否流程元素
     protected boolean isSubProcessAncestorOfAnyNewFlowElements(String subProcessId, Collection<FlowElementMoveEntry> flowElements) {
         for (FlowElementMoveEntry flowElementMoveEntry : flowElements) {
             if (isSubProcessAncestor(subProcessId, flowElementMoveEntry.getNewFlowElement())) {
@@ -972,6 +986,7 @@ public abstract class AbstractDynamicStateManager {
         return false;
     }
 
+    // 判断是否子流程
     private boolean isSubProcessAncestor(String subProcessId, FlowElement flowElement) {
         while (flowElement.getSubProcess() != null) {
             String execElemSubProcessId = flowElement.getSubProcess().getId();
@@ -983,6 +998,7 @@ public abstract class AbstractDynamicStateManager {
         return false;
     }
 
+    // 获取流程元素
     protected List<FlowElement> getFlowElementsInSubProcess(SubProcess subProcess, Collection<FlowElement> flowElements) {
         return flowElements.stream()
             .filter(e -> e.getSubProcess() != null)
@@ -990,6 +1006,7 @@ public abstract class AbstractDynamicStateManager {
             .collect(Collectors.toList());
     }
 
+    // 创建子流程
     protected ExecutionEntity createEmbeddedSubProcessHierarchy(SubProcess subProcess, ExecutionEntity defaultParentExecution, Map<String, SubProcess> subProcessesToCreate, Set<String> movingExecutionIds, ProcessInstanceChangeState processInstanceChangeState, CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         if (processInstanceChangeState.getProcessInstanceActiveEmbeddedExecutions().containsKey(subProcess.getId())) {
@@ -1044,6 +1061,7 @@ public abstract class AbstractDynamicStateManager {
         return subProcessExecution;
     }
 
+    // 处理数据对象
     protected Map<String, Object> processDataObjects(Collection<ValuedDataObject> dataObjects) {
         Map<String, Object> variablesMap = new HashMap<>();
         // convert data objects to process variables
@@ -1056,6 +1074,7 @@ public abstract class AbstractDynamicStateManager {
         return variablesMap;
     }
 
+    // 执行边界事件
     protected void executeBoundaryEvents(Collection<BoundaryEvent> boundaryEvents, ExecutionEntity execution) {
 
         // The parent execution becomes a scope, and a child execution is created for each of the boundary events
@@ -1080,6 +1099,7 @@ public abstract class AbstractDynamicStateManager {
         }
     }
 
+    // 创建活动实例
     protected ExecutionEntity createCallActivityInstance(CallActivity callActivity, ProcessDefinition subProcessDefinition, ExecutionEntity parentExecution, String initialActivityId, CommandContext commandContext) {
 
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -1142,6 +1162,7 @@ public abstract class AbstractDynamicStateManager {
         return subProcessInstance;
     }
 
+    // 迁移执行实例
     protected ExecutionEntity migrateExecutionEntity(ExecutionEntity parentExecutionEntity, ExecutionEntity childExecution, FlowElement originalElement, FlowElement newFlowElement, CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         TaskService taskService = processEngineConfiguration.getTaskServiceConfiguration().getTaskService();
@@ -1281,6 +1302,7 @@ public abstract class AbstractDynamicStateManager {
         return childExecution;
     }
     
+    // 处理服务任务
     protected void handleServiceTaskJobUpdate(ExecutionEntity childExecution, CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         ManagementService managementService = processEngineConfiguration.getManagementService();
@@ -1320,6 +1342,7 @@ public abstract class AbstractDynamicStateManager {
         }
     }
 
+    // 处理服务任务
     protected void handleExternalWorkerServiceTaskJobUpdate(ExecutionEntity childExecution, CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         ManagementService managementService = processEngineConfiguration.getManagementService();
@@ -1349,6 +1372,7 @@ public abstract class AbstractDynamicStateManager {
         }
     }
 
+    // 处理用户任务
     protected void handleUserTaskActivityOptions(ExecutionEntity taskExecution, SingleToActivityOptions<?> activityOptions, CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         TaskService taskService = processEngineConfiguration.getTaskServiceConfiguration().getTaskService();
@@ -1382,10 +1406,12 @@ public abstract class AbstractDynamicStateManager {
         }
     }
 
+    // 判断是否子流程
     protected boolean isEventSubProcessStart(FlowElement flowElement) {
         return flowElement instanceof StartEvent && flowElement.getSubProcess() != null && flowElement.getSubProcess() instanceof EventSubProcess;
     }
 
+    // 创建边界事件
     protected List<ExecutionEntity> createBoundaryEvents(List<BoundaryEvent> boundaryEvents, ExecutionEntity execution, CommandContext commandContext) {
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager(commandContext);
 
@@ -1424,10 +1450,12 @@ public abstract class AbstractDynamicStateManager {
         }
     }
 
+    // 判断是否多实例
     protected boolean isExecutionInsideMultiInstance(ExecutionEntity execution) {
         return getFlowElementMultiInstanceParentId(execution.getCurrentFlowElement()) != null;
     }
 
+    // 获取多实例
     protected String getFlowElementMultiInstanceParentId(FlowElement flowElement) {
         FlowElementsContainer parentContainer = flowElement.getParentContainer();
         while (parentContainer instanceof Activity) {
@@ -1439,6 +1467,7 @@ public abstract class AbstractDynamicStateManager {
         return null;
     }
 
+    // 判断是否多实例
     protected boolean isFlowElementMultiInstance(FlowElement flowElement) {
         if (flowElement instanceof Activity) {
             return ((Activity) flowElement).getLoopCharacteristics() != null;
@@ -1446,6 +1475,7 @@ public abstract class AbstractDynamicStateManager {
         return false;
     }
     
+    // 判断是否多实例
     protected boolean isTopLevelMultiInstanceRoot(ExecutionEntity execution) {
         boolean topLevelMultiInstanceRoot = false;
         if (execution.isMultiInstanceRoot()) {
@@ -1464,6 +1494,7 @@ public abstract class AbstractDynamicStateManager {
         return topLevelMultiInstanceRoot;
     }
     
+    // 判断是否存在多实例
     protected boolean hasSameMultiInstanceConfig(FlowElement sourceElement, FlowElement targetElement) {
         MultiInstanceLoopCharacteristics sourceMIConfig = null;
         if (sourceElement instanceof Activity) {
@@ -1494,6 +1525,7 @@ public abstract class AbstractDynamicStateManager {
         return true;
     }
 
+    // 处理子流程
     protected void processCreatedEventSubProcess(EventSubProcess eventSubProcess, ExecutionEntity eventSubProcessExecution, Set<String> movingExecutionIds, CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         EventSubscriptionService eventSubscriptionService = processEngineConfiguration.getEventSubscriptionServiceConfiguration().getEventSubscriptionService();
@@ -1702,6 +1734,7 @@ public abstract class AbstractDynamicStateManager {
         return false;
     }
 
+    // 判断是否执行实例
     protected boolean isOnlyRemainingExecutionAtParentScope(ExecutionEntity executionEntity, Set<String> ignoreExecutionIds, CommandContext commandContext) {
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager(commandContext);
         List<ExecutionEntity> siblingExecutions = executionEntityManager.findChildExecutionsByParentExecutionId(executionEntity.getParentId());
@@ -1712,6 +1745,7 @@ public abstract class AbstractDynamicStateManager {
             .count() == 0;
     }
 
+    // 判断是否表达式
     protected boolean isExpression(String variableName) {
         return variableName.startsWith("${") || variableName.startsWith("#{");
     }

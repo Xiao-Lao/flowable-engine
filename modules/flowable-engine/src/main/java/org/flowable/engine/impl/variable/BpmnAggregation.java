@@ -225,6 +225,7 @@ public class BpmnAggregation {
         return null;
     }
 
+    // 创建变量实例
     public static VariableInstanceEntity createScopedVariableAggregationVariableInstance(String tenantId, String varName, String scopeId, String subScopeId, Object value,
             VariableServiceConfiguration variableServiceConfiguration) {
 
@@ -238,10 +239,12 @@ public class BpmnAggregation {
         return variableInstance;
     }
 
+    // 分组变量实例
     public static Map<String, List<VariableInstance>> groupVariableInstancesByName(List<? extends VariableInstance> instances) {
         return instances.stream().collect(Collectors.groupingBy(VariableInstance::getName));
     }
 
+    // 解析变量
     public static VariableAggregator resolveVariableAggregator(VariableAggregationDefinition aggregation, DelegateExecution execution) {
         if (ImplementationType.IMPLEMENTATION_TYPE_CLASS.equalsIgnoreCase(aggregation.getImplementationType())) {
             Object delegate = ClassDelegateUtil.instantiateDelegate(aggregation.getImplementation(), null);
@@ -265,6 +268,7 @@ public class BpmnAggregation {
         }
     }
 
+    // 排序变量
     public static void sortVariablesByCounter(List<VariableInstance> variableInstances, List<VariableInstance> counterVariableInstances) {
         if (counterVariableInstances == null || counterVariableInstances.isEmpty()) {
             return;
@@ -281,6 +285,7 @@ public class BpmnAggregation {
         variableInstances.sort(Comparator.comparingInt(o -> sortOrder.getOrDefault(o.getId(), 0)));
     }
 
+    // 分组AggregationsByTarget
     public static Map<String, VariableAggregationDefinition> groupAggregationsByTarget(DelegateExecution multiInstanceRootExecution,
             Collection<VariableAggregationDefinition> aggregations, ProcessEngineConfigurationImpl processEngineConfiguration) {
 
@@ -293,6 +298,7 @@ public class BpmnAggregation {
         return aggregationsByTarget;
     }
 
+    // 获取AggregationTargetVarName
     public static String getAggregationTargetVarName(VariableAggregationDefinition aggregation, DelegateExecution execution,
             ProcessEngineConfigurationImpl processEngineConfiguration) {
         String targetVarName = null;

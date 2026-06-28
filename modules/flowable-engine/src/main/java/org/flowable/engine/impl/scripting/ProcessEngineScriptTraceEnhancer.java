@@ -50,6 +50,7 @@ public class ProcessEngineScriptTraceEnhancer implements ScriptTraceEnhancer {
         }
     }
 
+    // 添加作用域
     protected void addScopeTags(String processDefinitionId, ScriptTraceContext context) {
         ProcessDefinition processDefinition = getProcessDefinition(processDefinitionId);
         if (processDefinition != null) {
@@ -58,6 +59,7 @@ public class ProcessEngineScriptTraceEnhancer implements ScriptTraceEnhancer {
         }
     }
 
+    // 添加租户
     protected void addTenantId(ScriptTraceContext context, String tenantId) {
         if (tenantId != null && !tenantId.isEmpty()) {
             context.addTraceTag("tenantId", tenantId);
@@ -66,6 +68,7 @@ public class ProcessEngineScriptTraceEnhancer implements ScriptTraceEnhancer {
         }
     }
 
+    // 获取流程定义
     protected ProcessDefinition getProcessDefinition(String processDefinitionId) {
         if (processDefinitionId != null) {
             return ProcessDefinitionUtil.getProcessDefinition(processDefinitionId);

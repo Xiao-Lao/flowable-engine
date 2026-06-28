@@ -51,10 +51,12 @@ public class WSService implements BpmnInterfaceImplementation {
         this.client = client;
     }
 
+    // 添加操作
     public void addOperation(WSOperation operation) {
         this.operations.put(operation.getName(), operation);
     }
 
+    // 获取Client
     SyncWebServiceClient getClient() {
         if (this.client == null) {
             // TODO refactor to use configuration

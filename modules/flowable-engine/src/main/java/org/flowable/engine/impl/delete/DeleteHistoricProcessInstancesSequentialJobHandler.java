@@ -47,6 +47,7 @@ public class DeleteHistoricProcessInstancesSequentialJobHandler implements JobHa
         return TYPE;
     }
 
+    // 执行核心处理逻辑
     @Override
     public void execute(JobEntity job, String configuration, VariableScope variableScope, CommandContext commandContext) {
         ProcessEngineConfigurationImpl engineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -128,6 +129,7 @@ public class DeleteHistoricProcessInstancesSequentialJobHandler implements JobHa
         completeBatch(batch, DeleteProcessInstanceBatchConstants.STATUS_FAILED, engineConfiguration);
     }
 
+    // 完成批次
     protected void completeBatch(Batch batch, String status, ProcessEngineConfigurationImpl engineConfiguration) {
         engineConfiguration.getBatchServiceConfiguration()
                 .getBatchService()

@@ -24,6 +24,7 @@ import org.flowable.engine.impl.cfg.ProcessEngineConfigurationImpl;
  */
 public class VariableScopeResolverFactory implements ResolverFactory {
 
+    // 创建解析器
     @Override
     public Resolver createResolver(AbstractEngineConfiguration engineConfiguration, VariableContainer scopeContainer,
             VariableContainer inputVariableContainer) {

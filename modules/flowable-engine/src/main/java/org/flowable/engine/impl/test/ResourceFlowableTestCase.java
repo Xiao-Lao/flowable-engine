@@ -40,6 +40,7 @@ public abstract class ResourceFlowableTestCase extends AbstractFlowableTestCase 
         this.extension = new ResourceFlowableExtension(activitiConfigurationResource, processEngineName, this::additionalConfiguration);
     }
 
+    // 添加配置
     protected void additionalConfiguration(ProcessEngineConfiguration processEngineConfiguration) {
 
     }

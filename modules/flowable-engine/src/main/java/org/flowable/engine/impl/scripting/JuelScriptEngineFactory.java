@@ -37,11 +37,13 @@ public class JuelScriptEngineFactory implements ScriptEngineFactory {
         mimeTypes = Collections.unmodifiableList(new ArrayList<>(0));
     }
 
+    // 获取流程引擎
     @Override
     public String getEngineName() {
         return "juel";
     }
 
+    // 获取流程引擎
     @Override
     public String getEngineVersion() {
         return "1.0";
@@ -52,16 +54,19 @@ public class JuelScriptEngineFactory implements ScriptEngineFactory {
         return extensions;
     }
 
+    // 获取LanguageName
     @Override
     public String getLanguageName() {
         return "JSP 2.1 EL";
     }
 
+    // 获取LanguageVersion
     @Override
     public String getLanguageVersion() {
         return "2.1";
     }
 
+    // 获取MethodCallSyntax
     @Override
     public String getMethodCallSyntax(String obj, String method, String... arguments) {
         throw new UnsupportedOperationException("Method getMethodCallSyntax is not supported");
@@ -77,6 +82,7 @@ public class JuelScriptEngineFactory implements ScriptEngineFactory {
         return names;
     }
 
+    // 获取OutputStatement
     @Override
     public String getOutputStatement(String toDisplay) {
         // We will use out:print function to output statements
@@ -102,6 +108,7 @@ public class JuelScriptEngineFactory implements ScriptEngineFactory {
         return stringBuffer.toString();
     }
 
+    // 获取Parameter
     @Override
     public String getParameter(String key) {
         if (key.equals(ScriptEngine.NAME)) {
@@ -121,6 +128,7 @@ public class JuelScriptEngineFactory implements ScriptEngineFactory {
         }
     }
 
+    // 获取Program
     @Override
     public String getProgram(String... statements) {
         // Each statement is wrapped in '${}' to comply with EL
@@ -135,6 +143,7 @@ public class JuelScriptEngineFactory implements ScriptEngineFactory {
         return buf.toString();
     }
 
+    // 获取脚本
     @Override
     public ScriptEngine getScriptEngine() {
         return new JuelScriptEngine(this);
