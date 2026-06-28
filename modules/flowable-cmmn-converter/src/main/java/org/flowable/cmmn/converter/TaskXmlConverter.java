@@ -39,11 +39,13 @@ public class TaskXmlConverter extends PlanItemDefinitionXmlConverter {
         return CmmnXmlConstants.ELEMENT_TASK;
     }
 
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return true;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         Task task = null;
@@ -98,6 +100,7 @@ public class TaskXmlConverter extends PlanItemDefinitionXmlConverter {
         return task;
     }
 
+    // 转换ToJava服务任务
     protected void convertToJavaServiceTask(XMLStreamReader xtr, String className, ServiceTask serviceTask) {
         serviceTask.setType(ServiceTask.JAVA_TASK);
 
@@ -126,6 +129,7 @@ public class TaskXmlConverter extends PlanItemDefinitionXmlConverter {
 
     }
 
+    // 转换ToHttp任务
     protected Task convertToHttpTask(XMLStreamReader xtr, String className) {
         HttpServiceTask httpServiceTask = new HttpServiceTask();
         if (StringUtils.isNotBlank(className)) {
@@ -141,12 +145,14 @@ public class TaskXmlConverter extends PlanItemDefinitionXmlConverter {
         return httpServiceTask;
     }
 
+    // 转换ToMail任务
     protected Task convertToMailTask() {
         ServiceTask serviceTask = new ServiceTask();
         serviceTask.setType(ServiceTask.MAIL_TASK);
         return serviceTask;
     }
     
+    // 转换To案例页面任务
     protected Task convertToCasePageTask(XMLStreamReader xtr) {
         CasePageTask casePageTask = new CasePageTask();
         String formKey = xtr.getAttributeValue(CmmnXmlConstants.FLOWABLE_EXTENSIONS_NAMESPACE, CmmnXmlConstants.ATTRIBUTE_FORM_KEY);
@@ -192,6 +198,7 @@ public class TaskXmlConverter extends PlanItemDefinitionXmlConverter {
         return casePageTask;
     }
 
+    // 转换ToScript任务
     protected Task convertToScriptTask(XMLStreamReader xtr) {
         ScriptServiceTask scriptTask = new ScriptServiceTask();
         String scriptFormat = xtr.getAttributeValue(CmmnXmlConstants.FLOWABLE_EXTENSIONS_NAMESPACE, CmmnXmlConstants.ATTRIBUTE_SCRIPT_FORMAT);
@@ -214,6 +221,7 @@ public class TaskXmlConverter extends PlanItemDefinitionXmlConverter {
         return scriptTask;
     }
 
+    // 转换To外部工作者服务任务
     protected Task convertToExternalWorkerServiceTask(XMLStreamReader xtr) {
         ExternalWorkerServiceTask externalWorkerTask = new ExternalWorkerServiceTask();
 
@@ -230,10 +238,12 @@ public class TaskXmlConverter extends PlanItemDefinitionXmlConverter {
         return externalWorkerTask;
     }
 
+    // 转换ToSendEvent任务
     protected Task convertToSendEventTask(XMLStreamReader xmlStreamReader) {
         return new SendEventServiceTask();
     }
 
+    // 转换Common任务Attributes
     protected void convertCommonTaskAttributes(XMLStreamReader xtr, Task task) {
         task.setName(xtr.getAttributeValue(null, CmmnXmlConstants.ATTRIBUTE_NAME));
 

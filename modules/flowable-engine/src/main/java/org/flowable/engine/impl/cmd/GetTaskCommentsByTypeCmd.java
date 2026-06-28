@@ -32,6 +32,7 @@ public class GetTaskCommentsByTypeCmd extends GetTaskCommentsCmd {
         this.type = type;
     }
 
+    // 执行获取任务批注
     @Override
     public List<Comment> execute(CommandContext commandContext) {
         return CommandContextUtil.getCommentEntityManager(commandContext).findCommentsByTaskIdAndType(taskId, type);

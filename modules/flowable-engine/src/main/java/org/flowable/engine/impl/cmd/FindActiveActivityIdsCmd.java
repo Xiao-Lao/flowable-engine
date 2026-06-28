@@ -39,6 +39,7 @@ public class FindActiveActivityIdsCmd implements Command<List<String>>, Serializ
         this.executionId = executionId;
     }
 
+    // 执行查找流程中的活跃节点 - 校验参数、查找目标实体
     @Override
     public List<String> execute(CommandContext commandContext) {
         if (executionId == null) {
@@ -55,12 +56,14 @@ public class FindActiveActivityIdsCmd implements Command<List<String>>, Serializ
         return findActiveActivityIds(execution);
     }
 
+    // 查找活动
     public List<String> findActiveActivityIds(ExecutionEntity executionEntity) {
         List<String> activeActivityIds = new ArrayList<>();
         collectActiveActivityIds(executionEntity, activeActivityIds);
         return activeActivityIds;
     }
 
+    // 收集活动 - 遍历收集符合条件的数据
     protected void collectActiveActivityIds(ExecutionEntity executionEntity, List<String> activeActivityIds) {
         if (executionEntity.isActive() && executionEntity.getActivityId() != null) {
             activeActivityIds.add(executionEntity.getActivityId());

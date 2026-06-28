@@ -36,6 +36,7 @@ public class GetEntityLinkChildrenWithSameRootAsCaseInstanceCmd implements Comma
         this.caseInstanceId = caseInstanceId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public List<EntityLink> execute(CommandContext commandContext) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);

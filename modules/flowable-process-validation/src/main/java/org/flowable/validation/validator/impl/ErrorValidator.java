@@ -22,6 +22,7 @@ import org.flowable.validation.validator.ValidatorImpl;
  */
 public class ErrorValidator extends ValidatorImpl {
 
+    // 校验错误定义的定义是否符合规范
     @Override
     public void validate(BpmnModel bpmnModel, ProcessValidationContext validationContext) {
         if (bpmnModel.getErrors() != null) {

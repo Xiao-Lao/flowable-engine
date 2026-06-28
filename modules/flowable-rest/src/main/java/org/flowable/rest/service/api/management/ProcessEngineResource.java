@@ -44,6 +44,7 @@ public class ProcessEngineResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 根据ID获取流程引擎详情
     @ApiOperation(value = "Get engine info", tags = { "Engine" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the engine info is returned."),

@@ -21,6 +21,7 @@ import org.flowable.job.service.impl.asyncexecutor.FailedJobCommandFactory;
  */
 public class DefaultFailedJobCommandFactory implements FailedJobCommandFactory {
 
+    // 获取Command
     @Override
     public Command<Object> getCommand(String jobId, Throwable exception) {
         return new JobRetryCmd(jobId, exception);

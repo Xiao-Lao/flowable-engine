@@ -127,6 +127,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         setInnerActivityBehavior(innerActivityBehavior);
     }
 
+    // 执行多实例的运行时行为 - 传播错误事件
     @Override
     public void execute(DelegateExecution delegateExecution) {
         ExecutionEntity execution = (ExecutionEntity) delegateExecution;
@@ -164,8 +165,10 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         }
     }
 
+    // 创建多实例子执行 - 根据集合变量或循环次数创建相应数量的子执行实例
     protected abstract int createInstances(DelegateExecution execution);
     
+    // 离开当前节点 - 触发后续顺序流执行
     @Override
     public void leave(DelegateExecution execution) {
         DelegateExecution rootExecution = null;
@@ -180,6 +183,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         cleanupMiRoot(execution);
     }
 
+    // 判断是否存在变量
     protected boolean hasVariableAggregationDefinitions(DelegateExecution execution) {
         return aggregations != null && !aggregations.getAggregations().isEmpty();
     }
@@ -249,6 +253,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         }
     }
 
+    // 清理
     protected void cleanupMiRoot(DelegateExecution execution) {
         // Delete multi instance root and all child executions.
         // Create a fresh execution to continue
@@ -274,6 +279,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         super.leave(newExecution);
     }
 
+    // 执行补偿处理 - 触发已完成活动的补偿逻辑
     protected void executeCompensationBoundaryEvents(FlowElement flowElement, DelegateExecution execution) {
 
         // Execute compensation boundary events
@@ -301,6 +307,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         }
     }
 
+    // 查找事件
     protected Collection<BoundaryEvent> findBoundaryEventsForFlowNode(final String processDefinitionId, final FlowElement flowElement) {
         Process process = getProcessDefinition(processDefinitionId);
 
@@ -353,6 +360,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         }
     }
 
+    // 根据不同条件分支执行相应的处理逻辑
     protected void internalInterrupted(DelegateExecution execution) {
         if (hasVariableAggregationDefinitions(execution)) {
             Map<String, VariableAggregationDefinition> aggregationsByTarget = groupAggregationsByTarget(execution, aggregations.getOverviewAggregations(),
@@ -371,6 +379,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         }
     }
 
+    // 根据不同条件分支执行相应的处理逻辑
     public boolean completionConditionSatisfied(DelegateExecution execution) {
         if (completionCondition != null) {
             
@@ -401,12 +410,14 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         return false;
     }
     
+    // 获取变量
     public Integer getLoopVariable(DelegateExecution execution, String variableName) {
         VariableInstance variable = getLoopVariableInstance(execution, variableName);
         Object value = variable != null ? variable.getValue() : 0;
         return (Integer) (value != null ? value : 0);
     }
 
+    // 获取变量 - 包含查找或计算逻辑
     public VariableInstance getLoopVariableInstance(DelegateExecution execution, String variableName) {
         VariableInstance variable = execution.getVariableInstanceLocal(variableName);
         DelegateExecution parent = execution.getParent();
@@ -428,6 +439,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
                 processEngineConfiguration.getEngineCfgKey());
     }
 
+    // 发送事件事件通知 - 触发监听器并分发引擎事件
     protected void sendCompletedEvent(DelegateExecution execution) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
         processEngineConfiguration.getEventDispatcher().dispatchEvent(
@@ -435,6 +447,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
                 processEngineConfiguration.getEngineCfgKey());
     }
 
+    // 构建事件
     protected FlowableMultiInstanceActivityCompletedEvent buildCompletedEvent(DelegateExecution execution, FlowableEngineEventType eventType) {
         FlowElement flowNode = execution.getCurrentFlowElement();
 
@@ -446,6 +459,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
                 flowNode.getName(), execution.getId(), execution.getProcessInstanceId(), execution.getProcessDefinitionId(), flowNode);
     }
 
+    // 解析多实例数量 - 从集合变量或loopCardinality确定实例总数
     @SuppressWarnings("rawtypes")
     protected int resolveNrOfInstances(DelegateExecution execution) {
         if (loopCardinalityExpression != null) {
@@ -460,6 +474,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         }
     }
 
+    // 执行OriginalBehavior
     @SuppressWarnings("rawtypes")
     protected void executeOriginalBehavior(DelegateExecution execution, ExecutionEntity multiInstanceRootExecution, int loopCounter) {
         if (usesCollection() && collectionElementVariable != null) {
@@ -479,6 +494,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         CommandContextUtil.getAgenda().planContinueMultiInstanceOperation((ExecutionEntity) execution, multiInstanceRootExecution, loopCounter);
     }
 
+    // 解析 - 获取运行时实际值
     @SuppressWarnings("rawtypes")
     protected Collection resolveAndValidateCollection(DelegateExecution execution) {
         Object obj = resolveCollection(execution);
@@ -509,6 +525,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         }
     }
 
+    // 构建消息 - 根据不同条件分支处理
     protected String buildUnresolvedCollectionExceptionMessage() {
         StringBuilder exceptionStringBuilder = new StringBuilder("Couldn't resolve collection expression");
         if (collectionExpression != null) {
@@ -538,6 +555,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         return result;
     }
 
+    // 解析多实例集合 - 获取用于迭代的集合变量值
     protected Object resolveCollection(DelegateExecution execution) {
         Object collection = null;
         if (collectionExpression != null) {
@@ -560,6 +578,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         return flowNode.getSubProcess() != null;
     }
 
+    // 解析 - 获取运行时实际值
     protected int resolveLoopCardinality(DelegateExecution execution) {
         // Using Number since expr can evaluate to eg. Long (which is also the default for Juel)
         Object value = loopCardinalityExpression.getValue(execution);
@@ -578,6 +597,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         execution.setVariableLocal(variableName, value);
     }
 
+    // 获取变量 - 包含查找或计算逻辑
     protected Integer getLocalLoopVariable(DelegateExecution execution, String variableName) {
         Map<String, Object> localVariables = execution.getVariablesLocal();
         if (localVariables.containsKey(variableName)) {
@@ -626,6 +646,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         return ExecutionGraphUtil.getParentInstanceExecutionInMultiInstance((ExecutionEntity) execution);
     }
     
+    // 获取ActiveValue
     protected String getActiveValue(String originalValue, String propertyName, ObjectNode taskElementProperties) {
         String activeValue = originalValue;
         if (taskElementProperties != null) {
@@ -641,6 +662,7 @@ public abstract class MultiInstanceActivityBehavior extends FlowNodeActivityBeha
         return activeValue;
     }
 
+    // 创建FlowableCollectionHandler
     protected FlowableCollectionHandler createFlowableCollectionHandler(CollectionHandler handler, DelegateExecution execution) {
     	FlowableCollectionHandler collectionHandler = null;
 

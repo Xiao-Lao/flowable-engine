@@ -35,6 +35,7 @@ public class IbatisVariableTypeHandler implements TypeHandler<VariableType> {
         this.variableTypes = variableTypes;
     }
 
+    // 获取结果
     @Override
     public VariableType getResult(ResultSet rs, String columnName) throws SQLException {
         String typeName = rs.getString(columnName);
@@ -45,6 +46,7 @@ public class IbatisVariableTypeHandler implements TypeHandler<VariableType> {
         return type;
     }
 
+    // 获取结果
     @Override
     public VariableType getResult(CallableStatement cs, int columnIndex) throws SQLException {
         String typeName = cs.getString(columnIndex);
@@ -55,12 +57,14 @@ public class IbatisVariableTypeHandler implements TypeHandler<VariableType> {
         return type;
     }
 
+    // 设置Parameter
     @Override
     public void setParameter(PreparedStatement ps, int i, VariableType parameter, JdbcType jdbcType) throws SQLException {
         String typeName = parameter.getTypeName();
         ps.setString(i, typeName);
     }
 
+    // 获取结果
     @Override
     public VariableType getResult(ResultSet resultSet, int columnIndex) throws SQLException {
         String typeName = resultSet.getString(columnIndex);

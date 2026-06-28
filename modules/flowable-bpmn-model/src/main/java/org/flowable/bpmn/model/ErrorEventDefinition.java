@@ -67,6 +67,7 @@ public class ErrorEventDefinition extends EventDefinition {
     public void setErrorVariableLocalScope(Boolean errorVariableLocalScope) {
         this.errorVariableLocalScope = errorVariableLocalScope;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public ErrorEventDefinition clone() {
@@ -74,6 +75,7 @@ public class ErrorEventDefinition extends EventDefinition {
         clone.setValues(this);
         return clone;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(ErrorEventDefinition otherDefinition) {
         super.setValues(otherDefinition);

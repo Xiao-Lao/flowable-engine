@@ -44,6 +44,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Task Attachments" }, authorizations = { @Authorization(value = "basicAuth") })
 public class TaskAttachmentContentResource extends TaskBaseResource {
 
+    // 获取任务附件的二进制数据内容
     @ApiOperation(value = "Get the content for an attachment", tags = { "Task Attachments" },
             notes = "The response body contains the binary content. By default, the content-type of the response is set to application/octet-stream unless the attachment type contains a valid Content-type.")
     @ApiResponses(value = {

@@ -36,26 +36,31 @@ public class ClassDelegateHttpHandler extends CmmnClassDelegate implements HttpR
 
     private static final long serialVersionUID = 1L;
 
+    // 类委托HTTP处理器
     public ClassDelegateHttpHandler(String className, List<FieldExtension> fieldExtension) {
         super(className, fieldExtension);
     }
 
+    // 类委托HTTP处理器
     public ClassDelegateHttpHandler(Class<?> clazz, List<FieldExtension> fieldExtension) {
         super(clazz.getName(), fieldExtension);
     }
 
+    // 处理HTTP请求
     @Override
     public void handleHttpRequest(VariableContainer execution, HttpRequest httpRequest, FlowableHttpClient client) {
         HttpRequestHandler httpRequestHandler = getHttpRequestHandlerInstance();
         httpRequestHandler.handleHttpRequest(execution, httpRequest, client);
     }
 
+    // 处理HTTP响应
     @Override
     public void handleHttpResponse(VariableContainer execution, HttpResponse httpResponse) {
         HttpResponseHandler httpResponseHandler = getHttpResponseHandlerInstance();
         httpResponseHandler.handleHttpResponse(execution, httpResponse);
     }
 
+    // 获取HTTP请求处理器实例
     protected HttpRequestHandler getHttpRequestHandlerInstance() {
         Object delegateInstance = instantiate(className);
         if (delegateInstance instanceof HttpRequestHandler) {
@@ -65,6 +70,7 @@ public class ClassDelegateHttpHandler extends CmmnClassDelegate implements HttpR
         }
     }
 
+    // 获取HTTP响应处理器实例
     protected HttpResponseHandler getHttpResponseHandlerInstance() {
         Object delegateInstance = instantiate(className);
         if (delegateInstance instanceof HttpResponseHandler) {

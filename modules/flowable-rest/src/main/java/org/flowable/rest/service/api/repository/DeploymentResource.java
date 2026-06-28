@@ -50,6 +50,7 @@ public class DeploymentResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 根据ID获取部署详情
     @ApiOperation(value = "Get a deployment", tags = { "Deployment" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the deployment was found and returned."),
@@ -70,6 +71,7 @@ public class DeploymentResource {
         return restResponseFactory.createDeploymentResponse(deployment);
     }
 
+    // 删除指定的部署
     @ApiOperation(value = "Delete a deployment", tags = { "Deployment" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the deployment was found and has been deleted. Response-body is intentionally empty."),

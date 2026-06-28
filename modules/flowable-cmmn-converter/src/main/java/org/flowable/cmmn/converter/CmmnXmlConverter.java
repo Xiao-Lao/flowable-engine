@@ -141,18 +141,22 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         addElementConverter(new ExtensionElementsXMLConverter());
     }
 
+    // 添加转换器
     public static void addElementConverter(BaseCmmnXmlConverter converter) {
         elementConverters.put(converter.getXMLElementName(), converter);
     }
 
+    // 将XML流解析为CMMN模型对象
     public CmmnModel convertToCmmnModel(InputStreamProvider inputStreamProvider) {
         return convertToCmmnModel(inputStreamProvider, true, true);
     }
 
+    // 将XML流解析为CMMN模型对象
     public CmmnModel convertToCmmnModel(InputStreamProvider inputStreamProvider, boolean validateSchema, boolean enableSafeBpmnXml) {
         return convertToCmmnModel(inputStreamProvider, validateSchema, enableSafeBpmnXml, DEFAULT_ENCODING);
     }
 
+    // 将XML流解析为CMMN模型对象
     public CmmnModel convertToCmmnModel(InputStreamProvider inputStreamProvider, boolean validateSchema, boolean enableSafeBpmnXml, String encoding) {
         XMLInputFactory xif = XMLInputFactory.newInstance();
 
@@ -204,6 +208,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         }
     }
 
+    // 将XML流解析为CMMN模型对象
     public CmmnModel convertToCmmnModel(XMLStreamReader xtr) {
 
         ConversionHelper conversionHelper = new ConversionHelper();
@@ -247,6 +252,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         return conversionHelper.getCmmnModel();
     }
 
+    // 验证Model的合法性
     public void validateModel(InputStreamProvider inputStreamProvider) throws Exception {
         Schema schema = createSchema();
 
@@ -254,6 +260,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         validator.validate(new StreamSource(inputStreamProvider.getInputStream()));
     }
 
+    // 验证Model的合法性
     public void validateModel(XMLStreamReader xmlStreamReader) throws Exception {
         Schema schema = createSchema();
 
@@ -261,6 +268,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         validator.validate(new StAXSource(xmlStreamReader));
     }
 
+    // 创建Schema
     protected Schema createSchema() throws SAXException {
         SchemaFactory factory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
         Schema schema = null;
@@ -278,10 +286,12 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         return schema;
     }
 
+    // 将CMMN模型对象序列化为XML输出
     public byte[] convertToXML(CmmnModel model) {
         return convertToXML(model, DEFAULT_ENCODING);
     }
 
+    // 将CMMN模型对象序列化为XML输出
     public byte[] convertToXML(CmmnModel model, String encoding) {
         try {
 
@@ -345,6 +355,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         }
     }
 
+    // 处理CMMN元素s
     protected void processCmmnElements(ConversionHelper conversionHelper) {
         CmmnModel cmmnModel = conversionHelper.getCmmnModel();
         for (Case caze : cmmnModel.getCases()) {
@@ -414,6 +425,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         processAssociations(cmmnModel);
     }
 
+    // 处理DiEdges
     protected void processDiEdges(CmmnModel cmmnModel, List<CmmnDiEdge> diEdges) {
         if (diEdges.isEmpty()) {
             return;
@@ -454,6 +466,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         }
     }
 
+    // 处理Criteria
     protected void processCriteria(CmmnModel cmmnModel, List<Criterion> criteria) {
         for (Criterion criterion : criteria) {
             // Every criterion is potentially a target of an association
@@ -492,6 +505,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         }
     }
 
+    // 处理计划片段
     protected void processPlanFragment(CmmnModel cmmnModel, PlanFragment planFragment) {
         processPlanItems(cmmnModel, planFragment);
 
@@ -508,6 +522,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         }
     }
 
+    // 处理计划项s
     protected void processPlanItems(CmmnModel cmmnModel, PlanFragment planFragment) {
         for (PlanItem planItem : planFragment.getPlanItems()) {
             // Plan items are defined on the same level or in a higher parent stage, never in a child stage.
@@ -525,6 +540,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
 
     }
 
+    // 处理计划项之间的引用关系
     protected void procesPlanItem(CmmnModel cmmnModel, PlanItem planItem, PlanItemDefinition planItemDefinition) {
         if (!planItem.getEntryCriteria().isEmpty()) {
             resolveEntryCriteria(planItem);
@@ -601,6 +617,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         }
     }
 
+    // 解析EntryCriteria
     protected void resolveEntryCriteria(HasEntryCriteria hasEntryCriteria) {
         for (Criterion entryCriterion : hasEntryCriteria.getEntryCriteria()) {
             if (entryCriterion.getSentry() == null) {
@@ -617,6 +634,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         }
     }
 
+    // 解析退出准则的哨兵引用关系
     protected void resolveExitCriteriaSentry(HasExitCriteria hasExitCriteria) {
         for (Criterion exitCriterion : hasExitCriteria.getExitCriteria()) {
             Sentry sentry = exitCriterion.getParent().findSentry(exitCriterion.getSentryRef());
@@ -629,6 +647,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         }
     }
 
+    // 处理Sentries
     protected void processSentries(Stage planModelStage, PlanFragment planFragment) {
         for (Sentry sentry : planFragment.getSentries()) {
             for (SentryOnPart onPart : sentry.getOnParts()) {
@@ -649,6 +668,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         }
     }
 
+    // 确保模型中的所有元素都有唯一ID
     protected void ensureIds(List<? extends BaseElement> elements, String idPrefix) {
         Map<String, BaseElement> elementsWithId = new HashMap<>();
         Set<BaseElement> baseElementsWithoutId = new HashSet<>();
@@ -674,6 +694,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         }
     }
 
+    // 处理关联s
     protected void processAssociations(CmmnModel cmmnModel) {
         List<Association> associations = cmmnModel.getAssociations();
         for (Association association : associations) {
@@ -723,6 +744,7 @@ public class CmmnXmlConverter implements CmmnXmlConstants {
         return elementConverters;
     }
 
+    // 设置转换器sToCMMN模型Map
     public static void setConvertersToCmmnModelMap(Map<String, BaseCmmnXmlConverter> convertersToCmmnModelMap) {
         CmmnXmlConverter.elementConverters = convertersToCmmnModelMap;
     }

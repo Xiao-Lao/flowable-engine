@@ -68,6 +68,7 @@ public interface PlanItemInstanceState {
 
     Set<String> TERMINAL_STATES = new HashSet<>(Arrays.asList(COMPLETED, TERMINATED, FAILED));
 
+    // 判断实例是否处于终止状态
     static boolean isInTerminalState(PlanItemInstance planItemInstance) {
         return TERMINAL_STATES.contains(planItemInstance.getState());
     }

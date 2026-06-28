@@ -48,6 +48,7 @@ public abstract class AbstractSqlScriptBasedDbSchemaManager implements SchemaMan
         return Context.getCommandContext().getSession(SchemaManagerDatabaseConfiguration.class);
     }
 
+    // 按版本顺序执行SQL升级脚本，从当前版本升级到6.1.2.0
     protected void dbSchemaUpgradeUntil6120(final String component, final int currentDatabaseVersionsIndex, final String dbVersion) {
         FlowableVersion version = FlowableVersions.FLOWABLE_VERSIONS.get(currentDatabaseVersionsIndex);
         String currentVersion = version.getMainVersion();
@@ -81,6 +82,7 @@ public abstract class AbstractSqlScriptBasedDbSchemaManager implements SchemaMan
         }
     }
     
+    // 按版本顺序执行SQL升级脚本，从当前版本升级到最新版本
     protected void dbSchemaUpgrade(final String component, final int currentDatabaseVersionsIndex, final String engineDbVersion) {
         FlowableVersion version = FlowableVersions.FLOWABLE_VERSIONS.get(currentDatabaseVersionsIndex);
         String currentVersion = version.getMainVersion();
@@ -114,6 +116,7 @@ public abstract class AbstractSqlScriptBasedDbSchemaManager implements SchemaMan
         }
     }
 
+    // 通过JDBC元数据检查指定表是否存在，兼容多种数据库
     public boolean isTablePresent(String tableName) {
         // ACT-1610: in case the prefix IS the schema itself, we don't add the
         // prefix, since the check is already aware of the schema
@@ -171,10 +174,12 @@ public abstract class AbstractSqlScriptBasedDbSchemaManager implements SchemaMan
         return getDatabaseConfiguration().getDatabaseTablePrefix() + tableName;
     }
     
+    // 从属性表中读取引擎属性值
     public String getProperty(String propertyName) {
         return getProperty(propertyName, true);
     }
 
+    // 从属性表中读取引擎属性值
     public String getProperty(String propertyName, boolean checkPropertyTablePresent) {
         String tableName = getPropertyTable();
        
@@ -210,17 +215,20 @@ public abstract class AbstractSqlScriptBasedDbSchemaManager implements SchemaMan
         return PROPERTY_TABLE;
     }
     
+    // 根据数据库类型和操作类型构建SQL脚本资源路径
     public String getResourceForDbOperation(String directory, String operation, String component, String databaseType) {
         return getResourcesRootDirectory() + directory + "/flowable." + databaseType + "." + operation + "." + component + ".sql";
     }
     
     protected abstract String getResourcesRootDirectory();
     
+    // 执行必需的DDL脚本，找不到则抛异常
     public void executeMandatorySchemaResource(String operation, String component) {
         String databaseType = getDatabaseConfiguration().getDatabaseType();
         executeSchemaResource(operation, component, getResourceForDbOperation(operation, operation, component, databaseType), false);
     }
 
+    // 加载并执行SQL DDL脚本文件
     public void executeSchemaResource(String operation, String component, String resourceName, boolean isOptional) {
         InputStream inputStream = null;
         try {
@@ -238,6 +246,7 @@ public abstract class AbstractSqlScriptBasedDbSchemaManager implements SchemaMan
         }
     }
 
+    // 加载并执行SQL DDL脚本文件
     protected void executeSchemaResource(String operation, String component, String resourceName, InputStream inputStream) {
         logger.info("performing {} on {} with resource {}", operation, component, resourceName);
         String sqlStatement = null;
@@ -382,6 +391,7 @@ public abstract class AbstractSqlScriptBasedDbSchemaManager implements SchemaMan
         return line;
     }
 
+    // 判断异常是否因表不存在引起，兼容H2/MySQL/Oracle/Postgres
     protected boolean isMissingTablesException(Exception e) {
         String exceptionMessage = e.getMessage();
         if (e.getMessage() != null) {

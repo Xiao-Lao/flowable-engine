@@ -24,6 +24,7 @@ public interface JobHandler {
 
     String getType();
 
+    // 执行操作
     void execute(JobEntity job, String configuration, VariableScope variableScope, CommandContext commandContext);
 
 }

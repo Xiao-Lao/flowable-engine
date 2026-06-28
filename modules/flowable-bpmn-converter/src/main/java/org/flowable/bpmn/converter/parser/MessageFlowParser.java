@@ -27,6 +27,7 @@ import org.slf4j.LoggerFactory;
 public class MessageFlowParser implements BpmnXMLConstants {
 
     protected static final Logger LOGGER = LoggerFactory.getLogger(MessageFlowParser.class.getName());
+    // 解析消息流的XML内容并设置到模型对象
 
     public void parse(XMLStreamReader xtr, BpmnModel model) throws Exception {
         String id = xtr.getAttributeValue(null, ATTRIBUTE_ID);

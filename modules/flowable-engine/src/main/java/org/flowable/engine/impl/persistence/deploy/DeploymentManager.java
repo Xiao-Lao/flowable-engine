@@ -63,6 +63,7 @@ public class DeploymentManager {
         }
     }
 
+    // 查找流程定义
     public ProcessDefinition findDeployedProcessDefinitionById(String processDefinitionId) {
         if (processDefinitionId == null) {
             throw new FlowableIllegalArgumentException("Invalid process definition id : null");
@@ -82,6 +83,7 @@ public class DeploymentManager {
         return processDefinition;
     }
 
+    // 查找流程定义
     public ProcessDefinition findDeployedLatestProcessDefinitionByKey(String processDefinitionKey) {
         ProcessDefinition processDefinition = processDefinitionEntityManager.findLatestProcessDefinitionByKey(processDefinitionKey);
 
@@ -92,6 +94,7 @@ public class DeploymentManager {
         return processDefinition;
     }
 
+    // 查找流程定义
     public ProcessDefinition findDeployedLatestProcessDefinitionByKeyAndTenantId(String processDefinitionKey, String tenantId) {
         ProcessDefinition processDefinition = processDefinitionEntityManager.findLatestProcessDefinitionByKeyAndTenantId(processDefinitionKey, tenantId);
         if (processDefinition == null) {
@@ -101,6 +104,7 @@ public class DeploymentManager {
         return processDefinition;
     }
 
+    // 查找流程定义
     public ProcessDefinition findDeployedProcessDefinitionByKeyAndVersionAndTenantId(String processDefinitionKey, Integer processDefinitionVersion, String tenantId) {
         ProcessDefinition processDefinition = (ProcessDefinitionEntity) processDefinitionEntityManager
                 .findProcessDefinitionByKeyAndVersionAndTenantId(processDefinitionKey, processDefinitionVersion, tenantId);
@@ -137,6 +141,7 @@ public class DeploymentManager {
         return cachedProcessDefinition;
     }
 
+    // 获取资源
     public Object getAppResourceObject(String deploymentId) {
         Object appResourceObject = appResourceCache.get(deploymentId);
 
@@ -168,6 +173,7 @@ public class DeploymentManager {
         return appResourceObject;
     }
 
+    // 获取资源
     public AppModel getAppResourceModel(String deploymentId) {
         Object appResourceObject = getAppResourceObject(deploymentId);
         if (!(appResourceObject instanceof AppModel)) {
@@ -177,6 +183,7 @@ public class DeploymentManager {
         return (AppModel) appResourceObject;
     }
 
+    // 移除部署
     public void removeDeployment(String deploymentId, boolean cascade) {
 
         DeploymentEntity deployment = deploymentEntityManager.findById(deploymentId);

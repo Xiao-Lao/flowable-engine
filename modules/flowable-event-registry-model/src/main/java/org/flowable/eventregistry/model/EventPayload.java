@@ -64,12 +64,14 @@ public class EventPayload {
         this.header = header;
     }
     
+    // 工厂方法：创建一个标记为header的载荷
     public static EventPayload header(String name, String type) {
         EventPayload payload = new EventPayload(name, type);
         payload.setHeader(true);
         return payload;
     }
     
+    // 工厂方法：创建同时标记为header和关联参数的载荷
     public static EventPayload headerWithCorrelation(String name, String type) {
         EventPayload payload = new EventPayload(name, type);
         payload.setHeader(true);
@@ -86,6 +88,7 @@ public class EventPayload {
         this.correlationParameter = correlationParameter;
     }
 
+    // 工厂方法：创建一个标记为关联参数的载荷
     public static EventPayload correlation(String name, String type) {
         EventPayload payload = new EventPayload(name, type);
         payload.setCorrelationParameter(true);
@@ -101,6 +104,7 @@ public class EventPayload {
         this.isFullPayload = isFullPayload;
     }
     
+    // 工厂方法：创建一个标记为全量载荷的条目，不设类型
     public static EventPayload fullPayload(String name) {
         EventPayload payload = new EventPayload();
         payload.name = name;
@@ -126,6 +130,7 @@ public class EventPayload {
         this.extensionProperties = extensionProperties;
     }
 
+    // 判断该载荷是否不属于事件体（header、全量载荷或元参数不放入body）
     @JsonIgnore
     public boolean isNotForBody() {
         return header || isFullPayload || metaParameter;

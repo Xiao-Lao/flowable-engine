@@ -38,6 +38,7 @@ public class JsonUtil {
 
     private static final boolean JACKSON_2_PRESENT = ReflectUtil.isClassPresent("com.fasterxml.jackson.databind.JsonNode");
 
+    // 将Java对象安全地转换为Flowable JSON节点
     public static FlowableJsonNode asFlowableJsonNode(Object value) {
         if (value == null) {
             return null;
@@ -58,6 +59,7 @@ public class JsonUtil {
         return flowableJsonNode;
     }
 
+    // 将Java对象安全地转换为Flowable JSON数组节点
     public static FlowableArrayNode asFlowableArrayNode(Object value) {
         if (value == null) {
             return null;
@@ -79,6 +81,7 @@ public class JsonUtil {
         return flowableArrayNode;
     }
 
+    // 将Java对象安全地转换为Flowable JSON对象节点
     public static FlowableObjectNode asFlowableObjectNode(Object value) {
         if (value == null) {
             return null;
@@ -100,10 +103,12 @@ public class JsonUtil {
         return flowableObjectNode;
     }
 
+    // 将Java对象转换为Jackson JsonNode
     public static JsonNode asJsonNode(Object value, ObjectMapper objectMapper) {
         return asJsonNode(value, objectMapper, false);
     }
 
+    // 将Java对象转换为Jackson JsonNode
     public static JsonNode asJsonNode(Object value, ObjectMapper objectMapper, boolean allowOtherTypes) {
         if (value instanceof JsonNode jsonNode) {
             return jsonNode;
@@ -134,6 +139,7 @@ public class JsonUtil {
         throw new FlowableIllegalArgumentException("Cannot convert value of type " + value.getClass() + " to Jackson 3 JsonNode");
     }
 
+    // 如果值是JSON节点则深拷贝，避免共享引用导致的数据污染
     public static Object deepCopyIfJson(Object value) {
         if (value instanceof JsonNode jsonNode) {
             return jsonNode.deepCopy();
@@ -146,6 +152,7 @@ public class JsonUtil {
         return value;
     }
 
+    // 判断对象是否为JSON数组节点
     public static boolean isArrayNode(Object value) {
         if (value instanceof ArrayNode) {
             return true;
@@ -157,6 +164,7 @@ public class JsonUtil {
         return false;
     }
 
+    // 判断对象是否为JSON对象节点
     public static boolean isObjectNode(Object value) {
         if (value instanceof ObjectNode) {
             return true;
@@ -168,6 +176,7 @@ public class JsonUtil {
         return false;
     }
 
+    // 判断对象是否为JSON节点
     public static boolean isJsonNode(Object value) {
         if (value instanceof JsonNode) {
             return true;

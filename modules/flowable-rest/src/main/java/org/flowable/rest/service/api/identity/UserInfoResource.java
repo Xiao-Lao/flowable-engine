@@ -48,6 +48,7 @@ public class UserInfoResource extends BaseUserResource {
     @Autowired
     protected IdentityService identityService;
 
+    // 根据ID获取用户信息详情
     @ApiOperation(value = "Get a user’s info", tags = { "Users" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the user was found and the user has info for the given key."),
@@ -65,6 +66,7 @@ public class UserInfoResource extends BaseUserResource {
         return restResponseFactory.createUserInfoResponse(key, existingValue, user.getId());
     }
 
+    // 更新用户信息信息
     @ApiOperation(value = "Update a user’s info", tags = { "Users" }, nickname = "updateUserInfo")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the user was found and the info has been updated."),
@@ -90,6 +92,7 @@ public class UserInfoResource extends BaseUserResource {
         return restResponseFactory.createUserInfoResponse(key, userRequest.getValue(), user.getId());
     }
 
+    // 删除指定的用户信息
     @ApiOperation(value = "Delete a user’s info", tags = { "Users" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the user was found and the info for the given key has been deleted. Response body is left empty intentionally."),
@@ -109,6 +112,7 @@ public class UserInfoResource extends BaseUserResource {
         identityService.setUserInfo(user.getId(), validKey, null);
     }
 
+    // 校验用户信息key的有效性，无效则抛出404异常
     protected String getValidKeyFromRequest(User user, String key) {
         String existingValue = identityService.getUserInfo(user.getId(), key);
         if (existingValue == null) {

@@ -30,6 +30,7 @@ public class DeleteHistoricActivityInstancesCmd implements Command<Object>, Seri
         this.historicActivityInstanceQuery = historicActivityInstanceQuery;
     }
 
+    // 执行删除活动 - 校验参数
     @Override
     public Object execute(CommandContext commandContext) {
         if (historicActivityInstanceQuery == null) {

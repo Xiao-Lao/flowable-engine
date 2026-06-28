@@ -34,6 +34,7 @@ import org.flowable.common.engine.impl.interceptor.CommandContext;
  */
 public class ChildCaseInstanceStateChangeCallback implements RuntimeInstanceStateChangeCallback {
 
+    // 状态已变更
     @Override
     public void stateChanged(CallbackData callbackData) {
 

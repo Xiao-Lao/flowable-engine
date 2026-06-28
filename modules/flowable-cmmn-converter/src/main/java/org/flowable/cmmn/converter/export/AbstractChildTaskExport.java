@@ -24,6 +24,7 @@ import org.flowable.cmmn.model.CmmnModel;
  */
 public abstract class AbstractChildTaskExport<T extends ChildTask> extends AbstractPlanItemDefinitionExport<T> {
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionSpecificAttributes(T planItemDefinition, XMLStreamWriter xtw) throws Exception {
         if (StringUtils.isNotEmpty(planItemDefinition.getBusinessKey())) {
@@ -34,6 +35,7 @@ public abstract class AbstractChildTaskExport<T extends ChildTask> extends Abstr
         }
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected boolean writePlanItemDefinitionExtensionElements(CmmnModel model, T planItemDefinition, boolean didWriteExtensionElement, XMLStreamWriter xtw) throws Exception {
         boolean extensionElementWritten = super.writePlanItemDefinitionExtensionElements(model, planItemDefinition, didWriteExtensionElement, xtw);

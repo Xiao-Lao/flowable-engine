@@ -37,6 +37,7 @@ public class CreateTaskCmd implements Command<Task> {
         this.taskBuilder = taskBuilder;
     }
 
+    // 执行创建任务
     @Override
     public Task execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

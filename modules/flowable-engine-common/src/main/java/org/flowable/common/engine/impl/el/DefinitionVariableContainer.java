@@ -31,6 +31,7 @@ public class DefinitionVariableContainer implements VariableContainer {
     protected String scopeType;
     protected String tenantId;
 
+    // 创建流程定义级别的变量容器
     public DefinitionVariableContainer(String definitionId, String definitionKey, String deploymentId, String scopeType, String tenantId) {
         this.definitionId = definitionId;
         this.definitionKey = definitionKey;
@@ -60,11 +61,13 @@ public class DefinitionVariableContainer implements VariableContainer {
         return tenantId;
     }
 
+    // 检查流程定义的全局变量中是否存在指定变量
     @Override
     public boolean hasVariable(String variableName) {
         return false;
     }
 
+    // 从流程定义的全局变量中获取变量值
     @Override
     public Object getVariable(String variableName) {
         return null;

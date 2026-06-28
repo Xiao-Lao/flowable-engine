@@ -60,6 +60,7 @@ public abstract class AbstractDataManager<EntityImpl extends Entity> implements 
         return getSession(EntityCache.class);
     }
 
+    // 根据ID查询实体，优先从一级缓存获取
     @Override
     public EntityImpl findById(String entityId) {
         if (entityId == null) {
@@ -76,23 +77,27 @@ public abstract class AbstractDataManager<EntityImpl extends Entity> implements 
         return getDbSqlSession().selectById(getManagedEntityClass(), entityId, false);
     }
 
+    // 通过DbSqlSession插入实体到数据库
     @Override
     public void insert(EntityImpl entity) {
         getDbSqlSession().insert(entity, getIdGenerator());
     }
 
+    // 通过DbSqlSession更新实体
     @Override
     public EntityImpl update(EntityImpl entity) {
         getDbSqlSession().update(entity);
         return entity;
     }
 
+    // 通过DbSqlSession删除实体
     @Override
     public void delete(String id) {
         EntityImpl entity = findById(id);
         delete(entity);
     }
 
+    // 通过DbSqlSession删除实体
     @Override
     public void delete(EntityImpl entity) {
         getDbSqlSession().delete(entity);
@@ -109,6 +114,7 @@ public abstract class AbstractDataManager<EntityImpl extends Entity> implements 
         return new ArrayList<>(result);
     }
     
+    // 先从缓存查找匹配实体，未找到再查询数据库
     @SuppressWarnings("unchecked")
     protected EntityImpl getEntity(String selectQuery, Object parameter, SingleCachedEntityMatcher<EntityImpl> cachedEntityMatcher, boolean checkDatabase) {
         // Cache
@@ -155,6 +161,7 @@ public abstract class AbstractDataManager<EntityImpl extends Entity> implements 
         return getList(dbSqlSession, dbQueryName, parameter, cachedEntityMatcher, checkCache, false);
     }
     
+    // 查询数据库并合并缓存中的新版本实体，过滤已删除的实体
     @SuppressWarnings("unchecked")
     protected List<EntityImpl> getList(DbSqlSession dbSqlSession, String dbQueryName, Object parameter,
             CachedEntityMatcher<EntityImpl> cachedEntityMatcher, boolean checkCache, boolean includeDeleted) {
@@ -221,6 +228,7 @@ public abstract class AbstractDataManager<EntityImpl extends Entity> implements 
         return getListFromCache(entityMatcher, parameter, false);
     }
 
+    // 仅从缓存中查询匹配的实体列表
     @SuppressWarnings("unchecked")
     protected List<EntityImpl> getListFromCache(CachedEntityMatcher<EntityImpl> entityMatcher, Object parameter, boolean includeDeletedEntities) {
         Collection<CachedEntity> cachedObjects = getEntityCache().findInCacheAsCachedObjects(getManagedEntityClass());

@@ -42,6 +42,7 @@ public class CmmnParserImpl implements CmmnParser {
     protected CmmnActivityBehaviorFactory activityBehaviorFactory;
     protected ExpressionManager expressionManager;
 
+    // 解析输入数据
     @Override
     public CmmnParseResult parse(CmmnParseContext context) {
         EngineResource resourceEntity = context.resource();
@@ -50,6 +51,7 @@ public class CmmnParserImpl implements CmmnParser {
         return cmmnParseResult;
     }
 
+    // 解析输入数据
     public CmmnParseResult parse(CmmnParseContext context, StreamSource cmmnSource) {
         try {
             CmmnParseResult cmmnParseResult = new CmmnParseResult();
@@ -77,6 +79,7 @@ public class CmmnParserImpl implements CmmnParser {
         }
     }
 
+    // 转换CMMN模型
     protected CmmnModel convertToCmmnModel(CmmnParseContext context, StreamSource cmmnSource) {
         boolean enableSafeBpmnXml = context.enableSafeXml();
         String encoding = context.xmlEncoding();
@@ -85,6 +88,7 @@ public class CmmnParserImpl implements CmmnParser {
         return new CmmnXmlConverter().convertToCmmnModel(cmmnSource, validateCmmnXml, enableSafeBpmnXml, encoding);
     }
 
+    // 校验CMMN模型
     protected void validateCmmnModel(CaseValidator caseValidator, CmmnModel cmmnModel) {
         if (caseValidator == null) {
             logger.warn("Case should be validated, but no case validator is configured on the case engine configuration!");
@@ -117,6 +121,7 @@ public class CmmnParserImpl implements CmmnParser {
         }
     }
 
+    // 处理CMMN元素
     public void processCmmnElements(CmmnModel cmmnModel, CmmnParseResult parseResult) {
         for (Case caze : cmmnModel.getCases()) {
             cmmnParseHandlers.parseElement(this, parseResult, caze);
@@ -159,6 +164,7 @@ public class CmmnParserImpl implements CmmnParser {
         }
     }
 
+    // 获取案例定义
     public CaseDefinitionEntity getCaseDefinition(String caseDefinitionKey, List<CaseDefinitionEntity> caseDefinitions) {
         for (CaseDefinitionEntity caseDefinition : caseDefinitions) {
             if (caseDefinition.getKey().equals(caseDefinitionKey)) {

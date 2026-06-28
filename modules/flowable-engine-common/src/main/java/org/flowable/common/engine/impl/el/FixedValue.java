@@ -31,6 +31,7 @@ public class FixedValue implements Expression {
         this.value = value;
     }
     
+    // 返回固定的表达式值
     @Override
     public Object getValue(VariableContainer variableContainer) {
         return value;

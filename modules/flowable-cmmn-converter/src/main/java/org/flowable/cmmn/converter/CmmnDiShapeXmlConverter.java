@@ -27,11 +27,13 @@ public class CmmnDiShapeXmlConverter extends BaseCmmnXmlConverter {
         return CmmnXmlConstants.ELEMENT_DI_SHAPE;
     }
     
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return false;
     }
 
+    // 转换
     @Override
     protected BaseElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         CmmnDiShape diShape = new CmmnDiShape();
@@ -43,6 +45,7 @@ public class CmmnDiShapeXmlConverter extends BaseCmmnXmlConverter {
         return diShape;
     }
 
+    // 处理XML元素结束标签的逻辑
     @Override
     protected void elementEnd(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         conversionHelper.setCurrentDiShape(null);

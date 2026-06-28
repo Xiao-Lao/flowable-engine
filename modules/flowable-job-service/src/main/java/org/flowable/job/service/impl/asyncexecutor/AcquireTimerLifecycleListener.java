@@ -17,11 +17,15 @@ package org.flowable.job.service.impl.asyncexecutor;
  */
 public interface AcquireTimerLifecycleListener {
 
+    // 启动Acquiring
     void startAcquiring(String engineName, int maxTimerJobsPerAcquisition);
 
+    // 停止并清理资源
     void stopAcquiring(String engineName);
 
+    // 获取并锁定待处理的d作业
     void acquiredJobs(String engineName, int jobsAcquired, int maxTimerJobsPerAcquisition);
 
+    // 启动Waiting
     void startWaiting(String engineName, long millisToWait);
 }

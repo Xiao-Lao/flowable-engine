@@ -41,6 +41,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Process Definitions" }, authorizations = { @Authorization(value = "basicAuth") })
 public class ProcessDefinitionIdentityLinkCollectionResource extends BaseProcessDefinitionResource {
 
+    // 查询流程定义身份关联列表，支持分页和条件过滤
     @ApiOperation(value = "List candidate starters for a process-definition", nickname = "listProcessDefinitionIdentityLinks", tags = { "Process Definitions" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the process definition was found and the requested identity links are returned."),
@@ -57,6 +58,7 @@ public class ProcessDefinitionIdentityLinkCollectionResource extends BaseProcess
         return restResponseFactory.createRestIdentityLinks(repositoryService.getIdentityLinksForProcessDefinition(processDefinition.getId()));
     }
 
+    // 创建新的流程定义身份关联
     @ApiOperation(value = "Add a candidate starter to a process definition", tags = { "Process Definitions" },
             notes = "It is possible to add either a user or a group.",
             code = 201)

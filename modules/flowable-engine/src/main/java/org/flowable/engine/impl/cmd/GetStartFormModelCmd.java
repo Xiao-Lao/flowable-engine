@@ -47,6 +47,7 @@ public class GetStartFormModelCmd implements Command<FormInfo>, Serializable {
         this.processInstanceId = processInstanceId;
     }
 
+    // 执行获取启动表单 - 校验参数、查找目标实体
     @Override
     public FormInfo execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

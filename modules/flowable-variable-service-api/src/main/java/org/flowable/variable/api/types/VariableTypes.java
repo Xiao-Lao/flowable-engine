@@ -33,6 +33,7 @@ public interface VariableTypes {
      */
     VariableType findVariableType(Object value);
 
+    // 添加类型
     VariableTypes addType(VariableType type);
 
     /**
@@ -59,5 +60,6 @@ public interface VariableTypes {
 
     int getTypeIndex(String typeName);
 
+    // 移除类型
     VariableTypes removeType(VariableType type);
 }

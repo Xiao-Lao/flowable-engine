@@ -22,15 +22,18 @@ public class LongFormType extends AbstractFormType {
 
     private static final long serialVersionUID = 1L;
 
+    // 获取Name
     @Override
     public String getName() {
         return "long";
     }
 
+    // 获取MimeType
     public String getMimeType() {
         return "plain/text";
     }
 
+    // 转换模型
     @Override
     public Object convertFormValueToModelValue(String propertyValue) {
         if (propertyValue == null || "".equals(propertyValue)) {
@@ -39,6 +42,7 @@ public class LongFormType extends AbstractFormType {
         return Long.valueOf(propertyValue);
     }
 
+    // 转换模型
     @Override
     public String convertModelValueToFormValue(Object modelValue) {
         if (modelValue == null) {

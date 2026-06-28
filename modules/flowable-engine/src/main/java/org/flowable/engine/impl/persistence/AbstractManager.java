@@ -53,6 +53,7 @@ public abstract class AbstractManager {
         return Context.getCommandContext();
     }
 
+    // 获取Session
     protected <T> T getSession(Class<T> sessionClass) {
         return getCommandContext().getSession(sessionClass);
     }
@@ -63,74 +64,92 @@ public abstract class AbstractManager {
         return processEngineConfiguration;
     }
 
+    // 获取命令执行器
     protected CommandExecutor getCommandExecutor() {
         return getProcessEngineConfiguration().getCommandExecutor();
     }
 
+    // 获取Clock
     protected Clock getClock() {
         return getProcessEngineConfiguration().getClock();
     }
 
+    // 获取异步执行器
     protected AsyncExecutor getAsyncExecutor() {
         return getProcessEngineConfiguration().getAsyncExecutor();
     }
 
+    // 获取事件
     protected FlowableEventDispatcher getEventDispatcher() {
         return getProcessEngineConfiguration().getEventDispatcher();
     }
 
+    // 获取历史管理器
     protected HistoryManager getHistoryManager() {
         return getProcessEngineConfiguration().getHistoryManager();
     }
 
+    // 获取实体管理器
     protected DeploymentEntityManager getDeploymentEntityManager() {
         return getProcessEngineConfiguration().getDeploymentEntityManager();
     }
 
+    // 获取实体管理器
     protected ResourceEntityManager getResourceEntityManager() {
         return getProcessEngineConfiguration().getResourceEntityManager();
     }
 
+    // 获取实体管理器
     protected ByteArrayEntityManager getByteArrayEntityManager() {
         return getProcessEngineConfiguration().getByteArrayEntityManager();
     }
 
+    // 获取流程定义
     protected ProcessDefinitionEntityManager getProcessDefinitionEntityManager() {
         return getProcessEngineConfiguration().getProcessDefinitionEntityManager();
     }
 
+    // 获取流程定义信息
     protected ProcessDefinitionInfoEntityManager getProcessDefinitionInfoEntityManager() {
         return getProcessEngineConfiguration().getProcessDefinitionInfoEntityManager();
     }
 
+    // 获取实体管理器
     protected ModelEntityManager getModelEntityManager() {
         return getProcessEngineConfiguration().getModelEntityManager();
     }
 
+    // 获取实体管理器
     protected ExecutionEntityManager getExecutionEntityManager() {
         return getProcessEngineConfiguration().getExecutionEntityManager();
     }
 
+    // 获取活动实例
     protected ActivityInstanceEntityManager getActivityInstanceEntityManager() {
         return getProcessEngineConfiguration().getActivityInstanceEntityManager();
     }
 
+    // 获取历史流程实例
     protected HistoricProcessInstanceEntityManager getHistoricProcessInstanceEntityManager() {
         return getProcessEngineConfiguration().getHistoricProcessInstanceEntityManager();
     }
 
+    // 获取历史明细
     protected HistoricDetailEntityManager getHistoricDetailEntityManager() {
         return getProcessEngineConfiguration().getHistoricDetailEntityManager();
     }
 
+    // 获取历史活动实例
     protected HistoricActivityInstanceEntityManager getHistoricActivityInstanceEntityManager() {
         return getProcessEngineConfiguration().getHistoricActivityInstanceEntityManager();
     }
 
+    // 获取实体管理器
     protected AttachmentEntityManager getAttachmentEntityManager() {
         return getProcessEngineConfiguration().getAttachmentEntityManager();
     }
 
+    // 获取实体管理器
     protected CommentEntityManager getCommentEntityManager() {
         return getProcessEngineConfiguration().getCommentEntityManager();
     }

@@ -35,6 +35,7 @@ public class DeleteProcessInstancesByIdCmd implements Command<Void>, Serializabl
         this.deleteReason = deleteReason;
     }
 
+    // 执行删除(终止)流程实例 - 校验参数
     @Override
     public Void execute(CommandContext commandContext) {
         if (processInstanceIds == null) {

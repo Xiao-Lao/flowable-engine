@@ -31,6 +31,7 @@ public class TriggerPlanItemInstanceOperation extends AbstractPlanItemInstanceOp
         super(commandContext, planItemInstanceEntity);
     }
     
+    // 运行核心逻辑
     @Override
     public void run() {
         if (PlanItemInstanceState.ACTIVE.equals(planItemInstanceEntity.getState())
@@ -50,6 +51,7 @@ public class TriggerPlanItemInstanceOperation extends AbstractPlanItemInstanceOp
         }
     }
 
+    // 执行触发
     protected void executeTrigger() {
         Object behaviorObject = planItemInstanceEntity.getPlanItem().getBehavior();
         if (!(behaviorObject instanceof CmmnTriggerableActivityBehavior)) {

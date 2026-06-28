@@ -69,6 +69,7 @@ public abstract class AbstractSetProcessDefinitionStateCmd implements Command<Vo
         this.tenantId = tenantId;
     }
 
+    // 执行设置流程定义状态的抽象基类 - 兼容Flowable5旧版本
     @Override
     public Void execute(CommandContext commandContext) {
 
@@ -100,6 +101,7 @@ public abstract class AbstractSetProcessDefinitionStateCmd implements Command<Vo
         return null;
     }
 
+    // 查找流程定义
     protected List<ProcessDefinitionEntity> findProcessDefinition(CommandContext commandContext) {
 
         // If process definition is already provided (eg. when command is called through the DeployCmd)
@@ -147,6 +149,7 @@ public abstract class AbstractSetProcessDefinitionStateCmd implements Command<Vo
         return processDefinitionEntities;
     }
 
+    // 创建执行实例实例
     protected void createTimerForDelayedExecution(CommandContext commandContext, List<ProcessDefinitionEntity> processDefinitions) {
         for (ProcessDefinitionEntity processDefinition : processDefinitions) {
 
@@ -171,6 +174,7 @@ public abstract class AbstractSetProcessDefinitionStateCmd implements Command<Vo
         }
     }
 
+    // 变更流程定义
     protected void changeProcessDefinitionState(CommandContext commandContext, List<ProcessDefinitionEntity> processDefinitions) {
         for (ProcessDefinitionEntity processDefinition : processDefinitions) {
 
@@ -203,6 +207,7 @@ public abstract class AbstractSetProcessDefinitionStateCmd implements Command<Vo
         }
     }
 
+    // 流程实例
     protected List<ProcessInstance> fetchProcessInstancesPage(CommandContext commandContext, ProcessDefinition processDefinition, int currentPageStartIndex) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         if (SuspensionState.ACTIVE.equals(getProcessDefinitionSuspensionState())) {

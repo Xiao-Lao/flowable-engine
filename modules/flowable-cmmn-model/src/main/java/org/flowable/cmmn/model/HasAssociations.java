@@ -19,12 +19,14 @@ import java.util.List;
  */
 public interface HasAssociations {
     
+    // 添加关联
     void addIncomingAssociation(Association association);
     
     List<Association> getIncomingAssociations();
     
     void setIncomingAssociations(List<Association> incomingAssociations);
     
+    // 添加关联
     void addOutgoingAssociation(Association association);
     
     List<Association> getOutgoingAssociations();

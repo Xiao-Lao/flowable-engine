@@ -34,6 +34,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Tasks" }, authorizations = { @Authorization(value = "basicAuth") })
 public class TaskSubTaskCollectionResource extends TaskBaseResource {
 
+    // 查询子任务列表，支持分页和条件过滤
     @ApiOperation(value = "List of sub tasks for a task", nickname="listTaskSubtasks", tags = { "Tasks" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates request was successful and the  sub tasks are returned"),

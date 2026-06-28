@@ -38,6 +38,7 @@ public class SetJobRetriesCmd implements Command<Void>, Serializable {
     protected final String jobId;
     protected final int retries;
 
+    // 设置作业重试次数Cmd
     public SetJobRetriesCmd(String jobId, int retries, JobServiceConfiguration jobServiceConfiguration) {
         if (jobId == null || jobId.length() < 1) {
             throw new FlowableIllegalArgumentException("The job id is mandatory, but '" + jobId + "' has been provided.");
@@ -50,6 +51,7 @@ public class SetJobRetriesCmd implements Command<Void>, Serializable {
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Void execute(CommandContext commandContext) {
         JobEntity job = jobServiceConfiguration.getJobEntityManager().findById(jobId);

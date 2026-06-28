@@ -147,6 +147,7 @@ public class JsonNodeELResolver extends ELResolver {
         return result;
     }
 
+    // 根据属性名或索引从JSON节点中获取子节点，写模式下自动创建不存在的属性
     protected FlowableJsonNode getResultNode(FlowableJsonNode base, Object property, ELContext context) {
         if (property instanceof String) {
             FlowableJsonNode propertyNode = base.get((String) property);
@@ -204,6 +205,7 @@ public class JsonNodeELResolver extends ELResolver {
         return readOnly;
     }
     
+    // 拦截JSON节点上的方法调用，支持asString/asText/path/get等方法
     @Override
 	public Object invoke(ELContext context, Object base, Object method, Class<?>[] paramTypes, Object[] params) {
         if (!isResolvable(base)) {
@@ -285,6 +287,7 @@ public class JsonNodeELResolver extends ELResolver {
         }
     }
 
+    // 按值类型设置JSON对象节点的属性，支持各种基本类型和JSON节点
     protected void setValue(ELContext context, FlowableObjectNode node, Object property, Object value) {
         if (readOnly) {
             throw new PropertyNotWritableException("resolver is read-only");
@@ -320,6 +323,7 @@ public class JsonNodeELResolver extends ELResolver {
         context.setPropertyResolved(true);
     }
 
+    // 按索引设置JSON数组节点的元素值
     protected void setValue(ELContext context, FlowableArrayNode node, Object property, Object value) {
         if (readOnly) {
             throw new PropertyNotWritableException("resolver is read-only");

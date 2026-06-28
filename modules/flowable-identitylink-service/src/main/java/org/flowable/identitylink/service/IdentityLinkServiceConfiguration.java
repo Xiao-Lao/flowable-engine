@@ -85,6 +85,7 @@ public class IdentityLinkServiceConfiguration extends AbstractServiceConfigurati
         }
     }
 
+    // 初始化实体管理器
     public void initEntityManagers() {
         if (identityLinkEntityManager == null) {
             identityLinkEntityManager = new IdentityLinkEntityManagerImpl(this, identityLinkDataManager);

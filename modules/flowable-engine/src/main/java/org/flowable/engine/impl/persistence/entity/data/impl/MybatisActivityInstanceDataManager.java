@@ -44,6 +44,7 @@ public class MybatisActivityInstanceDataManager extends AbstractProcessDataManag
         super(processEngineConfiguration);
     }
 
+    // 获取实体
     @Override
     public Class<? extends ActivityInstanceEntity> getManagedEntityClass() {
         return ActivityInstanceEntityImpl.class;
@@ -54,6 +55,7 @@ public class MybatisActivityInstanceDataManager extends AbstractProcessDataManag
         return new ActivityInstanceEntityImpl();
     }
 
+    // 查找活动实例
     @Override
     public List<ActivityInstanceEntity> findUnfinishedActivityInstancesByExecutionAndActivityId(final String executionId, final String activityId) {
         Map<String, Object> params = new HashMap<>();
@@ -62,6 +64,7 @@ public class MybatisActivityInstanceDataManager extends AbstractProcessDataManag
         return getList("selectUnfinishedActivityInstanceExecutionIdAndActivityId", params, unfinishedActivityInstanceMatcher, true);
     }
     
+    // 查找活动实例
     @Override
     public List<ActivityInstanceEntity> findActivityInstancesByExecutionIdAndActivityId(final String executionId, final String activityId) {
         Map<String, Object> params = new HashMap<>();
@@ -70,6 +73,7 @@ public class MybatisActivityInstanceDataManager extends AbstractProcessDataManag
         return getList("selectActivityInstanceExecutionIdAndActivityId", params, activityInstanceMatcher, true);
     }
     
+    // 查找活动实例
     @Override
     public List<ActivityInstanceEntity> findActivityInstancesByProcessInstanceId(String processInstanceId, boolean includeDeleted) {
         List<ActivityInstanceEntity> activityInstances = getList(getDbSqlSession(), "selectActivityInstancesByProcessInstanceId", processInstanceId, 
@@ -79,11 +83,13 @@ public class MybatisActivityInstanceDataManager extends AbstractProcessDataManag
         return activityInstances;
     }
 
+    // 查找活动实例
     @Override
     public ActivityInstanceEntity findActivityInstanceByTaskId(String taskId) {
         return getEntity("selectActivityInstanceByTaskId", taskId, activityInstanceByTaskIdMatcher, true);
     }
 
+    // 删除活动实例
     @Override
     public void deleteActivityInstancesByProcessInstanceId(String processInstanceId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -93,12 +99,14 @@ public class MybatisActivityInstanceDataManager extends AbstractProcessDataManag
         }
     }
 
+    // 查找活动实例
     @Override
     public long findActivityInstanceCountByQueryCriteria(ActivityInstanceQueryImpl activityInstanceQuery) {
         setSafeInValueLists(activityInstanceQuery);
         return (Long) getDbSqlSession().selectOne("selectActivityInstanceCountByQueryCriteria", activityInstanceQuery);
     }
 
+    // 查找活动实例
     @Override
     @SuppressWarnings("unchecked")
     public List<ActivityInstance> findActivityInstancesByQueryCriteria(ActivityInstanceQueryImpl activityInstanceQuery) {
@@ -106,17 +114,20 @@ public class MybatisActivityInstanceDataManager extends AbstractProcessDataManag
         return getDbSqlSession().selectList("selectActivityInstancesByQueryCriteria", activityInstanceQuery);
     }
 
+    // 查找活动实例
     @Override
     @SuppressWarnings("unchecked")
     public List<ActivityInstance> findActivityInstancesByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectActivityInstanceByNativeQuery", parameterMap);
     }
 
+    // 查找活动实例
     @Override
     public long findActivityInstanceCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectActivityInstanceCountByNativeQuery", parameterMap);
     }
 
+    // 设置SafeInValueLists
     protected void setSafeInValueLists(ActivityInstanceQueryImpl activityInstanceQuery) {
         if (activityInstanceQuery.getProcessInstanceIds() != null) {
             activityInstanceQuery.setSafeProcessInstanceIds(createSafeInValuesList(activityInstanceQuery.getProcessInstanceIds()));

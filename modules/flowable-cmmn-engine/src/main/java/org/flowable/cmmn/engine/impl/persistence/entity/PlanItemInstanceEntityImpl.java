@@ -104,6 +104,7 @@ public class PlanItemInstanceEntityImpl extends AbstractCmmnEngineVariableScopeE
     public PlanItemInstanceEntityImpl() {
     }
 
+    // 构造函数，初始化相关组件和配置
     public PlanItemInstanceEntityImpl(HistoricPlanItemInstance historicPlanItemInstance) {
         setId(historicPlanItemInstance.getId());
         setName(historicPlanItemInstance.getName());
@@ -140,6 +141,7 @@ public class PlanItemInstanceEntityImpl extends AbstractCmmnEngineVariableScopeE
         setTenantId(historicPlanItemInstance.getTenantId());
     }
 
+    // 获取持久状态
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -187,6 +189,7 @@ public class PlanItemInstanceEntityImpl extends AbstractCmmnEngineVariableScopeE
         return new ReadOnlyDelegatePlanItemInstanceImpl(this);
     }
 
+    // 获取计划项
     @Override
     public PlanItem getPlanItem() {
         if (planItem == null) {
@@ -267,6 +270,7 @@ public class PlanItemInstanceEntityImpl extends AbstractCmmnEngineVariableScopeE
     public void setPlanItemDefinitionType(String planItemDefinitionType) {
         this.planItemDefinitionType = planItemDefinitionType;
     }
+    // 获取名称
     @Override
     public String getName() {
         if (StringUtils.isNotBlank(localizedName)) {
@@ -294,6 +298,7 @@ public class PlanItemInstanceEntityImpl extends AbstractCmmnEngineVariableScopeE
     public Date getStartTime() {
         return getCreateTime();
     }
+    // 设置启动时间
     @Override
     public void setStartTime(Date startTime) {
         setCreateTime(startTime);
@@ -502,6 +507,7 @@ public class PlanItemInstanceEntityImpl extends AbstractCmmnEngineVariableScopeE
         this.childPlanItemInstances = childPlanItemInstances;
     }
 
+    // 获取规划项
     @Override
     public List<PlanItem> getPlanItems() {
         PlanItem planItem = getPlanItem();
@@ -512,6 +518,7 @@ public class PlanItemInstanceEntityImpl extends AbstractCmmnEngineVariableScopeE
         }
     }
 
+    // 获取子级计划项实例
     @Override
     public List<PlanItemInstanceEntity> getChildPlanItemInstances() {
         if (childPlanItemInstances == null && id != null) {
@@ -520,6 +527,7 @@ public class PlanItemInstanceEntityImpl extends AbstractCmmnEngineVariableScopeE
         return childPlanItemInstances;
     }
     
+    // 获取阶段计划项实例实体
     @Override
     public PlanItemInstanceEntity getStagePlanItemInstanceEntity() {
         if (stagePlanItemInstance == null && stageInstanceId != null) {
@@ -552,6 +560,7 @@ public class PlanItemInstanceEntityImpl extends AbstractCmmnEngineVariableScopeE
         return getVariableServiceConfiguration().getVariableService().findVariableInstanceBySubScopeIdAndScopeType(id, ScopeTypes.CMMN);
     }
 
+    // 获取父级变量作用域
     @Override
     public VariableScopeImpl getParentVariableScope() {
         PlanItemInstanceEntity stagePlanItem = getStagePlanItemInstanceEntity();
@@ -572,6 +581,7 @@ public class PlanItemInstanceEntityImpl extends AbstractCmmnEngineVariableScopeE
         variableInstance.setScopeDefinitionId(caseDefinitionId);
     }
 
+    // 存储变量本地
     @Override
     protected boolean storeVariableLocal(String variableName) {
         if (super.storeVariableLocal(variableName)) {
@@ -593,12 +603,14 @@ public class PlanItemInstanceEntityImpl extends AbstractCmmnEngineVariableScopeE
         // TODO
     }
 
+    // 创建变量本地
     @Override
     protected void createVariableLocal(String variableName, Object value) {
         super.createVariableLocal(variableName, value);
         setVariableCount(variableCount + 1); 
     }
 
+    // 获取特定变量
     @Override
     protected VariableInstanceEntity getSpecificVariable(String variableName) {
         return getVariableServiceConfiguration().getVariableService()
@@ -609,6 +621,7 @@ public class PlanItemInstanceEntityImpl extends AbstractCmmnEngineVariableScopeE
                 .singleResult();
     }
 
+    // 获取特定变量
     @Override
     protected List<VariableInstanceEntity> getSpecificVariables(Collection<String> variableNames) {
         return getVariableServiceConfiguration().getVariableService()
@@ -669,6 +682,7 @@ public class PlanItemInstanceEntityImpl extends AbstractCmmnEngineVariableScopeE
         return currentLifecycleListener;
     }
 
+    // 设置当前生命周期监听器
     @Override
     public void setCurrentLifecycleListener(PlanItemInstanceLifecycleListener lifecycleListener, FlowableListener flowableListener) {
         this.currentLifecycleListener = lifecycleListener;
@@ -704,6 +718,7 @@ public class PlanItemInstanceEntityImpl extends AbstractCmmnEngineVariableScopeE
         this.stateChangeUnprocessed = stateChangeUnprocessed;
     }
 
+    // 获取计划项实例本地变量
     @Override
     public Map<String, Object> getPlanItemInstanceLocalVariables() {
         Map<String, Object> variables = new HashMap<>();
@@ -717,6 +732,7 @@ public class PlanItemInstanceEntityImpl extends AbstractCmmnEngineVariableScopeE
         return variables;
     }
 
+    // 获取查询变量
     @Override
     public List<VariableInstanceEntity> getQueryVariables() {
         if (queryVariables == null && Context.getCommandContext() != null) {

@@ -24,6 +24,7 @@ public class TenantAwareResetExpiredJobsRunnable extends ResetExpiredJobsRunnabl
     protected TenantInfoHolder tenantInfoHolder;
     protected String tenantId;
 
+    // 重置已过期的作业锁，使其可被重新获取
     public TenantAwareResetExpiredJobsRunnable(final AsyncExecutor asyncExecutor, TenantInfoHolder tenantInfoHolder, String tenantId) {
         super("flowable-tenant-" + tenantId + "-" + asyncExecutor.getJobServiceConfiguration().getEngineName() + "-reset-expired-jobs", asyncExecutor,
                 asyncExecutor.getJobServiceConfiguration().getJobEntityManager(),
@@ -34,10 +35,12 @@ public class TenantAwareResetExpiredJobsRunnable extends ResetExpiredJobsRunnabl
         this.tenantId = tenantId;
     }
 
+    // 获取租户Aware异步执行器
     protected ExecutorPerTenantAsyncExecutor getTenantAwareAsyncExecutor() {
         return (ExecutorPerTenantAsyncExecutor) asyncExecutor;
     }
 
+    // 执行运行逻辑
     @Override
     public synchronized void run() {
         tenantInfoHolder.setCurrentTenantId(tenantId);

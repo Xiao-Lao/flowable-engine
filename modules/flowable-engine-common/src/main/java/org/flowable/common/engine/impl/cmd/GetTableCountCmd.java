@@ -31,6 +31,7 @@ public class GetTableCountCmd implements Command<Map<String, Long>>, Serializabl
         this.engineType = engineType;
     }
 
+    // 查询所有数据库表的记录数
     @Override
     public Map<String, Long> execute(CommandContext commandContext) {
         return commandContext.getEngineConfigurations().get(engineType).getTableDataManager().getTableCount();

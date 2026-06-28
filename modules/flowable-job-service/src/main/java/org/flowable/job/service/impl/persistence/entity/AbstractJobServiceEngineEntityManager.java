@@ -36,17 +36,20 @@ public abstract class AbstractJobServiceEngineEntityManager<EntityImpl extends E
         super(jobServiceConfiguration, engineType, dataManager);
     }
 
+    // 创建实体事件实例
     @Override
     protected FlowableEntityEvent createEntityEvent(FlowableEngineEventType eventType, Entity entity) {
         return FlowableJobEventBuilder.createEntityEvent(eventType, entity);
     }
 
+    // 删除关联的字节数组引用
     protected void deleteByteArrayRef(ByteArrayRef jobByteArrayRef) {
         if (jobByteArrayRef != null) {
             jobByteArrayRef.delete(serviceConfiguration.getEngineName());
         }
     }
 
+    // 批量删除记录
     protected void bulkDeleteByteArraysById(List<String> byteArrayIds) {
         if (byteArrayIds != null && byteArrayIds.size() > 0) {
             CommandContext commandContext = Context.getCommandContext();

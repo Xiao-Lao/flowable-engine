@@ -48,6 +48,7 @@ public class VariableEventListenerActivityBehaviour extends CoreCmmnTriggerableA
         this.variableEventListener = variableEventListener;
     }
 
+    // 当状态转换时的回调处理
     @Override
     public void onStateTransition(CommandContext commandContext, DelegatePlanItemInstance planItemInstance, String transition) {
 
@@ -83,11 +84,13 @@ public class VariableEventListenerActivityBehaviour extends CoreCmmnTriggerableA
         }
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         // Nothing to do, logic happens on state transition
     }
 
+    // 触发后续操作
     @Override
     public void trigger(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         RepetitionRule repetitionRule = ExpressionUtil.getRepetitionRule(planItemInstanceEntity);

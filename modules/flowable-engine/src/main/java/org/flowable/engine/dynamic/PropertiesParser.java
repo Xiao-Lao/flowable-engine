@@ -21,6 +21,7 @@ import tools.jackson.databind.node.ObjectNode;
  * Created by Pardo David on 5/12/2016.
  */
 public interface PropertiesParser {
+    // 解析BPMN元素属性到动态流程定义摘要
     ObjectNode parseElement(FlowElement flowElement, ObjectNode flowElementNode, ObjectMapper mapper);
 
     boolean supports(FlowElement flowElement);

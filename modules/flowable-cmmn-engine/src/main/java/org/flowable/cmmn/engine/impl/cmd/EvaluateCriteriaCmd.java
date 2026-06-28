@@ -27,6 +27,7 @@ public class EvaluateCriteriaCmd implements Command<Void> {
         this.caseInstanceId = caseInstanceId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         CommandContextUtil.getAgenda(commandContext).planEvaluateCriteriaOperation(caseInstanceId);

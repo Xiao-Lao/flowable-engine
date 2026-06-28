@@ -53,6 +53,7 @@ public abstract class AbstractPlanItemDefinitionExport<T extends PlanItemDefinit
         writePlanItemDefinitionEndElement(xtw);
     }
 
+    // 将计划项信息写入XML输出流
     protected void writePlanItemDefinitionStartElement(T planItemDefinition, XMLStreamWriter xtw) throws Exception {
         xtw.writeStartElement(getPlanItemDefinitionXmlElementValue(planItemDefinition));
     }
@@ -65,6 +66,7 @@ public abstract class AbstractPlanItemDefinitionExport<T extends PlanItemDefinit
      */
     protected abstract String getPlanItemDefinitionXmlElementValue(T planItemDefinition);
 
+    // 将计划项信息写入XML输出流
     protected void writePlanItemDefinitionCommonAttributes(T planItemDefinition, XMLStreamWriter xtw, CmmnXmlConverterOptions options) throws Exception {
         xtw.writeAttribute(ATTRIBUTE_ID, planItemDefinition.getId());
 
@@ -109,11 +111,13 @@ public abstract class AbstractPlanItemDefinitionExport<T extends PlanItemDefinit
         return CmmnXmlUtil.writeExtensionElements(planItemDefinition, didWriteExtensionStartElement, model.getNamespaces(), xtw);
     }
     
+    // 将计划项信息写入XML输出流
     protected boolean writePlanItemDefinitionExtensionElements(CmmnModel model, T planItemDefinition, boolean didWriteExtensionElement, XMLStreamWriter xtw) throws Exception {
         return FlowableListenerExport.writeFlowableListeners(xtw, CmmnXmlConstants.ELEMENT_PLAN_ITEM_LIFECYCLE_LISTENER,
             planItemDefinition.getLifecycleListeners(), didWriteExtensionElement);
     }
 
+    // 将计划项信息写入XML输出流
     protected void writePlanItemDefinitionDefaultItemControl(CmmnModel model, T planItemDefinition, XMLStreamWriter xtw) throws Exception {
         if (planItemDefinition.getDefaultControl() != null) {
             PlanItemControlExport.writeDefaultControl(model, planItemDefinition.getDefaultControl(), xtw);
@@ -131,6 +135,7 @@ public abstract class AbstractPlanItemDefinitionExport<T extends PlanItemDefinit
 
     }
 
+    // 将计划项信息写入XML输出流
     protected void writePlanItemDefinitionEndElement(XMLStreamWriter xtw) throws Exception {
         xtw.writeEndElement();
     }

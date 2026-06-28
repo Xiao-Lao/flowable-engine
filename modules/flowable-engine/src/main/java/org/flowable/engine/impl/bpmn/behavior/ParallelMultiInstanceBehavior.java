@@ -128,6 +128,7 @@ public class ParallelMultiInstanceBehavior extends MultiInstanceActivityBehavior
         return nrOfInstances;
     }
 
+    // 判断当前活动是否配置为异步执行
     public boolean isAsyncWithoutWaitStates(ProcessEngineConfigurationImpl processEngineConfiguration) {
         return activity.isAsynchronous()
             && activity.getLoopCharacteristics().isNoWaitStatesAsyncLeave()
@@ -177,6 +178,7 @@ public class ParallelMultiInstanceBehavior extends MultiInstanceActivityBehavior
 
     }
 
+    // 根据不同条件分支执行相应的处理逻辑
     protected void internalLeave(DelegateExecution execution, boolean zeroNrOfInstances) {
         int loopCounter = getLoopVariable(execution, getCollectionElementIndexVariable());
         int nrOfInstances = getLoopVariable(execution, NUMBER_OF_INSTANCES);
@@ -247,6 +249,7 @@ public class ParallelMultiInstanceBehavior extends MultiInstanceActivityBehavior
         }
     }
 
+    // 执行实例
     protected void inactivateExecutionAndParentExecutions(DelegateExecution execution, ProcessEngineConfigurationImpl processEngineConfiguration) {
         inactivateExecution(execution, processEngineConfiguration);
 
@@ -257,6 +260,7 @@ public class ParallelMultiInstanceBehavior extends MultiInstanceActivityBehavior
         }
     }
 
+    // 执行实例
     protected ExecutionEntity inactivateExecution(DelegateExecution execution, ProcessEngineConfigurationImpl processEngineConfiguration) {
         processEngineConfiguration.getActivityInstanceEntityManager().recordActivityEnd((ExecutionEntity) execution, null);
         ExecutionEntity executionEntity = (ExecutionEntity) execution;
@@ -266,6 +270,7 @@ public class ParallelMultiInstanceBehavior extends MultiInstanceActivityBehavior
         return executionEntity;
     }
 
+    // 异步
     public boolean leaveAsync(ExecutionEntity execution) {
         int nrOfInstances = getLoopVariable(execution, NUMBER_OF_INSTANCES);
         int nrOfCompletedInstances = getLoopVariable(execution, NUMBER_OF_COMPLETED_INSTANCES);
@@ -277,6 +282,7 @@ public class ParallelMultiInstanceBehavior extends MultiInstanceActivityBehavior
         return false;
     }
 
+    // 离开当前节点 - 触发后续顺序流执行
     protected void leave(ExecutionEntity execution, int nrOfInstances, int nrOfCompletedInstances, boolean isCompletionConditionSatisfied) {
         DelegateExecution miRootExecution = getMultiInstanceRootExecution(execution);
         ExecutionEntity leavingExecution = null;
@@ -321,6 +327,7 @@ public class ParallelMultiInstanceBehavior extends MultiInstanceActivityBehavior
         super.leave(leavingExecution);
     }
 
+    // 补偿 - 根据不同条件分支处理
     protected Activity verifyCompensation(DelegateExecution execution, ExecutionEntity executionToUse, Activity activity) {
         boolean hasCompensation = false;
         if (activity instanceof Transaction) {
@@ -348,6 +355,7 @@ public class ParallelMultiInstanceBehavior extends MultiInstanceActivityBehavior
         return activity;
     }
 
+    // 活动 - 遍历并清理关联数据
     protected void verifyCallActivity(ExecutionEntity executionToUse, Activity activity) {
         if (activity instanceof CallActivity) {
             ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager();
@@ -380,6 +388,7 @@ public class ParallelMultiInstanceBehavior extends MultiInstanceActivityBehavior
     }
 
 
+    // 加锁保证并发安全 - 防止多个分支同时修改共享状态
     protected void lockFirstParentScope(DelegateExecution execution) {
 
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager();

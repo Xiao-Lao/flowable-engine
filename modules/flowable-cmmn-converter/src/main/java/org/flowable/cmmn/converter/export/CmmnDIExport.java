@@ -30,6 +30,7 @@ import org.flowable.cmmn.model.TextAnnotation;
 
 public class CmmnDIExport implements CmmnXmlConstants {
     
+    // 将CmmnDI信息写入XML输出流
     public static void writeCmmnDI(CmmnModel model, XMLStreamWriter xtw) throws Exception {
         // CMMN DI information
         xtw.writeStartElement(CMMNDI_PREFIX, ELEMENT_DI_CMMN, CMMNDI_NAMESPACE);
@@ -79,6 +80,7 @@ public class CmmnDIExport implements CmmnXmlConstants {
         xtw.writeEndElement();
     }
     
+    // 将PlanModel信息写入XML输出流
     protected static void writePlanModel(Stage stage, CmmnModel model, XMLStreamWriter xtw) throws Exception {
         createCmmnShape(model, stage.getId(), xtw);
         for (Criterion criterion : stage.getExitCriteria()) {
@@ -86,6 +88,7 @@ public class CmmnDIExport implements CmmnXmlConstants {
         }
     }
     
+    // 将计划项信息写入XML输出流
     protected static void writePlanItem(PlanItem planItem, CmmnModel model, XMLStreamWriter xtw) throws Exception {
         createCmmnShape(model, planItem.getId(), xtw);
         for (Criterion criterion : planItem.getEntryCriteria()) {
@@ -97,10 +100,12 @@ public class CmmnDIExport implements CmmnXmlConstants {
         }
     }
 
+    // 将文本注解信息写入XML输出流
     protected static void writeTextAnnotation(TextAnnotation textAnnotation, CmmnModel model, XMLStreamWriter xtw) throws Exception {
         createCmmnShape(model, textAnnotation.getId(), xtw);
     }
     
+    // 创建CmmnShape
     protected static void createCmmnShape(CmmnModel model, String elementId, XMLStreamWriter xtw) throws Exception {
         GraphicInfo graphicInfo = model.getGraphicInfo(elementId);
         if (graphicInfo == null) {
@@ -131,6 +136,7 @@ public class CmmnDIExport implements CmmnXmlConstants {
         
     }
     
+    // 创建CmmnEdge
     protected static void createCmmnEdge(CmmnModel model, String associationId, String sourceElementId, String targetElementId, XMLStreamWriter xtw) throws Exception {
         xtw.writeStartElement(CMMNDI_PREFIX, ELEMENT_DI_EDGE, CMMNDI_NAMESPACE);
         String edgeId = associationId;
@@ -179,6 +185,7 @@ public class CmmnDIExport implements CmmnXmlConstants {
         xtw.writeEndElement();
     }
 
+    // 添加标签元素内容到XML
     protected static void addLabelElementContent(GraphicInfo labelGraphicInfo, XMLStreamWriter xtw) throws Exception {
         if (labelGraphicInfo.getRotation() > 0) {
             xtw.writeAttribute(FLOWABLE_EXTENSIONS_NAMESPACE, ATTRIBUTE_DI_ROTATION, String.valueOf(labelGraphicInfo.getRotation()));

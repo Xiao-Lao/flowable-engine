@@ -50,6 +50,7 @@ public class SetProcessInstanceBusinessKeyCmd implements Command<Void>, Serializ
         this.businessKey = businessKey;
     }
 
+    // 执行设置流程实例业务标识 - 校验参数、查找目标实体、兼容Flowable5旧版本
     @Override
     public Void execute(CommandContext commandContext) {
         ExecutionEntityManager executionManager = CommandContextUtil.getExecutionEntityManager(commandContext);

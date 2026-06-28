@@ -36,6 +36,7 @@ public class ErrorEventDefinitionParseHandler extends AbstractBpmnParseHandler<E
         return ErrorEventDefinition.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, ErrorEventDefinition eventDefinition) {
         if (bpmnParse.getCurrentFlowElement() instanceof BoundaryEvent boundaryEvent) {

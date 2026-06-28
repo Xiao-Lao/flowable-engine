@@ -43,6 +43,7 @@ public class ParsedDeploymentBuilder {
         this.deploymentSettings = deploymentSettings;
     }
 
+    // 遍历收集符合条件的数据
     public ParsedDeployment build() {
         List<ProcessDefinitionEntity> processDefinitions = new ArrayList<>();
         Map<ProcessDefinitionEntity, BpmnParse> processDefinitionsToBpmnParseMap = new LinkedHashMap<>();
@@ -65,6 +66,7 @@ public class ParsedDeploymentBuilder {
                 processDefinitionsToBpmnParseMap, processDefinitionsToResourceMap);
     }
 
+    // 创建资源实例
     protected BpmnParse createBpmnParseFromResource(EngineResource resource) {
         String resourceName = resource.getName();
         ByteArrayInputStream inputStream = new ByteArrayInputStream(resource.getBytes());
@@ -102,6 +104,7 @@ public class ParsedDeploymentBuilder {
         return bpmnParse;
     }
 
+    // 资源
     protected boolean isBpmnResource(String resourceName) {
         for (String suffix : ResourceNameUtil.BPMN_RESOURCE_SUFFIXES) {
             if (resourceName.endsWith(suffix)) {

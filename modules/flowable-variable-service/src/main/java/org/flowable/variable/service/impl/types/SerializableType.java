@@ -68,6 +68,7 @@ public class SerializableType extends ByteArrayType implements MutableVariableTy
         this.trackDeserializedObjects = trackDeserializedObjects;
     }
 
+    // 获取值
     @Override
     public Object getValue(ValueFields valueFields) {
         Object cachedObject = valueFields.getCachedValue();
@@ -88,6 +89,7 @@ public class SerializableType extends ByteArrayType implements MutableVariableTy
         return null; // byte array is null
     }
 
+    // 设置值
     @Override
     public void setValue(Object value, ValueFields valueFields) {
         byte[] bytes = serialize(value, valueFields);
@@ -113,6 +115,7 @@ public class SerializableType extends ByteArrayType implements MutableVariableTy
     }
 
 
+    // 仅在值变更时更新值
     @Override
     public boolean updateValueIfChanged(Object tracedObject, byte[] originalBytes,
         VariableInstanceEntity variableInstanceEntity) {
@@ -133,6 +136,7 @@ public class SerializableType extends ByteArrayType implements MutableVariableTy
         return valueChanged;
     }
 
+    // 序列化对象
     public byte[] serialize(Object value, ValueFields valueFields) {
         if (value == null) {
             return null;
@@ -150,6 +154,7 @@ public class SerializableType extends ByteArrayType implements MutableVariableTy
         return baos.toByteArray();
     }
 
+    // 反序列化数据
     public Object deserialize(byte[] bytes, ValueFields valueFields) {
         ByteArrayInputStream bais = new ByteArrayInputStream(bytes);
         try {
@@ -164,6 +169,7 @@ public class SerializableType extends ByteArrayType implements MutableVariableTy
         }
     }
     
+    // 获取变量服务配置
     protected VariableServiceConfiguration getVariableServiceConfiguration(ValueFields valueFields) {
         String engineType = getEngineType(valueFields.getScopeType());
         Map<String, AbstractEngineConfiguration> engineConfigurationMap = Context.getCommandContext().getEngineConfigurations();
@@ -183,6 +189,7 @@ public class SerializableType extends ByteArrayType implements MutableVariableTy
         return (VariableServiceConfiguration) engineConfiguration.getServiceConfigurations().get(EngineConfigurationConstants.KEY_VARIABLE_SERVICE_CONFIG);
     } 
     
+    // 获取Engine类型
     protected String getEngineType(String scopeType) {
         if (StringUtils.isNotEmpty(scopeType)) {
             return scopeType;
@@ -191,14 +198,17 @@ public class SerializableType extends ByteArrayType implements MutableVariableTy
         }
     }
 
+    // 判断是否可存储
     @Override
     public boolean isAbleToStore(Object value) {
         // TODO don't we need null support here?
         return value instanceof Serializable;
     }
 
+    // 创建对象输入流实例
     protected ObjectInputStream createObjectInputStream(InputStream is) throws IOException {
         return new ObjectInputStream(is) {
+            // 解析类
             @Override
             protected Class<?> resolveClass(ObjectStreamClass desc) throws IOException, ClassNotFoundException {
                 return ReflectUtil.loadClass(desc.getName());
@@ -206,6 +216,7 @@ public class SerializableType extends ByteArrayType implements MutableVariableTy
         };
     }
 
+    // 创建对象输出流实例
     protected ObjectOutputStream createObjectOutputStream(OutputStream os) throws IOException {
         return new ObjectOutputStream(os);
     }

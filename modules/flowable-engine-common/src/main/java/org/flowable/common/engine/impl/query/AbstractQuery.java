@@ -58,6 +58,7 @@ public abstract class AbstractQuery<T extends Query<?, ?>, U> extends ListQueryP
         return this;
     }
 
+    // 设置排序属性，需后续调用asc()或desc()确定方向
     @Override
     @SuppressWarnings("unchecked")
     public T orderBy(QueryProperty property) {
@@ -162,6 +163,7 @@ public abstract class AbstractQuery<T extends Query<?, ?>, U> extends ListQueryP
         return executeCount(Context.getCommandContext());
     }
 
+    // 根据结果类型分发执行列表查询、单结果查询或计数查询
     @Override
     public Object execute(CommandContext commandContext) {
         checkQueryOk();
@@ -183,6 +185,7 @@ public abstract class AbstractQuery<T extends Query<?, ?>, U> extends ListQueryP
      */
     public abstract List<U> executeList(CommandContext commandContext);
 
+    // 执行查询并确保结果唯一，多个结果时抛异常
     public U executeSingleResult(CommandContext commandContext) {
         List<U> results = executeList(commandContext);
         if (results.size() == 1) {

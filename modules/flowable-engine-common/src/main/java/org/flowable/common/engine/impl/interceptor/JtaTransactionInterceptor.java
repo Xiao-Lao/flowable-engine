@@ -42,6 +42,7 @@ public class JtaTransactionInterceptor extends AbstractCommandInterceptor {
         this.transactionManager = transactionManager;
     }
 
+    // 在JTA事务中执行命令，根据配置决定是否新建事务
     @Override
     public <T> T execute(CommandConfig config, Command<T> command, CommandExecutor commandExecutor) {
         LOGGER.debug("Running command with propagation {}", config.getTransactionPropagation());

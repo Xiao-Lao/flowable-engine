@@ -57,16 +57,19 @@ public class MybatisIdentityLinkDataManager extends AbstractDataManager<Identity
         return IdentityLinkEntityImpl.class;
     }
 
+    // 创建新的身份关联实例
     @Override
     public IdentityLinkEntity create() {
         return new IdentityLinkEntityImpl();
     }
 
+    // 从历史身份关联恢复创建运行时身份关联
     @Override
     public IdentityLinkEntity createIdentityLinkFromHistoricIdentityLink(HistoricIdentityLink historicIdentityLink) {
         return new IdentityLinkEntityImpl(historicIdentityLink);
     }
 
+    // 按任务ID查询身份关联
     @Override
     public List<IdentityLinkEntity> findIdentityLinksByTaskId(String taskId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -78,6 +81,7 @@ public class MybatisIdentityLinkDataManager extends AbstractDataManager<Identity
         return getList("selectIdentityLinksByTaskId", taskId, identityLinksByTaskIdMatcher, true);
     }
 
+    // 按流程实例ID查询身份关联
     @Override
     public List<IdentityLinkEntity> findIdentityLinksByProcessInstanceId(String processInstanceId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -90,6 +94,7 @@ public class MybatisIdentityLinkDataManager extends AbstractDataManager<Identity
         return getList("selectIdentityLinksByProcessInstance", processInstanceId, identityLinkByProcessInstanceMatcher, true);
     }
     
+    // 按作用域ID和类型查询身份关联
     @Override
     public List<IdentityLinkEntity> findIdentityLinksByScopeIdAndType(String scopeId, String scopeType) {
         Map<String, String> parameters = new HashMap<>();
@@ -98,6 +103,7 @@ public class MybatisIdentityLinkDataManager extends AbstractDataManager<Identity
         return getList("selectIdentityLinksByScopeIdAndType", parameters, identityLinksByScopeIdAndTypeMatcher, true);
     }
     
+    // 按子作用域ID和类型查询身份关联
     @Override
     public List<IdentityLinkEntity> findIdentityLinksBySubScopeIdAndType(String subScopeId, String scopeType) {
         Map<String, String> parameters = new HashMap<>();
@@ -106,6 +112,7 @@ public class MybatisIdentityLinkDataManager extends AbstractDataManager<Identity
         return getList("selectIdentityLinksBySubScopeIdAndType", parameters, identityLinksBySubScopeIdAndTypeMatcher, true);
     }
 
+    // 按作用域定义ID和类型查询身份关联
     @Override
     @SuppressWarnings("unchecked")
     public List<IdentityLinkEntity> findIdentityLinksByScopeDefinitionIdAndType(String scopeDefinitionId, String scopeType) {
@@ -115,12 +122,14 @@ public class MybatisIdentityLinkDataManager extends AbstractDataManager<Identity
         return getDbSqlSession().selectList("selectIdentityLinksByScopeDefinitionAndType", parameters);
     }
 
+    // 按流程定义ID查询身份关联
     @Override
     @SuppressWarnings("unchecked")
     public List<IdentityLinkEntity> findIdentityLinksByProcessDefinitionId(String processDefinitionId) {
         return getDbSqlSession().selectList("selectIdentityLinksByProcessDefinition", processDefinitionId);
     }
 
+    // 按任务、用户、组和类型查询身份关联
     @Override
     @SuppressWarnings("unchecked")
     public List<IdentityLinkEntity> findIdentityLinkByTaskUserGroupAndType(String taskId, String userId, String groupId, String type) {
@@ -132,6 +141,7 @@ public class MybatisIdentityLinkDataManager extends AbstractDataManager<Identity
         return getDbSqlSession().selectList("selectIdentityLinkByTaskUserGroupAndType", parameters);
     }
 
+    // 按流程实例、用户、组和类型查询身份关联
     @Override
     @SuppressWarnings("unchecked")
     public List<IdentityLinkEntity> findIdentityLinkByProcessInstanceUserGroupAndType(String processInstanceId, String userId, String groupId, String type) {
@@ -143,6 +153,7 @@ public class MybatisIdentityLinkDataManager extends AbstractDataManager<Identity
         return getList("selectIdentityLinkByProcessInstanceUserGroupAndType", parameters, identityLinksByProcessInstanceUserGroupAndTypeMatcher);
     }
 
+    // 按流程定义、用户和组查询身份关联
     @Override
     @SuppressWarnings("unchecked")
     public List<IdentityLinkEntity> findIdentityLinkByProcessDefinitionUserAndGroup(String processDefinitionId, String userId, String groupId) {
@@ -154,6 +165,7 @@ public class MybatisIdentityLinkDataManager extends AbstractDataManager<Identity
     }
 
 
+    // 按作用域、用户、组和类型查询身份关联
     @Override
     @SuppressWarnings("unchecked")
     public List<IdentityLinkEntity> findIdentityLinkByScopeIdScopeTypeUserGroupAndType(String scopeId, String scopeType, String userId, String groupId, String type) {
@@ -166,6 +178,7 @@ public class MybatisIdentityLinkDataManager extends AbstractDataManager<Identity
         return getList("selectIdentityLinkByScopeIdScopeTypeUserGroupAndType", parameters, identityLinksByScopeIdScopeTypeUserGroupAndTypeMatcher);
     }
 
+    // 按作用域定义、用户和组查询身份关联
     @Override
     @SuppressWarnings("unchecked")
     public List<IdentityLinkEntity> findIdentityLinkByScopeDefinitionScopeTypeUserAndGroup(String scopeDefinitionId, String scopeType, String userId, String groupId) {
@@ -177,6 +190,7 @@ public class MybatisIdentityLinkDataManager extends AbstractDataManager<Identity
         return getDbSqlSession().selectList("selectIdentityLinkByScopeDefinitionScopeTypeUserAndGroup", parameters);
     }
 
+    // 按任务ID删除所有身份关联
     @Override
     public void deleteIdentityLinksByTaskId(String taskId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -187,11 +201,13 @@ public class MybatisIdentityLinkDataManager extends AbstractDataManager<Identity
         }
     }
 
+    // 按流程定义删除所有身份关联
     @Override
     public void deleteIdentityLinksByProcDef(String processDefId) {
         getDbSqlSession().delete("deleteIdentityLinksByProcDef", processDefId, IdentityLinkEntityImpl.class);
     }
     
+    // 按流程实例ID删除所有身份关联
     @Override
     public void deleteIdentityLinksByProcessInstanceId(String processInstanceId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -202,6 +218,7 @@ public class MybatisIdentityLinkDataManager extends AbstractDataManager<Identity
         }
     }
 
+    // 按作用域ID和类型删除身份关联
     @Override
     public void deleteIdentityLinksByScopeIdAndScopeType(String scopeId, String scopeType) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -217,6 +234,7 @@ public class MybatisIdentityLinkDataManager extends AbstractDataManager<Identity
         }
     }
     
+    // 按作用域定义ID和类型删除身份关联
     @Override
     public void deleteIdentityLinksByScopeDefinitionIdAndScopeType(String scopeDefinitionId, String scopeType) {
         Map<String, String> parameters = new HashMap<>();
@@ -226,6 +244,7 @@ public class MybatisIdentityLinkDataManager extends AbstractDataManager<Identity
     }
     
 
+    // 批量删除指定作用域ID集合和类型对应的身份关联
     @Override
     public void bulkDeleteIdentityLinksForScopeIdsAndScopeType(Collection<String> scopeIds, String scopeType) {
         Map<String, Object> parameters = new HashMap<>();

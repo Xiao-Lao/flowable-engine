@@ -45,22 +45,28 @@ public class ReactivationRule extends PlanItemRule {
         this.defaultCondition = defaultCondition;
     }
 
+    // 判断是否存在激活规则
     public boolean hasActivationRule() {
         return StringUtils.isNotEmpty(activateCondition);
     }
+    // 判断是否存在忽略规则
     public boolean hasIgnoreRule() {
         return StringUtils.isNotEmpty(ignoreCondition);
     }
+    // 判断是否存在默认规则
     public boolean hasDefaultRule() {
         return StringUtils.isNotEmpty(defaultCondition);
     }
 
+    // 判断是否设置了激活条件
     public boolean hasActivationCondition() {
         return hasActivationRule() && (activateCondition.contains("#") || activateCondition.contains("$"));
     }
+    // 判断是否设置了忽略条件
     public boolean hasIgnoreCondition() {
         return hasIgnoreRule() && (ignoreCondition.contains("#") || ignoreCondition.contains("$"));
     }
+    // 判断是否设置了默认条件
     public boolean hasDefaultCondition() {
         return hasDefaultRule() && (defaultCondition.contains("#") || defaultCondition.contains("$"));
     }

@@ -36,11 +36,13 @@ public class MoveTimerToExecutableJobCmd implements Command<JobEntity>, Serializ
     protected String jobId;
     protected JobServiceConfiguration jobServiceConfiguration;
 
+    // 将作业移入可执行队列以便处理
     public MoveTimerToExecutableJobCmd(String jobId, JobServiceConfiguration jobServiceConfiguration) {
         this.jobId = jobId;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public JobEntity execute(CommandContext commandContext) {
 

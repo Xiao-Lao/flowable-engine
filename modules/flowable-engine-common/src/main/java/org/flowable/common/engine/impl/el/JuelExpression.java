@@ -41,6 +41,7 @@ public class JuelExpression implements Expression {
         this.expressionManager = expressionManager;
     }
     
+    // 在给定变量上下文中对JUEL表达式求值
     @Override
     public Object getValue(VariableContainer variableContainer) {
         ELContext elContext = expressionManager.getElContext(variableContainer);

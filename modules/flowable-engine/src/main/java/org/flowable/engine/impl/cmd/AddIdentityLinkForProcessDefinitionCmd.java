@@ -46,6 +46,7 @@ public class AddIdentityLinkForProcessDefinitionCmd implements Command<Void>, Se
         this.groupId = groupId;
     }
 
+    // 校验 - 确保操作前置条件满足
     protected void validateParams(String userId, String groupId, String processDefinitionId) {
         if (processDefinitionId == null) {
             throw new FlowableIllegalArgumentException("processDefinitionId is null");
@@ -56,6 +57,7 @@ public class AddIdentityLinkForProcessDefinitionCmd implements Command<Void>, Se
         }
     }
 
+    // 执行添加身份关联(候选人/参与人) - 查找目标实体、兼容Flowable5旧版本
     @Override
     public Void execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

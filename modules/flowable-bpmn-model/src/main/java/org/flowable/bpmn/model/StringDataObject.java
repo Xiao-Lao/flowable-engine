@@ -21,6 +21,7 @@ public class StringDataObject extends ValuedDataObject {
     public void setValue(Object value) {
         this.value = value.toString();
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public StringDataObject clone() {

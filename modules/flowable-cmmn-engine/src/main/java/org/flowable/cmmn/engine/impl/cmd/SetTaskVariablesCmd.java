@@ -36,6 +36,7 @@ public class SetTaskVariablesCmd extends NeedsActiveTaskCmd<Object> {
         this.isLocal = isLocal;
     }
 
+    // 执行核心操作逻辑
     @Override
     protected Object execute(CommandContext commandContext, TaskEntity task) {
 

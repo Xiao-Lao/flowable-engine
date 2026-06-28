@@ -55,6 +55,7 @@ public class ContinueMultiInstanceOperation extends AbstractOperation {
         this.loopCounter = loopCounter;
     }
 
+    // 执行议程操作的核心逻辑
     @Override
     public void run() {
         FlowElement currentFlowElement = getCurrentFlowElement(execution);
@@ -74,6 +75,7 @@ public class ContinueMultiInstanceOperation extends AbstractOperation {
         }
     }
 
+    // 同步执行流程节点的活动行为
     protected void executeSynchronous(FlowNode flowNode) {
         CommandContextUtil.getActivityInstanceEntityManager(commandContext).recordActivityStart(execution);
         
@@ -115,6 +117,7 @@ public class ContinueMultiInstanceOperation extends AbstractOperation {
         }
     }
 
+    // 异步执行流程节点，创建异步作业
     protected void executeAsynchronous(FlowNode flowNode) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         JobService jobService = processEngineConfiguration.getJobServiceConfiguration().getJobService();
@@ -125,6 +128,7 @@ public class ContinueMultiInstanceOperation extends AbstractOperation {
         jobService.scheduleAsyncJob(job);
     }
     
+    // 设置变量
     protected ActivityBehavior setLoopCounterVariable(FlowNode flowNode) {
         ActivityBehavior activityBehavior = (ActivityBehavior) flowNode.getBehavior();
         if (!(activityBehavior instanceof MultiInstanceActivityBehavior multiInstanceActivityBehavior)) {

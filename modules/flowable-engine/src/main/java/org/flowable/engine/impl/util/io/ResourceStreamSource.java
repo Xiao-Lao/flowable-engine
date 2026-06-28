@@ -37,6 +37,7 @@ public class ResourceStreamSource implements StreamSource {
         this.classLoader = classLoader;
     }
 
+    // 获取InputStream
     @Override
     public InputStream getInputStream() {
         InputStream inputStream = null;

@@ -21,6 +21,7 @@ import org.flowable.validation.ProcessValidationContext;
  */
 public abstract class ProcessLevelValidator extends ValidatorImpl {
 
+    // 校验流程级别的定义是否符合规范
     @Override
     public void validate(BpmnModel bpmnModel, ProcessValidationContext validationContext) {
         for (Process process : bpmnModel.getProcesses()) {

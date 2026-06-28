@@ -49,6 +49,7 @@ public class ChangeActivityStateBuilderImpl implements ChangeActivityStateBuilde
         return this;
     }
 
+    // 移动活动ID
     @Override
     public ChangeActivityStateBuilder moveExecutionToActivityId(String executionId, String activityId) {
         return moveExecutionToActivityId(executionId, activityId, null);
@@ -59,6 +60,7 @@ public class ChangeActivityStateBuilderImpl implements ChangeActivityStateBuilde
         return this;
     }
 
+    // 移动活动ID
     @Override
     public ChangeActivityStateBuilder moveExecutionsToSingleActivityId(List<String> executionIds, String activityId) {
         return moveExecutionsToSingleActivityId(executionIds, activityId, null);
@@ -69,6 +71,7 @@ public class ChangeActivityStateBuilderImpl implements ChangeActivityStateBuilde
         return this;
     }
 
+    // 移动活动ID
     @Override
     public ChangeActivityStateBuilder moveSingleExecutionToActivityIds(String executionId, List<String> activityIds) {
         return moveSingleExecutionToActivityIds(executionId, activityIds, null);
@@ -79,6 +82,7 @@ public class ChangeActivityStateBuilderImpl implements ChangeActivityStateBuilde
         return this;
     }
 
+    // 移动活动ID
     @Override
     public ChangeActivityStateBuilder moveActivityIdTo(String currentActivityId, String newActivityId) {
         return moveActivityIdTo(currentActivityId, newActivityId, null);
@@ -89,6 +93,7 @@ public class ChangeActivityStateBuilderImpl implements ChangeActivityStateBuilde
         return this;
     }
 
+    // 移动活动ID
     @Override
     public ChangeActivityStateBuilder moveActivityIdsToSingleActivityId(List<String> activityIds, String activityId) {
         return moveActivityIdsToSingleActivityId(activityIds, activityId, null);
@@ -99,6 +104,7 @@ public class ChangeActivityStateBuilderImpl implements ChangeActivityStateBuilde
         return this;
     }
 
+    // 移动活动ID
     @Override
     public ChangeActivityStateBuilder moveSingleActivityIdToActivityIds(String currentActivityId, List<String> newActivityIds) {
         return moveSingleActivityIdToActivityIds(currentActivityId, newActivityIds, null);
@@ -109,6 +115,7 @@ public class ChangeActivityStateBuilderImpl implements ChangeActivityStateBuilde
         return this;
     }
 
+    // 移动活动ID
     @Override
     public ChangeActivityStateBuilder moveActivityIdToParentActivityId(String currentActivityId, String newActivityId) {
         return moveActivityIdToParentActivityId(currentActivityId, newActivityId, null);
@@ -121,6 +128,7 @@ public class ChangeActivityStateBuilderImpl implements ChangeActivityStateBuilde
         return this;
     }
 
+    // 移动活动ID
     public ChangeActivityStateBuilder moveActivityIdsToParentActivityId(List<String> currentActivityIds, String newActivityId, SingleToActivityOptions<?> singleToActivityOption) {
         MoveActivityIdContainer moveActivityIdContainer = new MoveActivityIdContainer(currentActivityIds, newActivityId, singleToActivityOption);
         moveActivityIdContainer.setMoveToParentProcess(true);
@@ -128,6 +136,7 @@ public class ChangeActivityStateBuilderImpl implements ChangeActivityStateBuilde
         return this;
     }
 
+    // 移动活动ID
     public ChangeActivityStateBuilder moveSingleActivityIdToParentActivityIds(String currentActivityId, List<String> newActivityIds) {
         MoveActivityIdContainer moveActivityIdContainer = new MoveActivityIdContainer(currentActivityId, newActivityIds);
         moveActivityIdContainer.setMoveToParentProcess(true);
@@ -135,6 +144,7 @@ public class ChangeActivityStateBuilderImpl implements ChangeActivityStateBuilde
         return this;
     }
 
+    // 移动流程实例
     @Override
     public ChangeActivityStateBuilder moveActivityIdToSubProcessInstanceActivityId(String currentActivityId, String newActivityId, String callActivityId) {
         return moveActivityIdToSubProcessInstanceActivityId(currentActivityId, newActivityId, callActivityId, null, null);
@@ -154,6 +164,7 @@ public class ChangeActivityStateBuilderImpl implements ChangeActivityStateBuilde
         return this;
     }
 
+    // 移动流程实例
     public ChangeActivityStateBuilder moveActivityIdsToSubProcessInstanceActivityId(List<String> activityIds, String newActivityId, String callActivityId,
             Integer callActivitySubProcessVersion, SingleToActivityOptions<?> singleToActivityOptions) {
         
@@ -165,6 +176,7 @@ public class ChangeActivityStateBuilderImpl implements ChangeActivityStateBuilde
         return this;
     }
 
+    // 移动流程实例
     public ChangeActivityStateBuilder moveSingleActivityIdToSubProcessInstanceActivityIds(String currentActivityId, List<String> newActivityIds, String callActivityId, Integer callActivitySubProcessVersion) {
         MoveActivityIdContainer moveActivityIdsContainer = new MoveActivityIdContainer(currentActivityId, newActivityIds);
         moveActivityIdsContainer.setMoveToSubProcessInstance(true);
@@ -174,6 +186,7 @@ public class ChangeActivityStateBuilderImpl implements ChangeActivityStateBuilde
         return this;
     }
     
+    // 启用子流程
     @Override
     public ChangeActivityStateBuilder enableEventSubProcessStartEvent(String eventSubProcessStartEventId) {
         EnableActivityIdContainer enableActivityIdContainer = new EnableActivityIdContainer(eventSubProcessStartEventId);
@@ -181,6 +194,7 @@ public class ChangeActivityStateBuilderImpl implements ChangeActivityStateBuilde
         return this;
     }
 
+    // 处理变量
     @Override
     public ChangeActivityStateBuilder processVariable(String processVariableName, Object processVariableValue) {
         if (this.processVariables == null) {
@@ -228,6 +242,7 @@ public class ChangeActivityStateBuilderImpl implements ChangeActivityStateBuilde
         return this;
     }
 
+    // 变更State
     @Override
     public void changeState() {
         if (runtimeService == null) {

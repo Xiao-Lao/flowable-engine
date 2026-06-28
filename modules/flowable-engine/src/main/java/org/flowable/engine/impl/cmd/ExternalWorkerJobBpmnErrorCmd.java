@@ -42,6 +42,7 @@ public class ExternalWorkerJobBpmnErrorCmd extends AbstractExternalWorkerJobCmd 
         this.variables = variables;
     }
 
+    // 作业
     @Override
     protected void runJobLogic(ExternalWorkerJobEntity externalWorkerJob, CommandContext commandContext) {
         // We need to remove the job handler configuration

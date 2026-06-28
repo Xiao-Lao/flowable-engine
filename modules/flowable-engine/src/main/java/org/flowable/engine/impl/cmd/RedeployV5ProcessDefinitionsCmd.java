@@ -37,6 +37,7 @@ public class RedeployV5ProcessDefinitionsCmd implements Command<Void> {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(RedeployV5ProcessDefinitionsCmd.class);
 
+    // 执行命令 - 兼容Flowable5旧版本
     @Override
     public Void execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

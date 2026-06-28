@@ -25,6 +25,7 @@ public class TaskListenerParser extends FlowableListenerParser {
     public String getElementName() {
         return ELEMENT_TASK_LISTENER;
     }
+    // 添加元素并注册
 
     @Override
     public void addListenerToParent(FlowableListener listener, BaseElement parentElement) {

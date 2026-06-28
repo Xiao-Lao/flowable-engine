@@ -28,6 +28,7 @@ import org.flowable.eventregistry.model.EventPayload;
 
 public class HeadersPayloadExtractor<T> implements InboundEventInfoAwarePayloadExtractor<T> {
 
+    // 从事件header中提取模型定义的header载荷，byte[]类型自动转换为目标类型
     @Override
     public Collection<EventPayloadInstance> extractPayload(EventModel eventModel, FlowableEventInfo<T> event, String parentDeploymentId, String tenantId) {
         Collection<EventPayload> headers = eventModel.getHeaders();

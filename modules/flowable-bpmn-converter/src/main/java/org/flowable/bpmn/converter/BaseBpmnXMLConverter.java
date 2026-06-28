@@ -80,6 +80,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
             new ExtensionAttribute(ATTRIBUTE_ACTIVITY_EXCLUSIVE),
             new ExtensionAttribute(ATTRIBUTE_DEFAULT),
             new ExtensionAttribute(ATTRIBUTE_ACTIVITY_ISFORCOMPENSATION));
+    // 解析XML元素为BPMN模型对象，设置通用属性（ID/名称/异步等）并添加到流程定义
 
     public void convertToBpmnModel(XMLStreamReader xtr, BpmnModel model, Process activeProcess, List<SubProcess> activeSubProcessList) throws Exception {
 
@@ -157,6 +158,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
             }
         }
     }
+    // 将BPMN模型元素序列化为XML，输出标签、属性、子元素等完整结构
 
     public void convertToXML(XMLStreamWriter xtw, BaseElement baseElement, BpmnModel model, BpmnXMLConverterOptions options) throws Exception {
         xtw.writeStartElement(getXMLElementName());
@@ -255,6 +257,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
     protected abstract String getXMLElementName();
 
     protected abstract void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception;
+    // 将扩展子元素写入XML
 
     protected boolean writeExtensionChildElements(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         return didWriteExtensionStartElement;
@@ -267,6 +270,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
     protected void parseChildElements(String elementName, BaseElement parentElement, BpmnModel model, XMLStreamReader xtr) throws Exception {
         parseChildElements(elementName, parentElement, null, model, xtr);
     }
+    // 从XML中解析子元素的值
 
     protected void parseChildElements(String elementName, BaseElement parentElement, Map<String, BaseChildElementParser> additionalParsers, BpmnModel model, XMLStreamReader xtr) throws Exception {
         Map<String, BaseChildElementParser> childParsers = new HashMap<>();
@@ -275,6 +279,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
         }
         BpmnXMLUtil.parseChildElements(elementName, parentElement, xtr, childParsers, model);
     }
+    // 从XML中解析扩展元素的值
 
     @SuppressWarnings("unchecked")
     protected ExtensionElement parseExtensionElement(XMLStreamReader xtr) throws Exception {
@@ -312,6 +317,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
         }
         return extensionElement;
     }
+    // 从XML中解析异步标志的值
 
     protected boolean parseAsync(XMLStreamReader xtr) {
         boolean async = false;
@@ -326,6 +332,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
         }
         return async;
     }
+    // 从XML中解析非排他标志的值
 
     protected boolean parseNotExclusive(XMLStreamReader xtr) {
         boolean notExclusive = false;
@@ -335,6 +342,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
         }
         return notExclusive;
     }
+    // 从XML中解析离开异步标志非排他标志的值
     
     protected boolean parseAsyncLeaveNotExclusive(XMLStreamReader xtr) {
         boolean notExclusive = false;
@@ -352,11 +360,13 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
         }
         return ATTRIBUTE_VALUE_TRUE.equalsIgnoreCase(asyncLeaveString);
     }
+    // 从XML中解析可触发标志的值
 
     protected boolean parseTriggerable(XMLStreamReader xtr) {
         String triggerable = BpmnXMLUtil.getAttributeValue(ATTRIBUTE_ACTIVITY_TRIGGERABLE, xtr);
         return ATTRIBUTE_VALUE_TRUE.equalsIgnoreCase(triggerable);
     }
+    // 从XML中解析补偿标志的值
 
     protected boolean parseForCompensation(XMLStreamReader xtr) {
         boolean isForCompensation = false;
@@ -366,6 +376,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
         }
         return isForCompensation;
     }
+    // 从XML中解析DelimitedList的值
 
     protected List<String> parseDelimitedList(String expression) {
         return BpmnXMLUtil.parseDelimitedList(expression);
@@ -376,6 +387,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
     protected String convertToDelimitedString(List<String> stringList) {
         return BpmnXMLUtil.convertToDelimitedString(stringList);
     }
+    // 将FormProperties写入XML
 
     protected boolean writeFormProperties(FlowElement flowElement, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
 
@@ -436,10 +448,12 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
 
         return didWriteExtensionStartElement;
     }
+    // 将监听器写入XML
 
     protected boolean writeListeners(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         return FlowableListenerExport.writeListeners(element, didWriteExtensionStartElement, xtw);
     }
+    // 将事件定义写入XML
 
     protected void writeEventDefinitions(Event parentEvent, List<EventDefinition> eventDefinitions, BpmnModel model, XMLStreamWriter xtw) throws Exception {
         // Custom (non-BPMN-spec) event definitions are emitted in writeExtensionChildElements via
@@ -478,6 +492,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
             }
         }
     }
+    // 将定时器定义写入XML
 
     protected void writeTimerDefinition(Event parentEvent, TimerEventDefinition timerDefinition, BpmnModel model, XMLStreamWriter xtw) throws Exception {
         xtw.writeStartElement(ELEMENT_EVENT_TIMERDEFINITION);
@@ -511,6 +526,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
 
         xtw.writeEndElement();
     }
+    // 将信号定义写入XML
 
     protected void writeSignalDefinition(Event parentEvent, SignalEventDefinition signalDefinition, 
             BpmnModel model, XMLStreamWriter xtw) throws Exception {
@@ -533,6 +549,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
         }
         xtw.writeEndElement();
     }
+    // 将Cancel定义写入XML
 
     protected void writeCancelDefinition(Event parentEvent, CancelEventDefinition cancelEventDefinition, 
             BpmnModel model, XMLStreamWriter xtw) throws Exception {
@@ -544,6 +561,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
         }
         xtw.writeEndElement();
     }
+    // 将Compensate定义写入XML
 
     protected void writeCompensateDefinition(Event parentEvent, CompensateEventDefinition compensateEventDefinition, 
             BpmnModel model, XMLStreamWriter xtw) throws Exception {
@@ -556,6 +574,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
         }
         xtw.writeEndElement();
     }
+    // 将消息定义写入XML
 
     protected void writeMessageDefinition(Event parentEvent, MessageEventDefinition messageDefinition, BpmnModel model, XMLStreamWriter xtw) throws Exception {
         xtw.writeStartElement(ELEMENT_EVENT_MESSAGEDEFINITION);
@@ -590,6 +609,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
         }
         xtw.writeEndElement();
     }
+    // 将Conditional定义写入XML
 
     protected void writeConditionalDefinition(Event parentEvent, ConditionalEventDefinition conditionalDefinition, BpmnModel model, XMLStreamWriter xtw) throws Exception {
         xtw.writeStartElement(ELEMENT_EVENT_CONDITIONALDEFINITION);
@@ -610,6 +630,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
 
         xtw.writeEndElement();
     }
+    // 将错误定义写入XML
 
     protected void writeErrorDefinition(Event parentEvent, ErrorEventDefinition errorDefinition, BpmnModel model, XMLStreamWriter xtw) throws Exception {
         xtw.writeStartElement(ELEMENT_EVENT_ERRORDEFINITION);
@@ -630,6 +651,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
         }
         xtw.writeEndElement();
     }
+    // 将升级定义写入XML
 
     protected void writeEscalationDefinition(Event parentEvent, EscalationEventDefinition escalationDefinition, BpmnModel model,
                     XMLStreamWriter xtw) throws Exception {
@@ -643,6 +665,7 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
         }
         xtw.writeEndElement();
     }
+    // 将Terminate定义写入XML
 
     protected void writeTerminateDefinition(Event parentEvent, TerminateEventDefinition terminateDefinition, BpmnModel model,
         XMLStreamWriter xtw) throws Exception {
@@ -662,14 +685,17 @@ public abstract class BaseBpmnXMLConverter implements BpmnXMLConstants {
         }
         xtw.writeEndElement();
     }
+    // 写入XML默认属性（值非空时才输出）
     
     protected void writeDefaultAttribute(String attributeName, String value, XMLStreamWriter xtw) throws Exception {
         BpmnXMLUtil.writeDefaultAttribute(attributeName, value, xtw);
     }
+    // 写入带flowable命名空间前缀的XML属性
 
     protected void writeQualifiedAttribute(String attributeName, String value, XMLStreamWriter xtw) throws Exception {
         BpmnXMLUtil.writeQualifiedAttribute(attributeName, value, xtw);
     }
+    // 将数据关联写入XML
 
     protected void writeDataAssociation(String elementName, DataAssociation dataAssociation, XMLStreamWriter xtw) throws Exception {
         xtw.writeStartElement(elementName);

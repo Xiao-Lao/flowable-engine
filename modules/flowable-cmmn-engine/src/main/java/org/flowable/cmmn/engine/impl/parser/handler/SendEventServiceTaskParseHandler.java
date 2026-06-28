@@ -33,6 +33,7 @@ public class SendEventServiceTaskParseHandler extends AbstractPlanItemParseHandl
         return Collections.singletonList(SendEventServiceTask.class);
     }
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, ServiceTask serviceTask) {
         CmmnActivityBehaviorFactory activityBehaviorFactory = cmmnParser.getActivityBehaviorFactory();

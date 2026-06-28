@@ -36,6 +36,7 @@ public class HistoricVariableInstanceEntityManagerImpl
         super(variableServiceConfiguration, variableServiceConfiguration.getEngineName(), historicVariableInstanceDataManager);
     }
 
+    // 创建新的实体实例
     @Override
     public HistoricVariableInstanceEntity create(VariableInstanceEntity variableInstance, Date createTime) {
         HistoricVariableInstanceEntity historicVariableInstance = dataManager.create();
@@ -50,6 +51,7 @@ public class HistoricVariableInstanceEntityManagerImpl
         return historicVariableInstance;
     }
 
+    // 创建并插入实体到数据库
     @Override
     public HistoricVariableInstanceEntity createAndInsert(VariableInstanceEntity variableInstance, Date createTime) {
         HistoricVariableInstanceEntity historicVariableInstance = create(variableInstance, createTime);
@@ -59,6 +61,7 @@ public class HistoricVariableInstanceEntityManagerImpl
         return historicVariableInstance;
     }
 
+    // 复制变量字段s属性
     @Override
     public void copyVariableFields(HistoricVariableInstanceEntity historicVariableInstance, VariableInstanceEntity variableInstance, Date updateTime) {
         historicVariableInstance.setProcessInstanceId(variableInstance.getProcessInstanceId());
@@ -74,6 +77,7 @@ public class HistoricVariableInstanceEntityManagerImpl
         copyVariableValue(historicVariableInstance, variableInstance, updateTime);
     }
 
+    // 复制变量值属性
     @Override
     public void copyVariableValue(HistoricVariableInstanceEntity historicVariableInstance, VariableInstanceEntity variableInstance, Date updateTime) {
         historicVariableInstance.setTextValue(variableInstance.getTextValue());
@@ -89,6 +93,7 @@ public class HistoricVariableInstanceEntityManagerImpl
         historicVariableInstance.setLastUpdatedTime(updateTime);
     }
 
+    // 执行删除操作
     @Override
     public void delete(HistoricVariableInstanceEntity entity, boolean fireDeleteEvent) {
         super.delete(entity, fireDeleteEvent);
@@ -98,6 +103,7 @@ public class HistoricVariableInstanceEntityManagerImpl
         }
     }
 
+    // 根据流程实例ID删除关联记录
     @Override
     public void deleteHistoricVariableInstanceByProcessInstanceId(final String historicProcessInstanceId) {
         List<HistoricVariableInstanceEntity> historicProcessVariables = dataManager.findHistoricVariableInstancesByProcessInstanceId(historicProcessInstanceId);
@@ -106,52 +112,62 @@ public class HistoricVariableInstanceEntityManagerImpl
         }
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findHistoricVariableInstanceCountByQueryCriteria(HistoricVariableInstanceQueryImpl historicProcessVariableQuery) {
         return dataManager.findHistoricVariableInstanceCountByQueryCriteria(historicProcessVariableQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     public List<HistoricVariableInstance> findHistoricVariableInstancesByQueryCriteria(HistoricVariableInstanceQueryImpl historicProcessVariableQuery) {
         return dataManager.findHistoricVariableInstancesByQueryCriteria(historicProcessVariableQuery);
     }
 
+    // 根据变量实例ID查找历史变量实例
     @Override
     public HistoricVariableInstanceEntity findHistoricVariableInstanceByVariableInstanceId(String variableInstanceId) {
         return dataManager.findHistoricVariableInstanceByVariableInstanceId(variableInstanceId);
     }
     
+    // 根据流程实例ID查找关联记录
     @Override
     public List<HistoricVariableInstanceEntity> findHistoricalVariableInstancesByProcessInstanceId(String processInstanceId) {
         return dataManager.findHistoricVariableInstancesByProcessInstanceId(processInstanceId);
     }
 
+    // 根据流程实例ID查找关联记录
     @Override
     public List<HistoricVariableInstanceEntity> findHistoricalVariableInstancesByProcessInstanceId(String processInstanceId, Collection<String> variableNames) {
         return dataManager.findHistoricVariableInstancesByProcessInstanceId(processInstanceId, variableNames);
     }
 
+    // 根据任务ID查找关联记录
     @Override
     public List<HistoricVariableInstanceEntity> findHistoricalVariableInstancesByTaskId(String taskId) {
         return dataManager.findHistoricVariableInstancesByTaskId(taskId);
     }
 
+    // 根据作用域ID和作用域类型查找记录
     @Override
     public List<HistoricVariableInstanceEntity> findHistoricalVariableInstancesByScopeIdAndScopeType(String scopeId, String scopeType) {
         return dataManager.findHistoricalVariableInstancesByScopeIdAndScopeType(scopeId, scopeType);
     }
     
+    // 根据作用域ID和作用域类型查找记录
     @Override
     public List<HistoricVariableInstanceEntity> findHistoricalVariableInstancesByScopeIdAndScopeType(String scopeId, String scopeType,
             Collection<String> variableNames) {
         return dataManager.findHistoricalVariableInstancesByScopeIdAndScopeType(scopeId, scopeType, variableNames);
     }
 
+    // 根据子作用域ID和作用域类型查找记录
     @Override
     public List<HistoricVariableInstanceEntity> findHistoricalVariableInstancesBySubScopeIdAndScopeType(String subScopeId, String scopeType) {
         return dataManager.findHistoricalVariableInstancesBySubScopeIdAndScopeType(subScopeId, scopeType);
     }
 
+    // 根据任务ID删除关联记录
     @Override
     public void deleteHistoricVariableInstancesByTaskId(String taskId) {
         List<HistoricVariableInstanceEntity> historicProcessVariables = dataManager.findHistoricVariableInstancesByTaskId(taskId);
@@ -160,36 +176,43 @@ public class HistoricVariableInstanceEntityManagerImpl
         }
     }
 
+    // 批量删除记录
     @Override
     public void bulkDeleteHistoricVariableInstancesByProcessInstanceIds(Collection<String> processInstanceIds) {
         dataManager.bulkDeleteHistoricVariableInstancesByProcessInstanceIds(processInstanceIds);
     }
 
+    // 批量删除记录
     @Override
     public void bulkDeleteHistoricVariableInstancesByTaskIds(Collection<String> taskIds) {
         dataManager.bulkDeleteHistoricVariableInstancesByTaskIds(taskIds);
     }
 
+    // 批量删除记录
     @Override
     public void bulkDeleteHistoricVariableInstancesByScopeIdsAndScopeType(Collection<String> scopeIds, String scopeType) {
         dataManager.bulkDeleteHistoricVariableInstancesByScopeIdsAndScopeType(scopeIds, scopeType);
     }
 
+    // 删除历史变量实例中关联不存在的流程实例的记录
     @Override
     public void deleteHistoricVariableInstancesForNonExistingProcessInstances() {
         dataManager.deleteHistoricVariableInstancesForNonExistingProcessInstances();
     }
     
+    // 删除历史变量实例中关联不存在的案例实例的记录
     @Override
     public void deleteHistoricVariableInstancesForNonExistingCaseInstances() {
         dataManager.deleteHistoricVariableInstancesForNonExistingCaseInstances();
     }
 
+    // 通过原生SQL查询记录
     @Override
     public List<HistoricVariableInstance> findHistoricVariableInstancesByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findHistoricVariableInstancesByNativeQuery(parameterMap);
     }
 
+    // 通过原生SQL查询记录
     @Override
     public long findHistoricVariableInstanceCountByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findHistoricVariableInstanceCountByNativeQuery(parameterMap);

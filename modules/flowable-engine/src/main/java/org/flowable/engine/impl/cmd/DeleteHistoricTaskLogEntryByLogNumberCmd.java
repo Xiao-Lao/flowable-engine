@@ -28,6 +28,7 @@ public class DeleteHistoricTaskLogEntryByLogNumberCmd implements Command<Void> {
         this.logNumber = logNumber;
     }
 
+    // 执行删除历史任务
     @Override
     public Void execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

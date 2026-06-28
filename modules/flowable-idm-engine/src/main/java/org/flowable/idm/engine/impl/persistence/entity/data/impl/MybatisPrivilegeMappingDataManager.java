@@ -29,6 +29,7 @@ public class MybatisPrivilegeMappingDataManager extends AbstractIdmDataManager<P
         super(idmEngineConfiguration);
     }
 
+    // 创建新的权限映射实例
     @Override
     public PrivilegeMappingEntity create() {
         return new PrivilegeMappingEntityImpl();
@@ -39,11 +40,13 @@ public class MybatisPrivilegeMappingDataManager extends AbstractIdmDataManager<P
         return PrivilegeMappingEntityImpl.class;
     }
 
+    // 按权限ID删除所有权限映射
     @Override
     public void deleteByPrivilegeId(String privilegeId) {
         getDbSqlSession().delete("deleteByPrivilegeId", privilegeId, getManagedEntityClass());
     }
 
+    // 按权限ID和用户ID删除权限映射
     @Override
     public void deleteByPrivilegeIdAndUserId(String privilegeId, String userId) {
         Map<String, String> params = new HashMap<>();
@@ -52,6 +55,7 @@ public class MybatisPrivilegeMappingDataManager extends AbstractIdmDataManager<P
         getDbSqlSession().delete("deleteByPrivilegeIdAndUserId", params, getManagedEntityClass());
     }
 
+    // 按权限ID和组ID删除权限映射
     @Override
     public void deleteByPrivilegeIdAndGroupId(String privilegeId, String groupId) {
         Map<String, String> params = new HashMap<>();

@@ -23,15 +23,18 @@ public class BooleanFormType extends AbstractFormType {
 
     private static final long serialVersionUID = 1L;
 
+    // 获取Name
     @Override
     public String getName() {
         return "boolean";
     }
 
+    // 获取MimeType
     public String getMimeType() {
         return "plain/text";
     }
 
+    // 转换模型
     @Override
     public Object convertFormValueToModelValue(String propertyValue) {
         if (propertyValue == null || "".equals(propertyValue)) {
@@ -40,6 +43,7 @@ public class BooleanFormType extends AbstractFormType {
         return Boolean.valueOf(propertyValue);
     }
 
+    // 转换模型
     @Override
     public String convertModelValueToFormValue(Object modelValue) {
 

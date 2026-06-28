@@ -52,12 +52,14 @@ public class InjectParallelUserTaskCmd extends AbstractDynamicInjectionCmd imple
         this.dynamicUserTaskBuilder = dynamicUserTaskBuilder;
     }
 
+    // 执行动态注入并行用户任务
     @Override
     public Void execute(CommandContext commandContext) {
         createDerivedProcessDefinitionForTask(commandContext, taskId);
         return null;
     }
 
+    // 更新
     @Override
     protected void updateBpmnProcess(CommandContext commandContext, Process process,
             BpmnModel bpmnModel, ProcessDefinitionEntity originalProcessDefinitionEntity, DeploymentEntity newDeploymentEntity) {
@@ -192,6 +194,7 @@ public class InjectParallelUserTaskCmd extends AbstractDynamicInjectionCmd imple
         BaseDynamicSubProcessInjectUtil.processFlowElements(commandContext, process, bpmnModel, originalProcessDefinitionEntity, newDeploymentEntity);
     }
 
+    // 更新执行实例
     @Override
     protected void updateExecutions(CommandContext commandContext, ProcessDefinitionEntity processDefinitionEntity, 
             ExecutionEntity processInstance, List<ExecutionEntity> childExecutions) {

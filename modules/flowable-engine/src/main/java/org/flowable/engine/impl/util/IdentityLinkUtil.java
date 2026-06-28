@@ -32,6 +32,7 @@ import tools.jackson.databind.node.ObjectNode;
  */
 public class IdentityLinkUtil {
 
+    // 创建流程实例
     public static IdentityLinkEntity createProcessInstanceIdentityLink(ExecutionEntity processInstanceExecution, String userId, String groupId, String type) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
         IdentityLinkEntity identityLinkEntity = processEngineConfiguration.getIdentityLinkServiceConfiguration().getIdentityLinkService(
@@ -43,6 +44,7 @@ public class IdentityLinkUtil {
         return identityLinkEntity;
     }
     
+    // 删除身份关联
     public static void deleteTaskIdentityLinks(TaskEntity taskEntity, String userId, String groupId, String type) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
         List<IdentityLinkEntity> removedIdentityLinkEntities = processEngineConfiguration.getIdentityLinkServiceConfiguration().getIdentityLinkService().deleteTaskIdentityLink(
@@ -51,6 +53,7 @@ public class IdentityLinkUtil {
         handleTaskIdentityLinkDeletions(taskEntity, removedIdentityLinkEntities, true, true);
     }
 
+    // 删除流程实例
     public static void deleteProcessInstanceIdentityLinks(ExecutionEntity processInstanceEntity, String userId, String groupId, String type) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
         List<IdentityLinkEntity> removedIdentityLinkEntities = processEngineConfiguration.getIdentityLinkServiceConfiguration().getIdentityLinkService()
@@ -61,12 +64,14 @@ public class IdentityLinkUtil {
         processInstanceEntity.getIdentityLinks().removeAll(removedIdentityLinkEntities);
     }
 
+    // 处理身份关联
     public static void handleTaskIdentityLinkAdditions(TaskEntity taskEntity, List<IdentityLinkEntity> identityLinkEntities) {
         for (IdentityLinkEntity identityLinkEntity : identityLinkEntities) {
             handleTaskIdentityLinkAddition(taskEntity, identityLinkEntity);
         }
     }
 
+    // 处理身份关联
     public static void handleTaskIdentityLinkAddition(TaskEntity taskEntity, IdentityLinkEntity identityLinkEntity) {
         CommandContextUtil.getHistoryManager().recordIdentityLinkCreated(identityLinkEntity);
 
@@ -95,6 +100,7 @@ public class IdentityLinkUtil {
         }
     }
 
+    // 处理身份关联
     public static void handleTaskIdentityLinkDeletions(TaskEntity taskEntity, List<IdentityLinkEntity> identityLinks, boolean cascadeHistory, boolean updateTaskCounts) {
         for (IdentityLinkEntity identityLinkEntity : identityLinks) {
             if (cascadeHistory) {
@@ -109,6 +115,7 @@ public class IdentityLinkUtil {
         taskEntity.getIdentityLinks().removeAll(identityLinks);
     }
 
+    // 处理身份关联
     protected static void handleTaskCountsForIdentityLinkDeletion(TaskEntity taskEntity, IdentityLinkEntity identityLink) {
         if (CountingEntityUtil.isTaskRelatedEntityCountEnabledGlobally()) {
             CountingTaskEntity countingTaskEntity = (CountingTaskEntity) taskEntity;
@@ -118,6 +125,7 @@ public class IdentityLinkUtil {
         }
     }
 
+    // 记录身份关联
     protected static void logTaskIdentityLinkEvent(String eventType, TaskEntity taskEntity, IdentityLinkEntity identityLinkEntity) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
         TaskServiceConfiguration taskServiceConfiguration = processEngineConfiguration.getTaskServiceConfiguration();

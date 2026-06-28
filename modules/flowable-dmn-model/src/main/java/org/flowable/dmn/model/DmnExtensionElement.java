@@ -66,6 +66,7 @@ public class DmnExtensionElement extends DmnElement {
         return childElements;
     }
 
+    // 按名称分组添加子扩展元素
     public void addChildElement(DmnExtensionElement childElement) {
         if (childElement != null && childElement.getName() != null && !childElement.getName().trim().isEmpty()) {
             List<DmnExtensionElement> elementList = null;
@@ -88,6 +89,7 @@ public class DmnExtensionElement extends DmnElement {
         return clone;
     }
 
+    // 从另一个扩展元素深拷贝所有属性和子元素
     public void setValues(DmnExtensionElement otherElement) {
         setName(otherElement.getName());
         setNamespacePrefix(otherElement.getNamespacePrefix());

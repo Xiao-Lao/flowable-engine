@@ -23,6 +23,7 @@ import org.flowable.cmmn.model.ExtensionElement;
 
 public class CaseExport implements CmmnXmlConstants {
     
+    // 将Case信息写入XML输出流
     public static void writeCase(CmmnModel model, Case caseModel, XMLStreamWriter xtw) throws Exception {
         xtw.writeStartElement(ELEMENT_CASE);
         xtw.writeAttribute(ATTRIBUTE_ID, caseModel.getId());

@@ -37,6 +37,7 @@ public class GetExecutionsVariablesCmd implements Command<List<VariableInstance>
         this.executionIds = executionIds;
     }
 
+    // 执行获取执行实例 - 校验参数
     @Override
     public List<VariableInstance> execute(CommandContext commandContext) {
         // Verify existence of executions

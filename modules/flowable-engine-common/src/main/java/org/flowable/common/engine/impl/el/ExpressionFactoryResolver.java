@@ -22,6 +22,7 @@ import org.flowable.common.engine.impl.javax.el.ExpressionFactory;
  */
 public abstract class ExpressionFactoryResolver {
 
+    // 解析并创建ExpressionFactory实例
     public static ExpressionFactory resolveExpressionFactory() {
         return new FlowableExpressionFactory();
     }

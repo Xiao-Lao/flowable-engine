@@ -49,6 +49,7 @@ public class IntermediateThrowEscalationEventActivityBehavior extends AbstractBp
         this.escalationEventDefinition = escalationEventDefinition;
     }
 
+    // 执行中间升级抛出的运行时行为 - 触发出口顺序流、传播升级事件
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = Context.getCommandContext();

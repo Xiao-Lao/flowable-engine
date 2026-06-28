@@ -22,6 +22,7 @@ import org.flowable.bpmn.converter.util.BpmnXMLUtil;
 import org.flowable.bpmn.model.MapExceptionEntry;
 
 public class MapExceptionExport implements BpmnXMLConstants {
+    // 将异常映射扩展写入XML输出流
 
     public static boolean writeMapExceptionExtensions(List<MapExceptionEntry> mapExceptionList, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
 

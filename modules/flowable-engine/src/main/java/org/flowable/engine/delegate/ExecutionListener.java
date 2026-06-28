@@ -21,5 +21,6 @@ package org.flowable.engine.delegate;
  */
 public interface ExecutionListener extends BaseExecutionListener {
 
+    // 事件通知回调 - 引擎在对应事件发生时调用
     void notify(DelegateExecution execution);
 }

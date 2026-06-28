@@ -30,11 +30,13 @@ public class RepetitionRuleXmlConverter extends CaseElementXmlConverter {
         return CmmnXmlConstants.ELEMENT_REPETITION_RULE;
     }
     
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return true;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         if (conversionHelper.getCurrentCmmnElement() instanceof PlanItemControl planItemControl) {
@@ -82,6 +84,7 @@ public class RepetitionRuleXmlConverter extends CaseElementXmlConverter {
         return null;
     }
 
+    // 解析Int
     protected Integer parseInt(String value) {
         if (value == null) {
             return null;

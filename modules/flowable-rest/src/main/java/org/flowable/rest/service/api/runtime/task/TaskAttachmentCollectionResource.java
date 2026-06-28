@@ -57,6 +57,7 @@ public class TaskAttachmentCollectionResource extends TaskBaseResource {
     @Autowired
     protected ObjectMapper objectMapper;
 
+    // 查询任务附件列表，支持分页和条件过滤
     @ApiOperation(value = "List attachments on a task", nickname="listTaskAttachments", tags = { "Task Attachments" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the task was found and the attachments are returned."),
@@ -123,6 +124,7 @@ public class TaskAttachmentCollectionResource extends TaskBaseResource {
         return result;
     }
 
+    // 创建简单类型的附件
     protected AttachmentResponse createSimpleAttachment(AttachmentRequest attachmentRequest, Task task) {
 
         if (attachmentRequest.getName() == null) {
@@ -135,6 +137,7 @@ public class TaskAttachmentCollectionResource extends TaskBaseResource {
         return restResponseFactory.createAttachmentResponse(createdAttachment);
     }
 
+    // 创建二进制类型的附件
     protected AttachmentResponse createBinaryAttachment(MultipartHttpServletRequest request, Task task) {
 
         String name = null;

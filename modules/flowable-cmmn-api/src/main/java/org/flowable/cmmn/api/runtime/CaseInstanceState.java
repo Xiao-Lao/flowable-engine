@@ -34,6 +34,7 @@ public interface CaseInstanceState {
     
     Set<String> END_STATES = new HashSet<>(Arrays.asList(COMPLETED, FAILED, SUSPENDED, CLOSED, TERMINATED));
 
+    // 判断实例是否处于终止状态
     static boolean isInTerminalState(CaseInstance caseInstance) {
         return END_STATES.contains(caseInstance.getState());
     }

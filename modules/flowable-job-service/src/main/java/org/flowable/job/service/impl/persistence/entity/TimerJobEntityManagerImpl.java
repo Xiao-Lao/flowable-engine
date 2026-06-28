@@ -44,6 +44,7 @@ public class TimerJobEntityManagerImpl
         super(jobServiceConfiguration, jobDataManager);
     }
 
+    // 创建并CalculateNext定时器实例
     @Override
     public TimerJobEntity createAndCalculateNextTimer(JobEntity timerEntity, VariableScope variableScope) {
         int repeatValue = calculateRepeatValue(timerEntity);
@@ -61,71 +62,85 @@ public class TimerJobEntityManagerImpl
         return null;
     }
 
+    // 根据关联ID查找作业
     @Override
     public TimerJobEntity findJobByCorrelationId(String correlationId) {
         return dataManager.findJobByCorrelationId(correlationId);
     }
 
+    // 根据类型和流程定义ID查找记录
     @Override
     public List<TimerJobEntity> findJobsByTypeAndProcessDefinitionId(String jobHandlerType, String processDefinitionId) {
         return dataManager.findJobsByTypeAndProcessDefinitionId(jobHandlerType, processDefinitionId);
     }
 
+    // 根据组合条件查找作业
     @Override
     public List<TimerJobEntity> findJobsByTypeAndProcessDefinitionKeyNoTenantId(String jobHandlerType, String processDefinitionKey) {
         return dataManager.findJobsByTypeAndProcessDefinitionKeyNoTenantId(jobHandlerType, processDefinitionKey);
     }
 
+    // 根据组合条件查找作业
     @Override
     public List<TimerJobEntity> findJobsByTypeAndProcessDefinitionKeyAndTenantId(String jobHandlerType, String processDefinitionKey, String tenantId) {
         return dataManager.findJobsByTypeAndProcessDefinitionKeyAndTenantId(jobHandlerType, processDefinitionKey, tenantId);
     }
 
+    // 根据执行实例ID查找关联记录
     @Override
     public List<TimerJobEntity> findJobsByExecutionId(String id) {
         return dataManager.findJobsByExecutionId(id);
     }
 
+    // 根据流程实例ID查找关联记录
     @Override
     public List<TimerJobEntity> findJobsByProcessInstanceId(String id) {
         return dataManager.findJobsByProcessInstanceId(id);
     }
 
+    // 根据作用域ID和作用域类型查找记录
     @Override
     public List<TimerJobEntity> findJobsByScopeIdAndSubScopeId(String scopeId, String subScopeId) {
         return dataManager.findJobsByScopeIdAndSubScopeId(scopeId, subScopeId);
     }
 
+    // 根据查询条件查找记录
     @Override
     public List<Job> findJobsByQueryCriteria(TimerJobQueryImpl jobQuery) {
         return dataManager.findJobsByQueryCriteria(jobQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findJobCountByQueryCriteria(TimerJobQueryImpl jobQuery) {
         return dataManager.findJobCountByQueryCriteria(jobQuery);
     }
 
+    // 更新指定部署下所有记录的租户ID
     @Override
     public void updateJobTenantIdForDeployment(String deploymentId, String newTenantId) {
         dataManager.updateJobTenantIdForDeployment(deploymentId, newTenantId);
     }
 
+    // 插入定时作业实体记录到数据库
     @Override
     public boolean insertTimerJobEntity(TimerJobEntity timerJobEntity) {
         return doInsert(timerJobEntity, true);
     }
 
+    // 插入记录到数据库
     @Override
     public void insert(TimerJobEntity jobEntity) {
         insert(jobEntity, true);
     }
 
+    // 插入记录到数据库
     @Override
     public void insert(TimerJobEntity jobEntity, boolean fireCreateEvent) {
         doInsert(jobEntity, fireCreateEvent);
     }
 
+    // 执行条件sert
     protected boolean doInsert(TimerJobEntity jobEntity, boolean fireCreateEvent) {
         if (serviceConfiguration.getInternalJobManager() != null) {
             boolean handledJob = serviceConfiguration.getInternalJobManager().handleJobInsert(jobEntity);
@@ -142,6 +157,7 @@ public class TimerJobEntityManagerImpl
         return true;
     }
 
+    // 执行删除操作
     @Override
     public void delete(TimerJobEntity jobEntity) {
         delete(jobEntity, false);
@@ -157,6 +173,7 @@ public class TimerJobEntityManagerImpl
         }
     }
 
+    // 执行删除操作
     @Override
     public void delete(TimerJobEntity jobEntity, boolean fireDeleteEvent) {
         if (serviceConfiguration.getInternalJobManager() != null) {
@@ -166,11 +183,13 @@ public class TimerJobEntityManagerImpl
         super.delete(jobEntity, fireDeleteEvent);
     }
 
+    // 批量更新记录
     @Override
     public void bulkUpdateJobLockWithoutRevisionCheck(List<TimerJobEntity> timerJobEntities, String lockOwner, Date lockExpirationTime) {
         dataManager.bulkUpdateJobLockWithoutRevisionCheck(timerJobEntities, lockOwner, lockExpirationTime);
     }
 
+    // 批量删除记录
     @Override
     public void bulkDeleteTimerJobsWithoutRevisionCheck(List<TimerJobEntity> timerJobEntities) {
         List<String> byteArrayIdsToDelete = new ArrayList<>();
@@ -197,6 +216,7 @@ public class TimerJobEntityManagerImpl
         bulkDeleteByteArraysById(byteArrayIdsToDelete);
     }
 
+    // 创建定时器实例
     protected TimerJobEntity createTimer(JobEntity te) {
         TimerJobEntity newTimerEntity = create();
         newTimerEntity.setJobHandlerConfiguration(te.getJobHandlerConfiguration());
@@ -223,6 +243,7 @@ public class TimerJobEntityManagerImpl
         return newTimerEntity;
     }
 
+    // 设置NewRepeat
     protected void setNewRepeat(JobEntity timerEntity, int newRepeatValue) {
         List<String> expression = Arrays.asList(timerEntity.getRepeat().split("/"));
         expression = expression.subList(1, expression.size());
@@ -235,18 +256,21 @@ public class TimerJobEntityManagerImpl
         timerEntity.setRepeat(repeatBuilder.toString());
     }
 
+    // 判断是否Valid时间
     protected boolean isValidTime(JobEntity timerEntity, Date newTimerDate, VariableScope variableScope) {
         BusinessCalendar businessCalendar = serviceConfiguration.getBusinessCalendarManager().getBusinessCalendar(
                         serviceConfiguration.getJobManager().getBusinessCalendarName(timerEntity, variableScope));
         return businessCalendar.validateDuedate(timerEntity.getRepeat(), timerEntity.getMaxIterations(), timerEntity.getEndDate(), newTimerDate);
     }
 
+    // 执行计算
     protected Date calculateNextTimer(JobEntity timerEntity, VariableScope variableScope) {
         BusinessCalendar businessCalendar = serviceConfiguration.getBusinessCalendarManager().getBusinessCalendar(
                         serviceConfiguration.getJobManager().getBusinessCalendarName(timerEntity, variableScope));
         return businessCalendar.resolveDuedate(timerEntity.getRepeat(), timerEntity.getMaxIterations());
     }
 
+    // 执行计算
     protected int calculateRepeatValue(JobEntity timerEntity) {
         int times = -1;
         List<String> expression = Arrays.asList(timerEntity.getRepeat().split("/"));

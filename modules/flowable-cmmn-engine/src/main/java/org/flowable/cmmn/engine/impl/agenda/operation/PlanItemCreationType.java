@@ -42,6 +42,7 @@ public class PlanItemCreationType {
         this.typeDefault = typeDefault;
     }
 
+    // 类型激活
     public static PlanItemCreationType typeActivate() {
         PlanItemCreationType type = new PlanItemCreationType();
         type.setTypeActivate(true);
@@ -54,6 +55,7 @@ public class PlanItemCreationType {
         return type;
     }
 
+    // 类型默认
     public static PlanItemCreationType typeDefault() {
         PlanItemCreationType type = new PlanItemCreationType();
         type.setTypeDefault(true);

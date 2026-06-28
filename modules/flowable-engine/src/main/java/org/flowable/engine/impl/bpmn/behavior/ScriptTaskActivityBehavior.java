@@ -73,6 +73,7 @@ public class ScriptTaskActivityBehavior extends TaskActivityBehavior {
         this.storeScriptVariables = storeScriptVariables;
     }
 
+    // 执行脚本任务的运行时行为
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
@@ -96,6 +97,7 @@ public class ScriptTaskActivityBehavior extends TaskActivityBehavior {
         safelyExecuteScript(execution);
     }
 
+    // 根据不同条件分支执行相应的处理逻辑
     protected void safelyExecuteScript(DelegateExecution execution) {
         boolean noErrors = true;
 
@@ -119,6 +121,7 @@ public class ScriptTaskActivityBehavior extends TaskActivityBehavior {
         }
     }
 
+    // 执行Script
     protected void executeScript(DelegateExecution execution) {
 
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();

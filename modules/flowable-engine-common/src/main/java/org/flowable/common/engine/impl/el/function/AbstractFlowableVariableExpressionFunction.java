@@ -122,6 +122,7 @@ public abstract class AbstractFlowableVariableExpressionFunction implements Flow
         return functionNames;
     }
 
+    // 重写AST函数创建，自动注入变量容器参数并转换标识符为文本节点
     @Override
     public AstFunction createFunction(String name, int index, AstParameters parameters, boolean varargs, FlowableExpressionParser parser) {
         Method method = functionMethod();

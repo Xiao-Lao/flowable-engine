@@ -53,11 +53,13 @@ public class CompleteTaskCmd implements Command<Void> {
         this.transientVariables = transientVariables;
     }
     
+    // 构造函数，初始化相关组件和配置
     public CompleteTaskCmd(String taskId, String userId, Map<String, Object> variables, Map<String, Object> transientVariables) {  
         this(taskId, variables, transientVariables);
         this.userId = userId;
     }
 
+    // 构造函数，初始化相关组件和配置
     public CompleteTaskCmd(String taskId, Map<String, Object> variables, Map<String, Object> variablesLocal,
             Map<String, Object> transientVariables, Map<String, Object> transientVariablesLocal) {
         
@@ -66,6 +68,7 @@ public class CompleteTaskCmd implements Command<Void> {
         this.transientVariablesLocal = transientVariablesLocal;
     }
     
+    // 构造函数，初始化相关组件和配置
     public CompleteTaskCmd(String taskId, String userId, Map<String, Object> variables, Map<String, Object> variablesLocal,
             Map<String, Object> transientVariables, Map<String, Object> transientVariablesLocal) {
         
@@ -73,6 +76,7 @@ public class CompleteTaskCmd implements Command<Void> {
         this.userId = userId;
     }
     
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         

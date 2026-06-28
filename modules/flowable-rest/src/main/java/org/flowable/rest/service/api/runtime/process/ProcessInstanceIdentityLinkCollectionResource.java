@@ -41,6 +41,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Process Instance Identity Links" }, authorizations = { @Authorization(value = "basicAuth") })
 public class ProcessInstanceIdentityLinkCollectionResource extends BaseProcessInstanceResource {
 
+    // 查询流程实例身份关联列表，支持分页和条件过滤
     @ApiOperation(value = "Get involved people for process instance", tags = {"Process Instance Identity Links" }, nickname = "listProcessInstanceIdentityLinks",
             notes = "Note that the groupId in Response Body will always be null, as it’s only possible to involve users with a process-instance.")
     @ApiResponses(value = {
@@ -58,6 +59,7 @@ public class ProcessInstanceIdentityLinkCollectionResource extends BaseProcessIn
         return restResponseFactory.createRestIdentityLinks(runtimeService.getIdentityLinksForProcessInstance(processInstance.getId()));
     }
 
+    // 创建新的流程实例身份关联
     @ApiOperation(value = "Add an involved user to a process instance", tags = {"Process Instance Identity Links" }, nickname = "createProcessInstanceIdentityLinks",
             notes = "Note that the groupId in Response Body will always be null, as it’s only possible to involve users with a process-instance.",
             code = 201)

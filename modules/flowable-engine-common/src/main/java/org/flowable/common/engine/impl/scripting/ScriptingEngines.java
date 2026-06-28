@@ -49,6 +49,7 @@ public class ScriptingEngines {
         this.scriptBindingsFactory = scriptBindingsFactory;
     }
 
+    // 选择脚本引擎执行脚本，支持安全模式
     public ScriptEvaluation evaluate(ScriptEngineRequest request) {
         FlowableScriptEvaluationRequest evaluationRequest = scriptEngine.createEvaluationRequest()
                 .language(request.getLanguage())

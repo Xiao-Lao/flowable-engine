@@ -32,17 +32,20 @@ public class CmmnVariableInstanceQueryImpl implements VariableInstanceQuery {
     
     protected VariableInstanceQueryImpl wrappedVariableInstanceQuery;
     
+    // CMMN变量实例查询实现
     public CmmnVariableInstanceQueryImpl(CommandExecutor commandExecutor, CmmnEngineConfiguration cmmnEngineConfiguration) {
         this.wrappedVariableInstanceQuery = new VariableInstanceQueryImpl(commandExecutor, 
                 cmmnEngineConfiguration.getVariableServiceConfiguration());
     }
 
+    // ID
     @Override
     public VariableInstanceQuery id(String id) {
         wrappedVariableInstanceQuery.id(id);
         return this;
     }
 
+    // 案例实例ID
     @Override
     public VariableInstanceQuery caseInstanceId(String caseInstanceId) {
         wrappedVariableInstanceQuery.scopeId(caseInstanceId);
@@ -50,6 +53,7 @@ public class CmmnVariableInstanceQueryImpl implements VariableInstanceQuery {
         return this;
     }
     
+    // 规划项实例ID
     @Override
     public VariableInstanceQuery planItemInstanceId(String planItemInstanceId) {
         wrappedVariableInstanceQuery.subScopeId(planItemInstanceId);
@@ -57,18 +61,21 @@ public class CmmnVariableInstanceQueryImpl implements VariableInstanceQuery {
         return this;
     }
 
+    // 任务ID
     @Override
     public VariableInstanceQuery taskId(String taskId) {
         wrappedVariableInstanceQuery.taskId(taskId);
         return this;
     }
 
+    // 任务ID列表
     @Override
     public VariableInstanceQuery taskIds(Set<String> taskIds) {
         wrappedVariableInstanceQuery.taskIds(taskIds);
         return this;
     }
 
+    // 变量名称
     @Override
     public VariableInstanceQuery variableName(String variableName) {
         wrappedVariableInstanceQuery.variableName(variableName);
@@ -123,6 +130,7 @@ public class CmmnVariableInstanceQueryImpl implements VariableInstanceQuery {
         return this;
     }
 
+    // 排序变量名称
     @Override
     public VariableInstanceQuery orderByVariableName() {
         wrappedVariableInstanceQuery.orderByVariableName();
@@ -141,12 +149,14 @@ public class CmmnVariableInstanceQueryImpl implements VariableInstanceQuery {
         return this;
     }
 
+    // 排序
     @Override
     public VariableInstanceQuery orderBy(QueryProperty property) {
         wrappedVariableInstanceQuery.orderBy(property);
         return this;
     }
 
+    // 排序
     @Override
     public VariableInstanceQuery orderBy(QueryProperty property, NullHandlingOnOrder nullHandlingOnOrder) {
         wrappedVariableInstanceQuery.orderBy(property, nullHandlingOnOrder);

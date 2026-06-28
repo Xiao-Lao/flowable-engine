@@ -50,6 +50,7 @@ public class HistoricProcessInstanceCommentCollectionResource extends HistoricPr
     @Autowired
     protected TaskService taskService;
     
+    // 查询历史流程实例评论列表，支持分页和条件过滤
     @ApiOperation(value = "List comments on a historic process instance", nickname="listHistoricProcessInstanceComments", tags = { "History Process" }, notes = "")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the process instance was found and the comments are returned."),
@@ -60,6 +61,7 @@ public class HistoricProcessInstanceCommentCollectionResource extends HistoricPr
         return restResponseFactory.createRestCommentList(taskService.getProcessInstanceComments(instance.getId()));
     }
 
+    // 创建新的历史流程实例评论
     @ApiOperation(value = "Create a new comment on a historic process instance", tags = { "History Process" },
             notes = "Parameter saveProcessInstanceId is optional, if true save process instance id of task with comment.",
             code = 201)

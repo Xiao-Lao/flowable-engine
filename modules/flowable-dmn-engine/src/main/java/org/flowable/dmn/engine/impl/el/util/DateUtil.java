@@ -25,6 +25,7 @@ import org.joda.time.format.DateTimeFormatter;
  */
 public class DateUtil {
 
+    // 将各种日期类型(Date/Joda/Java8/字符串)统一转换为java.util.Date
     public static Date toDate(Object dateObject) {
         if (dateObject == null) {
             throw new IllegalArgumentException("date object cannot be empty");
@@ -46,6 +47,7 @@ public class DateUtil {
         }
     }
 
+    // 在起始日期上加上指定的年、月、天
     public static Date addDate(Object startDate, Object years, Object months, Object days) {
         LocalDate currentDate = new LocalDate(startDate);
         
@@ -56,6 +58,7 @@ public class DateUtil {
         return currentDate.toDate();
     }
 
+    // 在起始日期上减去指定的年、月、天
     public static Date subtractDate(Object startDate, Object years, Object months, Object days) {
         LocalDate currentDate = new LocalDate(startDate);
 

@@ -53,11 +53,13 @@ public class CmmnHistoryTestHelper {
         return false;
     }
 
+    // 等待作业执行器处理所有历史作业
     public static void waitForJobExecutorToProcessAllHistoryJobs(CmmnEngineConfiguration cmmnEngineConfiguration, CmmnManagementService managementService,
             long maxMillisToWait, long intervalMillis) {
         waitForJobExecutorToProcessAllHistoryJobs(cmmnEngineConfiguration, managementService, maxMillisToWait, intervalMillis, true);
     }
 
+    // 等待作业执行器处理所有历史作业
     public static void waitForJobExecutorToProcessAllHistoryJobs(CmmnEngineConfiguration cmmnEngineConfiguration, CmmnManagementService managementService,
             long maxMillisToWait, long intervalMillis, boolean shutdownExecutorWhenFinished) {
 
@@ -124,6 +126,7 @@ public class CmmnHistoryTestHelper {
             return timeLimitExceeded;
         }
 
+        // 运行核心逻辑
         @Override
         public void run() {
             timeLimitExceeded = true;

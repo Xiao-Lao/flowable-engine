@@ -35,6 +35,7 @@ import org.slf4j.LoggerFactory;
 public class BPMNDIExport implements BpmnXMLConstants {
     
     private static final Logger LOGGER = LoggerFactory.getLogger(BPMNDIExport.class);
+    // 将BPMN图形交换信息写入XML输出流
 
     public static void writeBPMNDI(BpmnModel model, XMLStreamWriter xtw) throws Exception {
         // BPMN DI information
@@ -168,6 +169,7 @@ public class BPMNDIExport implements BpmnXMLConstants {
             xtw.writeEndElement();
         }
     }
+    // 创建实例
     
     protected static void createBpmnShape(BpmnModel model, String elementId, XMLStreamWriter xtw) throws Exception {
         xtw.writeStartElement(BPMNDI_PREFIX, ELEMENT_DI_SHAPE, BPMNDI_NAMESPACE);
@@ -195,6 +197,7 @@ public class BPMNDIExport implements BpmnXMLConstants {
 
         xtw.writeEndElement();
     }
+    // 创建实例
     
     protected static void createBpmnEdge(BpmnModel model, String elementId, XMLStreamWriter xtw) throws Exception {
         xtw.writeStartElement(BPMNDI_PREFIX, ELEMENT_DI_EDGE, BPMNDI_NAMESPACE);
@@ -239,6 +242,7 @@ public class BPMNDIExport implements BpmnXMLConstants {
 
         xtw.writeEndElement();
     }
+    // 添加元素并注册
 
     protected static void addLabelElement(GraphicInfo labelGraphicInfo, XMLStreamWriter xtw) throws Exception {
         xtw.writeStartElement(BPMNDI_PREFIX, ELEMENT_DI_LABEL, BPMNDI_NAMESPACE);

@@ -206,6 +206,7 @@ public class ExecuteDecisionBuilderImpl implements ExecuteDecisionBuilder {
         return variables;
     }
 
+    // 将构建器中的所有参数组装为决策执行上下文对象
     @Override
     public ExecuteDecisionContext buildExecuteDecisionContext() {
         ExecuteDecisionContext executeDecisionContext = new ExecuteDecisionContext();

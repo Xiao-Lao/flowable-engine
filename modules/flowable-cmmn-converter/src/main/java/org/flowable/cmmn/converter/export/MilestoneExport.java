@@ -24,11 +24,13 @@ public class MilestoneExport extends AbstractPlanItemDefinitionExport<Milestone>
         return Milestone.class;
     }
 
+    // 获取获取计划项定义XMLElementValue的字符串值
     @Override
     protected String getPlanItemDefinitionXmlElementValue(Milestone planItemDefinition) {
         return ELEMENT_MILESTONE;
     }
     
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionSpecificAttributes(Milestone milestone, XMLStreamWriter xtw) throws Exception {
         super.writePlanItemDefinitionSpecificAttributes(milestone, xtw);

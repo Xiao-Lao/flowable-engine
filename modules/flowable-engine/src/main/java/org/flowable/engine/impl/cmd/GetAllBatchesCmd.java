@@ -22,6 +22,7 @@ import org.flowable.engine.impl.util.CommandContextUtil;
 
 public class GetAllBatchesCmd implements Command<List<Batch>> {
     
+    // 执行获取操作
     @Override
     public List<Batch> execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

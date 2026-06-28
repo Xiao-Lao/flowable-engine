@@ -83,12 +83,14 @@ public class BaseHistoricTaskLogEntryBuilderImpl implements HistoricTaskLogEntry
         return this;
     }
 
+    // 处理实例ID
     @Override
     public HistoricTaskLogEntryBuilder processInstanceId(String processInstanceId) {
         this.processInstanceId = processInstanceId;
         return this;
     }
 
+    // 处理定义ID
     @Override
     public HistoricTaskLogEntryBuilder processDefinitionId(String processDefinitionId) {
         this.processDefinitionId = processDefinitionId;
@@ -195,6 +197,7 @@ public class BaseHistoricTaskLogEntryBuilderImpl implements HistoricTaskLogEntry
         return tenantId;
     }
 
+    // 创建新的实体实例
     @Override
     public void create() {
         // add is not supported by default

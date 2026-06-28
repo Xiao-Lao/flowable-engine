@@ -28,6 +28,7 @@ public class DataStateParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_DATA_STATE;
     }
+    // 解析DataState内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

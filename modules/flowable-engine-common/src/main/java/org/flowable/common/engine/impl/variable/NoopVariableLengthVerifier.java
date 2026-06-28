@@ -22,6 +22,7 @@ public class NoopVariableLengthVerifier implements VariableLengthVerifier {
 
     public static final VariableLengthVerifier INSTANCE = new NoopVariableLengthVerifier();
 
+    // 空操作实现，不做任何长度校验
     @Override
     public void verifyLength(int length, ValueFields valueFields, VariableType variableType) {
         // Nothing to do

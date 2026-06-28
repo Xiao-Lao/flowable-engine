@@ -49,6 +49,7 @@ public class DeleteHistoricProcessInstanceIdsJobHandler implements JobHandler {
         return TYPE;
     }
 
+    // 执行核心处理逻辑
     @Override
     public void execute(JobEntity job, String configuration, VariableScope variableScope, CommandContext commandContext) {
         ProcessEngineConfigurationImpl engineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -144,6 +145,7 @@ public class DeleteHistoricProcessInstanceIdsJobHandler implements JobHandler {
 
     }
 
+    // 获取批次部分
     protected JsonNode getBatchPartResult(BatchPart batchPart, ProcessEngineConfigurationImpl engineConfiguration) {
         return engineConfiguration.getObjectMapper()
                 .readTree(batchPart.getResultDocumentJson(EngineConfigurationConstants.KEY_PROCESS_ENGINE_CONFIG));

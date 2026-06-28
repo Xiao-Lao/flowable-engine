@@ -221,6 +221,7 @@ public class EventRegistryEngineConfiguration extends AbstractBuildableEngineCon
     // init
     // /////////////////////////////////////////////////////////////////////
 
+    // 初始化事件注册中心引擎的所有组件：数据源、服务、部署器、通道处理器等
     @Override
     protected void init() {
         initEngineConfigurations();
@@ -417,6 +418,7 @@ public class EventRegistryEngineConfiguration extends AbstractBuildableEngineCon
     // deployers
     // ////////////////////////////////////////////////////////////////
 
+    // 初始化部署器链和部署管理器，配置事件/通道定义缓存
     protected void initDeployers() {
         if (eventParseFactory == null) {
             eventParseFactory = new EventDefinitionParseFactory();
@@ -556,6 +558,7 @@ public class EventRegistryEngineConfiguration extends AbstractBuildableEngineCon
         }
     }
     
+    // 注册默认的通道模型处理器：委托表达式和标准的入站/出站处理器
     public void initChannelDefinitionProcessors() {
         channelModelProcessors.add(new DelegateExpressionInboundChannelModelProcessor(this, objectMapper));
         channelModelProcessors.add(new DelegateExpressionOutboundChannelModelProcessor(this, objectMapper));

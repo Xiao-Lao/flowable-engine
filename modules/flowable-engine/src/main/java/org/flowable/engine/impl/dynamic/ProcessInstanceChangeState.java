@@ -59,6 +59,7 @@ public class ProcessInstanceChangeState {
         return this;
     }
 
+    // 判断是否流程定义
     public boolean isMigrateToProcessDefinition() {
         return processDefinitionToMigrateTo != null;
     }
@@ -107,6 +108,7 @@ public class ProcessInstanceChangeState {
         return Optional.ofNullable(createdEmbeddedSubProcess.get(key));
     }
 
+    // 添加子流程
     public void addCreatedEmbeddedSubProcess(String key, ExecutionEntity executionEntity) {
         this.createdEmbeddedSubProcess.put(key, executionEntity);
     }
@@ -115,10 +117,12 @@ public class ProcessInstanceChangeState {
         return createdMultiInstanceRootExecution;
     }
 
+    // 设置多实例
     public void setCreatedMultiInstanceRootExecution(HashMap<String, ExecutionEntity> createdMultiInstanceRootExecution) {
         this.createdMultiInstanceRootExecution = createdMultiInstanceRootExecution;
     }
     
+    // 添加多实例
     public void addCreatedMultiInstanceRootExecution(String key, ExecutionEntity executionEntity) {
         this.createdMultiInstanceRootExecution.put(key, executionEntity);
     }
@@ -136,6 +140,7 @@ public class ProcessInstanceChangeState {
         return pendingEventSubProcessesStartEvents;
     }
 
+    // 添加子流程
     public void addPendingEventSubProcessStartEvent(StartEvent startEvent, ExecutionEntity eventSubProcessParent) {
         this.pendingEventSubProcessesStartEvents.put(startEvent, eventSubProcessParent);
     }

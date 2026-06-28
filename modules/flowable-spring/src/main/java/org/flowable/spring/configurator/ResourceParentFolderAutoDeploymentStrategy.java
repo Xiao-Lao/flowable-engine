@@ -59,6 +59,7 @@ public class ResourceParentFolderAutoDeploymentStrategy extends AbstractProcessA
         return DEPLOYMENT_MODE;
     }
 
+    // 执行部署操作，将资源文件部署到引擎中
     @Override
     protected void deployResourcesInternal(String deploymentNameHint, Resource[] resources, ProcessEngine engine) {
 
@@ -89,6 +90,7 @@ public class ResourceParentFolderAutoDeploymentStrategy extends AbstractProcessA
 
     }
 
+    // 创建属性映射
     private Map<String, Set<Resource>> createMap(final Resource[] resources) {
         final Map<String, Set<Resource>> resourcesMap = new HashMap<>();
 

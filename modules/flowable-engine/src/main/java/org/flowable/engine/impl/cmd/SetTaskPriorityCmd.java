@@ -33,6 +33,7 @@ public class SetTaskPriorityCmd extends NeedsActiveTaskCmd<Void> {
         this.priority = priority;
     }
 
+    // 执行设置任务优先级 - 兼容Flowable5旧版本
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
         if (Flowable5Util.isFlowable5ProcessDefinitionId(commandContext, task.getProcessDefinitionId())) {

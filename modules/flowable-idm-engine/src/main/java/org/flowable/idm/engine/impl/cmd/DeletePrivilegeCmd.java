@@ -29,6 +29,7 @@ public class DeletePrivilegeCmd implements Command<Void>, Serializable {
 
     protected String id;
 
+    // 构造并初始化DeletePrivilegeCmd
     public DeletePrivilegeCmd(String id) {
         if (id == null) {
             throw new FlowableIllegalArgumentException("id is null");
@@ -37,6 +38,7 @@ public class DeletePrivilegeCmd implements Command<Void>, Serializable {
         this.id = id;
     }
 
+    // 执行删除权限命令，同时清理关联的权限映射
     @Override
     public Void execute(CommandContext commandContext) {
         CommandContextUtil.getPrivilegeMappingEntityManager(commandContext).deleteByPrivilegeId(id);

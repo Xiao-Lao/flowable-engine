@@ -24,6 +24,7 @@ import org.flowable.common.engine.impl.scripting.ResolverFactory;
  */
 public class CmmnVariableScopeResolverFactory implements ResolverFactory {
 
+    // 创建解析器
     @Override
     public Resolver createResolver(AbstractEngineConfiguration engineConfiguration, VariableContainer scopeContainer, VariableContainer inputVariableContainer) {
         if (scopeContainer != null) {

@@ -35,11 +35,13 @@ public class MybatisMembershipDataManager extends AbstractIdmDataManager<Members
         return MembershipEntityImpl.class;
     }
 
+    // 创建新的成员关系实例
     @Override
     public MembershipEntity create() {
         return new MembershipEntityImpl();
     }
 
+    // 删除用户与组的成员关系
     @Override
     public void deleteMembership(String userId, String groupId) {
         Map<String, Object> parameters = new HashMap<>();
@@ -48,11 +50,13 @@ public class MybatisMembershipDataManager extends AbstractIdmDataManager<Members
         getDbSqlSession().delete("deleteMembership", parameters, getManagedEntityClass());
     }
 
+    // 按组ID删除所有成员关系
     @Override
     public void deleteMembershipByGroupId(String groupId) {
         getDbSqlSession().delete("deleteMembershipsByGroupId", groupId, getManagedEntityClass());
     }
 
+    // 按用户ID删除所有成员关系
     @Override
     public void deleteMembershipByUserId(String userId) {
         getDbSqlSession().delete("deleteMembershipsByUserId", userId, getManagedEntityClass());

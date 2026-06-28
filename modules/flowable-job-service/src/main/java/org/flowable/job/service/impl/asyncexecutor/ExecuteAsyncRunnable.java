@@ -61,6 +61,7 @@ public class ExecuteAsyncRunnable implements Runnable {
     protected JobInfoEntityManager<? extends JobInfoEntity> jobEntityManager;
     protected List<AsyncRunnableExecutionExceptionHandler> asyncRunnableExecutionExceptionHandlers;
 
+    // 执行操作
     public ExecuteAsyncRunnable(JobInfo job, JobServiceConfiguration jobServiceConfiguration,
                                 JobInfoEntityManager<? extends JobInfoEntity> jobEntityManager,
                                 AsyncRunnableExecutionExceptionHandler asyncRunnableExecutionExceptionHandler,
@@ -73,6 +74,7 @@ public class ExecuteAsyncRunnable implements Runnable {
         this.jobExecutionObservationProvider = jobExecutionObservationProvider;
     }
 
+    // 初始化异常处理器s
     private List<AsyncRunnableExecutionExceptionHandler> initializeExceptionHandlers(JobServiceConfiguration jobServiceConfiguration, AsyncRunnableExecutionExceptionHandler asyncRunnableExecutionExceptionHandler) {
         List<AsyncRunnableExecutionExceptionHandler> asyncRunnableExecutionExceptionHandlers = new ArrayList<>();
         if (asyncRunnableExecutionExceptionHandler != null) {
@@ -86,6 +88,7 @@ public class ExecuteAsyncRunnable implements Runnable {
         return asyncRunnableExecutionExceptionHandlers;
     }
 
+    // 执行运行逻辑
     @Override
     public void run() {
         TenantContext tenantContext = CurrentTenant.getTenantContext();
@@ -100,6 +103,7 @@ public class ExecuteAsyncRunnable implements Runnable {
         }
     }
 
+    // 运行内部ly
     protected void runInternally(JobExecutionObservation observation) {
 
         if (job instanceof Job jobObject) {
@@ -128,6 +132,7 @@ public class ExecuteAsyncRunnable implements Runnable {
 
     }
 
+    // 执行操作
     protected void executeJob(final boolean unlock, JobExecutionObservation observation) {
         try (JobExecutionObservation.Scope ignored = observation.executionScope()) {
 
@@ -171,12 +176,14 @@ public class ExecuteAsyncRunnable implements Runnable {
         }
     }
 
+    // 处理事务al作业
     protected void handleTransactionalJob(boolean unlock) {
         // Wrapping in a command and passing to the command executor starts a new transaction
         jobServiceConfiguration.getCommandExecutor().execute(
                 new ExecuteAsyncRunnableJobCmd(job.getId(), jobEntityManager, jobServiceConfiguration, unlock));
     }
 
+    // 处理Nontransactional作业
     protected boolean handleNontransactionalJob(NonTransactionalJobHandler<Object> jobHandler, boolean unlock) {
 
         JobProcessorUtil.callJobProcessors(jobServiceConfiguration, JobProcessorContext.Phase.BEFORE_EXECUTE, (JobEntity) job);
@@ -211,6 +218,7 @@ public class ExecuteAsyncRunnable implements Runnable {
 
     }
 
+    // 解锁以释放占用
     protected void unlockJobIfNeeded() {
         if (this.job instanceof HistoryJob) {
             return;
@@ -236,6 +244,7 @@ public class ExecuteAsyncRunnable implements Runnable {
         }
     }
 
+    // 加锁以防止并发访问
     protected boolean lockJob(JobExecutionObservation observation) {
         Job job = (Job) this.job; // This method is only called for a regular Job
         try (JobExecutionObservation.Scope ignored = observation.lockScope()) {
@@ -263,6 +272,7 @@ public class ExecuteAsyncRunnable implements Runnable {
             jobServiceConfiguration.getJobManager().unacquire(job);
         } else {
             jobServiceConfiguration.getCommandExecutor().execute(new Command<Void>() {
+                // 执行操作
                 @Override
                 public Void execute(CommandContext commandContext) {
                     jobServiceConfiguration.getJobManager().unacquire(job);
@@ -272,13 +282,16 @@ public class ExecuteAsyncRunnable implements Runnable {
         }
     }
 
+    // 处理失败作业
     protected void handleFailedJob(final Throwable exception) {
         if (exception instanceof FlowableBatchPartMigrationException && ((FlowableBatchPartMigrationException) exception).isIgnoreFailedJob()) {
             jobServiceConfiguration.getCommandExecutor().execute(new Command<>() {
+                // 执行操作
                 @Override
                 public Void execute(CommandContext commandContext) {
                     CommandConfig commandConfig = jobServiceConfiguration.getCommandExecutor().getDefaultConfig().transactionRequiresNew();
                     return jobServiceConfiguration.getCommandExecutor().execute(commandConfig, new Command<>() {
+                        // 执行操作
                         @Override
                         public Void execute(CommandContext commandContext2) {
                             jobServiceConfiguration.getJobManager().deleteExecutableJob(job);

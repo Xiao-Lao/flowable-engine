@@ -20,8 +20,10 @@ import org.flowable.common.engine.impl.interceptor.CommandContext;
  */
 public interface DeploymentMergeStrategy {
 
+    // 准备部署合并 - 在租户变更时决定如何合并重复部署
     void prepareMerge(CommandContext commandContext, String deploymentId, String newTenantId);
 
+    // 完成部署合并后的收尾处理
     void finalizeMerge(CommandContext commandContext, String deploymentId, String newTenantId);
 
 }

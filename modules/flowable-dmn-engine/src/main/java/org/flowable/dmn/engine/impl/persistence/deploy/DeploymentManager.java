@@ -56,6 +56,7 @@ public class DeploymentManager {
         }
     }
 
+    // 根据ID查找已部署的决策，优先从缓存获取
     public DecisionEntity findDeployedDecisionById(String decisionId) {
         if (decisionId == null) {
             throw new FlowableException("Invalid decision id : null");
@@ -132,6 +133,7 @@ public class DeploymentManager {
     /**
      * Resolving the decision will fetch the DMN, parse it and store the {@link org.flowable.dmn.model.DmnDefinition} in memory.
      */
+    // 解析决策定义：缓存未命中时重新加载部署资源并解析入缓存
     public DecisionCacheEntry resolveDecision(DmnDecision decision) {
         String decisionId = decision.getId();
         String deploymentId = decision.getDeploymentId();
@@ -156,6 +158,7 @@ public class DeploymentManager {
         return cachedDecision;
     }
 
+    // 删除部署及其关联数据，并清除缓存中的决策定义
     public void removeDeployment(String deploymentId) {
 
         DmnDeploymentEntity deployment = deploymentEntityManager.findById(deploymentId);

@@ -35,6 +35,7 @@ public class DeleteHistoricCaseInstancesCmd implements Command<Object>, Serializ
         this.historicCaseInstanceQuery = historicCaseInstanceQuery;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Object execute(CommandContext commandContext) {
         if (historicCaseInstanceQuery == null) {

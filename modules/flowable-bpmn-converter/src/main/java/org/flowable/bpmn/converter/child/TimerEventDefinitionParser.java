@@ -30,6 +30,7 @@ public class TimerEventDefinitionParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_EVENT_TIMERDEFINITION;
     }
+    // 解析定时器事件定义内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

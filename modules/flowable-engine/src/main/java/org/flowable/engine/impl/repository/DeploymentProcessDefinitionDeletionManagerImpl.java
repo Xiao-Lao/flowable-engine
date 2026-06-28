@@ -47,6 +47,7 @@ public class DeploymentProcessDefinitionDeletionManagerImpl implements Deploymen
         this.engineConfiguration = engineConfiguration;
     }
 
+    // 删除实体并触发相关事件
     @Override
     public void deleteDefinitionForDeployment(ProcessDefinition processDefinition, String deploymentId) {
         deleteProcessDefinitionIdentityLinks(processDefinition);
@@ -60,20 +61,24 @@ public class DeploymentProcessDefinitionDeletionManagerImpl implements Deploymen
         restorePreviousStartEventsIfNeeded(processDefinition);
     }
 
+    // 删除流程定义
     protected void deleteProcessDefinitionIdentityLinks(ProcessDefinition processDefinition) {
         engineConfiguration.getIdentityLinkServiceConfiguration().getIdentityLinkService()
                 .deleteIdentityLinksByProcessDefinitionId(processDefinition.getId());
     }
 
+    // 删除实体并触发相关事件
     protected void deleteEventSubscriptions(ProcessDefinition processDefinition) {
         engineConfiguration.getEventSubscriptionServiceConfiguration().getEventSubscriptionService()
                 .deleteEventSubscriptionsForProcessDefinition(processDefinition.getId());
     }
 
+    // 删除流程定义信息
     protected void deleteProcessDefinitionInfo(String processDefinitionId) {
         engineConfiguration.getProcessDefinitionInfoEntityManager().deleteProcessDefinitionInfo(processDefinitionId);
     }
 
+    // 移除定时器
     protected void removeTimerStartJobs(ProcessDefinition processDefinition) {
         TimerJobService timerJobService = engineConfiguration.getJobServiceConfiguration().getTimerJobService();
         List<TimerJobEntity> timerStartJobs = timerJobService.findJobsByTypeAndProcessDefinitionId(TimerStartEventJobHandler.TYPE, processDefinition.getId());
@@ -118,6 +123,7 @@ public class DeploymentProcessDefinitionDeletionManagerImpl implements Deploymen
         }
     }
 
+    // 查找流程定义
     protected ProcessDefinitionEntity findLatestProcessDefinition(ProcessDefinition processDefinition) {
         ProcessDefinitionEntity latestProcessDefinition = null;
         if (processDefinition.getTenantId() != null && !ProcessEngineConfiguration.NO_TENANT_ID.equals(processDefinition.getTenantId())) {
@@ -130,6 +136,7 @@ public class DeploymentProcessDefinitionDeletionManagerImpl implements Deploymen
         return latestProcessDefinition;
     }
 
+    // 查找流程定义
     protected ProcessDefinition findNewLatestProcessDefinitionAfterRemovalOf(ProcessDefinition processDefinitionToBeRemoved) {
 
         // The latest process definition is not necessarily the one with 'version -1' (some versions could have been deleted)

@@ -35,12 +35,14 @@ public class CaseInstanceStartEventSubscriptionDeletionBuilderImpl implements Ca
         this.cmmnRuntimeService = runtimeService;
     }
 
+    // 案例定义ID
     @Override
     public CaseInstanceStartEventSubscriptionDeletionBuilder caseDefinitionId(String caseDefinitionId) {
         this.caseDefinitionId = caseDefinitionId;
         return this;
     }
     
+    // 租户ID
     @Override
     public CaseInstanceStartEventSubscriptionDeletionBuilder tenantId(String tenantId) {
         this.tenantId = tenantId;

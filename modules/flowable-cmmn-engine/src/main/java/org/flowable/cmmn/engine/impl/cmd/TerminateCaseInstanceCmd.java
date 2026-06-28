@@ -25,6 +25,7 @@ public class TerminateCaseInstanceCmd extends AbstractNeedsCaseInstanceCmd {
         super(caseInstanceId);
     }
     
+    // 内部执行
     @Override
     protected void internalExecute(CommandContext commandContext, CaseInstanceEntity caseInstanceEntity) {
         CommandContextUtil.getAgenda(commandContext).planManualTerminateCaseInstanceOperation(caseInstanceEntity.getId());

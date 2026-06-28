@@ -31,6 +31,7 @@ public class MybatisResourceDataManager extends AbstractProcessDataManager<Resou
         super(processEngineConfiguration);
     }
 
+    // 获取实体
     @Override
     public Class<? extends ResourceEntity> getManagedEntityClass() {
         return ResourceEntityImpl.class;
@@ -41,11 +42,13 @@ public class MybatisResourceDataManager extends AbstractProcessDataManager<Resou
         return new ResourceEntityImpl();
     }
 
+    // 删除部署
     @Override
     public void deleteResourcesByDeploymentId(String deploymentId) {
         getDbSqlSession().delete("deleteResourcesByDeploymentId", deploymentId, ResourceEntityImpl.class);
     }
 
+    // 查找部署
     @Override
     public ResourceEntity findResourceByDeploymentIdAndResourceName(String deploymentId, String resourceName) {
         Map<String, Object> params = new HashMap<>();
@@ -54,6 +57,7 @@ public class MybatisResourceDataManager extends AbstractProcessDataManager<Resou
         return (ResourceEntity) getDbSqlSession().selectOne("selectResourceByDeploymentIdAndResourceName", params);
     }
 
+    // 查找部署
     @Override
     @SuppressWarnings("unchecked")
     public List<ResourceEntity> findResourcesByDeploymentId(String deploymentId) {

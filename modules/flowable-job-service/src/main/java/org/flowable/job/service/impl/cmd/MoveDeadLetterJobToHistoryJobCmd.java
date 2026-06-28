@@ -37,12 +37,14 @@ public class MoveDeadLetterJobToHistoryJobCmd implements Command<HistoryJob>, Se
     protected int retries;
     protected JobServiceConfiguration jobServiceConfiguration;
 
+    // 将作业移入死信队列，标记为无法正常处理
     public MoveDeadLetterJobToHistoryJobCmd(String deadletterJobId, int retries, JobServiceConfiguration jobServiceConfiguration) {
         this.deadletterJobId = deadletterJobId;
         this.retries = retries;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public HistoryJob execute(CommandContext commandContext) {
 

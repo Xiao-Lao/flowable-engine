@@ -38,11 +38,13 @@ public class JtaTransactionContext implements TransactionContext {
         this.transactionManager = transactionManager;
     }
 
+    // 提交JTA事务
     @Override
     public void commit() {
         // managed transaction, ignore
     }
 
+    // 回滚JTA事务
     @Override
     public void rollback() {
         // managed transaction, mark rollback-only if not done so already.
@@ -67,6 +69,7 @@ public class JtaTransactionContext implements TransactionContext {
         }
     }
 
+    // 注册JTA事务同步监听器
     @Override
     public void addTransactionListener(TransactionState transactionState, final TransactionListener transactionListener) {
 

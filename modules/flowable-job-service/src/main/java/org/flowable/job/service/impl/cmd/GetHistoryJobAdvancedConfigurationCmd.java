@@ -34,11 +34,13 @@ public class GetHistoryJobAdvancedConfigurationCmd implements Command<String> {
     protected JobServiceConfiguration jobServiceConfiguration;
     protected String historyJobId;
 
+    // 获取历史作业Advanced配置Cmd
     public GetHistoryJobAdvancedConfigurationCmd(String historyJobId, JobServiceConfiguration jobServiceConfiguration) {
         this.historyJobId = historyJobId;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public String execute(CommandContext commandContext) {
         if (historyJobId == null) {

@@ -40,10 +40,12 @@ public class TenantAwareAcquireAsyncJobsDueRunnable extends AcquireAsyncJobsDueR
         this.tenantId = tenantId;
     }
 
+    // 获取租户Aware异步执行器
     protected ExecutorPerTenantAsyncExecutor getTenantAwareAsyncExecutor() {
         return (ExecutorPerTenantAsyncExecutor) asyncExecutor;
     }
 
+    // 执行运行逻辑
     @Override
     public synchronized void run() {
         tenantInfoHolder.setCurrentTenantId(tenantId);

@@ -29,17 +29,20 @@ public class VariableContainerWrapper implements VariableContainer {
     protected String scopeType;
     protected String tenantId;
     
+    // 包装变量容器，提供扩展访问
     public VariableContainerWrapper(Map<String, Object> variables) {
         if (variables != null) {
             this.variables.putAll(variables);
         }
     }
 
+    // 检查包装的变量容器中是否存在指定变量
     @Override
     public boolean hasVariable(String variableName) {
         return variables.containsKey(variableName);
     }
 
+    // 从包装的变量容器中获取变量值
     @Override
     public Object getVariable(String variableName) {
         return variables.get(variableName);

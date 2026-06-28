@@ -27,6 +27,7 @@ public class AdhocSubProcessParseHandler extends AbstractActivityBpmnParseHandle
         return AdhocSubProcess.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, SubProcess subProcess) {
 

@@ -14,11 +14,15 @@ package org.flowable.engine.interceptor;
 
 public interface StartProcessInstanceInterceptor {
 
+    // 在启动流程实例之前的拦截处理 - 可修改启动参数
     void beforeStartProcessInstance(StartProcessInstanceBeforeContext instanceContext);
     
+    // 在启动流程实例之后的拦截处理
     void afterStartProcessInstance(StartProcessInstanceAfterContext instanceContext);
     
+    // 在启动子流程实例之前的拦截处理
     void beforeStartSubProcessInstance(StartSubProcessInstanceBeforeContext instanceContext);
     
+    // 在启动子流程实例之后的拦截处理
     void afterStartSubProcessInstance(StartSubProcessInstanceAfterContext instanceContext);
 }

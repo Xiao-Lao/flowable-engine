@@ -32,64 +32,75 @@ public class GenericEventListenerInstanceQueryImpl implements GenericEventListen
 
     protected PlanItemInstanceQuery innerQuery;
 
+    // 构造函数，初始化相关组件和配置
     public GenericEventListenerInstanceQueryImpl(CommandExecutor commandExecutor, CmmnEngineConfiguration cmmnEngineConfiguration) {
         innerQuery = new PlanItemInstanceQueryImpl(commandExecutor, cmmnEngineConfiguration).planItemDefinitionType(PlanItemDefinitionType.GENERIC_EVENT_LISTENER);
     }
 
+    // ID
     @Override
     public GenericEventListenerInstanceQuery id(String id) {
         innerQuery.planItemInstanceId(id);
         return this;
     }
 
+    // 案例实例ID
     @Override
     public GenericEventListenerInstanceQuery caseInstanceId(String caseInstanceId) {
         innerQuery.caseInstanceId(caseInstanceId);
         return this;
     }
 
+    // 案例定义ID
     @Override
     public GenericEventListenerInstanceQuery caseDefinitionId(String caseDefinitionId) {
         innerQuery.caseDefinitionId(caseDefinitionId);
         return this;
     }
 
+    // 元素ID
     @Override
     public GenericEventListenerInstanceQuery elementId(String elementId) {
         innerQuery.planItemInstanceElementId(elementId);
         return this;
     }
 
+    // 规划项定义ID
     @Override
     public GenericEventListenerInstanceQuery planItemDefinitionId(String planItemDefinitionId) {
         innerQuery.planItemDefinitionId(planItemDefinitionId);
         return this;
     }
 
+    // 名称
     @Override
     public GenericEventListenerInstanceQuery name(String name) {
         innerQuery.planItemInstanceName(name);
         return this;
     }
 
+    // 阶段实例ID
     @Override
     public GenericEventListenerInstanceQuery stageInstanceId(String stageInstanceId) {
         innerQuery.stageInstanceId(stageInstanceId);
         return this;
     }
 
+    // 状态可用
     @Override
     public GenericEventListenerInstanceQuery stateAvailable() {
         innerQuery.planItemInstanceStateAvailable();
         return this;
     }
 
+    // 状态已挂起
     @Override
     public GenericEventListenerInstanceQuery stateSuspended() {
         innerQuery.planItemInstanceState(PlanItemInstanceState.SUSPENDED);
         return this;
     }
 
+    // 排序名称
     @Override
     public GenericEventListenerInstanceQuery orderByName() {
         innerQuery.orderByName();
@@ -108,12 +119,14 @@ public class GenericEventListenerInstanceQueryImpl implements GenericEventListen
         return this;
     }
 
+    // 排序
     @Override
     public GenericEventListenerInstanceQuery orderBy(QueryProperty property) {
         innerQuery.orderBy(property);
         return this;
     }
 
+    // 排序
     @Override
     public GenericEventListenerInstanceQuery orderBy(QueryProperty property, NullHandlingOnOrder nullHandlingOnOrder) {
         innerQuery.orderBy(property, nullHandlingOnOrder);
@@ -141,6 +154,7 @@ public class GenericEventListenerInstanceQueryImpl implements GenericEventListen
         return convertPlanItemInstances(innerQuery.listPage(firstResult, maxResults));
     }
 
+    // 转换计划项实例
     protected List<GenericEventListenerInstance> convertPlanItemInstances(List<PlanItemInstance> instances) {
         if (instances == null) {
             return null;

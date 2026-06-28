@@ -33,6 +33,7 @@ public class SignalEventDefinitionParseHandler extends AbstractBpmnParseHandler<
         return SignalEventDefinition.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, SignalEventDefinition signalDefinition) {
 

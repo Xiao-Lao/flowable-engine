@@ -263,6 +263,7 @@ public class UserQueryImpl extends AbstractQuery<UserQuery, User> implements Use
         return CommandContextUtil.getUserEntityManager(commandContext).findUserCountByQueryCriteria(this);
     }
 
+    // 执行列表查询
     @Override
     public List<User> executeList(CommandContext commandContext) {
         return CommandContextUtil.getUserEntityManager(commandContext).findUserByQueryCriteria(this);

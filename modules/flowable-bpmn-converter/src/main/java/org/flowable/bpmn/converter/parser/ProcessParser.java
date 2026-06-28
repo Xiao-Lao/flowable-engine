@@ -27,6 +27,7 @@ import org.flowable.bpmn.model.Process;
  * @author Tijs Rademakers
  */
 public class ProcessParser implements BpmnXMLConstants {
+    // 解析流程的XML内容并设置到模型对象
 
     public Process parse(XMLStreamReader xtr, BpmnModel model) throws Exception {
         Process process = null;

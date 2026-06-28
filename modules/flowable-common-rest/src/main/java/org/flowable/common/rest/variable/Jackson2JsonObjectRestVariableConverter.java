@@ -33,6 +33,7 @@ public class Jackson2JsonObjectRestVariableConverter implements RestVariableConv
         this.objectMapper = objectMapper;
     }
 
+    // 返回此转换器对应的REST变量类型名称
     @Override
     public String getRestTypeName() {
         return "json";
@@ -48,6 +49,7 @@ public class Jackson2JsonObjectRestVariableConverter implements RestVariableConv
         throw new UnsupportedOperationException("Cannot get variable value for jackson 2");
     }
 
+    // 将Jackson2JsonObject类型的变量值转换为REST表示形式
     @Override
     public void convertVariableValue(Object variableValue, EngineRestVariable result) {
         if (variableValue != null) {

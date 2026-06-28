@@ -22,20 +22,24 @@ public class StringFormType extends AbstractFormType {
 
     private static final long serialVersionUID = 1L;
 
+    // 获取Name
     @Override
     public String getName() {
         return "string";
     }
 
+    // 获取MimeType
     public String getMimeType() {
         return "text/plain";
     }
 
+    // 转换模型
     @Override
     public Object convertFormValueToModelValue(String propertyValue) {
         return propertyValue;
     }
 
+    // 转换模型
     @Override
     public String convertModelValueToFormValue(Object modelValue) {
         return (String) modelValue;

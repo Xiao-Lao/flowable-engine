@@ -60,20 +60,28 @@ public interface CaseInstanceBuilder {
      */
     CaseInstanceBuilder predefinedCaseInstanceId(String caseInstanceId);
 
+    // 按名称筛选
     CaseInstanceBuilder name(String name);
 
+    // 按业务Key筛选
     CaseInstanceBuilder businessKey(String businessKey);
 
+    // 按业务Status筛选
     CaseInstanceBuilder businessStatus(String businessStatus);
 
+    // 按变量s筛选
     CaseInstanceBuilder variables(Map<String, Object> variables);
 
+    // 按变量筛选
     CaseInstanceBuilder variable(String variableName, Object value);
 
+    // 设置瞬态变量映射
     CaseInstanceBuilder transientVariables(Map<String, Object> transientVariables);
 
+    // 设置瞬态变量
     CaseInstanceBuilder transientVariable(String variableName, Object value);
 
+    // 按租户ID筛选
     CaseInstanceBuilder tenantId(String tenantId);
 
     /**

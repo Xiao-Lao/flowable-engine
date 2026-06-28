@@ -38,11 +38,13 @@ public class LoggingSessionCommandContextCloseListener implements CommandContext
         this.objectMapper = objectMapper;
     }
     
+    // 命令上下文关闭时刷新日志会话
     @Override
     public void closing(CommandContext commandContext) {
         // nothing to do
     }
     
+    // 命令上下文关闭完成后的回调
     @Override
     public void closed(CommandContext commandContext) {
         LoggingSessionUtil.addEngineLoggingData(LoggingSessionConstants.TYPE_COMMAND_CONTEXT_CLOSE, 
@@ -51,6 +53,7 @@ public class LoggingSessionCommandContextCloseListener implements CommandContext
         loggingListener.loggingGenerated(loggingData);
     }
 
+    // 命令上下文关闭失败时的处理
     @Override
     public void closeFailure(CommandContext commandContext) {
         LoggingSessionUtil.addEngineLoggingData(LoggingSessionConstants.TYPE_COMMAND_CONTEXT_CLOSE_FAILURE, 

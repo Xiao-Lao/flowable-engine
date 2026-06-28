@@ -25,54 +25,103 @@ import org.flowable.common.engine.api.query.Query;
  */
 public interface CaseInstanceQuery extends Query<CaseInstanceQuery, CaseInstance> {
 
+    // 按案例定义Key筛选
     CaseInstanceQuery caseDefinitionKey(String caseDefinitionKey);
+    // 按案例定义Key模糊筛选
     CaseInstanceQuery caseDefinitionKeyLike(String caseDefinitionKeyLike);
+    // 按案例定义Key模糊筛选(忽略大小写)
     CaseInstanceQuery caseDefinitionKeyLikeIgnoreCase(String caseDefinitionKeyLikeIgnoreCase);
+    // 按多个案例定义Key筛选
     CaseInstanceQuery caseDefinitionKeys(Set<String> caseDefinitionKeys);
+    // 排除指定的案例定义Key列表
     CaseInstanceQuery excludeCaseDefinitionKeys(Set<String> caseDefinitionKeys);
+    // 按案例定义ID筛选
     CaseInstanceQuery caseDefinitionId(String caseDefinitionId);
+    // 按多个案例定义ID筛选
     CaseInstanceQuery caseDefinitionIds(Set<String> caseDefinitionIds);
+    // 按案例定义分类筛选
     CaseInstanceQuery caseDefinitionCategory(String caseDefinitionCategory);
+    // 按案例定义分类模糊筛选
     CaseInstanceQuery caseDefinitionCategoryLike(String caseDefinitionCategoryLike);
+    // 按案例定义分类模糊筛选(忽略大小写)
     CaseInstanceQuery caseDefinitionCategoryLikeIgnoreCase(String caseDefinitionCategoryLikeIgnoreCase);
+    // 按案例定义名称筛选
     CaseInstanceQuery caseDefinitionName(String caseDefinitionName);
+    // 按案例定义名称模糊筛选
     CaseInstanceQuery caseDefinitionNameLike(String caseDefinitionNameLike);
+    // 按案例定义名称模糊筛选(忽略大小写)
     CaseInstanceQuery caseDefinitionNameLikeIgnoreCase(String caseDefinitionNameLikeIgnoreCase);
+    // 按案例定义版本号筛选
     CaseInstanceQuery caseDefinitionVersion(Integer caseDefinitionVersion);
+    // 按案例实例ID筛选
     CaseInstanceQuery caseInstanceId(String caseInstanceId);
+    // 按多个案例实例ID筛选
     CaseInstanceQuery caseInstanceIds(Set<String> caseInstanceIds);
+    // 按案例实例名称筛选
     CaseInstanceQuery caseInstanceName(String caseInstanceName);
+    // 按案例实例名称模糊筛选
     CaseInstanceQuery caseInstanceNameLike(String caseInstanceNameLike);
+    // 按案例实例名称模糊筛选(忽略大小写)
     CaseInstanceQuery caseInstanceNameLikeIgnoreCase(String caseInstanceNameLikeIgnoreCase);
+    // 按根作用域ID筛选
     CaseInstanceQuery caseInstanceRootScopeId(String rootScopeId);
+    // 按根作用域ID列表筛选
     CaseInstanceQuery caseInstanceRootScopeIds(Set<String> rootScopeIds);
+    // 按父作用域ID筛选
     CaseInstanceQuery caseInstanceParentScopeId(String parentScopeId);
+    // 按父作用域ID列表筛选
     CaseInstanceQuery caseInstanceParentScopeIds(Set<String> parentScopeIds);
+    // 按案例实例业务键筛选
     CaseInstanceQuery caseInstanceBusinessKey(String caseInstanceBusinessKey);
+    // 按案例实例业务键模糊筛选
     CaseInstanceQuery caseInstanceBusinessKeyLike(String caseInstanceBusinessKeyLike);
+    // 按案例实例业务键模糊筛选(忽略大小写)
     CaseInstanceQuery caseInstanceBusinessKeyLikeIgnoreCase(String caseInstanceBusinessKeyLikeIgnoreCase);
+    // 按案例实例业务状态筛选
     CaseInstanceQuery caseInstanceBusinessStatus(String caseInstanceBusinessStatus);
+    // 按案例实例业务状态模糊筛选
     CaseInstanceQuery caseInstanceBusinessStatusLike(String caseInstanceBusinessStatusLike);
+    // 按案例实例业务状态模糊筛选(忽略大小写)
     CaseInstanceQuery caseInstanceBusinessStatusLikeIgnoreCase(String caseInstanceBusinessStatusLikeIgnoreCase);
+    // 按父案例实例ID筛选
     CaseInstanceQuery caseInstanceParentId(String parentId);
+    // 筛选在指定时间之前启动的案例实例
     CaseInstanceQuery caseInstanceStartedBefore(Date beforeTime);
+    // 筛选在指定时间之后启动的案例实例
     CaseInstanceQuery caseInstanceStartedAfter(Date afterTime);
+    // 按案例实例启动人筛选
     CaseInstanceQuery caseInstanceStartedBy(String userId);
+    // 按案例实例状态筛选
     CaseInstanceQuery caseInstanceState(String state);
+    // 筛选在指定时间之前重新激活的案例实例
     CaseInstanceQuery caseInstanceLastReactivatedBefore(Date beforeTime);
+    // 筛选在指定时间之后重新激活的案例实例
     CaseInstanceQuery caseInstanceLastReactivatedAfter(Date afterTime);
+    // 按案例实例重新激活人筛选
     CaseInstanceQuery caseInstanceLastReactivatedBy(String userId);
+    // 按回调ID筛选
     CaseInstanceQuery caseInstanceCallbackId(String callbackId);
+    // 按回调ID列表筛选
     CaseInstanceQuery caseInstanceCallbackIds(Set<String> callbackIds);
+    // 按回调类型筛选
     CaseInstanceQuery caseInstanceCallbackType(String callbackType);
+    // 按父案例实例ID筛选
     CaseInstanceQuery parentCaseInstanceId(String parentCaseInstanceId);
+    // 按父级流程实例ID筛选
     CaseInstanceQuery parentProcessInstanceId(String parentProcessInstanceId);
+    // 按引用ID筛选
     CaseInstanceQuery caseInstanceReferenceId(String referenceId);
+    // 按引用类型筛选
     CaseInstanceQuery caseInstanceReferenceType(String referenceType);
+    // 筛选可完成的案例实例
     CaseInstanceQuery caseInstanceIsCompleteable();
+    // 按案例实例租户ID筛选
     CaseInstanceQuery caseInstanceTenantId(String tenantId);
+    // 按案例实例租户ID模糊筛选
     CaseInstanceQuery caseInstanceTenantIdLike(String tenantIdLike);
+    // 按案例实例租户ID模糊筛选(忽略大小写)
     CaseInstanceQuery caseInstanceTenantIdLikeIgnoreCase(String tenantIdLikeIgnoreCase);
+    // 筛选无租户ID的案例实例
     CaseInstanceQuery caseInstanceWithoutTenantId();
     
     /**
@@ -269,10 +318,15 @@ public interface CaseInstanceQuery extends Query<CaseInstanceQuery, CaseInstance
      */
     CaseInstanceQuery withLocalizationFallback();
 
+    // 按案例实例Id排序
     CaseInstanceQuery orderByCaseInstanceId();
+    // 按案例定义Key排序
     CaseInstanceQuery orderByCaseDefinitionKey();
+    // 按案例定义Id排序
     CaseInstanceQuery orderByCaseDefinitionId();
+    // 按启动时间排序
     CaseInstanceQuery orderByStartTime();
+    // 按租户ID排序
     CaseInstanceQuery orderByTenantId();
 
 }

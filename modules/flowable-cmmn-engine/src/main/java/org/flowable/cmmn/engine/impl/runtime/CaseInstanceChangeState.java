@@ -73,6 +73,7 @@ public class CaseInstanceChangeState {
         return caseVariables;
     }
 
+    // 设置案例变量
     public CaseInstanceChangeState setCaseVariables(Map<String, Object> caseVariables) {
         this.caseVariables = caseVariables;
         return this;
@@ -82,10 +83,12 @@ public class CaseInstanceChangeState {
         return currentPlanItemInstances;
     }
 
+    // 设置当前计划项实例
     public void setCurrentPlanItemInstances(Map<String, List<PlanItemInstanceEntity>> currentPlanItemInstances) {
         this.currentPlanItemInstances = currentPlanItemInstances;
     }
     
+    // 获取运行时计划项实例
     public PlanItemInstanceEntity getRuntimePlanItemInstance(String planItemDefinitionId) {
         PlanItemInstanceEntity foundPlanItemInstance = null;
         if (currentPlanItemInstances != null && currentPlanItemInstances.containsKey(planItemDefinitionId)) {
@@ -102,6 +105,7 @@ public class CaseInstanceChangeState {
         return foundPlanItemInstance;
     }
     
+    // 获取活跃计划项实例
     public Map<String, List<PlanItemInstanceEntity>> getActivePlanItemInstances() {
         Map<String, List<PlanItemInstanceEntity>> activePlanItemInstanceMap = new HashMap<>();
         if (currentPlanItemInstances != null) {
@@ -127,6 +131,7 @@ public class CaseInstanceChangeState {
         return activePlanItemInstanceMap;
     }
     
+    // 获取运行时计划项实例
     public Map<String, List<PlanItemInstanceEntity>> getRuntimePlanItemInstances() {
         Map<String, List<PlanItemInstanceEntity>> runtimePlanItemInstanceMap = new HashMap<>();
         if (currentPlanItemInstances != null) {
@@ -228,6 +233,7 @@ public class CaseInstanceChangeState {
         return childInstanceTaskVariables;
     }
 
+    // 设置子级实例任务变量
     public CaseInstanceChangeState setChildInstanceTaskVariables(Map<String, Map<String, Object>> childInstanceTaskVariables) {
         this.childInstanceTaskVariables = childInstanceTaskVariables;
         return this;
@@ -237,6 +243,7 @@ public class CaseInstanceChangeState {
         return createdStageInstances;
     }
 
+    // 设置已创建阶段实例
     public CaseInstanceChangeState setCreatedStageInstances(HashMap<String, PlanItemInstanceEntity> createdStageInstances) {
         this.createdStageInstances = createdStageInstances;
         return this;
@@ -250,6 +257,7 @@ public class CaseInstanceChangeState {
         return terminatedPlanItemInstances;
     }
 
+    // 设置已终止计划项实例
     public CaseInstanceChangeState setTerminatedPlanItemInstances(HashMap<String, PlanItemInstanceEntity> terminatedPlanItemInstances) {
         this.terminatedPlanItemInstances = terminatedPlanItemInstances;
         return this;

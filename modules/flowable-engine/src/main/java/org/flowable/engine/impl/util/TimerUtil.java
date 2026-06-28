@@ -117,6 +117,7 @@ public class TimerUtil {
         return timer;
     }
 
+    // 创建实体
     private static TimerJobEntity createTimerEntity(TimerEventDefinition timerEventDefinition,
             FlowElement currentFlowElement, boolean isInterruptingTimer, VariableContainer variableContainer,
             String jobHandlerType, String jobHandlerConfig) {
@@ -241,6 +242,7 @@ public class TimerUtil {
         return timer;
     }
 
+    // 解析分类
     private static String resolveJobCategoryText(FlowElement flowElement) {
         List<ExtensionElement> jobCategoryElements = flowElement.getExtensionElements().get("jobCategory");
         if (jobCategoryElements != null && jobCategoryElements.size() > 0) {
@@ -287,6 +289,7 @@ public class TimerUtil {
         return null;
     }
 
+    // 准备Repeat
     public static String prepareRepeat(String dueDate) {
         if (dueDate.startsWith("R") && dueDate.split("/").length == 2) {
             Clock clock = CommandContextUtil.getProcessEngineConfiguration().getClock();

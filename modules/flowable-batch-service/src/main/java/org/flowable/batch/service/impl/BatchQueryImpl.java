@@ -107,6 +107,7 @@ public class BatchQueryImpl extends AbstractQuery<BatchQuery, Batch> implements 
         return this;
     }
     
+    // 创建时间大于条件的查询
     @Override
     public BatchQuery createTimeHigherThan(Date date) {
         if (date == null) {
@@ -116,6 +117,7 @@ public class BatchQueryImpl extends AbstractQuery<BatchQuery, Batch> implements 
         return this;
     }
 
+    // 创建时间小于条件的查询
     @Override
     public BatchQuery createTimeLowerThan(Date date) {
         if (date == null) {
@@ -200,11 +202,13 @@ public class BatchQueryImpl extends AbstractQuery<BatchQuery, Batch> implements 
         return batchServiceConfiguration.getBatchEntityManager().findBatchCountByQueryCriteria(this);
     }
 
+    // 执行列表查询
     @Override
     public List<Batch> executeList(CommandContext commandContext) {
         return batchServiceConfiguration.getBatchEntityManager().findBatchesByQueryCriteria(this);
     }
 
+    // 执行删除操作
     @Override
     public void delete() {
         if (commandExecutor != null) {
@@ -217,10 +221,12 @@ public class BatchQueryImpl extends AbstractQuery<BatchQuery, Batch> implements 
         }
     }
 
+    // 执行删除操作
     protected void executeDelete(CommandContext commandContext) {
         batchServiceConfiguration.getBatchEntityManager().deleteBatches(this);
     }
 
+    // 删除实体及其关联数据
     @Override
     @Deprecated
     public void deleteWithRelatedData() {

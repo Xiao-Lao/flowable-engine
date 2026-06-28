@@ -65,12 +65,14 @@ public class CaseReactivationBuilderImpl implements CaseReactivationBuilder {
         return transientVariables;
     }
 
+    // 添加已终止计划项实例计划项定义
     @Override
     public CaseReactivationBuilder addTerminatedPlanItemInstanceForPlanItemDefinition(String planItemDefinitionId) {
         this.terminatedPlanItemDefinitionIds.add(planItemDefinitionId);
         return this;
     }
 
+    // 变量
     @Override
     public CaseReactivationBuilder variable(String name, Object value) {
         if (variables == null) {
@@ -80,6 +82,7 @@ public class CaseReactivationBuilderImpl implements CaseReactivationBuilder {
         return this;
     }
 
+    // 变量
     @Override
     public CaseReactivationBuilder variables(Map<String, Object> variables) {
         if (this.variables == null) {
@@ -89,6 +92,7 @@ public class CaseReactivationBuilderImpl implements CaseReactivationBuilder {
         return this;
     }
 
+    // 瞬态变量
     @Override
     public CaseReactivationBuilder transientVariable(String name, Object value) {
         if (transientVariables == null) {
@@ -98,6 +102,7 @@ public class CaseReactivationBuilderImpl implements CaseReactivationBuilder {
         return this;
     }
 
+    // 瞬态变量
     @Override
     public CaseReactivationBuilder transientVariables(Map<String, Object> variables) {
         if (transientVariables == null) {

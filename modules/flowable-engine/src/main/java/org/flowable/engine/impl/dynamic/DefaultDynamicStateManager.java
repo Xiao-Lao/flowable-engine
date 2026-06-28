@@ -31,6 +31,7 @@ import org.flowable.engine.impl.util.CommandContextUtil;
  */
 public class DefaultDynamicStateManager extends AbstractDynamicStateManager implements DynamicStateManager {
 
+    // 移动执行实例
     @Override
     public void moveExecutionState(ChangeActivityStateBuilderImpl changeActivityStateBuilder, CommandContext commandContext) {
         List<MoveExecutionEntityContainer> moveExecutionEntityContainerList = resolveMoveExecutionEntityContainers(changeActivityStateBuilder, 
@@ -58,6 +59,7 @@ public class DefaultDynamicStateManager extends AbstractDynamicStateManager impl
         doMoveExecutionState(processInstanceChangeState, commandContext);
     }
 
+    // 解析子流程
     @Override
     protected Map<String, List<ExecutionEntity>> resolveActiveEmbeddedSubProcesses(String processInstanceId, CommandContext commandContext) {
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager(commandContext);

@@ -30,6 +30,7 @@ public class FormPropertyImpl implements FormProperty {
 
     protected String value;
 
+    // 构造并初始化表单属性
     public FormPropertyImpl(FormPropertyHandler formPropertyHandler) {
         this.id = formPropertyHandler.getId();
         this.name = formPropertyHandler.getName();

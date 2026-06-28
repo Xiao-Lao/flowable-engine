@@ -34,6 +34,7 @@ public class PlanItemUtil {
         return parentPlanItems;
     }
 
+    // 递归获取指定阶段的所有父级计划项
     protected static void internalGetParentPlanItems(PlanItem planItem, List<PlanItem> parentPlanItems) {
         Stage parentStage = planItem.getParentStage();
         if (parentStage != null && !parentStage.isPlanModel()) {
@@ -45,12 +46,14 @@ public class PlanItemUtil {
         }
     }
 
+    // 获取AllChild计划项s
     public static List<PlanItem> getAllChildPlanItems(PlanFragment planFragment) {
         List<PlanItem> planItems = new ArrayList<>();
         internalGetAllChildPlanItems(planFragment, planItems);
         return planItems;
     }
 
+    // 递归获取指定阶段下的所有子计划项
     protected static void internalGetAllChildPlanItems(PlanFragment planFragment, List<PlanItem> planItems) {
         for (PlanItem planItem : planFragment.getPlanItems()) {
             planItems.add(planItem);

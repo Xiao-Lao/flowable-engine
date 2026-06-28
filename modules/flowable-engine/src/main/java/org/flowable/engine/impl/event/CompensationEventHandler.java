@@ -40,11 +40,13 @@ import org.flowable.eventsubscription.service.impl.persistence.entity.EventSubsc
  */
 public class CompensationEventHandler implements EventHandler {
 
+    // 获取处理器
     @Override
     public String getEventHandlerType() {
         return CompensateEventSubscriptionEntity.EVENT_TYPE;
     }
 
+    // 处理事件
     @Override
     public void handleEvent(EventSubscriptionEntity eventSubscription, Object payload, CommandContext commandContext) {
 

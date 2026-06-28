@@ -53,6 +53,7 @@ public class CmmnClassDelegate implements CmmnTriggerableActivityBehavior, TaskL
         this.fieldExtensions = fieldExtensions;
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(DelegatePlanItemInstance planItemInstance) {
         if (activityBehaviorInstance == null) {
@@ -61,6 +62,7 @@ public class CmmnClassDelegate implements CmmnTriggerableActivityBehavior, TaskL
         activityBehaviorInstance.execute(planItemInstance);
     }
 
+    // 触发后续操作
     @Override
     public void trigger(DelegatePlanItemInstance planItemInstance) {
         if (activityBehaviorInstance == null) {
@@ -75,6 +77,7 @@ public class CmmnClassDelegate implements CmmnTriggerableActivityBehavior, TaskL
         ((CmmnTriggerableActivityBehavior) activityBehaviorInstance).trigger(planItemInstance);
     }
 
+    // 获取CMMN活动行为
     protected CmmnActivityBehavior getCmmnActivityBehavior(String className) {
         Object instance = instantiate(className);
         applyFieldExtensions(fieldExtensions, instance, false);
@@ -98,12 +101,14 @@ public class CmmnClassDelegate implements CmmnTriggerableActivityBehavior, TaskL
         }
     }
 
+    // 发送通知
     @Override
     public void notify(DelegateTask delegateTask) {
         TaskListener taskListenerInstance = getTaskListenerInstance(delegateTask);
         taskListenerInstance.notify(delegateTask);
     }
 
+    // 获取任务监听器实例
     protected TaskListener getTaskListenerInstance(DelegateTask delegateTask) {
         Object delegateInstance = instantiate(className);
         applyFieldExtensions(fieldExtensions, delegateInstance, false);
@@ -115,18 +120,21 @@ public class CmmnClassDelegate implements CmmnTriggerableActivityBehavior, TaskL
         }
     }
 
+    // 状态已变更
     @Override
     public void stateChanged(DelegatePlanItemInstance planItemInstance, String oldState, String newState) {
         PlanItemInstanceLifecycleListener planItemLifeCycleListenerInstance = getPlanItemLifeCycleListenerInstance();
         planItemLifeCycleListenerInstance.stateChanged(planItemInstance, oldState, newState);
     }
 
+    // 状态已变更
     @Override
     public void stateChanged(CaseInstance caseInstance, String oldState, String newState) {
         CaseInstanceLifecycleListener caseLifeCycleListenerInstance = getCaseLifeCycleListenerInstance();
         caseLifeCycleListenerInstance.stateChanged(caseInstance, oldState, newState);
     }
 
+    // 获取计划项生命周期监听器实例
     protected PlanItemInstanceLifecycleListener getPlanItemLifeCycleListenerInstance() {
         Object delegateInstance = instantiate(className);
         applyFieldExtensions(fieldExtensions, delegateInstance, false);
@@ -137,6 +145,7 @@ public class CmmnClassDelegate implements CmmnTriggerableActivityBehavior, TaskL
         }
     }
 
+    // 获取案例生命周期监听器实例
     protected CaseInstanceLifecycleListener getCaseLifeCycleListenerInstance() {
         Object delegateInstance = instantiate(className);
         applyFieldExtensions(fieldExtensions, delegateInstance, false);

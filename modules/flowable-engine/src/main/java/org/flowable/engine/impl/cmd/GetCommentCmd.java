@@ -37,6 +37,7 @@ public class GetCommentCmd implements Command<Comment>, Serializable {
         }
     }
 
+    // 执行获取批注
     @Override
     public Comment execute(CommandContext commandContext) {
         return CommandContextUtil.getCommentEntityManager(commandContext).findComment(commentId);

@@ -31,6 +31,7 @@ public class MilestoneParseHandler extends AbstractPlanItemParseHandler<Mileston
         return Collections.singletonList(Milestone.class);
     }
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, Milestone milestone) {
         planItem.setBehavior(cmmnParser.getActivityBehaviorFactory().createMilestoneActivityBehavior(planItem, milestone));

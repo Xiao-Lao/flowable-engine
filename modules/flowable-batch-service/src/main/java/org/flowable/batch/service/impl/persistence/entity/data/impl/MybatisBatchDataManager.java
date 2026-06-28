@@ -42,6 +42,7 @@ public class MybatisBatchDataManager extends AbstractDataManager<BatchEntity> im
         return new BatchEntityImpl();
     }
     
+    // 按搜索关键字查找批处理记录
     @Override
     @SuppressWarnings("unchecked")
     public List<Batch> findBatchesBySearchKey(String searchKey) {
@@ -52,23 +53,27 @@ public class MybatisBatchDataManager extends AbstractDataManager<BatchEntity> im
         return getDbSqlSession().selectList("selectBatchesBySearchKey", params);
     }
 
+    // 查找所有批处理记录
     @Override
     @SuppressWarnings("unchecked")
     public List<Batch> findAllBatches() {
         return getDbSqlSession().selectList("selectAllBatches");
     }
     
+    // 查找符合查询条件的批处理列表
     @Override
     @SuppressWarnings("unchecked")
     public List<Batch> findBatchesByQueryCriteria(BatchQueryImpl batchQuery) {
         return getDbSqlSession().selectList("selectBatchByQueryCriteria", batchQuery, getManagedEntityClass());
     }
 
+    // 查找符合查询条件的批处理数量
     @Override
     public long findBatchCountByQueryCriteria(BatchQueryImpl batchQuery) {
         return (Long) getDbSqlSession().selectOne("selectBatchCountByQueryCriteria", batchQuery);
     }
 
+    // 批量删除批处理记录
     @Override
     public void deleteBatches(BatchQueryImpl batchQuery) {
         getDbSqlSession().delete("bulkDeleteBytesForBatches", batchQuery, getManagedEntityClass());

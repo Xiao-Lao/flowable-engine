@@ -30,16 +30,19 @@ public class EventLogEntryEntityManagerImpl
         super(processEngineConfiguration, eventLogEntryDataManager);
     }
 
+    // 查找事件
     @Override
     public List<EventLogEntry> findAllEventLogEntries() {
         return dataManager.findAllEventLogEntries();
     }
 
+    // 查找事件
     @Override
     public List<EventLogEntry> findEventLogEntries(long startLogNr, long pageSize) {
         return dataManager.findEventLogEntries(startLogNr, pageSize);
     }
 
+    // 根据流程实例查找事件
     @Override
     public List<EventLogEntry> findEventLogEntriesByProcessInstanceId(String processInstanceId) {
         return dataManager.findEventLogEntriesByProcessInstanceId(processInstanceId);

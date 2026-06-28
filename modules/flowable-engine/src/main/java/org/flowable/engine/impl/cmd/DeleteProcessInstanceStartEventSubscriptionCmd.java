@@ -40,6 +40,7 @@ public class DeleteProcessInstanceStartEventSubscriptionCmd extends AbstractProc
         this.builder = builder;
     }
 
+    // 执行删除(终止)流程实例
     @Override
     public Void execute(CommandContext commandContext) {
         Process process = getProcess(builder.getProcessDefinitionId(), commandContext);

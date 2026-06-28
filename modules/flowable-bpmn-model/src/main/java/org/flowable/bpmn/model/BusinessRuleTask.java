@@ -65,6 +65,7 @@ public class BusinessRuleTask extends Task {
     public void setClassName(String className) {
         this.className = className;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public BusinessRuleTask clone() {
@@ -72,6 +73,7 @@ public class BusinessRuleTask extends Task {
         clone.setValues(this);
         return clone;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(BusinessRuleTask otherElement) {
         super.setValues(otherElement);

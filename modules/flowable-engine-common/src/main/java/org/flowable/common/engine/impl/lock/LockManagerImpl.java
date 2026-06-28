@@ -65,6 +65,7 @@ public class LockManagerImpl implements LockManager {
         this.lockForceAcquireAfter = forceAcquireAfter;
     }
 
+    // 循环等待直到获取到锁或超时
     @Override
     public void waitForLock(Duration waitTime) {
         long timeToGiveUp = System.currentTimeMillis()+ waitTime.toMillis();
@@ -86,11 +87,13 @@ public class LockManagerImpl implements LockManager {
         }
     }
 
+    // 尝试获取分布式锁，支持等待超时和轮询间隔
     @Override
     public boolean acquireLock() {
         return acquireLock(lockForceAcquireAfter);
     }
 
+    // 尝试获取分布式锁，支持等待超时和轮询间隔
     @Override
     public boolean acquireLock(Duration lockForceAcquireAfter) {
         if (hasAcquiredLock) {
@@ -126,6 +129,7 @@ public class LockManagerImpl implements LockManager {
         return hasAcquiredLock;
     }
 
+    // 释放分布式锁
     @Override
     public void releaseLock() {
         executeCommand(new ReleaseLockCmd(lockName, engineType, false));
@@ -133,6 +137,7 @@ public class LockManagerImpl implements LockManager {
         hasAcquiredLock = false;
     }
 
+    // 释放分布式锁并删除锁记录
     @Override
     public void releaseAndDeleteLock() {
         executeCommand(new ReleaseLockCmd(lockName, engineType, true));
@@ -140,6 +145,7 @@ public class LockManagerImpl implements LockManager {
         hasAcquiredLock = false;
     }
 
+    // 获取锁后执行给定命令，完成后自动释放锁
     @Override
     public <T> T waitForLockRunAndRelease(Duration waitTime, Supplier<T> supplier) {
         waitForLock(waitTime);

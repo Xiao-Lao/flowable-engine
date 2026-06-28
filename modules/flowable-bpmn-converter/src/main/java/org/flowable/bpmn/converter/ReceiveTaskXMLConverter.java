@@ -35,6 +35,7 @@ public class ReceiveTaskXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_TASK_RECEIVE;
     }
+    // 解析接收任务的XML属性和子元素，构建对应的模型对象
 
     @Override
     @SuppressWarnings("unchecked")
@@ -52,12 +53,14 @@ public class ReceiveTaskXMLConverter extends BaseBpmnXMLConverter {
         parseChildElements(getXMLElementName(), receiveTask, model, xtr);
         return receiveTask;
     }
+    // 输出接收任务特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
         ReceiveTask receiveTask = (ReceiveTask) element;
         writeQualifiedAttribute(ATTRIBUTE_TASK_SCRIPT_SKIP_EXPRESSION, receiveTask.getSkipExpression(), xtw);
     }
+    // 输出接收任务特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {

@@ -42,6 +42,7 @@ public class ProcessInstanceMigrationJobHandler extends AbstractProcessInstanceM
         return TYPE;
     }
 
+    // 执行核心处理逻辑
     @Override
     public void execute(JobEntity job, String configuration, VariableScope variableScope, CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -83,6 +84,7 @@ public class ProcessInstanceMigrationJobHandler extends AbstractProcessInstanceM
         batchService.completeBatchPart(batchPartId, ProcessInstanceBatchMigrationResult.RESULT_SUCCESS, resultAsJsonString);
     }
 
+    // 准备ResultAsJsonString
     protected String prepareResultAsJsonString(String exceptionMessage, Exception e) {
         ObjectNode objectNode = getObjectMapper().createObjectNode();
         objectNode.put(BATCH_RESULT_STATUS_LABEL, ProcessInstanceBatchMigrationResult.RESULT_FAIL);
@@ -97,6 +99,7 @@ public class ProcessInstanceMigrationJobHandler extends AbstractProcessInstanceM
         return objectNode.toString();
     }
 
+    // 获取ExceptionStacktrace
     protected String getExceptionStacktrace(Throwable exception) {
         StringWriter stringWriter = new StringWriter();
         exception.printStackTrace(new PrintWriter(stringWriter));

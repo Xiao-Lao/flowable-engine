@@ -32,11 +32,13 @@ public class MyBatisChangeTenantIdManager implements ChangeTenantIdManager {
         this.entityTypes = entityTypes;
     }
 
+    // 模拟租户ID变更并返回影响行数
     @Override
     public ChangeTenantIdResult simulate(ChangeTenantIdBuilderImpl builder) {
         return commandExecutor.execute(new SimulateChangeTenantIdCmd(builder, engineScopeType, entityTypes));
     }
 
+    // 执行租户ID变更
     @Override
     public ChangeTenantIdResult complete(ChangeTenantIdBuilderImpl builder) {
         return commandExecutor.execute(new ExecuteChangeTenantIdCmd(builder, engineScopeType, entityTypes));

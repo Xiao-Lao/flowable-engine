@@ -40,6 +40,7 @@ import org.flowable.engine.repository.ProcessDefinition;
  */
 public class DynamicSubProcessParallelInjectUtil extends BaseDynamicSubProcessInjectUtil {
     
+    // 注入子流程
     public static void injectParallelSubProcess(Process process, BpmnModel bpmnModel, DynamicEmbeddedSubProcessBuilder dynamicEmbeddedSubProcessBuilder,
                     ProcessDefinitionEntity originalProcessDefinitionEntity, DeploymentEntity newDeploymentEntity, CommandContext commandContext) {
         

@@ -101,10 +101,12 @@ public class Case extends CmmnElement implements HasLifecycleListeners {
         return allCaseElements;
     }
 
+    // 设置案例的所有元素集合
     public void setAllCaseElements(Map<String, CaseElement> allCaseElements) {
         this.allCaseElements = allCaseElements;
     }
 
+    // 查找计划项
     public <T extends PlanItemDefinition> List<T> findPlanItemDefinitionsOfType(Class<T> type) {
         return planModel.findPlanItemDefinitionsOfType(type, true);
     }
@@ -135,6 +137,7 @@ public class Case extends CmmnElement implements HasLifecycleListeners {
         this.startLifecycleHandlers = startLifecycleHandlers;
     }
 
+    // 添加启动生命周期处理器
     public void addStartLifecycleHandler(Object handler) {
         this.startLifecycleHandlers.add(handler);
     }

@@ -33,6 +33,7 @@ public class RemoveTaskVariablesCmd extends NeedsActiveTaskCmd<Void> {
         this.isLocal = isLocal;
     }
 
+    // 执行核心操作逻辑
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
 

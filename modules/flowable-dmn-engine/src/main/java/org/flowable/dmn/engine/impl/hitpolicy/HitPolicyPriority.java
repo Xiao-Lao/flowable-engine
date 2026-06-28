@@ -33,6 +33,7 @@ public class HitPolicyPriority extends AbstractHitPolicy implements ComposeDecis
         return HitPolicy.PRIORITY.getValue();
     }
 
+    // PRIORITY策略：按输出值预定义优先级排序，取最高优先级结果
     @Override
     public void composeDecisionResults(final ELExecutionContext executionContext) {
 

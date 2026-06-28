@@ -27,6 +27,7 @@ public class PlanItemLifeCycleEvent {
     protected String transition;
     protected BusinessError businessError;
 
+    // 规划项生命周期事件
     public PlanItemLifeCycleEvent(PlanItemInstanceEntity planItemInstanceEntity, String transition) {
         this.planItemInstanceEntity = planItemInstanceEntity;
         this.transition = transition;

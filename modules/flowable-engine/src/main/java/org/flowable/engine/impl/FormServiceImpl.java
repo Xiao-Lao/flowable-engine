@@ -35,6 +35,7 @@ import org.flowable.engine.runtime.ProcessInstance;
  */
 public class FormServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfigurationImpl> implements FormService {
 
+    // 通过命令模式执行启动表单操作
     @Override
     public Object getRenderedStartForm(String processDefinitionId) {
         return commandExecutor.execute(new GetRenderedStartFormCmd(processDefinitionId, null));
@@ -45,6 +46,7 @@ public class FormServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         return commandExecutor.execute(new GetRenderedStartFormCmd(processDefinitionId, engineName));
     }
 
+    // 通过命令模式执行任务表单操作
     @Override
     public Object getRenderedTaskForm(String taskId) {
         return commandExecutor.execute(new GetRenderedTaskFormCmd(taskId, null));
@@ -55,16 +57,19 @@ public class FormServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         return commandExecutor.execute(new GetRenderedTaskFormCmd(taskId, engineName));
     }
 
+    // 获取启动表单数据
     @Override
     public StartFormData getStartFormData(String processDefinitionId) {
         return commandExecutor.execute(new GetStartFormCmd(processDefinitionId));
     }
 
+    // 获取任务表单数据
     @Override
     public TaskFormData getTaskFormData(String taskId) {
         return commandExecutor.execute(new GetTaskFormCmd(taskId));
     }
 
+    // 提交启动表单数据并启动流程
     @Override
     public ProcessInstance submitStartFormData(String processDefinitionId, Map<String, String> properties) {
         return commandExecutor.execute(new SubmitStartFormCmd(processDefinitionId, null, properties));
@@ -75,21 +80,25 @@ public class FormServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         return commandExecutor.execute(new SubmitStartFormCmd(processDefinitionId, businessKey, properties));
     }
 
+    // 提交任务表单数据
     @Override
     public void submitTaskFormData(String taskId, Map<String, String> properties) {
         commandExecutor.execute(new SubmitTaskFormCmd(taskId, properties, true));
     }
 
+    // 获取启动表单键
     @Override
     public String getStartFormKey(String processDefinitionId) {
         return commandExecutor.execute(new GetFormKeyCmd(processDefinitionId));
     }
 
+    // 获取任务表单键
     @Override
     public String getTaskFormKey(String processDefinitionId, String taskDefinitionKey) {
         return commandExecutor.execute(new GetFormKeyCmd(processDefinitionId, taskDefinitionKey));
     }
 
+    // 通过命令模式执行任务表单操作
     @Override
     public void saveFormData(String taskId, Map<String, String> properties) {
         commandExecutor.execute(new SubmitTaskFormCmd(taskId, properties, false));

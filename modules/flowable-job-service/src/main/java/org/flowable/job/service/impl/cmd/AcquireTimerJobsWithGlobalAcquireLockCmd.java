@@ -32,10 +32,12 @@ public class AcquireTimerJobsWithGlobalAcquireLockCmd implements Command<List<Ti
 
     protected AsyncExecutor asyncExecutor;
 
+    // 获取并锁定待处理的定时作业WithGlobalAcquire锁Cmd
     public AcquireTimerJobsWithGlobalAcquireLockCmd(AsyncExecutor asyncExecutor) {
         this.asyncExecutor = asyncExecutor;
     }
 
+    // 执行操作
     @Override
     public List<TimerJobEntity> execute(CommandContext commandContext) {
         JobServiceConfiguration jobServiceConfiguration = asyncExecutor.getJobServiceConfiguration();
@@ -57,6 +59,7 @@ public class AcquireTimerJobsWithGlobalAcquireLockCmd implements Command<List<Ti
         return timerJobs;
     }
 
+    // 执行计算
     protected GregorianCalendar calculateLockExpirationTime(int lockTimeInMillis, JobServiceConfiguration jobServiceConfiguration) {
         GregorianCalendar gregorianCalendar = new GregorianCalendar();
         gregorianCalendar.setTime(jobServiceConfiguration.getClock().getCurrentTime());

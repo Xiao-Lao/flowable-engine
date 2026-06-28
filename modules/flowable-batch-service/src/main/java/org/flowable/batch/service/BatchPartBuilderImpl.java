@@ -120,6 +120,7 @@ public class BatchPartBuilderImpl implements BatchPartBuilder {
         }
     }
 
+    // 安全创建实例，捕获异常返回null
     protected BatchPart createSafe() {
         BatchPartEntityManager partEntityManager = batchServiceConfiguration.getBatchPartEntityManager();
         BatchPartEntity batchPart = partEntityManager.create();

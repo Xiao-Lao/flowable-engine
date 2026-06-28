@@ -37,6 +37,7 @@ public class CaseInstanceUpdateBuilderImpl implements CaseInstanceUpdateBuilder 
         this.caseInstanceId = caseInstanceId;
     }
 
+    // 业务键
     @Override
     public CaseInstanceUpdateBuilder businessKey(String businessKey) {
         this.businessKey = businessKey;
@@ -51,6 +52,7 @@ public class CaseInstanceUpdateBuilderImpl implements CaseInstanceUpdateBuilder 
         return this;
     }
 
+    // 名称
     @Override
     public CaseInstanceUpdateBuilder name(String name) {
         this.name = name;
@@ -58,6 +60,7 @@ public class CaseInstanceUpdateBuilderImpl implements CaseInstanceUpdateBuilder 
         return this;
     }
 
+    // 到期日
     @Override
     public CaseInstanceUpdateBuilder dueDate(Date dueDate) {
         this.dueDate = dueDate;

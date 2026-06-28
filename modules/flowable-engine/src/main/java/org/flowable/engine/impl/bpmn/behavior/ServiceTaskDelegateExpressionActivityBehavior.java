@@ -76,6 +76,7 @@ public class ServiceTaskDelegateExpressionActivityBehavior extends TaskActivityB
         this.triggerable = triggerable;
     }
 
+    // 触发回调 - 服务任务等待条件满足后继续流程执行
     @Override
     public void trigger(DelegateExecution execution, String signalName, Object signalData) {
         Object delegate = DelegateExpressionUtil.resolveDelegateExpression(expression, execution, fieldDeclarations);
@@ -125,6 +126,7 @@ public class ServiceTaskDelegateExpressionActivityBehavior extends TaskActivityB
         }
     }
 
+    // 执行服务任务的运行时行为
     @Override
     public void execute(DelegateExecution execution) {
 
@@ -219,6 +221,7 @@ public class ServiceTaskDelegateExpressionActivityBehavior extends TaskActivityB
         }
     }
 
+    // 处理执行异常 - 记录日志并决定异常传播策略
     protected void handleException(Throwable exc, DelegateExecution execution, boolean loggingSessionEnabled) {
         if (loggingSessionEnabled) {
             BpmnLoggingSessionUtil.addErrorLoggingData(LoggingSessionConstants.TYPE_SERVICE_TASK_EXCEPTION,
@@ -241,6 +244,7 @@ public class ServiceTaskDelegateExpressionActivityBehavior extends TaskActivityB
             this.loggingSessionEnabled = loggingSessionEnabled;
         }
 
+        // 根据不同条件分支执行相应的处理逻辑
         @Override
         public void accept(Object value, Throwable throwable) {
             if (throwable == null) {

@@ -29,6 +29,7 @@ public class TimeCycleParser extends BaseChildElementParser {
     public String getElementName() {
         return ATTRIBUTE_TIMER_CYCLE;
     }
+    // 解析时间周期内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

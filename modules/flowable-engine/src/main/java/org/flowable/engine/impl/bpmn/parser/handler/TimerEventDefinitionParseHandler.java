@@ -30,6 +30,7 @@ public class TimerEventDefinitionParseHandler extends AbstractBpmnParseHandler<T
         return TimerEventDefinition.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, TimerEventDefinition timerEventDefinition) {
 

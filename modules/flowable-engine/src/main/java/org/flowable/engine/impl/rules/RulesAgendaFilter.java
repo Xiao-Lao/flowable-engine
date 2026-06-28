@@ -41,6 +41,7 @@ public class RulesAgendaFilter implements AgendaFilter {
         return !this.accept;
     }
 
+    // 添加Suffic
     public void addSuffic(String suffix) {
         this.suffixList.add(suffix);
     }

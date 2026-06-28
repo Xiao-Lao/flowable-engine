@@ -26,10 +26,13 @@ public interface CmmnDeploymentDataManager extends DataManager<CmmnDeploymentEnt
 
     CmmnDeploymentEntity findLatestDeploymentByName(String deploymentName);
 
+    // 获取部署资源名称
     List<String> getDeploymentResourceNames(String deploymentId);
     
+    // 查找部署数量查询条件
     long findDeploymentCountByQueryCriteria(CmmnDeploymentQueryImpl deploymentQuery);
 
+    // 查找部署查询条件
     List<CmmnDeployment> findDeploymentsByQueryCriteria(CmmnDeploymentQueryImpl deploymentQuery);
 
 }

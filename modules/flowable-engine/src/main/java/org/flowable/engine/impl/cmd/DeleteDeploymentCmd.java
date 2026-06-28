@@ -33,6 +33,7 @@ public class DeleteDeploymentCmd implements Command<Void>, Serializable {
         this.cascade = cascade;
     }
 
+    // 执行删除流程部署 - 校验参数
     @Override
     public Void execute(CommandContext commandContext) {
         if (deploymentId == null) {

@@ -27,11 +27,13 @@ public class GetJobByCorrelationIdCmd implements Command<Job> {
 
     protected String correlationId;
 
+    // 获取作业By关联IDCmd
     public GetJobByCorrelationIdCmd(String correlationId, JobServiceConfiguration jobServiceConfiguration) {
         this.correlationId = correlationId;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Job execute(CommandContext commandContext) {
         if (correlationId == null) {

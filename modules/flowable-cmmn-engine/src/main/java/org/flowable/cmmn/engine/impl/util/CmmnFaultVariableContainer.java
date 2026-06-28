@@ -45,6 +45,7 @@ public class CmmnFaultVariableContainer implements VariableContainer {
         this.delegateContainer = delegateContainer;
     }
 
+    // 判断是否存在变量
     @Override
     public boolean hasVariable(String variableName) {
         if (FAULT_CODE_VARIABLE_NAME.equals(variableName)
@@ -58,6 +59,7 @@ public class CmmnFaultVariableContainer implements VariableContainer {
         return delegateContainer.hasVariable(variableName);
     }
 
+    // 获取变量
     @Override
     public Object getVariable(String variableName) {
         if (FAULT_CODE_VARIABLE_NAME.equals(variableName)) {
@@ -87,6 +89,7 @@ public class CmmnFaultVariableContainer implements VariableContainer {
         return delegateContainer.getTenantId();
     }
 
+    // 获取变量名称
     @Override
     public Set<String> getVariableNames() {
         Set<String> names = new HashSet<>(delegateContainer.getVariableNames());

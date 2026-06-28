@@ -19,12 +19,16 @@ import java.util.Map;
  */
 public interface CmmnExternalWorkerTransitionBuilder {
 
+    // 按变量s筛选
     CmmnExternalWorkerTransitionBuilder variables(Map<String, Object> variables);
 
+    // 按变量筛选
     CmmnExternalWorkerTransitionBuilder variable(String name, Object value);
 
+    // 完成指定任务
     void complete();
 
+    // 终止指定实例
     void terminate();
 
 }

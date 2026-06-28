@@ -32,6 +32,7 @@ import org.flowable.validation.validator.ProcessLevelValidator;
  */
 public class EventSubprocessValidator extends ProcessLevelValidator {
 
+    // 执行具体的校验逻辑
     @Override
     protected void executeValidation(BpmnModel bpmnModel, Process process, ProcessValidationContext validationContext) {
         List<EventSubProcess> eventSubprocesses = process.findFlowElementsOfType(EventSubProcess.class);

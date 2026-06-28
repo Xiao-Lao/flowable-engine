@@ -133,10 +133,12 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         this.processEngineConfiguration = processEngineConfiguration;
     }
 
+    // 判断是否流程实例
     public boolean isProcessInstancesOnly() {
         return false; // see dynamic query
     }
 
+    // 处理DefinitionId
     @Override
     public ExecutionQueryImpl processDefinitionId(String processDefinitionId) {
         if (processDefinitionId == null) {
@@ -150,6 +152,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 处理DefinitionKey
     @Override
     public ExecutionQueryImpl processDefinitionKey(String processDefinitionKey) {
         if (processDefinitionKey == null) {
@@ -163,6 +166,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
     
+    // 处理DefinitionKeyLike
     @Override
     public ExecutionQueryImpl processDefinitionKeyLike(String processDefinitionKeyLike) {
         if (processDefinitionKeyLike == null) {
@@ -176,6 +180,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
     
+    // 处理DefinitionKeyLikeIgnoreCase
     @Override
     public ExecutionQueryImpl processDefinitionKeyLikeIgnoreCase(String processDefinitionKeyLikeIgnoreCase) {
         if (processDefinitionKeyLikeIgnoreCase == null) {
@@ -189,6 +194,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 处理分类
     @Override
     public ExecutionQuery processDefinitionCategory(String processDefinitionCategory) {
         if (processDefinitionCategory == null) {
@@ -202,6 +208,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
     
+    // 处理分类
     @Override
     public ExecutionQuery processDefinitionCategoryLike(String processDefinitionCategoryLike) {
         if (processDefinitionCategoryLike == null) {
@@ -215,6 +222,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
     
+    // 处理分类
     @Override
     public ExecutionQuery processDefinitionCategoryLikeIgnoreCase(String processDefinitionCategoryLikeIgnoreCase) {
         if (processDefinitionCategoryLikeIgnoreCase == null) {
@@ -228,6 +236,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 处理DefinitionName
     @Override
     public ExecutionQuery processDefinitionName(String processDefinitionName) {
         if (processDefinitionName == null) {
@@ -241,6 +250,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
     
+    // 处理DefinitionNameLike
     @Override
     public ExecutionQuery processDefinitionNameLike(String processDefinitionNameLike) {
         if (processDefinitionNameLike == null) {
@@ -254,6 +264,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
     
+    // 处理DefinitionNameLikeIgnoreCase
     @Override
     public ExecutionQuery processDefinitionNameLikeIgnoreCase(String processDefinitionNameLikeIgnoreCase) {
         if (processDefinitionNameLikeIgnoreCase == null) {
@@ -267,6 +278,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 处理DefinitionVersion
     @Override
     public ExecutionQuery processDefinitionVersion(Integer processDefinitionVersion) {
         if (processDefinitionVersion == null) {
@@ -280,6 +292,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 处理流程引擎
     @Override
     public ExecutionQuery processDefinitionEngineVersion(String processDefinitionEngineVersion) {
         if (processDefinitionEngineVersion == null) {
@@ -293,6 +306,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 处理InstanceId
     @Override
     public ExecutionQueryImpl processInstanceId(String processInstanceId) {
         if (processInstanceId == null) {
@@ -306,6 +320,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 处理InstanceIds
     @Override
     public ExecutionQuery processInstanceIds(Set<String> processInstanceIds) {
         if (processInstanceIds == null) {
@@ -336,6 +351,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 处理业务键
     @Override
     public ExecutionQuery processInstanceBusinessKey(String businessKey) {
         if (businessKey == null) {
@@ -370,6 +386,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         }
     }
     
+    // 处理业务键
     @Override
     public ExecutionQuery processInstanceBusinessKeyLike(String businessKeyLike) {
         if (businessKeyLike == null) {
@@ -404,6 +421,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         }
     }
     
+    // 处理业务键
     @Override
     public ExecutionQuery processInstanceBusinessKeyLikeIgnoreCase(String businessKeyLikeIgnoreCase) {
         if (businessKeyLikeIgnoreCase == null) {
@@ -438,6 +456,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         }
     }
 
+    // 处理DefinitionKeys
     @Override
     public ExecutionQuery processDefinitionKeys(Set<String> processDefinitionKeys) {
         if (processDefinitionKeys == null) {
@@ -609,10 +628,12 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 发送事件订阅信号
     public ExecutionQuery signalEventSubscription(String signalName) {
         return eventSubscription("signal", signalName);
     }
 
+    // 发送事件订阅信号
     @Override
     public ExecutionQuery signalEventSubscriptionName(String signalName) {
         return eventSubscription("signal", signalName);
@@ -647,6 +668,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 处理变量
     @Override
     public ExecutionQuery processVariableValueEquals(String variableName, Object variableValue) {
         if (inOrStatement) {
@@ -667,6 +689,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         }
     }
 
+    // 处理变量
     @Override
     public ExecutionQuery processVariableValueNotEquals(String variableName, Object variableValue) {
         if (inOrStatement) {
@@ -677,6 +700,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         }
     }
 
+    // 处理变量
     @Override
     public ExecutionQuery processVariableValueEqualsIgnoreCase(String name, String value) {
         if (inOrStatement) {
@@ -687,6 +711,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         }
     }
 
+    // 处理变量
     @Override
     public ExecutionQuery processVariableValueNotEqualsIgnoreCase(String name, String value) {
         if (inOrStatement) {
@@ -697,6 +722,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         } 
     }
 
+    // 处理变量
     @Override
     public ExecutionQuery processVariableValueLike(String name, String value) {
         if (inOrStatement) {
@@ -707,6 +733,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         }
     }
 
+    // 处理变量
     @Override
     public ExecutionQuery processVariableValueLikeIgnoreCase(String name, String value) {
         if (inOrStatement) {
@@ -717,6 +744,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         }
     }
     
+    // 处理变量
     @Override
     public ExecutionQuery processVariableValueGreaterThan(String name, Object value) {
         if (inOrStatement) {
@@ -727,6 +755,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 处理变量
     @Override
     public ExecutionQuery processVariableValueGreaterThanOrEqual(String name, Object value) {
         if (inOrStatement) {
@@ -737,6 +766,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 处理变量
     @Override
     public ExecutionQuery processVariableValueLessThan(String name, Object value) {
         if (inOrStatement) {
@@ -747,6 +777,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 处理变量
     @Override
     public ExecutionQuery processVariableValueLessThanOrEqual(String name, Object value) {
         if (inOrStatement) {
@@ -757,6 +788,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 处理变量
     @Override
     public ExecutionQuery processVariableExists(String name) {
         if (inOrStatement) {
@@ -767,6 +799,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         }
     }
 
+    // 处理变量
     @Override
     public ExecutionQuery processVariableNotExists(String name) {
         if (inOrStatement) {
@@ -929,6 +962,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 启动edBefore
     @Override
     public ExecutionQuery startedBefore(Date beforeTime) {
         if (beforeTime == null) {
@@ -944,6 +978,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 启动edAfter
     @Override
     public ExecutionQuery startedAfter(Date afterTime) {
         if (afterTime == null) {
@@ -959,6 +994,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return this;
     }
 
+    // 启动edBy
     @Override
     public ExecutionQuery startedBy(String userId) {
         if (userId == null) {
@@ -1029,6 +1065,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
 
     // results ////////////////////////////////////////////////////
 
+    // 执行Count
     @Override
     public long executeCount(CommandContext commandContext) {
         ensureVariablesInitialized();
@@ -1040,6 +1077,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         return processEngineConfiguration.getExecutionEntityManager().findExecutionCountByQueryCriteria(this);
     }
 
+    // 执行List
     @SuppressWarnings({ "unchecked" })
     @Override
     public List<Execution> executeList(CommandContext commandContext) {
@@ -1101,6 +1139,7 @@ public class ExecutionQueryImpl extends AbstractVariableQueryImpl<ExecutionQuery
         }
     }
     
+    // 确保变量
     @Override
     protected void ensureVariablesInitialized() {
         super.ensureVariablesInitialized();

@@ -35,6 +35,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Executions" }, authorizations = { @Authorization(value = "basicAuth") })
 public class ExecutionActiveActivitiesCollectionResource extends ExecutionBaseResource {
 
+    // 查询执行实例的活动节点列表，支持分页和条件过滤
     @ApiOperation(value = "List active activities in an execution", nickname="listExecutionActiveActivities", tags = { "Executions" },
             notes = "Returns all activities which are active in the execution and in all child-executions (and their children, recursively), if any.")
     @ApiResponses(value = {

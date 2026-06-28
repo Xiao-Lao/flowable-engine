@@ -31,12 +31,14 @@ import org.flowable.job.service.impl.asyncexecutor.AsyncExecutor;
  */
 public class CmmnJobTestHelper {
     
+    // 等待作业执行器处理所有作业
     public static void waitForJobExecutorToProcessAllJobs(final CmmnEngine cmmnEngine, final long maxMillisToWait, 
             final long intervalMillis, final boolean shutdownExecutorWhenFinished) {
         
         waitForJobExecutorToProcessAllJobs(cmmnEngine.getCmmnEngineConfiguration(), maxMillisToWait, intervalMillis, shutdownExecutorWhenFinished);
     }
     
+    // 等待作业执行器处理所有作业
     public static void waitForJobExecutorToProcessAllJobs(final CmmnEngineConfiguration cmmnEngineConfiguration, final long maxMillisToWait, 
             final long intervalMillis, final boolean shutdownExecutorWhenFinished) {
         
@@ -51,6 +53,7 @@ public class CmmnJobTestHelper {
         }, maxMillisToWait, intervalMillis, shutdownExecutorWhenFinished);
     }
 
+    // 等待作业执行器处理所有异步作业
     public static void waitForJobExecutorToProcessAllAsyncJobs(final CmmnEngineConfiguration cmmnEngineConfiguration, final long maxMillisToWait,
             final long intervalMillis, final boolean shutdownExecutorWhenFinished) {
 
@@ -64,10 +67,12 @@ public class CmmnJobTestHelper {
         }, maxMillisToWait, intervalMillis, shutdownExecutorWhenFinished);
     }
 
+    // 等待作业执行器条件
     public static void waitForJobExecutorOnCondition(CmmnEngineConfiguration cmmnEngineConfiguration, long maxMillisToWait, long intervalMillis, Callable<Boolean> predicate) {
         waitForExecutorToProcessAllJobs(cmmnEngineConfiguration.getAsyncExecutor(), () -> !predicate.call(), maxMillisToWait, intervalMillis, true);
     }
     
+    // 等待异步历史执行器处理所有作业
     public static void waitForAsyncHistoryExecutorToProcessAllJobs(final CmmnEngineConfiguration cmmnEngineConfiguration, final long maxMillisToWait, 
             final long intervalMillis, final boolean shutdownExecutorWhenFinished) {
         
@@ -81,6 +86,7 @@ public class CmmnJobTestHelper {
         }, maxMillisToWait, intervalMillis, shutdownExecutorWhenFinished);
     }
 
+    // 执行作业执行器时间
     public static void executeJobExecutorForTime(CmmnEngineConfiguration cmmnEngineConfiguration, long maxMillisToWait, long intervalMillis) {
         AsyncExecutor asyncExecutor = cmmnEngineConfiguration.getAsyncExecutor();
         asyncExecutor.start();
@@ -104,6 +110,7 @@ public class CmmnJobTestHelper {
         }
     }
     
+    // 等待执行器处理所有作业
     public static void waitForExecutorToProcessAllJobs(final AsyncExecutor asyncExecutor, Callable<Boolean> callable,
             final long maxMillisToWait, final long intervalMillis, final boolean shutdownExecutorWhenFinished) {
 
@@ -161,6 +168,7 @@ public class CmmnJobTestHelper {
             return timeLimitExceeded;
         }
 
+        // 运行核心逻辑
         @Override
         public void run() {
             timeLimitExceeded = true;

@@ -35,6 +35,7 @@ public class GetAttachmentContentCmd implements Command<InputStream>, Serializab
         this.attachmentId = attachmentId;
     }
 
+    // 执行获取附件 - 查找目标实体
     @Override
     public InputStream execute(CommandContext commandContext) {
         AttachmentEntity attachment = CommandContextUtil.getAttachmentEntityManager().findById(attachmentId);

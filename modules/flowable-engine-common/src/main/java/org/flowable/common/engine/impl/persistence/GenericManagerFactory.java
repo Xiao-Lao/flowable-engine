@@ -66,6 +66,7 @@ public class GenericManagerFactory implements SessionFactory {
         return typeClass;
     }
 
+    // 使用构造器函数创建新的会话实例
     @Override
     public Session openSession(CommandContext commandContext) {
         return sessionCreator.apply(commandContext);

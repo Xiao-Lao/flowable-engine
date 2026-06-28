@@ -25,6 +25,7 @@ import org.flowable.validation.validator.ValidatorImpl;
  */
 public class BpmnModelValidator extends ValidatorImpl {
 
+    // 校验BPMN模型的定义是否符合规范
     @Override
     public void validate(BpmnModel bpmnModel, ProcessValidationContext validationContext) {
 
@@ -44,6 +45,7 @@ public class BpmnModelValidator extends ValidatorImpl {
         handleBPMNModelConstraints(bpmnModel, validationContext);
     }
 
+    // 校验流程级别的约束规则
     protected void handleProcessConstraints(BpmnModel bpmnModel, Process process, ProcessValidationContext validationContext) {
         if (process.getId() != null && process.getId().length() > Constraints.PROCESS_DEFINITION_ID_MAX_LENGTH) {
             validationContext.addError(Problems.PROCESS_DEFINITION_ID_TOO_LONG, process,
@@ -59,6 +61,7 @@ public class BpmnModelValidator extends ValidatorImpl {
         }
     }
 
+    // 校验BPMN模型的约束规则
     protected void handleBPMNModelConstraints(BpmnModel bpmnModel, ProcessValidationContext validationContext) {
         if (bpmnModel.getTargetNamespace() != null && bpmnModel.getTargetNamespace().length() > Constraints.BPMN_MODEL_TARGET_NAMESPACE_MAX_LENGTH) {
             validationContext.addError(Problems.BPMN_MODEL_TARGET_NAMESPACE_TOO_LONG,

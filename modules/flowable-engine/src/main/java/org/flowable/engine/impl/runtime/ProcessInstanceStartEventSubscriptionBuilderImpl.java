@@ -89,6 +89,7 @@ public class ProcessInstanceStartEventSubscriptionBuilderImpl implements Process
         return runtimeService.registerProcessInstanceStartEventSubscription(this);
     }
 
+    // 检查ValidInformation
     protected void checkValidInformation() {
         if (StringUtils.isEmpty(processDefinitionKey)) {
             throw new FlowableIllegalArgumentException("The process definition must be provided using the key for the subscription to be registered.");

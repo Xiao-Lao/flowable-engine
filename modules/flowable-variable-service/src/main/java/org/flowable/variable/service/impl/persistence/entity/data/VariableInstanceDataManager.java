@@ -27,26 +27,37 @@ import org.flowable.variable.service.impl.persistence.entity.VariableInstanceEnt
  */
 public interface VariableInstanceDataManager extends DataManager<VariableInstanceEntity> {
 
+    // 根据查询查找变量实例
     List<VariableInstanceEntity> findVariablesInstancesByQuery(InternalVariableInstanceQueryImpl internalVariableInstanceQuery);
 
+    // 根据查询查找变量实例
     VariableInstanceEntity findVariablesInstanceByQuery(InternalVariableInstanceQueryImpl internalVariableInstanceQuery);
     
+    // 根据查询条件查找记录
     long findVariableInstanceCountByQueryCriteria(VariableInstanceQueryImpl variableInstanceQuery);
 
+    // 根据查询条件查找记录
     List<VariableInstance> findVariableInstancesByQueryCriteria(VariableInstanceQueryImpl variableInstanceQuery);
 
+    // 通过原生SQL查询记录
     List<VariableInstance> findVariableInstancesByNativeQuery(Map<String, Object> parameterMap);
 
+    // 通过原生SQL查询记录
     long findVariableInstanceCountByNativeQuery(Map<String, Object> parameterMap);
     
+    // 根据任务ID删除关联记录
     void deleteVariablesByTaskId(String taskId);
     
+    // 根据执行实例ID删除关联记录
     void deleteVariablesByExecutionId(String executionId);
     
+    // 根据作用域ID和类型删除关联记录
     void deleteByScopeIdAndScopeType(String scopeId, String scopeType);
 
+    // 根据作用域ID和类型删除关联记录
     void deleteByScopeIdAndScopeTypes(String scopeId, Collection<String> scopeTypes);
 
+    // 根据条件删除记录
     void deleteBySubScopeIdAndScopeTypes(String subScopeId, Collection<String> scopeTypes);
 
 }

@@ -29,6 +29,7 @@ public interface SentryPartInstanceEntityManager extends EntityManager<SentryPar
     
     void updateSentryPartInstancesCaseDefinitionId(String caseInstanceId, String caseDefinitionId);
     
+    // 删除案例实例ID
     void deleteByCaseInstanceId(String caseInstanceId);
     
 }

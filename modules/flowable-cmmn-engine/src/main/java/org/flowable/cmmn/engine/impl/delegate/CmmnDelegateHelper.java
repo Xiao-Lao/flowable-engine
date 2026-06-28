@@ -117,6 +117,7 @@ public class CmmnDelegateHelper {
         return Collections.emptyList();
     }
 
+    // 获取字段
     public static FieldExtension getField(DelegatePlanItemInstance planItemInstance, String fieldName) {
         if (isExecutingLifecycleListener(planItemInstance)) {
             return getListenerField(planItemInstance, fieldName);
@@ -125,6 +126,7 @@ public class CmmnDelegateHelper {
         }
     }
 
+    // 获取CMMN元素字段
     public static FieldExtension getCmmnElementField(DelegatePlanItemInstance planItemInstance, String fieldName) {
         List<FieldExtension> fieldExtensions = getCmmnElementFields(planItemInstance);
         if (fieldExtensions == null || fieldExtensions.size() == 0) {
@@ -138,6 +140,7 @@ public class CmmnDelegateHelper {
         return null;
     }
 
+    // 获取监听器字段
     public static FieldExtension getListenerField(DelegatePlanItemInstance planItemInstance, String fieldName) {
         List<FieldExtension> fieldExtensions = getListenerFields(planItemInstance);
         if (fieldExtensions == null || fieldExtensions.size() == 0) {
@@ -151,6 +154,7 @@ public class CmmnDelegateHelper {
         return null;
     }
 
+    // 创建表达式字段
     public static Expression createExpressionForField(FieldExtension fieldExtension) {
         if (StringUtils.isNotEmpty(fieldExtension.getExpression())) {
             ExpressionManager expressionManager = CommandContextUtil.getCmmnEngineConfiguration().getExpressionManager();
@@ -160,6 +164,7 @@ public class CmmnDelegateHelper {
         }
     }
 
+    // 获取字段表达式
     public static Expression getFieldExpression(DelegatePlanItemInstance planItemInstance, String fieldName) {
         if (isExecutingLifecycleListener(planItemInstance)) {
             return getListenerFieldExpression(planItemInstance, fieldName);
@@ -168,6 +173,7 @@ public class CmmnDelegateHelper {
         }
     }
 
+    // 获取CMMN元素字段表达式
     public static Expression getCmmnElementFieldExpression(DelegatePlanItemInstance planItemInstance, String fieldName) {
         FieldExtension fieldExtension = getCmmnElementField(planItemInstance, fieldName);
         if (fieldExtension != null) {
@@ -176,6 +182,7 @@ public class CmmnDelegateHelper {
         return null;
     }
 
+    // 获取监听器字段表达式
     public static Expression getListenerFieldExpression(DelegatePlanItemInstance planItemInstance, String fieldName) {
         FieldExtension fieldExtension = getListenerField(planItemInstance, fieldName);
         if (fieldExtension != null) {

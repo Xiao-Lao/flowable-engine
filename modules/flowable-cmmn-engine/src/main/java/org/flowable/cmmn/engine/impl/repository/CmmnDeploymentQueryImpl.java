@@ -57,6 +57,7 @@ public class CmmnDeploymentQueryImpl extends AbstractQuery<CmmnDeploymentQuery, 
         super(commandExecutor);
     }
 
+    // 部署ID
     @Override
     public CmmnDeploymentQueryImpl deploymentId(String deploymentId) {
         if (deploymentId == null) {
@@ -66,6 +67,7 @@ public class CmmnDeploymentQueryImpl extends AbstractQuery<CmmnDeploymentQuery, 
         return this;
     }
     
+    // 部署ID列表
     @Override
     public CmmnDeploymentQueryImpl deploymentIds(List<String> deploymentIds) {
         if (deploymentIds == null) {
@@ -75,6 +77,7 @@ public class CmmnDeploymentQueryImpl extends AbstractQuery<CmmnDeploymentQuery, 
         return this;
     }
 
+    // 部署名称
     @Override
     public CmmnDeploymentQueryImpl deploymentName(String deploymentName) {
         if (deploymentName == null) {
@@ -93,6 +96,7 @@ public class CmmnDeploymentQueryImpl extends AbstractQuery<CmmnDeploymentQuery, 
         return this;
     }
 
+    // 部署分类
     @Override
     public CmmnDeploymentQueryImpl deploymentCategory(String deploymentCategory) {
         if (deploymentCategory == null) {
@@ -111,6 +115,7 @@ public class CmmnDeploymentQueryImpl extends AbstractQuery<CmmnDeploymentQuery, 
         return this;
     }
     
+    // 部署键
     @Override
     public CmmnDeploymentQueryImpl deploymentKey(String deploymentKey) {
         if (deploymentKey == null) {
@@ -120,6 +125,7 @@ public class CmmnDeploymentQueryImpl extends AbstractQuery<CmmnDeploymentQuery, 
         return this;
     }
 
+    // 部署租户ID
     @Override
     public CmmnDeploymentQueryImpl deploymentTenantId(String tenantId) {
         if (tenantId == null) {
@@ -138,12 +144,14 @@ public class CmmnDeploymentQueryImpl extends AbstractQuery<CmmnDeploymentQuery, 
         return this;
     }
 
+    // 部署无租户ID
     @Override
     public CmmnDeploymentQueryImpl deploymentWithoutTenantId() {
         this.withoutTenantId = true;
         return this;
     }
 
+    // 父级部署ID
     @Override
     public CmmnDeploymentQueryImpl parentDeploymentId(String parentDeploymentId) {
         if (parentDeploymentId == null) {
@@ -162,6 +170,7 @@ public class CmmnDeploymentQueryImpl extends AbstractQuery<CmmnDeploymentQuery, 
         return this;
     }
     
+    // 父级部署ID列表
     @Override
     public CmmnDeploymentQueryImpl parentDeploymentIds(List<String> parentDeploymentIds) {
         if (parentDeploymentIds == null) {

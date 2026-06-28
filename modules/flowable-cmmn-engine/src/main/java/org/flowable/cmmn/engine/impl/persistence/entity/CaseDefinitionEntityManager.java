@@ -27,22 +27,30 @@ public interface CaseDefinitionEntityManager extends EntityManager<CaseDefinitio
 
     CaseDefinitionEntity findLatestCaseDefinitionByKeyAndTenantId(String caseDefinitionKey, String tenantId);
     
+    // 查找案例定义部署和键
     CaseDefinitionEntity findCaseDefinitionByDeploymentAndKey(String deploymentId, String caseDefinitionKey);
 
+    // 查找案例定义部署和键和租户ID
     CaseDefinitionEntity findCaseDefinitionByDeploymentAndKeyAndTenantId(String deploymentId, String caseDefinitionKey, String tenantId);
 
+    // 查找案例定义父级部署和键
     CaseDefinitionEntity findCaseDefinitionByParentDeploymentAndKey(String parentDeploymentId, String caseDefinitionKey);
 
+    // 查找案例定义父级部署和键和租户ID
     CaseDefinitionEntity findCaseDefinitionByParentDeploymentAndKeyAndTenantId(String parentDeploymentId, String caseDefinitionKey, String tenantId);
 
+    // 查找案例定义键和版本和租户ID
     CaseDefinition findCaseDefinitionByKeyAndVersionAndTenantId(String caseDefinitionKey, Integer caseDefinitionVersion, String tenantId);
     
     void deleteCaseDefinitionAndRelatedData(String caseDefinitionId, boolean cascadeHistory);
     
+    // 创建案例定义查询
     CaseDefinitionQuery createCaseDefinitionQuery();
     
+    // 查找案例定义查询条件
     List<CaseDefinition> findCaseDefinitionsByQueryCriteria(CaseDefinitionQuery caseDefinitionQuery);
 
+    // 查找案例定义数量查询条件
     long findCaseDefinitionCountByQueryCriteria(CaseDefinitionQuery caseDefinitionQuery);
 
 }

@@ -30,6 +30,7 @@ public class FlowableSpringExtension extends FlowableExtension {
 
     private static final ExtensionContext.Namespace NAMESPACE = ExtensionContext.Namespace.create(FlowableSpringExtension.class);
 
+    // 创建流程引擎实例
     @Override
     protected ProcessEngine createProcessEngine(ExtensionContext context) {
         return SpringExtension.getApplicationContext(context).getBean(ProcessEngine.class);

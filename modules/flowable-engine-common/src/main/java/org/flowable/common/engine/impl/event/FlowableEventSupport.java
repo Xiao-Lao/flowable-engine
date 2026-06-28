@@ -45,6 +45,7 @@ public class FlowableEventSupport {
         typedListeners = new HashMap<>();
     }
 
+    // 注册事件监听器，可指定监听特定类型的事件
     public synchronized void addEventListener(FlowableEventListener listenerToAdd) {
         if (listenerToAdd == null) {
             throw new FlowableIllegalArgumentException("Listener cannot be null.");
@@ -61,6 +62,7 @@ public class FlowableEventSupport {
         }
     }
 
+    // 注册事件监听器，可指定监听特定类型的事件
     public synchronized void addEventListener(FlowableEventListener listenerToAdd, FlowableEventType... types) {
         if (listenerToAdd == null) {
             throw new FlowableIllegalArgumentException("Listener cannot be null.");
@@ -76,6 +78,7 @@ public class FlowableEventSupport {
         }
     }
 
+    // 移除已注册的事件监听器
     public void removeEventListener(FlowableEventListener listenerToRemove) {
         eventListeners.remove(listenerToRemove);
 
@@ -84,6 +87,7 @@ public class FlowableEventSupport {
         }
     }
 
+    // 遍历匹配的监听器分发事件，处理执行失败的情况
     public void dispatchEvent(FlowableEvent event) {
         if (event == null) {
             throw new FlowableIllegalArgumentException("Event cannot be null.");
@@ -109,6 +113,7 @@ public class FlowableEventSupport {
         }
     }
 
+    // 遍历匹配的监听器分发事件，处理执行失败的情况
     protected void dispatchEvent(FlowableEvent event, FlowableEventListener listener) {
         if (listener.isFireOnTransactionLifecycleEvent()) {
             dispatchTransactionEventListener(event, listener);

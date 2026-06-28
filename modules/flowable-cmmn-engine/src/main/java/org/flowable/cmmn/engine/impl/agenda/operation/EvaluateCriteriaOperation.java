@@ -39,6 +39,7 @@ public class EvaluateCriteriaOperation extends AbstractEvaluationCriteriaOperati
         super(commandContext, caseInstanceEntityId, null, planItemLifeCycleEvent);
     }
 
+    // 运行核心逻辑
     @Override
     public void run() {
         super.run();

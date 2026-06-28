@@ -35,6 +35,7 @@ public class Resource extends BaseElement {
     public void setName(String name) {
         this.name = name;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public BaseElement clone() {

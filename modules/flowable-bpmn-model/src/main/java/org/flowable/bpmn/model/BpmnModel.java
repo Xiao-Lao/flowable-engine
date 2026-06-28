@@ -60,6 +60,7 @@ public class BpmnModel {
     public Map<String, List<ExtensionAttribute>> getDefinitionsAttributes() {
         return definitionsAttributes;
     }
+    // 按命名空间和名称获取definitions级别扩展属性值
 
     public String getDefinitionsAttributeValue(String namespace, String name) {
         List<ExtensionAttribute> attributes = getDefinitionsAttributes().get(name);
@@ -72,6 +73,7 @@ public class BpmnModel {
         }
         return null;
     }
+    // 添加definitions级别的扩展属性
 
     public void addDefinitionsAttribute(ExtensionAttribute attribute) {
         if (attribute != null && StringUtils.isNotEmpty(attribute.getName())) {
@@ -87,6 +89,7 @@ public class BpmnModel {
     public void setDefinitionsAttributes(Map<String, List<ExtensionAttribute>> attributes) {
         this.definitionsAttributes = attributes;
     }
+    // 获取主流程：优先返回池关联的流程，否则返回无池的可执行流程
 
     public Process getMainProcess() {
         if (!getPools().isEmpty()) {
@@ -101,6 +104,7 @@ public class BpmnModel {
     private Process getProcessWithoutPool() {
         return getProcess(null);
     }
+    // 根据池引用ID查找对应流程，无池引用时返回第一个可执行流程
 
     public Process getProcess(String poolRef) {
         for (Process process : processes) {
@@ -131,6 +135,7 @@ public class BpmnModel {
 
         return null;
     }
+    // 按流程ID精确查找流程定义
 
     public Process getProcessById(String id) {
         for (Process process : processes) {
@@ -148,6 +153,7 @@ public class BpmnModel {
     public void addProcess(Process process) {
         processes.add(process);
     }
+    // 按ID查找池定义
 
     public Pool getPool(String id) {
         Pool foundPool = null;
@@ -161,6 +167,7 @@ public class BpmnModel {
         }
         return foundPool;
     }
+    // 跨所有流程按ID查找泳道
 
     public Lane getLane(String id) {
         Lane foundLane = null;
@@ -179,6 +186,7 @@ public class BpmnModel {
         }
         return foundLane;
     }
+    // 在所有流程及嵌套子流程中按ID查找流程元素
 
     public FlowElement getFlowElement(String id) {
         FlowElement foundFlowElement = null;
@@ -205,6 +213,7 @@ public class BpmnModel {
 
         return foundFlowElement;
     }
+    // 递归在子流程层级中按ID查找流程元素
 
     protected FlowElement getFlowElementInSubProcess(String id, SubProcess subProcess) {
         FlowElement foundFlowElement = subProcess.getFlowElement(id);
@@ -220,6 +229,7 @@ public class BpmnModel {
         }
         return foundFlowElement;
     }
+    // 在所有流程及嵌套子流程中按ID查找工件
 
     public Artifact getArtifact(String id) {
         Artifact foundArtifact = null;
@@ -246,6 +256,7 @@ public class BpmnModel {
 
         return foundArtifact;
     }
+    // 递归在子流程层级中按ID查找工件
 
     protected Artifact getArtifactInSubProcess(String id, SubProcess subProcess) {
         Artifact foundArtifact = subProcess.getArtifact(id);
@@ -332,6 +343,7 @@ public class BpmnModel {
             resources.addAll(resourceList);
         }
     }
+    // 添加资源
 
     public void addResource(Resource resource) {
         if (resource != null) {
@@ -342,6 +354,7 @@ public class BpmnModel {
     public boolean containsResourceId(String resourceId) {
         return getResource(resourceId) != null;
     }
+    // 按条件查找资源
 
     public Resource getResource(String id) {
         for (Resource resource : resources) {
@@ -362,6 +375,7 @@ public class BpmnModel {
             signals.addAll(signalList);
         }
     }
+    // 添加信号
 
     public void addSignal(Signal signal) {
         if (signal != null) {
@@ -372,6 +386,7 @@ public class BpmnModel {
     public boolean containsSignalId(String signalId) {
         return getSignal(signalId) != null;
     }
+    // 按条件查找信号
 
     public Signal getSignal(String id) {
         Signal foundSignal = null;
@@ -393,6 +408,7 @@ public class BpmnModel {
     public void setMessageFlows(Map<String, MessageFlow> messageFlows) {
         this.messageFlowMap = messageFlows;
     }
+    // 添加消息流并注册到映射表
 
     public void addMessageFlow(MessageFlow messageFlow) {
         if (messageFlow != null && StringUtils.isNotEmpty(messageFlow.getId())) {
@@ -411,6 +427,7 @@ public class BpmnModel {
     public Collection<Message> getMessages() {
         return messageMap.values();
     }
+    // 批量设置消息（遍历填充映射表）
 
     public void setMessages(Collection<Message> messageList) {
         if (messageList != null) {
@@ -420,6 +437,7 @@ public class BpmnModel {
             }
         }
     }
+    // 添加消息并注册到映射表
 
     public void addMessage(Message message) {
         if (message != null && StringUtils.isNotEmpty(message.getId())) {
@@ -449,6 +467,7 @@ public class BpmnModel {
     public List<String> getActivityIdsForVariableListenerName(String variableName) {
         return variableListenerToActivityMap.get(variableName);
     }
+    // 添加元素并注册
 
     public void addActivityIdForVariableListenerName(String variableName, String activityId) {
         List<String> activityIds = null;
@@ -479,6 +498,7 @@ public class BpmnModel {
     public void setErrors(Map<String, String> errorMap) {
         this.errorMap = errorMap;
     }
+    // 添加错误并注册到映射表
 
     public void addError(String errorRef, String errorCode) {
         if (StringUtils.isNotEmpty(errorRef)) {
@@ -497,12 +517,14 @@ public class BpmnModel {
     public void setEscalations(Map<String, Escalation> escalationMap) {
         this.escalationMap = escalationMap;
     }
+    // 添加升级并注册到映射表
 
     public void addEscalation(String escalationRef, String escalationCode, String name) {
         if (StringUtils.isNotEmpty(escalationRef)) {
             escalationMap.put(escalationRef, new Escalation(escalationRef, name, escalationCode));
         }
     }
+    // 添加升级并注册到映射表
     
     public void addEscalation(Escalation escalation) {
         if (StringUtils.isNotEmpty(escalation.getEscalationCode())) {
@@ -525,6 +547,7 @@ public class BpmnModel {
     public void setItemDefinitions(Map<String, ItemDefinition> itemDefinitionMap) {
         this.itemDefinitionMap = itemDefinitionMap;
     }
+    // 添加数据项定义并注册到映射表
 
     public void addItemDefinition(String id, ItemDefinition item) {
         if (StringUtils.isNotEmpty(id)) {
@@ -551,6 +574,7 @@ public class BpmnModel {
         }
         return dataStore;
     }
+    // 添加数据存储并注册到映射表
 
     public void addDataStore(String id, DataStore dataStore) {
         if (StringUtils.isNotEmpty(id)) {

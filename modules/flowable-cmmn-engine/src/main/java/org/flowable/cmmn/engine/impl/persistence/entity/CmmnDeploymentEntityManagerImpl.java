@@ -44,6 +44,7 @@ public class CmmnDeploymentEntityManagerImpl
         super(cmmnEngineConfiguration, deploymentDataManager);
     }
 
+    // 插入数据
     @Override
     public void insert(CmmnDeploymentEntity deployment) {
         super.insert(deployment, true);
@@ -157,6 +158,7 @@ public class CmmnDeploymentEntityManagerImpl
         return dataManager.getDeploymentResourceNames(deploymentId);
     }
     
+    // 创建部署查询
     @Override
     public CmmnDeploymentQuery createDeploymentQuery() {
         return new CmmnDeploymentQueryImpl(engineConfiguration.getCommandExecutor());

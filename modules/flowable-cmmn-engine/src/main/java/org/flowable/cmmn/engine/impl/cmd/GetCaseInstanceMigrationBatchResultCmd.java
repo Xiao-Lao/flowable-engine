@@ -43,6 +43,7 @@ public class GetCaseInstanceMigrationBatchResultCmd implements Command<CaseInsta
         this.migrationBatchId = migrationBatchId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public CaseInstanceBatchMigrationResult execute(CommandContext commandContext) {
         CmmnEngineConfiguration engineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
@@ -64,6 +65,7 @@ public class GetCaseInstanceMigrationBatchResultCmd implements Command<CaseInsta
         return null;
     }
 
+    // 转换批量
     protected CaseInstanceBatchMigrationResult convertFromBatch(Batch batch, ObjectMapper objectMapper) {
         CaseInstanceBatchMigrationResult result = new CaseInstanceBatchMigrationResult();
 

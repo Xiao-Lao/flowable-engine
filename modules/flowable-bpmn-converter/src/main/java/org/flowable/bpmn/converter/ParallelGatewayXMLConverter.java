@@ -34,6 +34,7 @@ public class ParallelGatewayXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_GATEWAY_PARALLEL;
     }
+    // 解析并行网关的XML属性和子元素，构建对应的模型对象
 
     @Override
     @SuppressWarnings("unchecked")
@@ -46,10 +47,12 @@ public class ParallelGatewayXMLConverter extends BaseBpmnXMLConverter {
         parseChildElements(getXMLElementName(), gateway, model, xtr);
         return gateway;
     }
+    // 输出并行网关特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
     }
+    // 输出并行网关特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {

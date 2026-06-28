@@ -56,6 +56,7 @@ public class HistoricVariableInstanceDataResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 获取历史变量实例的二进制数据内容
     @GetMapping(value = "/history/historic-variable-instances/{varInstanceId}/data")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the variable instance was found and the requested variable data is returned."),
@@ -90,6 +91,7 @@ public class HistoricVariableInstanceDataResource {
         }
     }
 
+    // 从请求路径中获取变量，不存在则抛出404异常
     public RestVariable getVariableFromRequest(boolean includeBinary, String varInstanceId) {
         HistoricVariableInstance varObject = historyService.createHistoricVariableInstanceQuery().id(varInstanceId).singleResult();
 

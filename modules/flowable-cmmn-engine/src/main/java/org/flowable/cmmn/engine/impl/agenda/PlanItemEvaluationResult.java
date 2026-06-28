@@ -55,6 +55,7 @@ public class PlanItemEvaluationResult {
         activeChildren++;
     }
 
+    // 添加子级计划项实例
     public void addChildPlanItemInstance(PlanItemInstanceEntity planItemInstanceEntity) {
         if (newChildPlanItemInstances == null) {
             newChildPlanItemInstances = new ArrayList<>();
@@ -82,6 +83,7 @@ public class PlanItemEvaluationResult {
         return newChildPlanItemInstances;
     }
 
+    // 条件已变更或新活跃子项
     public boolean criteriaChangedOrNewActiveChildren() {
         return criteriaChanged || activeChildren > 0;
     }

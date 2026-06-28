@@ -25,6 +25,7 @@ public class MaxAllowedLengthVariableVerifier implements VariableLengthVerifier 
 
     protected final int maxAllowedLength;
 
+    // 创建变量长度校验器，设置最大允许长度
     public MaxAllowedLengthVariableVerifier(int maxAllowedLength) {
         if (maxAllowedLength <= 0) {
             throw new FlowableIllegalArgumentException("The maximum allowed length must be greater than 0");
@@ -32,6 +33,7 @@ public class MaxAllowedLengthVariableVerifier implements VariableLengthVerifier 
         this.maxAllowedLength = maxAllowedLength;
     }
 
+    // 校验变量值长度是否超过最大允许长度
     @Override
     public void verifyLength(int length, ValueFields valueFields, VariableType variableType) {
         if (length > maxAllowedLength) {

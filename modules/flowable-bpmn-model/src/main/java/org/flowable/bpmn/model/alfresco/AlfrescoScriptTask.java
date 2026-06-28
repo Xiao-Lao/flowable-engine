@@ -18,6 +18,7 @@ public class AlfrescoScriptTask extends ServiceTask {
 
     public static final String ALFRESCO_SCRIPT_DELEGATE = "org.alfresco.repo.workflow.activiti.script.AlfrescoScriptDelegate";
     public static final String ALFRESCO_SCRIPT_EXECUTION_LISTENER = "org.alfresco.repo.workflow.activiti.listener.ScriptExecutionListener";
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public AlfrescoScriptTask clone() {

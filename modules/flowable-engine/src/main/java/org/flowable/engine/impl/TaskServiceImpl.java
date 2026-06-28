@@ -106,26 +106,31 @@ public class TaskServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         return newTask(null);
     }
 
+    // 通过命令模式执行任务操作
     @Override
     public Task newTask(String taskId) {
         return commandExecutor.execute(new NewTaskCmd(taskId));
     }
 
+    // 保存任务
     @Override
     public void saveTask(Task task) {
         commandExecutor.execute(new SaveTaskCmd(task));
     }
 
+    // 通过命令模式执行任务操作
     @Override
     public void bulkSaveTasks(Collection<Task> taskList) {
         commandExecutor.execute(new BulkSaveTasksCmd(taskList));
     }
 
+    // 删除任务
     @Override
     public void deleteTask(String taskId) {
         commandExecutor.execute(new DeleteTaskCmd(taskId, null, false));
     }
 
+    // 删除任务
     @Override
     public void deleteTasks(Collection<String> taskIds) {
         commandExecutor.execute(new DeleteTaskCmd(taskIds, null, false));
@@ -151,86 +156,103 @@ public class TaskServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         commandExecutor.execute(new DeleteTaskCmd(taskIds, deleteReason, false));
     }
 
+    // 设置流程实例的受理人
     @Override
     public void setAssignee(String taskId, String userId) {
         commandExecutor.execute(new AddIdentityLinkCmd(taskId, userId, AddIdentityLinkCmd.IDENTITY_USER, IdentityLinkType.ASSIGNEE));
     }
 
+    // 设置流程实例的拥有者
     @Override
     public void setOwner(String taskId, String userId) {
         commandExecutor.execute(new AddIdentityLinkCmd(taskId, userId, AddIdentityLinkCmd.IDENTITY_USER, IdentityLinkType.OWNER));
     }
 
+    // 通过命令模式执行身份关联操作
     @Override
     public void addCandidateUser(String taskId, String userId) {
         commandExecutor.execute(new AddIdentityLinkCmd(taskId, userId, AddIdentityLinkCmd.IDENTITY_USER, IdentityLinkType.CANDIDATE));
     }
 
+    // 通过命令模式执行身份关联操作
     @Override
     public void addCandidateGroup(String taskId, String groupId) {
         commandExecutor.execute(new AddIdentityLinkCmd(taskId, groupId, AddIdentityLinkCmd.IDENTITY_GROUP, IdentityLinkType.CANDIDATE));
     }
 
+    // 为流程实例添加用户身份关联
     @Override
     public void addUserIdentityLink(String taskId, String userId, String identityLinkType) {
         commandExecutor.execute(new AddIdentityLinkCmd(taskId, userId, AddIdentityLinkCmd.IDENTITY_USER, identityLinkType));
     }
 
+    // 为流程实例添加组身份关联
     @Override
     public void addGroupIdentityLink(String taskId, String groupId, String identityLinkType) {
         commandExecutor.execute(new AddIdentityLinkCmd(taskId, groupId, AddIdentityLinkCmd.IDENTITY_GROUP, identityLinkType));
     }
 
+    // 通过命令模式执行身份关联操作
     @Override
     public void deleteCandidateGroup(String taskId, String groupId) {
         commandExecutor.execute(new DeleteIdentityLinkCmd(taskId, null, groupId, IdentityLinkType.CANDIDATE));
     }
 
+    // 通过命令模式执行身份关联操作
     @Override
     public void deleteCandidateUser(String taskId, String userId) {
         commandExecutor.execute(new DeleteIdentityLinkCmd(taskId, userId, null, IdentityLinkType.CANDIDATE));
     }
 
+    // 删除流程实例的组身份关联
     @Override
     public void deleteGroupIdentityLink(String taskId, String groupId, String identityLinkType) {
         commandExecutor.execute(new DeleteIdentityLinkCmd(taskId, null, groupId, identityLinkType));
     }
 
+    // 删除流程实例的用户身份关联
     @Override
     public void deleteUserIdentityLink(String taskId, String userId, String identityLinkType) {
         commandExecutor.execute(new DeleteIdentityLinkCmd(taskId, userId, null, identityLinkType));
     }
 
+    // 通过命令模式执行身份关联操作
     @Override
     public List<IdentityLink> getIdentityLinksForTask(String taskId) {
         return commandExecutor.execute(new GetIdentityLinksForTaskCmd(taskId));
     }
 
+    // 认领任务
     @Override
     public void claim(String taskId, String userId) {
         commandExecutor.execute(new ClaimTaskCmd(taskId, userId));
     }
 
+    // 取消认领任务
     @Override
     public void unclaim(String taskId) {
         commandExecutor.execute(new ClaimTaskCmd(taskId, null));
     }
 
+    // 通过命令模式执行任务操作
     @Override
     public void startProgress(String taskId, String userId) {
         commandExecutor.execute(new StartProgressTaskCmd(taskId, userId));
     }
 
+    // 通过命令模式执行任务操作
     @Override
     public void suspendTask(String taskId, String userId) {
         commandExecutor.execute(new SuspendTaskCmd(taskId, userId));
     }
 
+    // 通过命令模式执行任务操作
     @Override
     public void activateTask(String taskId, String userId) {
         commandExecutor.execute(new ActivateTaskCmd(taskId, userId));
     }
 
+    // 完成任务
     @Override
     public void complete(String taskId) {
         commandExecutor.execute(new CompleteTaskCmd(taskId, (Map<String, Object>) null));
@@ -271,6 +293,7 @@ public class TaskServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         commandExecutor.execute(new CompleteTaskCmd(taskId, userId, variables, localScope));
     }
 
+    // 通过命令模式执行任务操作
     @Override
     public void completeTaskWithForm(String taskId, String formDefinitionId, String outcome, Map<String, Object> variables) {
         commandExecutor.execute(new CompleteTaskWithFormCmd(taskId, formDefinitionId, outcome, variables));
@@ -310,6 +333,7 @@ public class TaskServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         commandExecutor.execute(new CompleteTaskWithFormCmd(taskId, formDefinitionId, outcome, userId, variables, localScope));
     }
 
+    // 通过命令模式执行任务表单操作
     @Override
     public FormInfo getTaskFormModel(String taskId) {
         return commandExecutor.execute(new GetTaskFormModelCmd(taskId, false));
@@ -320,11 +344,13 @@ public class TaskServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         return commandExecutor.execute(new GetTaskFormModelCmd(taskId, ignoreVariables));
     }
 
+    // 委派任务
     @Override
     public void delegateTask(String taskId, String userId) {
         commandExecutor.execute(new DelegateTaskCmd(taskId, userId));
     }
 
+    // 解决被委派的任务
     @Override
     public void resolveTask(String taskId) {
         commandExecutor.execute(new ResolveTaskCmd(taskId, null));
@@ -340,22 +366,26 @@ public class TaskServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         commandExecutor.execute(new ResolveTaskCmd(taskId, variables, transientVariables));
     }
 
+    // 通过命令模式执行任务操作
     @Override
     public void setPriority(String taskId, int priority) {
         commandExecutor.execute(new SetTaskPriorityCmd(taskId, priority));
     }
 
+    // 通过命令模式执行到期日期操作
     @Override
     public void setDueDate(String taskId, Date dueDate) {
         commandExecutor.execute(new SetTaskDueDateCmd(taskId, dueDate));
     }
 
+    // 创建任务查询对象
     @Override
     public TaskQuery createTaskQuery() {
         return new TaskQueryImpl(commandExecutor, configuration.getDatabaseType(), configuration.getTaskServiceConfiguration(), 
                 configuration.getVariableServiceConfiguration(), getIdmIdentityService());
     }
 
+    // 创建原生查询对象
     @Override
     public NativeTaskQuery createNativeTaskQuery() {
         return new NativeTaskQueryImpl(commandExecutor, configuration.getTaskServiceConfiguration());
@@ -470,6 +500,7 @@ public class TaskServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         commandExecutor.execute(new RemoveTaskVariablesCmd(taskId, variableNames, true));
     }
 
+    // 添加评论
     @Override
     public Comment addComment(String taskId, String processInstance, String message) {
         return commandExecutor.execute(new AddCommentCmd(taskId, processInstance, message));
@@ -480,21 +511,25 @@ public class TaskServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         return commandExecutor.execute(new AddCommentCmd(taskId, processInstance, type, message));
     }
     
+    // 通过命令模式执行评论操作
     @Override
     public void saveComment(Comment comment) {
         commandExecutor.execute(new SaveCommentCmd((CommentEntity) comment));
     }
 
+    // 通过命令模式执行评论操作
     @Override
     public Comment getComment(String commentId) {
         return commandExecutor.execute(new GetCommentCmd(commentId));
     }
 
+    // 通过命令模式执行事件操作
     @Override
     public Event getEvent(String eventId) {
         return commandExecutor.execute(new GetTaskEventCmd(eventId));
     }
 
+    // 通过命令模式执行评论操作
     @Override
     public List<Comment> getTaskComments(String taskId) {
         return commandExecutor.execute(new GetTaskCommentsCmd(taskId));
@@ -505,16 +540,19 @@ public class TaskServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         return commandExecutor.execute(new GetTaskCommentsByTypeCmd(taskId, type));
     }
 
+    // 通过命令模式执行评论操作
     @Override
     public List<Comment> getCommentsByType(String type) {
         return commandExecutor.execute(new GetTypeCommentsCmd(type));
     }
 
+    // 通过命令模式执行事件操作
     @Override
     public List<Event> getTaskEvents(String taskId) {
         return commandExecutor.execute(new GetTaskEventsCmd(taskId));
     }
 
+    // 通过命令模式执行流程实例操作
     @Override
     public List<Comment> getProcessInstanceComments(String processInstanceId) {
         return commandExecutor.execute(new GetProcessInstanceCommentsCmd(processInstanceId));
@@ -525,6 +563,7 @@ public class TaskServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         return commandExecutor.execute(new GetProcessInstanceCommentsCmd(processInstanceId, type));
     }
 
+    // 通过命令模式执行附件操作
     @Override
     public Attachment createAttachment(String attachmentType, String taskId, String processInstanceId, String attachmentName, String attachmentDescription, InputStream content) {
         return commandExecutor.execute(new CreateAttachmentCmd(attachmentType, taskId, processInstanceId, attachmentName, attachmentDescription, content, null));
@@ -535,48 +574,57 @@ public class TaskServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         return commandExecutor.execute(new CreateAttachmentCmd(attachmentType, taskId, processInstanceId, attachmentName, attachmentDescription, null, url));
     }
 
+    // 通过命令模式执行附件操作
     @Override
     public InputStream getAttachmentContent(String attachmentId) {
         return commandExecutor.execute(new GetAttachmentContentCmd(attachmentId));
     }
 
+    // 删除附件
     @Override
     public void deleteAttachment(String attachmentId) {
         commandExecutor.execute(new DeleteAttachmentCmd(attachmentId));
     }
 
+    // 删除评论
     @Override
     public void deleteComments(String taskId, String processInstanceId) {
         commandExecutor.execute(new DeleteCommentCmd(taskId, processInstanceId, null));
     }
 
+    // 删除评论
     @Override
     public void deleteComment(String commentId) {
         commandExecutor.execute(new DeleteCommentCmd(null, null, commentId));
     }
 
+    // 通过命令模式执行附件操作
     @Override
     public Attachment getAttachment(String attachmentId) {
         return commandExecutor.execute(new GetAttachmentCmd(attachmentId));
     }
 
+    // 通过命令模式执行附件操作
     @Override
     @SuppressWarnings("unchecked")
     public List<Attachment> getTaskAttachments(String taskId) {
         return (List<Attachment>) commandExecutor.execute(new GetTaskAttachmentsCmd(taskId));
     }
 
+    // 通过命令模式执行流程实例操作
     @Override
     @SuppressWarnings("unchecked")
     public List<Attachment> getProcessInstanceAttachments(String processInstanceId) {
         return (List<Attachment>) commandExecutor.execute(new GetProcessInstanceAttachmentsCmd(processInstanceId));
     }
 
+    // 保存附件
     @Override
     public void saveAttachment(Attachment attachment) {
         commandExecutor.execute(new SaveAttachmentCmd(attachment));
     }
 
+    // 通过命令模式执行任务操作
     @Override
     public List<Task> getSubTasks(String parentTaskId) {
         return commandExecutor.execute(new GetSubTasksCmd(parentTaskId));
@@ -642,11 +690,13 @@ public class TaskServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         return commandExecutor.execute(new GetTaskDataObjectCmd(taskId, dataObjectName, locale, withLocalizationFallback));
     }
 
+    // 创建任务构建器
     @Override
     public TaskBuilder createTaskBuilder() {
         return new TaskBuilderImpl(commandExecutor);
     }
     
+    // 获取IDM身份服务
     protected IdmIdentityService getIdmIdentityService() {
         IdmEngineConfigurationApi idmEngineConfiguration = (IdmEngineConfigurationApi) configuration.getEngineConfigurations()
                 .get(EngineConfigurationConstants.KEY_IDM_ENGINE_CONFIG);
@@ -658,6 +708,7 @@ public class TaskServiceImpl extends CommonEngineServiceImpl<ProcessEngineConfig
         return idmIdentityService;
     }
 
+    // 创建任务构建器
     @Override
     public TaskCompletionBuilder createTaskCompletionBuilder() {
         return new TaskCompletionBuilderImpl(commandExecutor);

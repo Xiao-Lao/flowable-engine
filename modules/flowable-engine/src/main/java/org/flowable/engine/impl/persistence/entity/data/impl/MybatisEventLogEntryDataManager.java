@@ -32,6 +32,7 @@ public class MybatisEventLogEntryDataManager extends AbstractProcessDataManager<
         super(processEngineConfiguration);
     }
 
+    // 获取实体
     @Override
     public Class<? extends EventLogEntryEntity> getManagedEntityClass() {
         return EventLogEntryEntityImpl.class;
@@ -42,12 +43,14 @@ public class MybatisEventLogEntryDataManager extends AbstractProcessDataManager<
         return new EventLogEntryEntityImpl();
     }
 
+    // 查找事件
     @Override
     @SuppressWarnings("unchecked")
     public List<EventLogEntry> findAllEventLogEntries() {
         return getDbSqlSession().selectList("selectAllEventLogEntries");
     }
 
+    // 查找事件
     @Override
     @SuppressWarnings("unchecked")
     public List<EventLogEntry> findEventLogEntries(long startLogNr, long pageSize) {
@@ -59,6 +62,7 @@ public class MybatisEventLogEntryDataManager extends AbstractProcessDataManager<
         return getDbSqlSession().selectList("selectEventLogEntries", params);
     }
 
+    // 查找流程实例
     @Override
     @SuppressWarnings("unchecked")
     public List<EventLogEntry> findEventLogEntriesByProcessInstanceId(String processInstanceId) {
@@ -67,6 +71,7 @@ public class MybatisEventLogEntryDataManager extends AbstractProcessDataManager<
         return getDbSqlSession().selectList("selectEventLogEntriesByProcessInstanceId", params);
     }
 
+    // 删除实体并触发相关事件
     @Override
     public void deleteEventLogEntry(long logNr) {
         getDbSqlSession().getSqlSession().delete("deleteEventLogEntry", logNr);

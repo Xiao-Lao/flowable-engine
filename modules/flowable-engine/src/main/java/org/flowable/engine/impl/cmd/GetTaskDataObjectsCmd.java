@@ -61,6 +61,7 @@ public class GetTaskDataObjectsCmd implements Command<Map<String, DataObject>>, 
         this.withLocalizationFallback = withLocalizationFallback;
     }
 
+    // 执行获取任务 - 校验参数、查找目标实体
     @Override
     public Map<String, DataObject> execute(CommandContext commandContext) {
         if (taskId == null) {

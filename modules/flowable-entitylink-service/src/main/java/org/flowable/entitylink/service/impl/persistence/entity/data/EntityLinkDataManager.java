@@ -24,14 +24,19 @@ import org.flowable.entitylink.service.impl.persistence.entity.EntityLinkEntity;
  */
 public interface EntityLinkDataManager extends DataManager<EntityLinkEntity> {
 
+    // 查询与指定实体共享相同根作用域的实体关联
     List<EntityLink> findEntityLinksWithSameRootScopeForScopeIdAndScopeType(String scopeId, String scopeType, String linkType);
 
+    // 查询实体关联
     List<EntityLinkEntity> findEntityLinksByQuery(InternalEntityLinkQuery<EntityLinkEntity> query);
 
+    // 查询实体关联
     EntityLinkEntity findEntityLinkByQuery(InternalEntityLinkQuery<EntityLinkEntity> query);
 
+    // 删除实体关联
     void deleteEntityLinksByScopeIdAndScopeType(String scopeId, String scopeType);
 
+    // 按根作用域ID和类型删除实体关联
     void deleteEntityLinksByRootScopeIdAndType(String scopeId, String scopeType);
     
 }

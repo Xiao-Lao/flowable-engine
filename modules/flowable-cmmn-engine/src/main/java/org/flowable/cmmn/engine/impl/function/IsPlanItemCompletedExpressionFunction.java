@@ -41,6 +41,7 @@ public class IsPlanItemCompletedExpressionFunction implements FlowableFunctionDe
         return "cmmn";
     }
 
+    // 本地名称
     @Override
     public String localName() {
         return "isPlanItemCompleted";
@@ -70,6 +71,7 @@ public class IsPlanItemCompletedExpressionFunction implements FlowableFunctionDe
         return new AstFunction(name, index, parameters, varargs);
     }
 
+    // 判断是否为计划项已完成
     public static boolean isPlanItemCompleted(Object object) {
         if (object instanceof PlanItemInstanceEntity planItemInstanceEntity) {
             CaseInstanceEntity caseInstanceEntity = CommandContextUtil.getCaseInstanceEntityManager().findById(planItemInstanceEntity.getCaseInstanceId());

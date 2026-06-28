@@ -61,6 +61,7 @@ public class EventSubProcessSignalStartEventActivityBehavior extends AbstractBpm
         this.signal = signal;
     }
 
+    // 初始化执行所需的上下文和资源
     @Override
     public void initializeEventSubProcessStart(EventSubProcessStartEventInitializerContext context) {
         ExecutionEntity parentExecution = context.getParentExecution();
@@ -86,6 +87,7 @@ public class EventSubProcessSignalStartEventActivityBehavior extends AbstractBpm
         signalExecution.getEventSubscriptions().add(eventSubscription);
     }
 
+    // 执行子流程的运行时行为
     @Override
     public void execute(DelegateExecution execution) {
         StartEvent startEvent = (StartEvent) execution.getCurrentFlowElement();
@@ -100,6 +102,7 @@ public class EventSubProcessSignalStartEventActivityBehavior extends AbstractBpm
         }
     }
 
+    // 事件触发回调 - 当子流程收到外部事件通知后继续执行
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
         CommandContext commandContext = Context.getCommandContext();
@@ -153,6 +156,7 @@ public class EventSubProcessSignalStartEventActivityBehavior extends AbstractBpm
         leave(outgoingFlowExecution);
     }
 
+    // 处理数据对象 - 将BPMN数据对象转换为流程变量
     protected Map<String, Object> processDataObjects(Collection<ValuedDataObject> dataObjects) {
         Map<String, Object> variablesMap = new HashMap<>();
         // convert data objects to process variables

@@ -57,6 +57,7 @@ public class GetTaskDataObjectCmd implements Command<DataObject>, Serializable {
         this.withLocalizationFallback = withLocalizationFallback;
     }
 
+    // 执行获取任务 - 校验参数、查找目标实体
     @Override
     public DataObject execute(CommandContext commandContext) {
         if (taskId == null) {

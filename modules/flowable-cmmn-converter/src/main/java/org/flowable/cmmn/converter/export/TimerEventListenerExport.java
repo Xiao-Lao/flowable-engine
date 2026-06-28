@@ -30,11 +30,13 @@ public class TimerEventListenerExport extends AbstractPlanItemDefinitionExport<T
         return TimerEventListener.class;
     }
 
+    // 获取获取计划项定义XMLElementValue的字符串值
     @Override
     protected String getPlanItemDefinitionXmlElementValue(TimerEventListener timerEventListener) {
         return ELEMENT_TIMER_EVENT_LISTENER;
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionSpecificAttributes(TimerEventListener timerEventListener, XMLStreamWriter xtw) throws Exception {
         super.writePlanItemDefinitionSpecificAttributes(timerEventListener, xtw);
@@ -46,6 +48,7 @@ public class TimerEventListenerExport extends AbstractPlanItemDefinitionExport<T
         }
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionBody(CmmnModel model, TimerEventListener timerEventListener, XMLStreamWriter xtw, CmmnXmlConverterOptions options) throws Exception {
         if (StringUtils.isNotEmpty(timerEventListener.getTimerExpression())) {

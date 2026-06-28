@@ -48,6 +48,7 @@ public abstract class ReflectUtil {
         return loader;
     }
 
+    // 按优先级尝试多种ClassLoader加载类
     public static Class<?> loadClass(String className) {
         Class<?> clazz = null;
         ClassLoader classLoader = getCustomClassLoader();
@@ -91,6 +92,7 @@ public abstract class ReflectUtil {
         return clazz;
     }
 
+    // 检查指定类是否在类路径中存在
     public static boolean isClassPresent(String className) {
         try {
             loadClass(className);
@@ -100,6 +102,7 @@ public abstract class ReflectUtil {
         }
     }
 
+    // 按优先级尝试多种ClassLoader加载资源流
     public static InputStream getResourceAsStream(String name) {
         InputStream resourceStream = null;
         ClassLoader classLoader = getCustomClassLoader();
@@ -120,6 +123,7 @@ public abstract class ReflectUtil {
         return resourceStream;
     }
 
+    // 按优先级尝试多种ClassLoader查找资源URL
     public static URL getResource(String name) {
         URL url = null;
         ClassLoader classLoader = getCustomClassLoader();
@@ -140,6 +144,7 @@ public abstract class ReflectUtil {
         return url;
     }
 
+    // 通过反射创建类的实例
     public static Object instantiate(String className) {
         try {
             Class<?> clazz = loadClass(className);
@@ -149,6 +154,7 @@ public abstract class ReflectUtil {
         }
     }
 
+    // 通过反射调用方法
     public static Object invoke(Object target, String methodName, Object[] args) {
         try {
             Class<? extends Object> clazz = target.getClass();
@@ -160,6 +166,7 @@ public abstract class ReflectUtil {
         }
     }
     
+    // 先尝试调用setter方法，失败则直接设置字段值
     public static void invokeSetterOrField(Object target, String name, Object value, boolean throwExceptionOnMissingField) {
         Method setterMethod = getSetter(name, target.getClass(), value.getClass());
 
@@ -247,6 +254,7 @@ public abstract class ReflectUtil {
         }
     }
     
+    // 通过反射调用setter方法
     public static void invokeSetter(Method setterMethod, Object target, String name, Object value) {
         try {
             setterMethod.invoke(target, value);
@@ -259,6 +267,7 @@ public abstract class ReflectUtil {
         }
     }
 
+    // 在类中查找指定名称和参数类型的方法
     private static Method findMethod(Class<? extends Object> clazz, String methodName, Object[] args) {
         for (Method method : clazz.getDeclaredMethods()) {
             // TODO add parameter matching
@@ -273,6 +282,7 @@ public abstract class ReflectUtil {
         return null;
     }
 
+    // 通过反射创建类的实例
     public static Object instantiate(String className, Object[] args) {
         Class<?> clazz = loadClass(className);
         Constructor<?> constructor = findMatchingConstructor(clazz, args);
@@ -296,6 +306,7 @@ public abstract class ReflectUtil {
         return null;
     }
 
+    // 检查方法签名是否与给定名称和参数类型匹配
     protected static boolean matches(Class<?>[] parameterTypes, Object[] args) {
         if ((parameterTypes == null) || (parameterTypes.length == 0)) {
             return ((args == null) || (args.length == 0));
@@ -311,6 +322,7 @@ public abstract class ReflectUtil {
         return true;
     }
     
+    // 判断字段类型是否与给定值类型兼容
     protected static boolean fieldTypeCompatible(Object value, Field field) {
         if (value != null) {
             return field.getType().isAssignableFrom(value.getClass());
@@ -331,12 +343,14 @@ public abstract class ReflectUtil {
         return null;
     }
 
+    // 按优先级尝试多种ClassLoader加载类
     protected static Class loadClass(ClassLoader classLoader, String className) throws ClassNotFoundException {
         CommandContext commandContext = Context.getCommandContext();
         boolean useClassForName = commandContext == null || commandContext.isUseClassForNameClassLoading();
         return useClassForName ? Class.forName(className, true, classLoader) : classLoader.loadClass(className);
     }
 
+    // 判断方法是否为getter方法
     public static boolean isGetter(Method method) {
         String name = method.getName();
         Class<?> type = method.getReturnType();
@@ -354,6 +368,7 @@ public abstract class ReflectUtil {
         return params.length == 0 && !type.equals(Void.TYPE);
     }
 
+    // 判断方法是否为setter方法
     public static boolean isSetter(Method method, boolean allowBuilderPattern) {
         String name = method.getName();
         Class<?> type = method.getReturnType();
@@ -366,10 +381,12 @@ public abstract class ReflectUtil {
         return params.length == 1 && (type.equals(Void.TYPE) || (allowBuilderPattern && method.getDeclaringClass().isAssignableFrom(type)));
     }
 
+    // 判断方法是否为setter方法
     public static boolean isSetter(Method method) {
         return isSetter(method, false);
     }
 
+    // 从getter方法名提取属性短名称
     public static String getGetterShorthandName(Method method) {
         if (!isGetter(method)) {
             return method.getName();
@@ -387,6 +404,7 @@ public abstract class ReflectUtil {
         return name;
     }
 
+    // 从setter方法名提取属性短名称
     public static String getSetterShorthandName(Method method) {
         if (!isSetter(method)) {
             return method.getName();

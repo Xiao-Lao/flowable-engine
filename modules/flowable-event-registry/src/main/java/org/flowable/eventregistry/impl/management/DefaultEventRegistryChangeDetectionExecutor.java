@@ -39,6 +39,7 @@ public class DefaultEventRegistryChangeDetectionExecutor implements EventRegistr
         this.delayInMs = delayInMs;
     }
 
+    // 启动定时线程池，按固定间隔周期执行通道变更检测
     @Override
     public void initialize() {
         this.scheduledExecutorService = Executors.newSingleThreadScheduledExecutor(new BasicThreadFactory.Builder().namingPattern(threadName).build());

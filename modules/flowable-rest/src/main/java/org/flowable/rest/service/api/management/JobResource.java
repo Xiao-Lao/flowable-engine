@@ -58,6 +58,7 @@ public class JobResource extends JobBaseResource {
     @Autowired
     protected ProcessEngineConfigurationImpl processEngineConfiguration;
     
+    // 根据ID获取作业详情
     @ApiOperation(value = "Get a single job", tags = { "Jobs" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the job exists and is returned."),
@@ -69,6 +70,7 @@ public class JobResource extends JobBaseResource {
         return restResponseFactory.createJobResponse(job);
     }
 
+    // 根据ID获取作业详情
     @ApiOperation(value = "Get a single timer job", tags = { "Jobs" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the timer job exists and is returned."),
@@ -80,6 +82,7 @@ public class JobResource extends JobBaseResource {
         return restResponseFactory.createTimerJobResponse(job);
     }
 
+    // 根据ID获取作业详情
     @ApiOperation(value = "Get a single suspended job", tags = { "Jobs" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the suspended job exists and is returned."),
@@ -91,6 +94,7 @@ public class JobResource extends JobBaseResource {
         return restResponseFactory.createSuspendedJobResponse(job);
     }
 
+    // 根据ID获取作业详情
     @ApiOperation(value = "Get a single deadletter job", tags = { "Jobs" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the suspended job exists and is returned."),
@@ -102,6 +106,7 @@ public class JobResource extends JobBaseResource {
         return restResponseFactory.createDeadLetterJobResponse(job);
     }
 
+    // 根据ID获取作业详情
     @ApiOperation(value = "Get a single history job job", tags = { "Jobs" })
     @ApiResponses(value = {
         @ApiResponse(code = 200, message = "Indicates the history job exists and is returned."),
@@ -120,6 +125,7 @@ public class JobResource extends JobBaseResource {
         return null;
     }
 
+    // 删除指定的作业
     @ApiOperation(value = "Delete a job", tags = { "Jobs" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the job was found and has been deleted. Response-body is intentionally empty."),
@@ -141,6 +147,7 @@ public class JobResource extends JobBaseResource {
         }
     }
 
+    // 删除指定的作业
     @ApiOperation(value = "Delete a timer job", tags = { "Jobs" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the job was found and has been deleted. Response-body is intentionally empty."),
@@ -162,6 +169,7 @@ public class JobResource extends JobBaseResource {
         }
     }
     
+    // 删除指定的作业
     @ApiOperation(value = "Delete a suspended job", tags = { "Jobs" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the job was found and has been deleted. Response-body is intentionally empty."),
@@ -183,6 +191,7 @@ public class JobResource extends JobBaseResource {
         }
     }
 
+    // 删除指定的作业
     @ApiOperation(value = "Delete a deadletter job", tags = { "Jobs" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the job was found and has been deleted. Response-body is intentionally empty."),
@@ -204,6 +213,7 @@ public class JobResource extends JobBaseResource {
         }
     }
 
+    // 删除指定的作业
     @ApiOperation(value = "Delete a history job", tags = { "Jobs" }, code = 204)
     @ApiResponses(value = {
         @ApiResponse(code = 204, message = "Indicates the history job was found and has been deleted. Response-body is intentionally empty."),
@@ -225,6 +235,7 @@ public class JobResource extends JobBaseResource {
         }
     }
 
+    // 对作业执行指定操作(如激活、挂起等)
     @ApiOperation(value = "Execute a single job", tags = { "Jobs" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the job was executed. Response-body is intentionally empty."),
@@ -248,6 +259,7 @@ public class JobResource extends JobBaseResource {
         }
     }
 
+    // 对作业执行指定操作
     @ApiOperation(value = "Execute a history job", tags = { "Jobs" }, code = 204)
     @ApiResponses(value = {
         @ApiResponse(code = 204, message = "Indicates the job was executed. Response-body is intentionally empty."),
@@ -271,6 +283,7 @@ public class JobResource extends JobBaseResource {
         }
     }
 
+    // 对作业执行指定操作(如激活、挂起等)
     @ApiOperation(value = "Execute a single job action (move or reschedule)", tags = { "Jobs" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the timer job action was executed. Response-body is intentionally empty."),
@@ -306,6 +319,7 @@ public class JobResource extends JobBaseResource {
         }
     }
     
+    // 对作业执行指定操作(如激活、挂起等)
     @ApiOperation(value = "Move a single deadletter job. Accepts 'move' and 'moveToHistoryJob' as action.", tags = { "Jobs" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the dead letter job was moved. Response-body is intentionally empty."),

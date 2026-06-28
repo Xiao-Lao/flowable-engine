@@ -26,18 +26,25 @@ import org.flowable.variable.api.delegate.VariableScope;
  */
 public interface InternalJobManager {
 
+    // 注册作用域d内部作业管理器
     void registerScopedInternalJobManager(String scopeType, InternalJobManager internalJobManager);
 
+    // 解析变量作用域
     VariableScope resolveVariableScope(Job job);
 
+    // 解析变量For外部工作者作业
     Map<String, Object> resolveVariablesForExternalWorkerJob(ExternalWorkerJob job);
     
+    // 处理作业条件sert
     boolean handleJobInsert(Job job);
     
+    // 处理作业Delete
     void handleJobDelete(Job job);
     
+    // 加锁以防止并发访问
     void lockJobScope(Job job);
     
+    // 清空数据
     void clearJobScopeLock(Job job);
     
     void preTimerJobDelete(JobEntity jobEntity, VariableScope variableScope);

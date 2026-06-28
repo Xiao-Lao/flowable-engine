@@ -167,6 +167,7 @@ public class MoveExecutionEntityContainer {
         this.superExecution = superExecution;
     }
 
+    // 添加执行实例
     public void addContinueParentExecution(String executionId, ExecutionEntity continueParentExecution) {
         continueParentExecutionMap.put(executionId, continueParentExecution);
     }
@@ -175,6 +176,7 @@ public class MoveExecutionEntityContainer {
         return continueParentExecutionMap.get(executionId);
     }
 
+    // 添加流程元素
     public void addMoveToFlowElement(String activityId, FlowElementMoveEntry flowElementMoveEntry) {
         moveToFlowElementMap.put(activityId, flowElementMoveEntry);
     }
@@ -191,10 +193,12 @@ public class MoveExecutionEntityContainer {
         return moveToFlowElementMap.get(activityId);
     }
 
+    // 获取流程元素
     public List<FlowElementMoveEntry> getMoveToFlowElements() {
         return new ArrayList<>(moveToFlowElementMap.values());
     }
     
+    // 添加CurrentActivityToNewElement
     public void addCurrentActivityToNewElement(String curentActivityId, FlowElement originalFlowElement, FlowElement newFlowElement) {
         currentActivityToNewElementMap.put(curentActivityId, new FlowElementMoveEntry(originalFlowElement, newFlowElement));
     }
@@ -215,6 +219,7 @@ public class MoveExecutionEntityContainer {
         this.newExecutionIds = newExecutionIds;
     }
 
+    // 添加执行实例
     public void addNewExecutionId(String executionId) {
         this.newExecutionIds.add(executionId);
     }
@@ -223,6 +228,7 @@ public class MoveExecutionEntityContainer {
         return createdEventSubProcesses.get(processDefinitionId);
     }
 
+    // 添加子流程
     public void addCreatedEventSubProcess(String processDefinitionId, ExecutionEntity executionEntity) {
         createdEventSubProcesses.put(processDefinitionId, executionEntity);
     }
@@ -231,10 +237,12 @@ public class MoveExecutionEntityContainer {
         return flowElementLocalVariableMap;
     }
 
+    // 设置流程元素
     public void setFlowElementLocalVariableMap(Map<String, Map<String, Object>> flowElementLocalVariableMap) {
         this.flowElementLocalVariableMap = flowElementLocalVariableMap;
     }
 
+    // 添加变量
     public void addLocalVariableMap(String activityId, Map<String, Object> localVariables) {
         this.flowElementLocalVariableMap.put(activityId, localVariables);
     }

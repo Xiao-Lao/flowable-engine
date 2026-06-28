@@ -35,11 +35,13 @@ public class ResourceEntityManagerImpl
         dataManager.deleteResourcesByDeploymentId(deploymentId);
     }
 
+    // 根据部署查找资源
     @Override
     public ResourceEntity findResourceByDeploymentIdAndResourceName(String deploymentId, String resourceName) {
         return dataManager.findResourceByDeploymentIdAndResourceName(deploymentId, resourceName);
     }
 
+    // 根据部署查找资源
     @Override
     public List<ResourceEntity> findResourcesByDeploymentId(String deploymentId) {
         return dataManager.findResourcesByDeploymentId(deploymentId);

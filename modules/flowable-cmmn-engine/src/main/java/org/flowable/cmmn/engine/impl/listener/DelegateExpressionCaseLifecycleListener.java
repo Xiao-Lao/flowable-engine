@@ -50,6 +50,7 @@ public class DelegateExpressionCaseLifecycleListener implements CaseInstanceLife
         return targetState;
     }
 
+    // 状态已变更
     @Override
     public void stateChanged(CaseInstance caseInstance, String oldState, String newState) {
         CaseInstanceEntity caseInstanceEntity = (CaseInstanceEntity) caseInstance;

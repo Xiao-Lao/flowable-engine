@@ -44,6 +44,7 @@ public class HistoricActivityInstanceEntityImpl extends HistoricScopeInstanceEnt
 
     }
 
+    // 构造并初始化历史活动实例
     public HistoricActivityInstanceEntityImpl(ActivityInstance activityInstance) {
         this.id = activityInstance.getId();
 
@@ -68,6 +69,7 @@ public class HistoricActivityInstanceEntityImpl extends HistoricScopeInstanceEnt
         }
     }
 
+    // 获取PersistentState
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -187,6 +189,7 @@ public class HistoricActivityInstanceEntityImpl extends HistoricScopeInstanceEnt
         this.tenantId = tenantId;
     }
 
+    // 获取Time
     @Override
     public Date getTime() {
         return getStartTime();

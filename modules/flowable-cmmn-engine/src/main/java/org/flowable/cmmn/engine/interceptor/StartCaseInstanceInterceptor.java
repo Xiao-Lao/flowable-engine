@@ -14,7 +14,9 @@ package org.flowable.cmmn.engine.interceptor;
 
 public interface StartCaseInstanceInterceptor {
 
+    // 启动案例实例前的处理逻辑
     void beforeStartCaseInstance(StartCaseInstanceBeforeContext instanceContext);
     
+    // 启动案例实例后的处理逻辑
     void afterStartCaseInstance(StartCaseInstanceAfterContext instanceContext);
 }

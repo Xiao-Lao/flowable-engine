@@ -20,6 +20,7 @@ import org.flowable.job.service.impl.persistence.entity.AbstractRuntimeJobEntity
  */
 public class JobByCorrelationIdMatcher<E extends AbstractRuntimeJobEntity> implements SingleCachedEntityMatcher<E> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(E jobEntity, Object parameter) {
         return jobEntity.getCorrelationId() != null && jobEntity.getCorrelationId().equals(parameter);

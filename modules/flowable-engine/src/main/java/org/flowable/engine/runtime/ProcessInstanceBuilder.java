@@ -34,11 +34,13 @@ public interface ProcessInstanceBuilder {
     /**
      * Set the id of the process definition
      **/
+    // 设置要启动的流程定义ID
     ProcessInstanceBuilder processDefinitionId(String processDefinitionId);
 
     /**
      * Set the key of the process definition, latest version of the process definition with the given key. If processDefinitionId was set this will be ignored
      **/
+    // 设置要启动的流程定义key
     ProcessInstanceBuilder processDefinitionKey(String processDefinitionKey);
 
     /**
@@ -55,6 +57,7 @@ public interface ProcessInstanceBuilder {
     /**
      * Set the message name that needs to be used to look up the process definition that needs to be used to start the process instance.
      */
+    // 设置触发启动的消息名称
     ProcessInstanceBuilder messageName(String messageName);
     
     /**
@@ -65,58 +68,69 @@ public interface ProcessInstanceBuilder {
     /**
      * Set the name of process instance
      **/
+    // 设置流程实例名称
     ProcessInstanceBuilder name(String processInstanceName);
 
     /**
      * Set the businessKey of process instance
      **/
+    // 设置流程实例的业务标识键
     ProcessInstanceBuilder businessKey(String businessKey);
 
     /**
      * Set the businessStatus of process instance
      **/
+    // 设置流程实例的业务状态
     ProcessInstanceBuilder businessStatus(String businessStatus);
 
     /**
      * Sets the callback identifier of the process instance.
      */
+    // 设置回调ID（用于CMMN等外部引擎关联）
     ProcessInstanceBuilder callbackId(String callbackId);
     
     /**
      * Sets the callback type of the process instance.
      */
+    // 设置回调类型
     ProcessInstanceBuilder callbackType(String callbackType);
 
     /**
      * Sets the reference identifier of the process instance.
      */
+    // 设置外部引用ID
     ProcessInstanceBuilder referenceId(String referenceId);
 
     /**
      * Sets the reference type of the process instance.
      */
+    // 设置外部引用类型
     ProcessInstanceBuilder referenceType(String referenceType);
 
     /**
      * Set the optional instance id of the stage this process instance belongs to, if it runs in the context of a CMMN case.
      */
+    // 设置阶段实例ID（用于CMMN阶段关联）
     ProcessInstanceBuilder stageInstanceId(String stageInstanceId);
 
     /**
      * Set the tenantId of to lookup the process definition
      **/
+    // 设置流程实例的租户ID
     ProcessInstanceBuilder tenantId(String tenantId);
     
     /**
      * Indicator to override the tenant id of the process definition with the provided value.
      * The tenantId to lookup the process definition should still be provided if needed.
      */
+    // 覆盖流程定义的默认租户ID
     ProcessInstanceBuilder overrideProcessDefinitionTenantId(String tenantId);
     
     /**
      * When starting a process instance from the CMMN engine process task, the process instance id needs to be known beforehand
      * to store entity links and callback references before the process instance is started.
      */
+    // 预定义流程实例ID（不使用自动生成）
     ProcessInstanceBuilder predefineProcessInstanceId(String processInstanceId);
 
     /**
@@ -136,26 +150,31 @@ public interface ProcessInstanceBuilder {
     /**
      * Sets the process variables
      */
+    // 批量设置流程启动变量
     ProcessInstanceBuilder variables(Map<String, Object> variables);
 
     /**
      * Adds a variable to the process instance
      **/
+    // 设置流程启动变量
     ProcessInstanceBuilder variable(String variableName, Object value);
 
     /**
      * Sets the transient variables
      */
+    // 批量设置瞬态变量
     ProcessInstanceBuilder transientVariables(Map<String, Object> transientVariables);
 
     /**
      * Adds a transient variable to the process instance
      */
+    // 设置瞬态变量（不持久化，仅在当前事务中有效）
     ProcessInstanceBuilder transientVariable(String variableName, Object value);
 
     /**
      * Adds variables from a start form to the process instance.
      */
+    // 设置启动表单变量
     ProcessInstanceBuilder startFormVariables(Map<String, Object> startFormVariables);
 
     /**
@@ -166,6 +185,7 @@ public interface ProcessInstanceBuilder {
     /**
      * Allows to set an outcome for a start form.
      */
+    // 设置启动表单的提交结果
     ProcessInstanceBuilder outcome(String outcome);
 
     /**
@@ -177,6 +197,7 @@ public interface ProcessInstanceBuilder {
     /**
      * Use default tenant as a fallback in the case when process definition was not found by key and tenant id
      */
+    // 启用租户回退策略 - 找不到指定租户的流程定义时回退到默认租户
     ProcessInstanceBuilder fallbackToDefaultTenant();
 
     /**
@@ -187,6 +208,7 @@ public interface ProcessInstanceBuilder {
      * @throws FlowableObjectNotFoundException
      *             when no process definition is deployed with the given processDefinitionKey or processDefinitionId
      **/
+    // 启动流程实例
     ProcessInstance start();
 
     /**
@@ -197,6 +219,7 @@ public interface ProcessInstanceBuilder {
      * @throws FlowableObjectNotFoundException
      *             when no process definition is deployed with the given processDefinitionKey or processDefinitionId
      **/
+    // 异步启动流程实例
     ProcessInstance startAsync();
 
 }

@@ -67,6 +67,7 @@ public class BpmnDeployer implements EngineDeployer {
     protected ProcessDefinitionDiagramHelper processDefinitionDiagramHelper;
     protected boolean usePrefixId;
 
+    // 执行BPMN部署 - 解析流程定义资源，注册到引擎缓存和数据库
     @Override
     public void deploy(EngineDeployment deployment, Map<String, Object> deploymentSettings) {
         LOGGER.debug("Processing deployment {}", deployment.getName());
@@ -233,6 +234,7 @@ public class BpmnDeployer implements EngineDeployer {
         }
     }
     
+    // 设置流程定义
     protected void setDerivedProcessDefinitionVersionsAndIds(ParsedDeployment parsedDeployment, 
             Map<ProcessDefinitionEntity, ProcessDefinitionEntity> mapNewToOldProcessDefinitions, Map<String, Object> deploymentSettings) {
         
@@ -290,6 +292,7 @@ public class BpmnDeployer implements EngineDeployer {
         }
     }
 
+    // 更新事件数据
     protected void updateTimersAndEvents(ParsedDeployment parsedDeployment,
             Map<ProcessDefinitionEntity, ProcessDefinitionEntity> mapNewToOldProcessDefinitions) {
 
@@ -300,6 +303,7 @@ public class BpmnDeployer implements EngineDeployer {
         }
     }
 
+    // 分发流程定义 - 触发监听器并分发引擎事件
     protected void dispatchProcessDefinitionEntityInitializedEvent(ParsedDeployment parsedDeployment) {
         CommandContext commandContext = Context.getCommandContext();
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -352,6 +356,7 @@ public class BpmnDeployer implements EngineDeployer {
         }
     }
 
+    // 创建部署相关实例
     protected void createLocalizationValues(String processDefinitionId, Process process) {
         if (process == null) {
             return;
@@ -404,6 +409,7 @@ public class BpmnDeployer implements EngineDeployer {
         }
     }
 
+    // localize流Elements - 根据不同条件分支处理
     protected boolean localizeFlowElements(Collection<FlowElement> flowElements, ObjectNode infoNode) {
         boolean localizationValuesChanged = false;
 
@@ -469,6 +475,7 @@ public class BpmnDeployer implements EngineDeployer {
         return isEqual;
     }
 
+    // 数据对象 - 根据不同条件分支处理
     protected boolean localizeDataObjectElements(List<ValuedDataObject> dataObjects, ObjectNode infoNode) {
         boolean localizationValuesChanged = false;
         CommandContext commandContext = Context.getCommandContext();

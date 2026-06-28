@@ -25,25 +25,36 @@ import org.flowable.entitylink.service.impl.persistence.entity.HistoricEntityLin
  */
 public interface HistoricEntityLinkDataManager extends DataManager<HistoricEntityLinkEntity> {
 
+    // 查询与指定实体共享相同根作用域的历史实体关联
     List<HistoricEntityLink> findHistoricEntityLinksWithSameRootScopeForScopeIdAndScopeType(String scopeId, String scopeType, String linkType);
     
+    // 批量查询与指定实体集合共享相同根作用域的历史实体关联
     List<HistoricEntityLink> findHistoricEntityLinksWithSameRootScopeForScopeIdsAndScopeType(Collection<String> scopeIds, String scopeType, String linkType);
 
+    // 查询实体关联
     List<HistoricEntityLinkEntity> findHistoricEntityLinksByQuery(InternalEntityLinkQuery<HistoricEntityLinkEntity> query);
 
+    // 查询实体关联
     HistoricEntityLinkEntity findHistoricEntityLinkByQuery(InternalEntityLinkQuery<HistoricEntityLinkEntity> query);
     
+    // 删除实体关联
     void deleteHistoricEntityLinksByScopeIdAndType(String scopeId, String scopeType);
     
+    // 删除实体关联
     void deleteHistoricEntityLinksByScopeIdOrReferenceScopeIdAndType(String id, String scopeType);
 
+    // 删除实体关联
     void deleteHistoricEntityLinksByScopeDefinitionIdAndType(String scopeDefinitionId, String scopeType);
     
+    // 批量删除指定作用域类型和ID集合对应的历史实体关联
     void bulkDeleteHistoricEntityLinksForScopeTypeAndScopeIds(String scopeType, Collection<String> scopeIds);
 
+    // 批量删除实体关联
     void bulkDeleteHistoricEntityLinksForScopeTypeAndScopeIdsOrReferenceScopeIds(String scopeType, Collection<String> ids);
     
+    // 清理不存在的流程实例对应的历史实体关联
     void deleteHistoricEntityLinksForNonExistingProcessInstances();
     
+    // 清理不存在的案例实例对应的历史实体关联
     void deleteHistoricEntityLinksForNonExistingCaseInstances();
 }

@@ -24,6 +24,7 @@ public class DefaultJsonPayloadValueTransformer implements JsonPayloadValueTrans
     
     private static final Logger LOGGER = LoggerFactory.getLogger(DefaultJsonPayloadValueTransformer.class);
 
+    // 根据载荷类型定义将JSON节点转换为对应的Java类型值
     public Object transformValue(JsonNode parameterNode, String definitionType, EventPayload eventPayload, String parentDeploymentId, String tenantId) {
         Object value = null;
 

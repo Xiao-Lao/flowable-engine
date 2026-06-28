@@ -21,10 +21,13 @@ import org.flowable.common.engine.impl.persistence.entity.EntityManager;
  */
 public interface CmmnResourceEntityManager extends EntityManager<CmmnResourceEntity> {
 
+    // 查找资源部署ID
     List<CmmnResourceEntity> findResourcesByDeploymentId(String deploymentId);
 
+    // 查找资源部署ID和资源名称
     CmmnResourceEntity findResourceByDeploymentIdAndResourceName(String deploymentId, String resourceName);
 
+    // 删除资源部署ID
     void deleteResourcesByDeploymentId(String deploymentId);
 
 }

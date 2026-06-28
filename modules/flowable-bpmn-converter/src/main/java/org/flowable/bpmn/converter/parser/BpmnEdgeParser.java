@@ -29,6 +29,7 @@ import org.flowable.bpmn.model.GraphicInfo;
  * @author Tijs Rademakers
  */
 public class BpmnEdgeParser implements BpmnXMLConstants {
+    // 解析BPMN连线的XML内容并设置到模型对象
 
     public void parse(XMLStreamReader xtr, BpmnModel model) throws Exception {
 
@@ -75,6 +76,7 @@ public class BpmnEdgeParser implements BpmnXMLConstants {
         }
         model.addFlowGraphicInfoList(id, wayPointList);
     }
+    // 从XML中解析元素的值
 
     public BaseElement parseElement() {
         return null;

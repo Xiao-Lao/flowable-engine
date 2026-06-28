@@ -33,6 +33,7 @@ public class BatchPartBaseResource {
         return batchPart;
     }
     
+    // 校验批处理分片参数的合法性
     protected void validateBatchPart(BatchPart batchPart, String batchPartId) {
         if (batchPart == null) {
             throw new FlowableObjectNotFoundException("Could not find a batch part with id '" + batchPartId + "'.", BatchPart.class);

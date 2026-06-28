@@ -24,6 +24,7 @@ import org.flowable.variable.service.impl.persistence.entity.VariableInstanceEnt
  */
 public interface MutableVariableType<O, C> {
 
+    // 仅在值变更时更新值
     boolean updateValueIfChanged(O originalObject, C originalObjectCopy, VariableInstanceEntity variableInstanceEntity);
 
 }

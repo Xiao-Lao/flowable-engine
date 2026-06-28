@@ -35,6 +35,7 @@ public class DeleteCaseInstanceStartEventSubscriptionCmd extends AbstractCaseSta
         this.builder = builder;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         Case caze = getCase(builder.getCaseDefinitionId(), commandContext);

@@ -36,6 +36,7 @@ public class MoveToAvailablePlanItemDefinitionMapping extends PlanItemDefinition
         return withLocalVariables;
     }
 
+    // 设置WithLocal变量s
     public void setWithLocalVariables(Map<String, Object> withLocalVariables) {
         this.withLocalVariables = withLocalVariables;
     }

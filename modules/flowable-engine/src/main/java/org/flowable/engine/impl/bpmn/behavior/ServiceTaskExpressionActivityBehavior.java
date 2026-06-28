@@ -67,6 +67,7 @@ public class ServiceTaskExpressionActivityBehavior extends TaskActivityBehavior 
         this.storeResultVariableAsTransient = serviceTask.isStoreResultVariableAsTransient();
     }
 
+    // 执行服务任务的运行时行为
     @Override
     public void execute(DelegateExecution execution) {
         Object value = null;
@@ -114,6 +115,7 @@ public class ServiceTaskExpressionActivityBehavior extends TaskActivityBehavior 
         ErrorPropagation.handleException(exc, (ExecutionEntity) execution, mapExceptions);
     }
 
+    // 设置执行实例
     protected void setExecutionVariableValue(Object value, DelegateExecution execution) {
         if (resultVariable != null) {
             if (storeResultVariableAsTransient) {

@@ -88,6 +88,7 @@ public class DecisionExecutionAuditContainer {
         this.inputVariables = createDefensiveCopyInputVariables(inputVariables);
     }
 
+    // 根据变量值推断类型（date/number/boolean/string），构建变量名到类型的映射表
     protected Map<String, String> getVariablesTypeMap(Map<String, Object> variableValuesMap) {
         Map<String, String> variablesTypesMap = new HashMap<>();
 
@@ -116,34 +117,42 @@ public class DecisionExecutionAuditContainer {
         return variablesTypesMap;
     }
 
+    // 结束审计，记录决策执行的结束时间
     public void stopAudit(Date endTime) {
         this.endTime = endTime; 
     }
 
+    // 为指定规则创建执行审计条目，用于记录该规则的执行过程
     public void addRuleEntry(DecisionRule rule) {
         ruleExecutions.put(rule.getRuleNumber(), new RuleExecutionAuditContainer(rule.getRuleNumber()));
     }
 
+    // 标记指定规则执行结束
     public void markRuleEnd(int ruleNumber) {
         ruleExecutions.get(ruleNumber).markRuleEnd();
     }
 
+    // 标记指定规则为有效（即规则条件匹配成功）
     public void markRuleValid(int ruleNumber) {
         ruleExecutions.get(ruleNumber).setValid();
     }
 
+    // 记录规则输入条件的执行结果
     public void addInputEntry(int ruleNumber, String inputEntryId, Boolean executionResult) {
         ruleExecutions.get(ruleNumber).addConditionResult(new ExpressionExecution(inputEntryId, executionResult));
     }
 
+    // 记录规则输入条件的执行结果（含异常信息）
     public void addInputEntry(int ruleNumber, String inputEntryId, String exceptionMessage, Boolean executionResult) {
         ruleExecutions.get(ruleNumber).addConditionResult(new ExpressionExecution(inputEntryId, exceptionMessage, executionResult));
     }
 
+    // 记录规则输出结论的执行结果
     public void addOutputEntry(int ruleNumber, String outputEntryId, Object executionResult) {
         ruleExecutions.get(ruleNumber).addConclusionResult(new ExpressionExecution(outputEntryId, executionResult));
     }
 
+    // 记录规则输出结论的执行结果（含异常信息）
     public void addOutputEntry(int ruleNumber, String outputEntryId, String exceptionMessage, Object executionResult) {
         ruleExecutions.get(ruleNumber).addConclusionResult(new ExpressionExecution(outputEntryId, exceptionMessage, executionResult));
     }
@@ -160,6 +169,7 @@ public class DecisionExecutionAuditContainer {
         this.multipleResults = multipleResults;
     }
 
+    // 将单条规则结果添加到决策结果列表中
     public void addDecisionResultObject(Map<String, Object> decisionResultObject) {
         this.decisionResult.add(decisionResultObject);
     }
@@ -216,6 +226,7 @@ public class DecisionExecutionAuditContainer {
         this.failed = Boolean.TRUE;
     }
 
+    // 标记决策执行失败并记录异常信息
     public void setFailedWithException(Throwable exception) {
         this.failed = Boolean.TRUE;
         this.exception = exception;
@@ -266,6 +277,7 @@ public class DecisionExecutionAuditContainer {
         return decisionResultTypes;
     }
 
+    // 记录决策结果字段的类型信息
     public void addDecisionResultType(String decisionResultId, String decisionResultType) {
         this.decisionResultTypes.put(decisionResultId, decisionResultType);
     }
@@ -283,6 +295,7 @@ public class DecisionExecutionAuditContainer {
         return obj instanceof Number;
     }
 
+    // 对输入变量做防御性拷贝，避免外部修改影响审计数据的准确性
     protected Map<String, Object> createDefensiveCopyInputVariables(Map<String, Object> inputVariables) {
 
         Map<String, Object> defensiveCopyMap = new HashMap<>();

@@ -45,21 +45,25 @@ public class MybatisSuspendedJobDataManager extends AbstractDataManager<Suspende
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
     
+    // 获取托管实体类
     @Override
     public Class<? extends SuspendedJobEntity> getManagedEntityClass() {
         return SuspendedJobEntityImpl.class;
     }
 
+    // 创建新的实体实例
     @Override
     public SuspendedJobEntity create() {
         return new SuspendedJobEntityImpl();
     }
 
+    // 根据关联ID查找作业
     @Override
     public SuspendedJobEntity findJobByCorrelationId(String correlationId) {
         return getEntity("selectSuspendedJobByCorrelationId", correlationId, suspendedJobByCorrelationIdMatcher, true);
     }
 
+    // 根据查询条件查找记录
     @Override
     @SuppressWarnings("unchecked")
     public List<Job> findJobsByQueryCriteria(SuspendedJobQueryImpl jobQuery) {
@@ -67,11 +71,13 @@ public class MybatisSuspendedJobDataManager extends AbstractDataManager<Suspende
         return getDbSqlSession().selectList(query, jobQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findJobCountByQueryCriteria(SuspendedJobQueryImpl jobQuery) {
         return (Long) getDbSqlSession().selectOne("selectSuspendedJobCountByQueryCriteria", jobQuery);
     }
 
+    // 根据执行实例ID查找关联记录
     @Override
     public List<SuspendedJobEntity> findJobsByExecutionId(String executionId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -84,18 +90,21 @@ public class MybatisSuspendedJobDataManager extends AbstractDataManager<Suspende
         return getList(dbSqlSession, "selectSuspendedJobsByExecutionId", executionId, suspendedJobsByExecutionIdMatcher, true);
     }
 
+    // 根据流程实例ID查找关联记录
     @Override
     @SuppressWarnings("unchecked")
     public List<SuspendedJobEntity> findJobsByProcessInstanceId(final String processInstanceId) {
         return getDbSqlSession().selectList("selectSuspendedJobsByProcessInstanceId", processInstanceId);
     }
     
+    // 根据子作用域ID和作用域类型查找记录
     @Override
     public List<SuspendedJobEntity> findJobsBySubScopeId(String subScopeId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
         return getList(dbSqlSession, "selectSuspendedJobsBySubScopeId", subScopeId, suspendedJobsBySubScopeIdMatcher, true);
     }
 
+    // 更新指定部署下所有记录的租户ID
     @Override
     public void updateJobTenantIdForDeployment(String deploymentId, String newTenantId) {
         HashMap<String, Object> params = new HashMap<>();

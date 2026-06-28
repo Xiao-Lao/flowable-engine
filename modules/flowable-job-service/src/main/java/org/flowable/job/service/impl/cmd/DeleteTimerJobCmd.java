@@ -40,11 +40,13 @@ public class DeleteTimerJobCmd implements Command<Object>, Serializable {
     protected String timerJobId;
     protected JobServiceConfiguration jobServiceConfiguration;
 
+    // 删除定时作业Cmd
     public DeleteTimerJobCmd(String timerJobId, JobServiceConfiguration jobServiceConfiguration) {
         this.timerJobId = timerJobId;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Object execute(CommandContext commandContext) {
         TimerJobEntity jobToDelete = getJobToDelete(commandContext);
@@ -55,6 +57,7 @@ public class DeleteTimerJobCmd implements Command<Object>, Serializable {
         return null;
     }
 
+    // 发送Cancel事件
     protected void sendCancelEvent(CommandContext commandContext, TimerJobEntity jobToDelete) {
         FlowableEventDispatcher eventDispatcher = jobServiceConfiguration.getEventDispatcher();
         if (eventDispatcher != null && eventDispatcher.isEnabled()) {
@@ -63,6 +66,7 @@ public class DeleteTimerJobCmd implements Command<Object>, Serializable {
         }
     }
 
+    // 获取作业Delete
     protected TimerJobEntity getJobToDelete(CommandContext commandContext) {
         if (timerJobId == null) {
             throw new FlowableIllegalArgumentException("jobId is null");

@@ -52,6 +52,7 @@ public class DynamicBeanPropertyELResolver extends ELResolver {
         }
     }
 
+    // 获取Bean属性类型
     @Override
     public Class<?> getType(ELContext context, Object base, Object property) {
         if (base == null || this.getCommonPropertyType(context, base) == null) {
@@ -62,6 +63,7 @@ public class DynamicBeanPropertyELResolver extends ELResolver {
         return Object.class;
     }
 
+    // 解析Bean属性值，支持嵌套属性和特殊类型处理
     @Override
     public Object getValue(ELContext context, Object base, Object property) {
         if (base == null || this.getCommonPropertyType(context, base) == null) {
@@ -79,6 +81,7 @@ public class DynamicBeanPropertyELResolver extends ELResolver {
         }
     }
 
+    // 判断属性是否只读
     @Override
     public boolean isReadOnly(ELContext context, Object base, Object property) {
         return this.readOnly;

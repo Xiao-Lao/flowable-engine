@@ -39,6 +39,7 @@ public class VariableInstanceEntityManagerImpl
         super(variableServiceConfiguration, variableServiceConfiguration.getEngineName(), variableInstanceDataManager);
     }
 
+    // 创建新的实体实例
     @Override
     public VariableInstanceEntity create(String name) {
         VariableInstanceEntity variableInstance = create();
@@ -46,36 +47,43 @@ public class VariableInstanceEntityManagerImpl
         return variableInstance;
     }
 
+    // 插入With值记录到数据库
     @Override
     public void insertWithValue(VariableInstanceEntity variable, Object value, String tenantId) {
         getServiceConfiguration().getVariableInstanceValueModifier().setVariableValue(variable, value, tenantId);
         insert(variable);
     }
 
+    // 创建内部变量实例查询对象
     @Override
     public InternalVariableInstanceQuery createInternalVariableInstanceQuery() {
         return new InternalVariableInstanceQueryImpl(dataManager);
     }
     
+    // 根据查询条件查找记录
     @Override
     public long findVariableInstanceCountByQueryCriteria(VariableInstanceQueryImpl variableInstanceQuery) {
         return dataManager.findVariableInstanceCountByQueryCriteria(variableInstanceQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     public List<VariableInstance> findVariableInstancesByQueryCriteria(VariableInstanceQueryImpl variableInstanceQuery) {
         return dataManager.findVariableInstancesByQueryCriteria(variableInstanceQuery);
     }
     
+    // 通过原生SQL查询记录
     @Override
     public List<VariableInstance> findVariableInstancesByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findVariableInstancesByNativeQuery(parameterMap);
     }
 
+    // 通过原生SQL查询记录
     @Override
     public long findVariableInstanceCountByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findVariableInstanceCountByNativeQuery(parameterMap);
     }
+    // 执行删除操作
     @Override
     public void delete(VariableInstanceEntity entity, boolean fireDeleteEvent) {
         super.delete(entity, false);
@@ -86,26 +94,31 @@ public class VariableInstanceEntityManagerImpl
         entity.setDeleted(true);
     }
 
+    // 根据任务ID删除关联记录
     @Override
     public void deleteVariablesByTaskId(String taskId) {
         dataManager.deleteVariablesByTaskId(taskId);
     }
     
+    // 根据执行实例ID删除关联记录
     @Override
     public void deleteVariablesByExecutionId(String executionId) {
         dataManager.deleteVariablesByExecutionId(executionId);
     }
     
+    // 根据作用域ID和类型删除关联记录
     @Override
     public void deleteByScopeIdAndScopeType(String scopeId, String scopeType) {
         dataManager.deleteByScopeIdAndScopeType(scopeId, scopeType);
     }
 
+    // 根据作用域ID和类型删除关联记录
     @Override
     public void deleteByScopeIdAndScopeTypes(String scopeId, Collection<String> scopeTypes) {
         dataManager.deleteByScopeIdAndScopeTypes(scopeId, scopeTypes);
     }
 
+    // 根据条件删除记录
     @Override
     public void deleteBySubScopeIdAndScopeTypes(String subScopeId, Collection<String> scopeTypes) {
         dataManager.deleteBySubScopeIdAndScopeTypes(subScopeId, scopeTypes);

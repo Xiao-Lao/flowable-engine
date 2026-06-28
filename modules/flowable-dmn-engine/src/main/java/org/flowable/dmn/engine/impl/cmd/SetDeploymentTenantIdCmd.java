@@ -39,6 +39,7 @@ public class SetDeploymentTenantIdCmd implements Command<Void>, Serializable {
         this.newTenantId = newTenantId;
     }
 
+    // 更新部署及其关联决策的租户ID，并清除缓存
     @Override
     public Void execute(CommandContext commandContext) {
         if (deploymentId == null) {

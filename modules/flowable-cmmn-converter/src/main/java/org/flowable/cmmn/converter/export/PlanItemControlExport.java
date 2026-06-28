@@ -37,18 +37,21 @@ import org.flowable.cmmn.model.VariableAggregationDefinitions;
  */
 public class PlanItemControlExport implements CmmnXmlConstants {
 
+    // 将ItemControl信息写入XML输出流
     public static void writeItemControl(CmmnModel model, PlanItemControl planItemControl, XMLStreamWriter xtw) throws Exception {
         xtw.writeStartElement(ELEMENT_ITEM_CONTROL);
         writeItemControlContent(model, planItemControl, xtw);
         xtw.writeEndElement();
     }
 
+    // 将DefaultControl信息写入XML输出流
     public static void writeDefaultControl(CmmnModel model, PlanItemControl planItemControl, XMLStreamWriter xtw) throws Exception {
         xtw.writeStartElement(ELEMENT_DEFAULT_CONTROL);
         writeItemControlContent(model, planItemControl, xtw);
         xtw.writeEndElement();
     }
 
+    // 将ItemControlContent信息写入XML输出流
     protected static void writeItemControlContent(CmmnModel model, PlanItemControl planItemControl, XMLStreamWriter xtw) throws Exception {
         boolean hasWrittenExtensionElements = writeCompletionNeutralRule(model, planItemControl.getCompletionNeutralRule(), xtw);
         hasWrittenExtensionElements = writeParentCompletionRule(planItemControl.getParentCompletionRule(), hasWrittenExtensionElements, xtw);
@@ -62,6 +65,7 @@ public class PlanItemControlExport implements CmmnXmlConstants {
         writeManualActivationRule(model, planItemControl.getManualActivationRule(), xtw);
     }
 
+    // 将必需规则信息写入XML输出流
     public static void writeRequiredRule(CmmnModel model, RequiredRule requiredRule, XMLStreamWriter xtw) throws Exception {
         if (requiredRule != null) {
             xtw.writeStartElement(ELEMENT_REQUIRED_RULE);
@@ -78,6 +82,7 @@ public class PlanItemControlExport implements CmmnXmlConstants {
         }
     }
 
+    // 将重复信息写入XML输出流
     public static void writeRepetitionRule(CmmnModel model, RepetitionRule repetitionRule, XMLStreamWriter xtw) throws Exception {
         if (repetitionRule != null) {
             xtw.writeStartElement(ELEMENT_REPETITION_RULE);
@@ -128,6 +133,7 @@ public class PlanItemControlExport implements CmmnXmlConstants {
         }
     }
 
+    // 将变量信息写入XML输出流
     protected static boolean writeVariableAggregations(VariableAggregationDefinitions aggregationDefinitions, XMLStreamWriter xtw) throws XMLStreamException {
         boolean hasWrittenExtensionElements = false;
         if (aggregationDefinitions != null) {
@@ -172,6 +178,7 @@ public class PlanItemControlExport implements CmmnXmlConstants {
         return hasWrittenExtensionElements;
     }
 
+    // 将手动激活规则信息写入XML输出流
     public static void writeManualActivationRule(CmmnModel model, ManualActivationRule manualActivationRule, XMLStreamWriter xtw) throws Exception {
         if (manualActivationRule != null) {
             xtw.writeStartElement(ELEMENT_MANUAL_ACTIVATION_RULE);
@@ -189,6 +196,7 @@ public class PlanItemControlExport implements CmmnXmlConstants {
         }
     }
 
+    // 将完成中立规则信息写入XML输出流
     public static boolean writeCompletionNeutralRule(CmmnModel model, CompletionNeutralRule completionNeutralRule, XMLStreamWriter xtw) throws Exception {
         boolean hasWrittenExtensionElements = false;
         if (completionNeutralRule != null) {
@@ -213,6 +221,7 @@ public class PlanItemControlExport implements CmmnXmlConstants {
         return hasWrittenExtensionElements;
     }
     
+    // 将父完成规则信息写入XML输出流
     public static boolean writeParentCompletionRule(ParentCompletionRule parentCompletionRule, boolean hasWrittenExtensionElements, XMLStreamWriter xtw) throws XMLStreamException {
         if (parentCompletionRule != null) {
             if (!hasWrittenExtensionElements) {
@@ -231,6 +240,7 @@ public class PlanItemControlExport implements CmmnXmlConstants {
         return hasWrittenExtensionElements;
     }
 
+    // 将重新激活规则信息写入XML输出流
     public static boolean writeReactivationRule(ReactivationRule reactivationRule, boolean hasWrittenExtensionElements, XMLStreamWriter xtw) throws XMLStreamException {
         if (reactivationRule != null) {
             if (!hasWrittenExtensionElements) {
@@ -247,6 +257,7 @@ public class PlanItemControlExport implements CmmnXmlConstants {
         return hasWrittenExtensionElements;
     }
 
+    // 将重新激活规则信息写入XML输出流
     public static void writeReactivationRuleAttributes(ReactivationRule reactivationRule, XMLStreamWriter xtw) throws XMLStreamException {
         if (StringUtils.isNotEmpty(reactivationRule.getActivateCondition())) {
             xtw.writeAttribute(ATTRIBUTE_ACTIVATE_CONDITION, reactivationRule.getActivateCondition());

@@ -36,6 +36,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Jobs" }, authorizations = { @Authorization(value = "basicAuth") })
 public class JobExceptionStacktraceResource extends JobBaseResource {
 
+    // 获取作业异常堆栈的异常堆栈信息
     @ApiOperation(value = "Get the exception stacktrace for a job", tags = { "Jobs" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the requested job was not found and the stacktrace has been returned. The response contains the raw stacktrace and always has a Content-type of text/plain."),
@@ -55,6 +56,7 @@ public class JobExceptionStacktraceResource extends JobBaseResource {
         return stackTrace;
     }
 
+    // 获取作业异常堆栈的异常堆栈信息
     @ApiOperation(value = "Get the exception stacktrace for a timer job", tags = { "Jobs" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the requested job was not found and the stacktrace has been returned. The response contains the raw stacktrace and always has a Content-type of text/plain."),
@@ -74,6 +76,7 @@ public class JobExceptionStacktraceResource extends JobBaseResource {
         return stackTrace;
     }
 
+    // 获取作业异常堆栈的异常堆栈信息
     @ApiOperation(value = "Get the exception stacktrace for a suspended job", tags = { "Jobs" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the requested job was not found and the stacktrace has been returned. The response contains the raw stacktrace and always has a Content-type of text/plain."),
@@ -93,6 +96,7 @@ public class JobExceptionStacktraceResource extends JobBaseResource {
         return stackTrace;
     }
 
+    // 获取作业异常堆栈的异常堆栈信息
     @ApiOperation(value = "Get the exception stacktrace for a deadletter job", tags = { "Jobs" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the requested job was not found and the stacktrace has been returned. The response contains the raw stacktrace and always has a Content-type of text/plain."),

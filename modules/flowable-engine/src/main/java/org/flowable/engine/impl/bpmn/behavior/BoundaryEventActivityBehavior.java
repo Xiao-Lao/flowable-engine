@@ -47,6 +47,7 @@ public class BoundaryEventActivityBehavior extends FlowNodeActivityBehavior {
         // Overridden by subclasses
     }
 
+    // 触发回调 - 边界事件等待条件满足后继续流程执行
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
         ExecutionEntity executionEntity = (ExecutionEntity) execution;
@@ -60,6 +61,7 @@ public class BoundaryEventActivityBehavior extends FlowNodeActivityBehavior {
         }
     }
 
+    // 执行InterruptingBehavior
     protected void executeInterruptingBehavior(ExecutionEntity executionEntity, CommandContext commandContext) {
         // The destroy scope operation will look for the parent execution and
         // destroy the whole scope, and leave the boundary event using this parent execution.
@@ -111,6 +113,7 @@ public class BoundaryEventActivityBehavior extends FlowNodeActivityBehavior {
         CommandContextUtil.getAgenda(commandContext).planTakeOutgoingSequenceFlowsOperation(executionEntity, true);
     }
 
+    // 执行NonInterruptingBehavior
     protected void executeNonInterruptingBehavior(ExecutionEntity executionEntity, CommandContext commandContext) {
         // Non-interrupting: the current execution is given the first parent
         // scope (which isn't its direct parent)
@@ -154,6 +157,7 @@ public class BoundaryEventActivityBehavior extends FlowNodeActivityBehavior {
         CommandContextUtil.getAgenda(commandContext).planTakeOutgoingSequenceFlowsOperation(nonInterruptingExecution, true);
     }
 
+    // 删除执行实例及其关联数据
     protected void deleteChildExecutions(ExecutionEntity parentExecution, ExecutionEntity outgoingExecutionEntity, CommandContext commandContext) {
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager(commandContext);
         String deleteReason = DeleteReason.BOUNDARY_EVENT_INTERRUPTING + " (" + outgoingExecutionEntity.getCurrentActivityId() + ")";

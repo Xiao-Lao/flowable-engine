@@ -30,6 +30,7 @@ import org.flowable.common.engine.api.async.AsyncTaskInvoker;
 public interface FlowableFutureJavaDelegate<Input, Output> extends FutureJavaDelegate<Output> {
 
     @Override
+    // 异步执行委托逻辑 - 在独立线程中执行耗时操作
     default CompletableFuture<Output> execute(DelegateExecution execution, AsyncTaskInvoker taskInvoker) {
         Input inputData = prepareExecutionData(execution);
         return taskInvoker.submit(() -> execute(inputData));
@@ -56,6 +57,7 @@ public interface FlowableFutureJavaDelegate<Input, Output> extends FutureJavaDel
      * @return the output data of the execution
      * @see #execute(DelegateExecution, AsyncTaskInvoker)
      */
+    // 异步执行委托逻辑 - 在独立线程中执行耗时操作
     Output execute(Input inputData);
 
     /**
@@ -67,6 +69,7 @@ public interface FlowableFutureJavaDelegate<Input, Output> extends FutureJavaDel
      * @param executionData the execution data
      */
     @Override
+    // 异步执行完成后的回调 - 在引擎线程中处理执行结果
     void afterExecution(DelegateExecution execution, Output executionData);
 
 }

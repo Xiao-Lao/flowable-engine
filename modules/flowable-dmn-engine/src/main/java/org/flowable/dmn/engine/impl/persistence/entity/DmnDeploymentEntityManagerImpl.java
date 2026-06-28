@@ -36,6 +36,7 @@ public class DmnDeploymentEntityManagerImpl
         super(dmnEngineConfiguration, deploymentDataManager);
     }
 
+    // 插入部署实体并级联保存其包含的所有资源
     @Override
     public void insert(DmnDeploymentEntity deployment) {
         super.insert(deployment, true);
@@ -46,6 +47,7 @@ public class DmnDeploymentEntityManagerImpl
         }
     }
 
+    // 删除部署及其关联的历史记录、决策定义和资源
     @Override
     public void deleteDeployment(String deploymentId) {
         getHistoricDecisionExecutionEntityManager().deleteHistoricDecisionExecutionsByDeploymentId(deploymentId);
@@ -54,6 +56,7 @@ public class DmnDeploymentEntityManagerImpl
         delete(findById(deploymentId));
     }
 
+    // 根据租户ID查找同一key的最新版本决策定义
     protected DecisionEntity findLatestDefinition(DmnDecision definition) {
         DecisionEntity latestDefinition = null;
         if (definition.getTenantId() != null && !DmnEngineConfiguration.NO_TENANT_ID.equals(definition.getTenantId())) {

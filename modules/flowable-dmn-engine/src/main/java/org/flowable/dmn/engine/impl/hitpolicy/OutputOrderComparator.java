@@ -27,6 +27,7 @@ public class OutputOrderComparator<T extends Comparable<T>> implements Comparato
         this.predefinedOrder = Arrays.asList(outputOrder);
     }
 
+    // 根据预定义顺序列表中的位置进行比较
     @Override
     public int compare(T o1, T o2) {
         return predefinedOrder.indexOf(o1) - predefinedOrder.indexOf(o2);

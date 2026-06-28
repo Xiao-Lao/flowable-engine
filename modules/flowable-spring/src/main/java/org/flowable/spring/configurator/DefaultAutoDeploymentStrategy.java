@@ -50,6 +50,7 @@ public class DefaultAutoDeploymentStrategy extends AbstractProcessAutoDeployment
         return DEPLOYMENT_MODE;
     }
 
+    // 执行部署操作，将资源文件部署到引擎中
     @Override
     protected void deployResourcesInternal(String deploymentNameHint, Resource[] resources, ProcessEngine engine) {
         RepositoryService repositoryService = engine.getRepositoryService();

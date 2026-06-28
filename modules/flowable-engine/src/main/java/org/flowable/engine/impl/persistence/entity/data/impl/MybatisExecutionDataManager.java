@@ -78,6 +78,7 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         this.performanceSettings = processEngineConfiguration.getPerformanceSettings();
     }
 
+    // 获取实体
     @Override
     public Class<? extends ExecutionEntity> getManagedEntityClass() {
         return ExecutionEntityImpl.class;
@@ -88,6 +89,7 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         return ExecutionEntityImpl.createWithEmptyRelationshipCollections();
     }
 
+    // 查找ById
     @Override
     public ExecutionEntity findById(String executionId) {
         if (isExecutionTreeFetched(executionId)) {
@@ -129,6 +131,7 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         return true;
     }
 
+    // 查找流程实例
     @Override
     public ExecutionEntity findSubProcessInstanceBySuperExecutionId(final String superExecutionId) {
         boolean treeFetched = isExecutionTreeFetched(superExecutionId);
@@ -138,6 +141,7 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
                 !treeFetched);
     }
 
+    // 查找执行实例
     @Override
     public List<ExecutionEntity> findChildExecutionsByParentExecutionId(final String parentExecutionId) {
         if (isExecutionTreeFetched(parentExecutionId)) {
@@ -147,6 +151,7 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         }
     }
 
+    // 查找流程实例
     @Override
     public List<ExecutionEntity> findChildExecutionsByProcessInstanceId(final String processInstanceId) {
         if (isExecutionTreeFetched(processInstanceId)) {
@@ -156,6 +161,7 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         }
     }
 
+    // 查找活动ID
     @Override
     public List<ExecutionEntity> findExecutionsByParentExecutionAndActivityIds(final String parentExecutionId, final Collection<String> activityIds) {
         Map<String, Object> parameters = new HashMap<>(2);
@@ -169,6 +175,7 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         }
     }
 
+    // 查找流程实例
     @Override
     public List<ExecutionEntity> findExecutionsByRootProcessInstanceId(final String rootProcessInstanceId) {
         if (isExecutionTreeFetched(rootProcessInstanceId)) {
@@ -178,6 +185,7 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         }
     }
 
+    // 查找流程实例
     @Override
     public List<ExecutionEntity> findExecutionsByProcessInstanceId(final String processInstanceId) {
         if (isExecutionTreeFetched(processInstanceId)) {
@@ -187,6 +195,7 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         }
     }
 
+    // 查找流程实例
     @Override
     public Collection<ExecutionEntity> findInactiveExecutionsByProcessInstanceId(final String processInstanceId) {
         HashMap<String, Object> params = new HashMap<>(2);
@@ -200,6 +209,7 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         }
     }
 
+    // 查找流程实例
     @Override
     public Collection<ExecutionEntity> findInactiveExecutionsByActivityIdAndProcessInstanceId(final String activityId, final String processInstanceId) {
         HashMap<String, Object> params = new HashMap<>(3);
@@ -214,18 +224,21 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         }
     }
 
+    // 查找流程定义
     @SuppressWarnings("unchecked")
     @Override
     public List<String> findProcessInstanceIdsByProcessDefinitionId(String processDefinitionId) {
         return getDbSqlSession().selectListNoCacheLoadAndStore("selectProcessInstanceIdsByProcessDefinitionId", processDefinitionId);
     }
 
+    // 查找执行实例
     @Override
     public long findExecutionCountByQueryCriteria(ExecutionQueryImpl executionQuery) {
         setSafeInValueLists(executionQuery);
         return (Long) getDbSqlSession().selectOne("selectExecutionCountByQueryCriteria", executionQuery);
     }
 
+    // 查找执行实例
     @Override
     @SuppressWarnings("unchecked")
     public List<ExecutionEntity> findExecutionsByQueryCriteria(ExecutionQueryImpl executionQuery) {
@@ -239,12 +252,14 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         }
     }
 
+    // 查找流程实例
     @Override
     public long findProcessInstanceCountByQueryCriteria(ProcessInstanceQueryImpl processInstanceQuery) {
         setSafeInValueLists(processInstanceQuery);
         return (Long) getDbSqlSession().selectOne("selectProcessInstanceCountByQueryCriteria", processInstanceQuery);
     }
 
+    // 查找流程实例
     @Override
     @SuppressWarnings("unchecked")
     public List<ProcessInstance> findProcessInstanceByQueryCriteria(ProcessInstanceQueryImpl processInstanceQuery) {
@@ -258,6 +273,7 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         }
     }
 
+    // 查找流程实例
     @Override
     @SuppressWarnings("unchecked")
     public List<ProcessInstance> findProcessInstanceAndVariablesByQueryCriteria(ProcessInstanceQueryImpl processInstanceQuery) {
@@ -265,23 +281,27 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         return getDbSqlSession().selectListNoCacheLoadAndStore("selectProcessInstanceWithVariablesByQueryCriteria", processInstanceQuery, getManagedEntityClass());
     }
 
+    // 查找执行实例
     @Override
     @SuppressWarnings("unchecked")
     public List<Execution> findExecutionsByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectExecutionByNativeQuery", parameterMap);
     }
 
+    // 查找流程实例
     @Override
     @SuppressWarnings("unchecked")
     public List<ProcessInstance> findProcessInstanceByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectExecutionByNativeQuery", parameterMap);
     }
 
+    // 查找执行实例
     @Override
     public long findExecutionCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectExecutionCountByNativeQuery", parameterMap);
     }
 
+    // 统计执行实例数量
     @Override
     public long countActiveExecutionsByParentId(String parentId) {
         Map<String, Object> parameterMap = new HashMap<>(2);
@@ -290,6 +310,7 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         return (Long) getDbSqlSession().selectOne("countActiveExecutionsByParentId", parameterMap);
     }
 
+    // 更新部署
     @Override
     public void updateExecutionTenantIdForDeployment(String deploymentId, String newTenantId) {
         HashMap<String, Object> params = new HashMap<>();
@@ -298,6 +319,7 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         getDbSqlSession().directUpdate("updateExecutionTenantIdForDeployment", params);
     }
 
+    // 更新流程实例
     @Override
     public void updateProcessInstanceLockTime(String processInstanceId, Date lockDate, String lockOwner, Date expirationTime) {
         HashMap<String, Object> params = new HashMap<>();
@@ -312,11 +334,13 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         }
     }
 
+    // 更新执行实例
     @Override
     public void updateAllExecutionRelatedEntityCountFlags(boolean newValue) {
         getDbSqlSession().directUpdate("updateExecutionRelatedEntityCountEnabled", newValue);
     }
 
+    // 清除流程实例
     @Override
     public void clearProcessInstanceLockTime(String processInstanceId) {
         HashMap<String, Object> params = new HashMap<>();
@@ -324,6 +348,7 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         getDbSqlSession().directUpdate("clearProcessInstanceLockTime", params);
     }
 
+    // 清除流程实例
     @Override
     public void clearAllProcessInstanceLockTimes(String lockOwner) {
         HashMap<String, Object> params = new HashMap<>();
@@ -331,6 +356,7 @@ public class MybatisExecutionDataManager extends AbstractProcessDataManager<Exec
         getDbSqlSession().directUpdate("clearAllProcessInstanceLockTimes", params);
     }
 
+    // 设置SafeInValueLists
     protected void setSafeInValueLists(ExecutionQueryImpl executionQuery) {
         if (executionQuery.getInvolvedGroups() != null) {
             executionQuery.setSafeInvolvedGroups(createSafeInValuesList(executionQuery.getInvolvedGroups()));

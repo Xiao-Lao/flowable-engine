@@ -75,6 +75,7 @@ public class ExtensionAttribute {
         return sb.toString();
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public ExtensionAttribute clone() {
         ExtensionAttribute clone = new ExtensionAttribute();

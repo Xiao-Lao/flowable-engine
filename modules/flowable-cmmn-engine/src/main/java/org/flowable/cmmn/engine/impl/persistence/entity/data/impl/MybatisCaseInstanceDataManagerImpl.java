@@ -64,6 +64,7 @@ public class MybatisCaseInstanceDataManagerImpl extends AbstractCmmnDataManager<
         return new CaseInstanceEntityImpl(historicCaseInstance, variables);
     }
 
+    // 查找ID
     @Override
     public CaseInstanceEntity findById(String caseInstanceId) {
         return findCaseInstanceEntityEagerFetchPlanItemInstances(caseInstanceId, null);
@@ -158,11 +159,13 @@ public class MybatisCaseInstanceDataManagerImpl extends AbstractCmmnDataManager<
         }
     }
 
+    // 查找案例实例案例定义ID
     @Override
     public List<CaseInstanceEntity> findCaseInstancesByCaseDefinitionId(String caseDefinitionId) {
         return getList("selectCaseInstancesByCaseDefinitionId", caseDefinitionId, caseInstanceByCaseDefinitionIdMatcher, true);
     }
 
+    // 查找条件
     @Override
     @SuppressWarnings("unchecked")
     public List<CaseInstance> findByCriteria(CaseInstanceQueryImpl query) {
@@ -172,6 +175,7 @@ public class MybatisCaseInstanceDataManagerImpl extends AbstractCmmnDataManager<
         return getDbSqlSession().selectListNoCacheLoadAndStore("selectCaseInstancesByQueryCriteria", query, getManagedEntityClass());
     }
 
+    // 查找变量条件
     @SuppressWarnings("unchecked")
     @Override
     public List<CaseInstance> findWithVariablesByCriteria(CaseInstanceQueryImpl query) {
@@ -179,12 +183,14 @@ public class MybatisCaseInstanceDataManagerImpl extends AbstractCmmnDataManager<
         return getDbSqlSession().selectListNoCacheLoadAndStore("selectCaseInstanceWithVariablesByQueryCriteria", query, getManagedEntityClass());
     }
 
+    // 统计条件数量
     @Override
     public long countByCriteria(CaseInstanceQueryImpl query) {
         setSafeInValueLists(query);
         return (Long) getDbSqlSession().selectOne("selectCaseInstanceCountByQueryCriteria", query);
     }
 
+    // 更新锁定时间
     @Override
     public void updateLockTime(String caseInstanceId, Date lockDate, String lockOwner, Date expirationTime) {
         HashMap<String, Object> params = new HashMap<>();
@@ -199,6 +205,7 @@ public class MybatisCaseInstanceDataManagerImpl extends AbstractCmmnDataManager<
         }
     }
 
+    // 清除锁定时间
     @Override
     public void clearLockTime(String caseInstanceId) {
         HashMap<String, Object> params = new HashMap<>();

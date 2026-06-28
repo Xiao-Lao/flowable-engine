@@ -91,6 +91,7 @@ public abstract class AbstractServiceConfiguration<S> {
         }
     }
 
+    // 按优先级顺序执行所有配置器的初始化前回调
     protected void configuratorsBeforeInit() {
         if (this.configurators == null || this.configurators.isEmpty()) {
             return;
@@ -102,6 +103,7 @@ public abstract class AbstractServiceConfiguration<S> {
         });
     }
 
+    // 按优先级顺序执行所有配置器的初始化后回调
     protected void configuratorsAfterInit() {
         if (this.configurators == null || this.configurators.isEmpty()) {
             return;

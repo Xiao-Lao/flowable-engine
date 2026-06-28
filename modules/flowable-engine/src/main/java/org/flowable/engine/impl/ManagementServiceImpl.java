@@ -121,11 +121,13 @@ public class ManagementServiceImpl extends CommonEngineServiceImpl<ProcessEngine
         super(processEngineConfiguration);
     }
 
+    // 委托GetTableCount命令执行
     @Override
     public Map<String, Long> getTableCount() {
         return commandExecutor.execute(new GetTableCountCmd(configuration.getEngineCfgKey()));
     }
 
+    // 委托GetTableName命令执行
     @Override
     public String getTableName(Class<?> entityClass) {
         return commandExecutor.execute(new GetTableNameCmd(entityClass));
@@ -136,11 +138,13 @@ public class ManagementServiceImpl extends CommonEngineServiceImpl<ProcessEngine
         return commandExecutor.execute(new GetTableNameCmd(entityClass, includePrefix));
     }
 
+    // 委托GetTableMetaData命令执行
     @Override
     public TableMetaData getTableMetaData(String tableName) {
         return commandExecutor.execute(new GetTableMetaDataCmd(tableName, configuration.getEngineCfgKey()));
     }
 
+    // 通过命令模式执行作业操作
     @Override
     public void executeJob(String jobId) {
         try {
@@ -155,251 +159,301 @@ public class ManagementServiceImpl extends CommonEngineServiceImpl<ProcessEngine
         }
     }
     
+    // 通过命令模式执行历史作业操作
     @Override
     public void executeHistoryJob(String historyJobId) {
         commandExecutor.execute(new ExecuteHistoryJobCmd(historyJobId, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行配置操作
     @Override
     public String getHistoryJobHistoryJson(String historyJobId) {
         return commandExecutor.execute(new GetHistoryJobAdvancedConfigurationCmd(historyJobId, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行定时器操作
     @Override
     public Job moveTimerToExecutableJob(String jobId) {
         return commandExecutor.execute(new MoveTimerToExecutableJobCmd(jobId, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行死信作业操作
     @Override
     public Job moveJobToDeadLetterJob(String jobId) {
         return commandExecutor.execute(new MoveJobToDeadLetterJobCmd(jobId, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行死信作业操作
     @Override
     public Job moveDeadLetterJobToExecutableJob(String jobId, int retries) {
         return commandExecutor.execute(new MoveDeadLetterJobToExecutableJobCmd(jobId, retries, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行死信作业操作
     @Override
     public HistoryJob moveDeadLetterJobToHistoryJob(String jobId, int retries) {
         return commandExecutor.execute(new MoveDeadLetterJobToHistoryJobCmd(jobId, retries, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行死信作业操作
     @Override
     public void bulkMoveDeadLetterJobs(Collection<String> jobIds, int retries) {
         commandExecutor.execute(new BulkMoveDeadLetterJobsCmd(jobIds, retries, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行死信作业操作
     @Override
     public void bulkMoveDeadLetterJobsToHistoryJobs(Collection<String> jobIds, int retries) {
         commandExecutor.execute(new BulkMoveDeadLetterJobsToHistoryJobsCmd(jobIds, retries, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行挂起作业操作
     @Override
     public Job moveSuspendedJobToExecutableJob(String jobId) {
         return commandExecutor.execute(new MoveSuspendedJobToExecutableJobCmd(jobId, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行作业操作
     @Override
     public void deleteJob(String jobId) {
         commandExecutor.execute(new DeleteJobCmd(jobId, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行定时作业操作
     @Override
     public void deleteTimerJob(String jobId) {
         commandExecutor.execute(new DeleteTimerJobCmd(jobId, configuration.getJobServiceConfiguration()));
     }
     
+    // 通过命令模式执行挂起作业操作
     @Override
     public void deleteSuspendedJob(String jobId) {
         commandExecutor.execute(new DeleteSuspendedJobCmd(jobId, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行死信作业操作
     @Override
     public void deleteDeadLetterJob(String jobId) {
         commandExecutor.execute(new DeleteDeadLetterJobCmd(jobId, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行外部工作者作业操作
     @Override
     public void deleteExternalWorkerJob(String jobId) {
         commandExecutor.execute(new DeleteExternalWorkerJobCmd(jobId, configuration.getJobServiceConfiguration()));
     }
     
+    // 通过命令模式执行历史作业操作
     @Override
     public void deleteHistoryJob(String jobId) {
         commandExecutor.execute(new DeleteHistoryJobCmd(jobId, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行作业操作
     @Override
     public void setJobRetries(String jobId, int retries) {
         commandExecutor.execute(new SetJobRetriesCmd(jobId, retries, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行定时作业操作
     @Override
     public void setTimerJobRetries(String jobId, int retries) {
         commandExecutor.execute(new SetTimerJobRetriesCmd(jobId, retries, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行定时作业操作
     @Override
     public Job rescheduleTimeDateJob(String jobId, String timeDate) {
         return commandExecutor.execute(new RescheduleTimerJobCmd(jobId, timeDate, null, null, null, null));
     }
 
+    // 通过命令模式执行定时作业操作
     @Override
     public Job rescheduleTimeDurationJob(String jobId, String timeDuration) {
         return commandExecutor.execute(new RescheduleTimerJobCmd(jobId, null, timeDuration, null, null, null));
     }
 
+    // 通过命令模式执行定时作业操作
     @Override
     public Job rescheduleTimeCycleJob(String jobId, String timeCycle) {
         return commandExecutor.execute(new RescheduleTimerJobCmd(jobId, null, null, timeCycle, null, null));
     }
 
+    // 通过命令模式执行定时作业操作
     @Override
     public Job rescheduleTimerJob(String jobId, String timeDate, String timeDuration, String timeCycle, String endDate, String calendarName) {
         return commandExecutor.execute(new RescheduleTimerJobCmd(jobId, timeDate, timeDuration, timeCycle, endDate, calendarName));
     }
 
+    // 创建分页查询对象
     @Override
     public TablePageQuery createTablePageQuery() {
         return new TablePageQueryImpl(commandExecutor, configuration);
     }
 
+    // 创建作业查询对象
     @Override
     public JobQuery createJobQuery() {
         return new JobQueryImpl(commandExecutor, configuration.getJobServiceConfiguration());
     }
 
+    // 创建外部工作者作业查询对象
     @Override
     public ExternalWorkerJobQuery createExternalWorkerJobQuery() {
         return new ExternalWorkerJobQueryImpl(commandExecutor, configuration.getJobServiceConfiguration());
     }
 
+    // 创建定时作业查询对象
     @Override
     public TimerJobQuery createTimerJobQuery() {
         return new TimerJobQueryImpl(commandExecutor, configuration.getJobServiceConfiguration());
     }
 
+    // 创建挂起作业查询对象
     @Override
     public SuspendedJobQuery createSuspendedJobQuery() {
         return new SuspendedJobQueryImpl(commandExecutor, configuration.getJobServiceConfiguration());
     }
 
+    // 创建死信作业查询对象
     @Override
     public DeadLetterJobQuery createDeadLetterJobQuery() {
         return new DeadLetterJobQueryImpl(commandExecutor, configuration.getJobServiceConfiguration());
     }
     
+    // 创建历史作业查询对象
     @Override
     public HistoryJobQuery createHistoryJobQuery() {
         return new HistoryJobQueryImpl(commandExecutor, configuration.getJobServiceConfiguration());
     }
 
+    // 通过命令模式执行关联操作
     @Override
     public Job findJobByCorrelationId(String jobCorrelationId) {
         return commandExecutor.execute(new GetJobByCorrelationIdCmd(jobCorrelationId, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行作业操作
     @Override
     public String getJobExceptionStacktrace(String jobId) {
         return commandExecutor.execute(new GetJobExceptionStacktraceCmd(jobId, JobType.ASYNC, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行作业操作
     @Override
     public String getTimerJobExceptionStacktrace(String jobId) {
         return commandExecutor.execute(new GetJobExceptionStacktraceCmd(jobId, JobType.TIMER, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行作业操作
     @Override
     public String getSuspendedJobExceptionStacktrace(String jobId) {
         return commandExecutor.execute(new GetJobExceptionStacktraceCmd(jobId, JobType.SUSPENDED, configuration.getJobServiceConfiguration()));
     }
 
+    // 通过命令模式执行作业操作
     @Override
     public String getDeadLetterJobExceptionStacktrace(String jobId) {
         return commandExecutor.execute(new GetJobExceptionStacktraceCmd(jobId, JobType.DEADLETTER, configuration.getJobServiceConfiguration()));
     }
     
+    // 通过命令模式执行作业操作
     @Override
     public String getExternalWorkerJobErrorDetails(String jobId) {
         return commandExecutor.execute(new GetJobExceptionStacktraceCmd(jobId, JobType.EXTERNAL_WORKER, configuration.getJobServiceConfiguration()));
     }
 
+    // 处理历史清理定时作业
     @Override
     public void handleHistoryCleanupTimerJob() {
         commandExecutor.execute(new HandleHistoryCleanupTimerJobCmd());
     }
     
+    // 通过命令模式执行批次操作
     @Override
     public List<Batch> getAllBatches() {
         return commandExecutor.execute(new GetAllBatchesCmd());
     }
     
+    // 通过命令模式执行批次操作
     @Override
     public List<Batch> findBatchesBySearchKey(String searchKey) {
         return commandExecutor.execute(new FindBatchesBySearchKeyCmd(searchKey));
     }
     
+    // 通过命令模式执行批次操作
     @Override
     public String getBatchDocument(String batchId) {
         return commandExecutor.execute(new GetBatchDocumentCmd(batchId));
     }
     
+    // 通过命令模式执行批次部分操作
     @Override
     public BatchPart getBatchPart(String batchPartId) {
         return commandExecutor.execute(new GetBatchPartCmd(batchPartId));
     }
     
+    // 通过命令模式执行批次部分操作
     @Override
     public List<BatchPart> findBatchPartsByBatchId(String batchId) {
         return commandExecutor.execute(new FindBatchPartsByBatchIdCmd(batchId));
     }
     
+    // 通过命令模式执行批次部分操作
     @Override
     public List<BatchPart> findBatchPartsByBatchIdAndStatus(String batchId, String status) {
         return commandExecutor.execute(new FindBatchPartsByBatchIdCmd(batchId, status));
     }
     
+    // 通过命令模式执行批次部分操作
     @Override
     public String getBatchPartDocument(String batchPartId) {
         return commandExecutor.execute(new GetBatchPartDocumentCmd(batchPartId));
     }
     
+    // 创建批次查询对象
     @Override
     public BatchQuery createBatchQuery() {
         return new BatchQueryImpl(commandExecutor, configuration.getBatchServiceConfiguration());
     }
     
+    // 创建批次构建器
     @Override
     public BatchBuilder createBatchBuilder() {
         return new BatchBuilderImpl(commandExecutor, configuration.getBatchServiceConfiguration());
     }
     
+    // 创建批次部分查询对象
     @Override
     public BatchPartQuery createBatchPartQuery() {
         return new BatchPartQueryImpl(commandExecutor, configuration.getBatchServiceConfiguration());
     }
 
+    // 创建批次部分构建器
     @Override
     public BatchPartBuilder createBatchPartBuilder(Batch batch) {
         return new BatchPartBuilderImpl(batch, configuration.getBatchServiceConfiguration(), commandExecutor);
     }
 
+    // 通过命令模式执行批次操作
     @Override
     public void deleteBatch(String batchId) {
         commandExecutor.execute(new DeleteBatchCmd(batchId));
     }
 
+    // 通过命令模式执行批次操作
     @Override
     public BatchSummary getBatchSummary(String batchId) {
         return commandExecutor.execute(new GetBatchSummaryCmd(batchId));
     }
 
+    // 委托GetProperties命令执行
     @Override
     public Map<String, String> getProperties() {
         return commandExecutor.execute(new GetPropertiesCmd(configuration.getEngineCfgKey()));
     }
 
+    // 委托Command命令执行
     @Override
     public String databaseSchemaUpgrade(final Connection connection, final String catalog, final String schema) {
         CommandConfig config = commandExecutor.getDefaultConfig().transactionNotSupported();
@@ -417,6 +471,7 @@ public class ManagementServiceImpl extends CommonEngineServiceImpl<ProcessEngine
         });
     }
 
+    // 执行自定义命令
     @Override
     public <T> T executeCommand(Command<T> command) {
         if (command == null) {
@@ -436,52 +491,62 @@ public class ManagementServiceImpl extends CommonEngineServiceImpl<ProcessEngine
         return commandExecutor.execute(config, command);
     }
 
+    // 获取管理器
     @Override
     public LockManager getLockManager(String lockName) {
         return new LockManagerImpl(commandExecutor, lockName, getConfiguration().getLockPollRate(), configuration.getEngineCfgKey());
     }
 
+    // 委托ExecuteCustomSql命令执行
     @Override
     public <MapperType, ResultType> ResultType executeCustomSql(CustomSqlExecution<MapperType, ResultType> customSqlExecution) {
         Class<MapperType> mapperClass = customSqlExecution.getMapperClass();
         return commandExecutor.execute(new ExecuteCustomSqlCmd<>(mapperClass, customSqlExecution));
     }
 
+    // 通过命令模式执行事件操作
     @Override
     public List<EventLogEntry> getEventLogEntries(Long startLogNr, Long pageSize) {
         return commandExecutor.execute(new GetEventLogEntriesCmd(startLogNr, pageSize));
     }
 
+    // 通过命令模式执行事件操作
     @Override
     public List<EventLogEntry> getEventLogEntriesByProcessInstanceId(String processInstanceId) {
         return commandExecutor.execute(new GetEventLogEntriesCmd(processInstanceId));
     }
 
+    // 通过命令模式执行事件操作
     @Override
     public void deleteEventLogEntry(long logNr) {
         commandExecutor.execute(new DeleteEventLogEntry(logNr));
     }
 
+    // 创建外部工作者作业构建器
     @Override
     public ExternalWorkerJobAcquireBuilder createExternalWorkerJobAcquireBuilder() {
         return new ExternalWorkerJobAcquireBuilderImpl(commandExecutor, configuration.getJobServiceConfiguration());
     }
 
+    // 创建外部工作者作业构建器
     @Override
     public ExternalWorkerJobFailureBuilder createExternalWorkerJobFailureBuilder(String externalJobId, String workerId) {
         return new ExternalWorkerJobFailureBuilderImpl(externalJobId, workerId, commandExecutor, configuration.getJobServiceConfiguration());
     }
 
+    // 创建ExternalWorkerCompletion构建器
     @Override
     public ExternalWorkerCompletionBuilder createExternalWorkerCompletionBuilder(String externalJobId, String workerId) {
         return new ExternalWorkerCompletionBuilderImpl(commandExecutor, externalJobId, workerId, configuration.getJobServiceConfiguration());
     }
     
+    // 通过命令模式执行外部工作者作业操作
     @Override
     public void unacquireExternalWorkerJob(String jobId, String workerId) {
         commandExecutor.execute(new UnacquireExternalWorkerJobCmd(jobId, workerId, configuration.getJobServiceConfiguration()));
     }
     
+    // 通过命令模式执行外部工作者作业操作
     @Override
     public void unacquireAllExternalWorkerJobsForWorker(String workerId) {
         commandExecutor.execute(new UnacquireAllExternalWorkerJobsForWorkerCmd(workerId, null, configuration.getJobServiceConfiguration()));
@@ -492,6 +557,7 @@ public class ManagementServiceImpl extends CommonEngineServiceImpl<ProcessEngine
         commandExecutor.execute(new UnacquireAllExternalWorkerJobsForWorkerCmd(workerId, tenantId, configuration.getJobServiceConfiguration()));
     }
 
+    // 创建租户构建器
     @Override
     public ChangeTenantIdBuilder createChangeTenantIdBuilder(String fromTenantId, String toTenantId) {
         return new ChangeTenantIdBuilderImpl(fromTenantId, toTenantId, configuration.getChangeTenantIdManager());

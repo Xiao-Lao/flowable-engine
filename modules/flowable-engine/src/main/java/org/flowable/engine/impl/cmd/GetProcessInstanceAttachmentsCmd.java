@@ -33,6 +33,7 @@ public class GetProcessInstanceAttachmentsCmd implements Command<List<? extends 
         this.processInstanceId = taskId;
     }
 
+    // 执行获取流程实例
     @Override
     public List<? extends Attachment> execute(CommandContext commandContext) {
         return CommandContextUtil.getAttachmentEntityManager().findAttachmentsByProcessInstanceId(processInstanceId);

@@ -50,10 +50,12 @@ public class PlanItemDefinitionExport implements CmmnXmlConstants {
         addPlanItemDefinitionExport(new VariableEventListenerExport());
     }
 
+    // 添加计划项
     public static void addPlanItemDefinitionExport(AbstractPlanItemDefinitionExport exporter) {
         planItemDefinitionExporters.put(exporter.getExportablePlanItemDefinitionClass().getCanonicalName(), exporter);
     }
 
+    // 将计划项信息写入XML输出流
     public static void writePlanItemDefinition(CmmnModel model, PlanItemDefinition planItemDefinition, XMLStreamWriter xtw, CmmnXmlConverterOptions options) throws Exception {
         AbstractPlanItemDefinitionExport exporter = determineExporter(planItemDefinition);
         if (exporter == null) {
@@ -62,6 +64,7 @@ public class PlanItemDefinitionExport implements CmmnXmlConstants {
         exporter.writePlanItemDefinition(model, planItemDefinition, xtw, options);
     }
 
+    // 确定计划项定义对应的导出处理器
     protected static AbstractPlanItemDefinitionExport determineExporter(PlanItemDefinition planItemDefinition) {
 
         AbstractPlanItemDefinitionExport exporter = null;

@@ -118,10 +118,12 @@ public class TaskCompletionBuilderImpl implements TaskCompletionBuilder {
         return this;
     }
 
+    // 通过命令模式执行任务操作
     protected void completeTask() {
         this.commandExecutor.execute(new CompleteTaskCmd(this.taskId, variables, variablesLocal, transientVariables, transientVariablesLocal));
     }
 
+    // 通过命令模式执行任务操作
     protected void completeTaskWithForm() {
         this.commandExecutor.execute(new CompleteTaskWithFormCmd(this.taskId, formDefinitionId, outcome,
             variables, variablesLocal, transientVariables, transientVariablesLocal));

@@ -25,6 +25,7 @@ public class CycleBusinessCalendar extends BusinessCalendarImpl {
         super(clockReader);
     }
 
+    // 解析cron或ISO 8601周期表达式计算下一个到期日
     @Override
     public Date resolveDuedate(String duedateDescription, int maxIterations) {
         try {

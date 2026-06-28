@@ -31,17 +31,20 @@ public class EntityLinkServiceImpl extends CommonServiceImpl<EntityLinkServiceCo
         super(entityLinkServiceConfiguration);
     }
     
+    // 查询与指定实体共享相同根作用域的实体关联
     @Override
     public List<EntityLink> findEntityLinksWithSameRootScopeForScopeIdAndScopeType(String scopeId, String scopeType, String linkType) {
         return getEntityLinkEntityManager().findEntityLinksWithSameRootScopeForScopeIdAndScopeType(scopeId, scopeType, linkType);
     }
     
+    // 创建实体关联实例
     @Override
     @SuppressWarnings("unchecked")
     public InternalEntityLinkQuery<EntityLink> createInternalEntityLinkQuery() {
         return (InternalEntityLinkQuery) getEntityLinkEntityManager().createInternalEntityLinkQuery();
     }
     
+    // 创建实体关联实例
     @Override
     public EntityLinkEntity createEntityLink() {
         return getEntityLinkEntityManager().create();
@@ -52,11 +55,13 @@ public class EntityLinkServiceImpl extends CommonServiceImpl<EntityLinkServiceCo
         getEntityLinkEntityManager().insert((EntityLinkEntity) entityLink);
     }
     
+    // 按作用域ID和类型删除实体关联
     @Override
     public void deleteEntityLinksByScopeIdAndType(String scopeId, String scopeType) {
         getEntityLinkEntityManager().deleteEntityLinksByScopeIdAndScopeType(scopeId, scopeType);
     }
 
+    // 按根作用域ID和类型删除实体关联
     @Override
     public void deleteEntityLinksByRootScopeIdAndType(String scopeId, String scopeType) {
         getEntityLinkEntityManager().deleteEntityLinksByRootScopeIdAndType(scopeId, scopeType);

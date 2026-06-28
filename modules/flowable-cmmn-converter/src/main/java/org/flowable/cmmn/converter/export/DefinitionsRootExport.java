@@ -31,6 +31,7 @@ public class DefinitionsRootExport implements CmmnXmlConstants {
     /** default namespaces for definitions */
     protected static final Set<String> defaultNamespaces = new HashSet<>(Arrays.asList(XSI_PREFIX, FLOWABLE_EXTENSIONS_PREFIX, CMMNDI_PREFIX, OMGDC_PREFIX, OMGDI_PREFIX));
 
+    // 将RootElement信息写入XML输出流
     public static void writeRootElement(CmmnModel model, XMLStreamWriter xtw, String encoding) throws Exception {
         xtw.writeStartDocument(encoding, "1.0");
 

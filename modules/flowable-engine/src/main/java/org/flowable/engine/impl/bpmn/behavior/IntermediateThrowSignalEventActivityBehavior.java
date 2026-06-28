@@ -65,6 +65,7 @@ public class IntermediateThrowSignalEventActivityBehavior extends AbstractBpmnAc
         this.signalEventDefinition = signalEventDefinition;
     }
 
+    // 执行中间信号抛出的运行时行为 - 触发出口顺序流、发布引擎事件、触发信号事件
     @Override
     public void execute(DelegateExecution execution) {
 

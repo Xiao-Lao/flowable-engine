@@ -35,6 +35,7 @@ public class GetPlanItemVariableInstanceCmd implements Command<VariableInstance>
         this.variableName = variableName;
     }
 
+    // 执行核心操作逻辑
     @Override
     public VariableInstance execute(CommandContext commandContext) {
         if (planItemInstanceId == null) {

@@ -148,6 +148,7 @@ public class GroupQueryImpl extends AbstractQuery<GroupQuery, Group> implements 
         return CommandContextUtil.getGroupEntityManager(commandContext).findGroupCountByQueryCriteria(this);
     }
 
+    // 执行列表查询
     @Override
     public List<Group> executeList(CommandContext commandContext) {
         return CommandContextUtil.getGroupEntityManager(commandContext).findGroupByQueryCriteria(this);

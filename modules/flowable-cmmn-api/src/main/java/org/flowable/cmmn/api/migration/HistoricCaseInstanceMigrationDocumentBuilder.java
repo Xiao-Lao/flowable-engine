@@ -15,12 +15,16 @@ package org.flowable.cmmn.api.migration;
 
 public interface HistoricCaseInstanceMigrationDocumentBuilder {
 
+    // 设置案例定义ToMigrateTo
     HistoricCaseInstanceMigrationDocumentBuilder setCaseDefinitionToMigrateTo(String caseDefinitionId);
 
+    // 设置案例定义ToMigrateTo
     HistoricCaseInstanceMigrationDocumentBuilder setCaseDefinitionToMigrateTo(String caseDefinitionKey, Integer caseDefinitionVersion);
 
+    // 设置TenantId
     HistoricCaseInstanceMigrationDocumentBuilder setTenantId(String caseDefinitionTenantId);
 
+    // 构建
     HistoricCaseInstanceMigrationDocument build();
 
 }

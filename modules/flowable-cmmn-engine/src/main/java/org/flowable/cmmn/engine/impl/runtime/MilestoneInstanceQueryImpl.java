@@ -49,24 +49,28 @@ public class MilestoneInstanceQueryImpl extends AbstractQuery<MilestoneInstanceQ
         super(commandExecutor);
     }
     
+    // 里程碑实例ID
     @Override
     public MilestoneInstanceQuery milestoneInstanceId(String milestoneInstanceId) {
         this.milestoneInstanceId = milestoneInstanceId;
         return this;
     }
 
+    // 里程碑实例名称
     @Override
     public MilestoneInstanceQuery milestoneInstanceName(String name) {
         this.name = name;
         return this;
     }
 
+    // 里程碑实例案例实例ID
     @Override
     public MilestoneInstanceQuery milestoneInstanceCaseInstanceId(String caseInstanceId) {
         this.caseInstanceId = caseInstanceId;
         return this;
     }
 
+    // 里程碑实例案例定义ID
     @Override
     public MilestoneInstanceQuery milestoneInstanceCaseDefinitionId(String caseDefinitionId) {
         this.caseDefinitionId = caseDefinitionId;
@@ -85,6 +89,7 @@ public class MilestoneInstanceQueryImpl extends AbstractQuery<MilestoneInstanceQ
         return this;
     }
     
+    // 里程碑实例租户ID
     @Override
     public MilestoneInstanceQuery milestoneInstanceTenantId(String tenantId) {
         if (tenantId == null) {
@@ -103,6 +108,7 @@ public class MilestoneInstanceQueryImpl extends AbstractQuery<MilestoneInstanceQ
         return this;
     }
     
+    // 里程碑实例无租户ID
     @Override
     public MilestoneInstanceQuery milestoneInstanceWithoutTenantId() {
         this.withoutTenantId = true;

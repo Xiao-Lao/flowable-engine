@@ -46,6 +46,7 @@ public class ExecuteInactiveBehaviorsOperation extends AbstractOperation {
         this.involvedExecutions = executions;
     }
 
+    // 执行议程操作的核心逻辑
     @Override
     public void run() {
 

@@ -20,6 +20,7 @@ import org.flowable.common.engine.impl.interceptor.CommandContext;
  */
 public interface CmmnDynamicStateManager {
 
+    // 移动计划项实例状态
     void movePlanItemInstanceState(ChangePlanItemStateBuilderImpl changePlanItemStateBuilder, CommandContext commandContext);
 
 }

@@ -27,6 +27,7 @@ import org.flowable.cmmn.model.ScriptInfo;
  */
 public class FlowableListenerExport {
 
+    // 将流程监听器信息写入XML输出流
     public static boolean writeFlowableListeners(XMLStreamWriter xtw, String xmlElementName, List<FlowableListener> listeners, boolean didWriteExtensionStartElement) throws Exception {
         if (listeners != null) {
 
@@ -64,6 +65,7 @@ public class FlowableListenerExport {
         return didWriteExtensionStartElement;
     }
 
+    // 将ListenerScriptInfo信息写入XML输出流
     public static void writeListenerScriptInfo(XMLStreamWriter xtw, ScriptInfo scriptInfo) throws Exception {
         if (scriptInfo == null) {
             return;

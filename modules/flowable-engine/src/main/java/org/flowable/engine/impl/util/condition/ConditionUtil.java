@@ -32,6 +32,7 @@ import tools.jackson.databind.node.ObjectNode;
  */
 public class ConditionUtil {
 
+    // 判断是否存在条件
     public static boolean hasTrueCondition(SequenceFlow sequenceFlow, DelegateExecution execution) {
         String conditionExpression = null;
         if (CommandContextUtil.getProcessEngineConfiguration().isEnableProcessDefinitionInfoCache()) {
@@ -61,6 +62,7 @@ public class ConditionUtil {
 		return condition.evaluate(elementId, execution);
 	}
 
+    // 获取ActiveValue
     protected static String getActiveValue(String originalValue, String propertyName, ObjectNode elementProperties) {
         String activeValue = originalValue;
         if (elementProperties != null) {

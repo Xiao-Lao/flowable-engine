@@ -14,6 +14,7 @@ package org.flowable.engine.app;
 
 public interface AppResourceConverter {
 
+    // 将应用资源字节数组转换为AppModel对象
     AppModel convertAppResourceToModel(byte[] appResourceBytes);
     
 }

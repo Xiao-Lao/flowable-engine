@@ -49,6 +49,7 @@ public class ExpressionUtil {
         }
     }
 
+    // 评估表达式
     public static Object evaluateExpression(CommandContext commandContext, VariableContainer variableContainer, String expression) {
         Expression exp = CommandContextUtil.getExpressionManager(commandContext).createExpression(expression);
         return exp.getValue(variableContainer);
@@ -85,10 +86,12 @@ public class ExpressionUtil {
         return false;
     }
 
+    // 判断是否存在重复规则
     public static boolean hasRepetitionRule(PlanItemInstanceEntity planItemInstanceEntity) {
         return getRepetitionRule(planItemInstanceEntity) != null;
     }
 
+    // 判断是否存在重复规则
     public static boolean hasRepetitionRule(PlanItem planItem) {
         return planItem.getItemControl() != null && planItem.getItemControl().getRepetitionRule() != null;
     }
@@ -223,6 +226,7 @@ public class ExpressionUtil {
         return Collections.emptyList();
     }
 
+    // 评估重复规则
     public static boolean evaluateRepetitionRule(CommandContext commandContext, VariableContainer variableContainer, String repetitionCondition) {
         if (StringUtils.isNotEmpty(repetitionCondition)) {
             return ExpressionUtil.evaluateBooleanExpression(commandContext, variableContainer, repetitionCondition);
@@ -235,6 +239,7 @@ public class ExpressionUtil {
         return isCompletionNeutralPlanItemInstance(CommandContextUtil.getCommandContext(), planItemInstanceEntity);
     }
 
+    // 判断是否为完成中立计划项实例
     public static boolean isCompletionNeutralPlanItemInstance(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         PlanItemControl planItemControl = planItemInstanceEntity.getPlanItem().getItemControl();
         if (planItemControl != null && planItemControl.getCompletionNeutralRule() != null) {

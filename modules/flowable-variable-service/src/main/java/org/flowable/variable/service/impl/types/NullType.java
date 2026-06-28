@@ -39,11 +39,13 @@ public class NullType implements VariableType {
         return null;
     }
 
+    // 判断是否可存储
     @Override
     public boolean isAbleToStore(Object value) {
         return (value == null);
     }
 
+    // 设置值
     @Override
     public void setValue(Object value, ValueFields valueFields) {
     }

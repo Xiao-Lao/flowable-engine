@@ -36,6 +36,7 @@ public class DefaultCmmnIdentityLinkInterceptor implements CmmnIdentityLinkInter
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 处理完成任务
     @Override
     public void handleCompleteTask(TaskEntity task) {
         String userId = Authentication.getAuthenticatedUserId();
@@ -44,21 +45,25 @@ public class DefaultCmmnIdentityLinkInterceptor implements CmmnIdentityLinkInter
         }
     }
     
+    // 处理添加身份关联任务
     @Override
     public void handleAddIdentityLinkToTask(TaskEntity taskEntity, IdentityLinkEntity identityLinkEntity) {
         addUserIdentityLinkToParent(taskEntity, identityLinkEntity.getUserId());
     }
     
+    // 处理添加办理人身份关联任务
     @Override
     public void handleAddAssigneeIdentityLinkToTask(TaskEntity taskEntity, String assignee) {
         addUserIdentityLinkToParent(taskEntity, assignee);
     }
     
+    // 处理添加所有者身份关联任务
     @Override
     public void handleAddOwnerIdentityLinkToTask(TaskEntity taskEntity, String owner) {
         addUserIdentityLinkToParent(taskEntity, owner);
     }
 
+    // 处理创建案例实例
     @Override
     public void handleCreateCaseInstance(CaseInstanceEntity caseInstance) {
         String authenticatedUserId = Authentication.getAuthenticatedUserId();
@@ -67,6 +72,7 @@ public class DefaultCmmnIdentityLinkInterceptor implements CmmnIdentityLinkInter
         }
     }
 
+    // 处理重新激活案例实例
     @Override
     public void handleReactivateCaseInstance(CaseInstanceEntity caseInstance) {
         String authenticatedUserId = Authentication.getAuthenticatedUserId();
@@ -83,6 +89,7 @@ public class DefaultCmmnIdentityLinkInterceptor implements CmmnIdentityLinkInter
         }
     }
 
+    // 创建案例身份关联历史案例实例
     protected List<IdentityLinkEntity> createCaseIdentityLinksFromHistoricCaseInstance(String caseInstanceId) {
         List<HistoricIdentityLinkEntity> historicIdentityLinks = cmmnEngineConfiguration.getIdentityLinkServiceConfiguration()
                 .getHistoricIdentityLinkService()
@@ -98,6 +105,7 @@ public class DefaultCmmnIdentityLinkInterceptor implements CmmnIdentityLinkInter
         return identityLinkEntities;
     }
 
+    // 添加用户身份关联父级
     protected void addUserIdentityLinkToParent(Task task, String userId) {
         if (userId != null && ScopeTypes.CMMN.equals(task.getScopeType()) && StringUtils.isNotEmpty(task.getScopeId())) {
             CaseInstanceEntity caseInstanceEntity = cmmnEngineConfiguration.getCaseInstanceEntityManager().findById(task.getScopeId());

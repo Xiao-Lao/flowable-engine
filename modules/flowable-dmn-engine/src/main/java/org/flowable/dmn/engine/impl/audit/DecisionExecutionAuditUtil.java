@@ -31,6 +31,7 @@ public class DecisionExecutionAuditUtil {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DecisionExecutionAuditUtil.class);
 
+    // 初始化决策服务执行审计容器，记录执行上下文和时间戳
     public static DecisionServiceExecutionAuditContainer initializeDecisionServiceExecutionAudit(DecisionService decisionService, ExecuteDecisionContext executeDecisionInfo) {
 
         if (decisionService == null || decisionService.getId() == null) {
@@ -44,6 +45,7 @@ public class DecisionExecutionAuditUtil {
                 dmnEngineConfiguration.isStrictMode(), executeDecisionInfo.getVariables(), dmnEngineConfiguration.getClock().getCurrentTime());
     }
 
+    // 初始化决策表执行审计容器，检查命中策略并记录执行上下文
     public static DecisionExecutionAuditContainer initializeDecisionExecutionAudit(Decision decision, ExecuteDecisionContext executeDecisionInfo) {
 
         if (decision == null || decision.getId() == null) {

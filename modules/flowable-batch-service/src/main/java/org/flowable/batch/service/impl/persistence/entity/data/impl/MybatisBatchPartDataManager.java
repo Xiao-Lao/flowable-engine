@@ -43,6 +43,7 @@ public class MybatisBatchPartDataManager extends AbstractDataManager<BatchPartEn
         return new BatchPartEntityImpl();
     }
 
+    // 查找指定批处理下的所有分片
     @Override
     @SuppressWarnings("unchecked")
     public List<BatchPart> findBatchPartsByBatchId(String batchId) {
@@ -52,6 +53,7 @@ public class MybatisBatchPartDataManager extends AbstractDataManager<BatchPartEn
         return getDbSqlSession().selectList("selectBatchPartsByBatchId", params);
     }
     
+    // 查找指定批处理下特定状态的分片
     @Override
     @SuppressWarnings("unchecked")
     public List<BatchPart> findBatchPartsByBatchIdAndStatus(String batchId, String status) {
@@ -62,6 +64,7 @@ public class MybatisBatchPartDataManager extends AbstractDataManager<BatchPartEn
         return getDbSqlSession().selectList("selectBatchPartsByBatchIdAndStatus", params);
     }
     
+    // 按作用域ID和类型查找批处理分片
     @Override
     @SuppressWarnings("unchecked")
     public List<BatchPart> findBatchPartsByScopeIdAndType(String scopeId, String scopeType) {
@@ -72,17 +75,20 @@ public class MybatisBatchPartDataManager extends AbstractDataManager<BatchPartEn
         return getDbSqlSession().selectList("selectBatchPartsByScopeIdAndScopeType", params);
     }
     
+    // 查找符合查询条件的批处理分片列表
     @Override
     @SuppressWarnings("unchecked")
     public List<BatchPart> findBatchPartsByQueryCriteria(BatchPartQueryImpl batchPartQuery) {
         return getDbSqlSession().selectList("selectBatchPartsByQueryCriteria", batchPartQuery, getManagedEntityClass());
     }
 
+    // 查找符合查询条件的批处理分片数量
     @Override
     public long findBatchPartCountByQueryCriteria(BatchPartQueryImpl batchPartQuery) {
         return (Long) getDbSqlSession().selectOne("selectBatchPartCountByQueryCriteria", batchPartQuery);
     }
 
+    // 查找指定批处理下分片的统计摘要
     @Override
     public BatchSummary findBatchPartCountSummaryByBatchId(String batchId) {
         HashMap<String, Object> params = new HashMap<>();

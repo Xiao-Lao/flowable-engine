@@ -44,6 +44,7 @@ public class CasePageTaskActivityBehaviour extends TaskActivityBehavior implemen
         this.casePageTask = casePageTask;
     }
     
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         CreateCasePageTaskBeforeContext beforeContext = new CreateCasePageTaskBeforeContext(casePageTask, planItemInstanceEntity, 
@@ -100,11 +101,13 @@ public class CasePageTaskActivityBehaviour extends TaskActivityBehavior implemen
         cmmnEngineConfiguration.getCmmnHistoryManager().recordPlanItemInstanceUpdated(planItemInstanceEntity);
     }
 
+    // 当状态转换时的回调处理
     @Override
     public void onStateTransition(CommandContext commandContext, DelegatePlanItemInstance planItemInstance, String transition) {
         
     }
 
+    // 当父级结束时的回调处理
     @Override
     public void onParentEnd(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity, String parentEndTransition, String exitEventType) {
         // a case page is working differently from default plan items as it gets completed, if its parent is completed and is terminated otherwise
@@ -116,6 +119,7 @@ public class CasePageTaskActivityBehaviour extends TaskActivityBehavior implemen
         }
     }
 
+    // 获取表达式值
     protected String getExpressionValue(String value, PlanItemInstanceEntity planItemInstanceEntity, ExpressionManager expressionManager) {
         Object expressionValue = expressionManager.createExpression(value).getValue(planItemInstanceEntity);
         if (expressionValue != null) {
@@ -125,6 +129,7 @@ public class CasePageTaskActivityBehaviour extends TaskActivityBehavior implemen
         throw new FlowableException("Unable to resolve expression value for " + value + " in " + planItemInstanceEntity);
     }
     
+    // 获取表达式列表值
     protected Collection<String> getExpressionListValue(String value, PlanItemInstanceEntity planItemInstanceEntity, ExpressionManager expressionManager) {
         Object expressionValue = expressionManager.createExpression(value).getValue(planItemInstanceEntity);
         Collection<String> candidates = CandidateUtil.extractCandidates(expressionValue);

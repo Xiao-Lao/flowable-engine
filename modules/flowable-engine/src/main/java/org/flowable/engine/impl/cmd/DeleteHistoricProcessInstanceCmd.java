@@ -38,6 +38,7 @@ public class DeleteHistoricProcessInstanceCmd implements Command<Object>, Serial
         this.processInstanceId = processInstanceId;
     }
 
+    // 执行删除历史流程实例 - 校验参数、查找目标实体、记录历史
     @Override
     public Object execute(CommandContext commandContext) {
         if (processInstanceId == null) {

@@ -27,6 +27,7 @@ import org.flowable.cmmn.model.PlanItemControl;
  */
 public class PlanItemExport implements CmmnXmlConstants {
     
+    // 将计划项信息写入XML输出流
     public static void writePlanItem(CmmnModel model, PlanItem planItem, XMLStreamWriter xtw) throws Exception {
         // start plan item element
         xtw.writeStartElement(ELEMENT_PLAN_ITEM);

@@ -29,6 +29,7 @@ public class SequenceFlowParseHandler extends AbstractBpmnParseHandler<SequenceF
         return SequenceFlow.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, SequenceFlow sequenceFlow) {
         org.flowable.bpmn.model.Process process = bpmnParse.getCurrentProcess();

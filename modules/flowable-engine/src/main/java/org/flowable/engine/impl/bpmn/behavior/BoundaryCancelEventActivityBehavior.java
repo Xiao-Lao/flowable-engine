@@ -37,6 +37,7 @@ public class BoundaryCancelEventActivityBehavior extends BoundaryEventActivityBe
 
     private static final long serialVersionUID = 1L;
 
+    // 事件触发回调 - 当边界取消收到外部事件通知后继续执行
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
         BoundaryEvent boundaryEvent = (BoundaryEvent) execution.getCurrentFlowElement();

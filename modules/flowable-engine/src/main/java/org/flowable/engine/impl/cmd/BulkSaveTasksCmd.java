@@ -30,6 +30,7 @@ public class BulkSaveTasksCmd implements Command<Void> {
         this.taskEntities = taskList;
     }
 
+    // 执行保存任务 - 校验参数
     @Override
     public Void execute(CommandContext commandContext) {
         if (taskEntities == null) {

@@ -41,6 +41,7 @@ public abstract class AbstractFlowableEngineEventListener extends AbstractFlowab
     }
 
     @Override
+    // 事件分发入口 - 根据事件类型路由到对应的处理方法
     public void onEvent(FlowableEvent flowableEvent) {
         if (flowableEvent instanceof FlowableEngineEvent flowableEngineEvent) {
             FlowableEngineEventType engineEventType = (FlowableEngineEventType) flowableEvent.getType();
@@ -304,6 +305,7 @@ public abstract class AbstractFlowableEngineEventListener extends AbstractFlowab
 
     protected void historicProcessInstanceEnded(FlowableEngineEntityEvent event) {}
 
+    // 从事件中获取对应的委托执行实例，用于在事件处理中访问流程上下文
     protected DelegateExecution getExecution(FlowableEngineEvent event) {
         String executionId = event.getExecutionId();
 

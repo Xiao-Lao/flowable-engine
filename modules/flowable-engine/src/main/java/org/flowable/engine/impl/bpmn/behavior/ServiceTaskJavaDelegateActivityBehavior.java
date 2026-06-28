@@ -49,6 +49,7 @@ public class ServiceTaskJavaDelegateActivityBehavior extends TaskActivityBehavio
         this.skipExpression = skipExpression;
     }
 
+    // 触发回调 - 服务任务等待条件满足后继续流程执行
     @Override
     public void trigger(DelegateExecution execution, String signalName, Object signalData) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
@@ -93,6 +94,7 @@ public class ServiceTaskJavaDelegateActivityBehavior extends TaskActivityBehavio
         }
     }
 
+    // 执行服务任务的运行时行为
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
@@ -146,6 +148,7 @@ public class ServiceTaskJavaDelegateActivityBehavior extends TaskActivityBehavio
         execute(execution);
     }
 
+    // 触发回调 - 服务任务等待条件满足后继续流程执行
     @Override
     public void trigger(Context context) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();

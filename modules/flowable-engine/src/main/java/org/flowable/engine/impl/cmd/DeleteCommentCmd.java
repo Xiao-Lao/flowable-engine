@@ -44,6 +44,7 @@ public class DeleteCommentCmd implements Command<Void>, Serializable {
         this.commentId = commentId;
     }
 
+    // 执行删除批注 - 查找目标实体、执行删除操作、兼容Flowable5旧版本
     @Override
     public Void execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

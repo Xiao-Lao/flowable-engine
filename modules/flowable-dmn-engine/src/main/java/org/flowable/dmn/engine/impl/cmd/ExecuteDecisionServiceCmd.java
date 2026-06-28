@@ -55,6 +55,7 @@ public class ExecuteDecisionServiceCmd extends AbstractExecuteDecisionCmd implem
         super(executeDecisionContext);
     }
 
+    // 解析决策定义并触发决策服务执行
     @Override
     public Void execute(CommandContext commandContext) {
         if (executeDecisionContext.getDecisionKey() == null) {
@@ -68,6 +69,7 @@ public class ExecuteDecisionServiceCmd extends AbstractExecuteDecisionCmd implem
         return null;
     }
 
+    // 从定义中查找决策服务并调度执行操作
     @Override
     protected void execute(CommandContext commandContext, DmnDefinition definition) {
         DecisionService decisionService = definition.getDecisionServiceById(executeDecisionContext.getDecisionKey());

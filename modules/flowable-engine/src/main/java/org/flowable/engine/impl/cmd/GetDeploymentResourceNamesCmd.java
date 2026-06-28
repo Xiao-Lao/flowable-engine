@@ -32,6 +32,7 @@ public class GetDeploymentResourceNamesCmd implements Command<List>, Serializabl
         this.deploymentId = deploymentId;
     }
 
+    // 执行获取部署资源名列表 - 校验参数
     @Override
     public List execute(CommandContext commandContext) {
         if (deploymentId == null) {

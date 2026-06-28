@@ -48,6 +48,7 @@ public class TableResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 根据ID获取数据库表详情
     @ApiOperation(value = "Get a single table", tags = { "Database tables" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the table exists and the table count is returned."),

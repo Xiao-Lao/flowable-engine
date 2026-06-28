@@ -80,6 +80,7 @@ public class CaseInstanceBatchMigrationResult {
         return allMigrationParts;
     }
 
+    // 添加迁移
     public void addMigrationPart(CaseInstanceBatchMigrationPartResult migrationPart) {
         if (allMigrationParts == null) {
             allMigrationParts = new ArrayList<>();

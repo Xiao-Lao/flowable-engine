@@ -26,6 +26,7 @@ public class RemoveEventConsumerCommand implements Command<Void> {
         this.eventConsumer = eventConsumer;
     }
 
+    // 执行移除事件 - 校验参数
     @Override
     public Void execute(CommandContext commandContext) {
         if (eventConsumer == null) {

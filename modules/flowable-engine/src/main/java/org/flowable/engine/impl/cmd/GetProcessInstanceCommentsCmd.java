@@ -40,6 +40,7 @@ public class GetProcessInstanceCommentsCmd implements Command<List<Comment>>, Se
         this.type = type;
     }
 
+    // 执行获取流程实例批注
     @SuppressWarnings("unchecked")
     @Override
     public List<Comment> execute(CommandContext commandContext) {

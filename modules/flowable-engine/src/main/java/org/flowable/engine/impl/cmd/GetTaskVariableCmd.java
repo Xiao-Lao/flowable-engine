@@ -41,6 +41,7 @@ public class GetTaskVariableCmd implements Command<Object>, Serializable {
         this.isLocal = isLocal;
     }
 
+    // 执行获取任务变量 - 校验参数
     @Override
     public Object execute(CommandContext commandContext) {
         if (taskId == null) {

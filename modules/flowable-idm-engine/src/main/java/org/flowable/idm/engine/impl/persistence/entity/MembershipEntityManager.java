@@ -20,12 +20,16 @@ import org.flowable.common.engine.impl.persistence.entity.EntityManager;
  */
 public interface MembershipEntityManager extends EntityManager<MembershipEntity> {
 
+    // 创建用户与组的成员关系
     void createMembership(String userId, String groupId);
 
+    // 删除用户与组的成员关系
     void deleteMembership(String userId, String groupId);
 
+    // 按组ID删除所有成员关系
     void deleteMembershipByGroupId(String groupId);
 
+    // 按用户ID删除所有成员关系
     void deleteMembershipByUserId(String userId);
 
 }

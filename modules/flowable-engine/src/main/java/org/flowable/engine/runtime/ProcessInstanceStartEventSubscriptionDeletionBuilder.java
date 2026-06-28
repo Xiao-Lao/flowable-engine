@@ -39,6 +39,7 @@ public interface ProcessInstanceStartEventSubscriptionDeletionBuilder {
      * @param tenantId the id of the tenant the subscription is created for
      * @return the builder to be used for method chaining
      */
+    // 设置租户ID
     ProcessInstanceStartEventSubscriptionDeletionBuilder tenantId(String tenantId);
 
     /**
@@ -51,6 +52,7 @@ public interface ProcessInstanceStartEventSubscriptionDeletionBuilder {
      * @param parameterValue the value of the correlation parameter
      * @return the builder to be used for method chaining
      */
+    // 添加用于匹配的关联参数
     ProcessInstanceStartEventSubscriptionDeletionBuilder addCorrelationParameterValue(String parameterName, Object parameterValue);
 
     /**
@@ -59,10 +61,12 @@ public interface ProcessInstanceStartEventSubscriptionDeletionBuilder {
      * @param parameters the map of correlation parameter values to be registered for the subscription
      * @return the builder to be used for method chaining
      */
+    // 批量添加匹配关联参数
     ProcessInstanceStartEventSubscriptionDeletionBuilder addCorrelationParameterValues(Map<String, Object> parameters);
 
     /**
      * Deletes all the matching event subscriptions.
      */
+    // 删除匹配的启动事件订阅
     void deleteSubscriptions();
 }

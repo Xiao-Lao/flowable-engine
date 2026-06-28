@@ -48,6 +48,7 @@ public class ExecutionVariableDataResource extends BaseExecutionVariableResource
         super(RestResponseFactory.VARIABLE_EXECUTION);
     }
 
+    // 获取执行变量的二进制数据内容
     @ApiOperation(value = "Get the binary data for an execution", tags = { "Executions" }, nickname = "getExecutionVariableData")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the execution was found and the requested variables are returned."),

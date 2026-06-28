@@ -32,6 +32,7 @@ public class SetLocalVariableAsyncCmd extends AbstractSetVariableAsyncCmd implem
         this.variableValue = variableValue;
     }
     
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         if (planItemInstanceId == null) {

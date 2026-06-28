@@ -20,6 +20,7 @@ import org.flowable.engine.impl.bpmn.parser.BpmnParser;
  */
 public class DefaultBpmnParseFactory implements BpmnParseFactory {
 
+    // 创建BpmnParse
     @Override
     public BpmnParse createBpmnParse(BpmnParser bpmnParser) {
         return new BpmnParse(bpmnParser);

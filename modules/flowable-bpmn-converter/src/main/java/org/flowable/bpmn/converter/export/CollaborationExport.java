@@ -21,6 +21,7 @@ import org.flowable.bpmn.model.MessageFlow;
 import org.flowable.bpmn.model.Pool;
 
 public class CollaborationExport implements BpmnXMLConstants {
+    // 将池写入XML输出流
 
     public static void writePools(BpmnModel model, XMLStreamWriter xtw) throws Exception {
         if (!model.getPools().isEmpty()) {

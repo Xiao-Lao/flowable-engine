@@ -49,6 +49,7 @@ public class SingleResourceAutoDeploymentStrategy extends AbstractProcessAutoDep
         return DEPLOYMENT_MODE;
     }
 
+    // 执行部署操作，将资源文件部署到引擎中
     @Override
     protected void deployResourcesInternal(String deploymentNameHint, Resource[] resources, ProcessEngine engine) {
         // Create a separate deployment for each resource using the resource name

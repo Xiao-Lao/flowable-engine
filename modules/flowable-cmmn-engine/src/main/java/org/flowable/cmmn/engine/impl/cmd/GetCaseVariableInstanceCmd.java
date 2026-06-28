@@ -36,6 +36,7 @@ public class GetCaseVariableInstanceCmd implements Command<VariableInstance>, Se
         this.variableName = variableName;
     }
 
+    // 执行核心操作逻辑
     @Override
     public VariableInstance execute(CommandContext commandContext) {
         if (caseInstanceId == null) {

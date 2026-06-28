@@ -33,6 +33,7 @@ public class SendTaskParseHandler extends AbstractActivityBpmnParseHandler<SendT
         return SendTask.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, SendTask sendTask) {
 

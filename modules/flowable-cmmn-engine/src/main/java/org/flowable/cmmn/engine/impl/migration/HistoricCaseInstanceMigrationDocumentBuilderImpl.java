@@ -29,6 +29,7 @@ public class HistoricCaseInstanceMigrationDocumentBuilderImpl implements Histori
         return this;
     }
 
+    // 设置案例定义迁移
     @Override
     public HistoricCaseInstanceMigrationDocumentBuilder setCaseDefinitionToMigrateTo(String caseDefinitionKey, Integer caseDefinitionVersion) {
         this.migrateToCaseDefinitionKey = caseDefinitionKey;
@@ -42,6 +43,7 @@ public class HistoricCaseInstanceMigrationDocumentBuilderImpl implements Histori
         return this;
     }
 
+    // 构建并返回目标对象
     @Override
     public HistoricCaseInstanceMigrationDocument build() {
         HistoricCaseInstanceMigrationDocumentImpl caseInstanceMigrationDocument = new HistoricCaseInstanceMigrationDocumentImpl();

@@ -32,36 +32,43 @@ public class BatchPartEntityManagerImpl
         super(batchServiceConfiguration, batchServiceConfiguration.getEngineName(), batchPartDataManager);
     }
 
+    // 查找指定批处理下的所有分片
     @Override
     public List<BatchPart> findBatchPartsByBatchId(String batchId) {
         return dataManager.findBatchPartsByBatchId(batchId);
     }
     
+    // 查找指定批处理下特定状态的分片
     @Override
     public List<BatchPart> findBatchPartsByBatchIdAndStatus(String batchId, String status) {
         return dataManager.findBatchPartsByBatchIdAndStatus(batchId, status);
     }
     
+    // 按作用域ID和类型查找批处理分片
     @Override
     public List<BatchPart> findBatchPartsByScopeIdAndType(String scopeId, String scopeType) {
         return dataManager.findBatchPartsByScopeIdAndType(scopeId, scopeType);
     }
 
+    // 查找符合查询条件的批处理分片列表
     @Override
     public List<BatchPart> findBatchPartsByQueryCriteria(BatchPartQuery batchPartQuery) {
         return dataManager.findBatchPartsByQueryCriteria((BatchPartQueryImpl) batchPartQuery);
     }
 
+    // 查找符合查询条件的批处理分片数量
     @Override
     public long findBatchPartCountByQueryCriteria(BatchPartQuery batchPartQuery) {
         return dataManager.findBatchPartCountByQueryCriteria((BatchPartQueryImpl) batchPartQuery);
     }
 
+    // 查找指定批处理下分片的统计摘要
     @Override
     public BatchSummary findBatchPartCountSummaryByBatchId(String batchId) {
         return dataManager.findBatchPartCountSummaryByBatchId(batchId);
     }
 
+    // 创建批处理分片
     @Override
     public BatchPartEntity createBatchPart(BatchEntity parentBatch, String status, String scopeId, String subScopeId, String scopeType) {
         BatchPartEntity batchPartEntity = dataManager.create();
@@ -95,6 +102,7 @@ public class BatchPartEntityManagerImpl
         return batchPartEntity;
     }
 
+    // 删除批处理分片实体及其关联资源
     @Override
     public void deleteBatchPartEntityAndResources(BatchPartEntity batchPartEntity) {
         ByteArrayRef resultDocRefId = batchPartEntity.getResultDocRefId();

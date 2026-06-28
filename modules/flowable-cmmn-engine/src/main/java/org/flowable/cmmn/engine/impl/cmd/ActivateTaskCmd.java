@@ -40,6 +40,7 @@ public class ActivateTaskCmd implements Command<Void> {
         this.userId = userId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);

@@ -38,6 +38,7 @@ public class HasExecutionVariableCmd implements Command<Boolean>, Serializable {
         this.isLocal = isLocal;
     }
 
+    // 执行判断是否存在执行实例 - 校验参数、查找目标实体
     @Override
     public Boolean execute(CommandContext commandContext) {
         if (executionId == null) {

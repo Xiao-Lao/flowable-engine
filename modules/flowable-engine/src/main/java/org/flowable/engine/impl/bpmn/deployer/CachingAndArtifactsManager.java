@@ -74,6 +74,7 @@ public class CachingAndArtifactsManager {
         }
     }
 
+    // 添加部署关联数据
     protected void addDefinitionInfoToCache(ProcessDefinitionEntity processDefinition,
             ProcessEngineConfigurationImpl processEngineConfiguration, CommandContext commandContext) {
 

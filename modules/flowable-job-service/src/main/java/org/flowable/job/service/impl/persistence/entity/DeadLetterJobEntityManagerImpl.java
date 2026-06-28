@@ -34,36 +34,43 @@ public class DeadLetterJobEntityManagerImpl
         super(jobServiceConfiguration, jobServiceConfiguration.getEngineName(), jobDataManager);
     }
 
+    // 根据关联ID查找作业
     @Override
     public DeadLetterJobEntity findJobByCorrelationId(String correlationId) {
         return dataManager.findJobByCorrelationId(correlationId);
     }
 
+    // 根据执行实例ID查找关联记录
     @Override
     public List<DeadLetterJobEntity> findJobsByExecutionId(String id) {
         return dataManager.findJobsByExecutionId(id);
     }
     
+    // 根据流程实例ID查找关联记录
     @Override
     public List<DeadLetterJobEntity> findJobsByProcessInstanceId(String id) {
         return dataManager.findJobsByProcessInstanceId(id);
     }
 
+    // 根据查询条件查找记录
     @Override
     public List<Job> findJobsByQueryCriteria(DeadLetterJobQueryImpl jobQuery) {
         return dataManager.findJobsByQueryCriteria(jobQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findJobCountByQueryCriteria(DeadLetterJobQueryImpl jobQuery) {
         return dataManager.findJobCountByQueryCriteria(jobQuery);
     }
 
+    // 更新指定部署下所有记录的租户ID
     @Override
     public void updateJobTenantIdForDeployment(String deploymentId, String newTenantId) {
         dataManager.updateJobTenantIdForDeployment(deploymentId, newTenantId);
     }
 
+    // 插入记录到数据库
     @Override
     public void insert(DeadLetterJobEntity jobEntity, boolean fireCreateEvent) {
         if (getServiceConfiguration().getInternalJobManager() != null) {
@@ -77,11 +84,13 @@ public class DeadLetterJobEntityManagerImpl
         super.insert(jobEntity, fireCreateEvent);
     }
 
+    // 插入记录到数据库
     @Override
     public void insert(DeadLetterJobEntity jobEntity) {
         insert(jobEntity, true);
     }
 
+    // 执行删除操作
     @Override
     public void delete(DeadLetterJobEntity jobEntity) {
         super.delete(jobEntity);
@@ -107,6 +116,7 @@ public class DeadLetterJobEntityManagerImpl
         }
     }
 
+    // 创建死信作业
     protected DeadLetterJobEntity createDeadLetterJob(AbstractRuntimeJobEntity job) {
         DeadLetterJobEntity newJobEntity = create();
         newJobEntity.setJobHandlerConfiguration(job.getJobHandlerConfiguration());

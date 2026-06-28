@@ -65,6 +65,7 @@ public class ChannelDefinitionParse {
         return this;
     }
 
+    // 读取并解析通道JSON资源，创建对应的通道定义实体
     public ChannelDefinitionParse execute(EventRegistryEngineConfiguration eventEngineConfig) {
         String encoding = eventEngineConfig.getXmlEncoding();
         ChannelJsonConverter converter = eventEngineConfig.getChannelJsonConverter();

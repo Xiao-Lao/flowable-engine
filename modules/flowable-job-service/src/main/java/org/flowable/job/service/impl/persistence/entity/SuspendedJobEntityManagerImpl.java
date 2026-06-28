@@ -29,45 +29,54 @@ public class SuspendedJobEntityManagerImpl
     extends AbstractJobServiceEngineEntityManager<SuspendedJobEntity, SuspendedJobDataManager>
     implements SuspendedJobEntityManager {
 
+    // 挂起操作
     public SuspendedJobEntityManagerImpl(JobServiceConfiguration jobServiceConfiguration, SuspendedJobDataManager jobDataManager) {
         super(jobServiceConfiguration, jobServiceConfiguration.getEngineName(), jobDataManager);
     }
 
+    // 根据关联ID查找作业
     @Override
     public SuspendedJobEntity findJobByCorrelationId(String correlationId) {
         return dataManager.findJobByCorrelationId(correlationId);
     }
 
+    // 根据执行实例ID查找关联记录
     @Override
     public List<SuspendedJobEntity> findJobsByExecutionId(String id) {
         return dataManager.findJobsByExecutionId(id);
     }
 
+    // 根据流程实例ID查找关联记录
     @Override
     public List<SuspendedJobEntity> findJobsByProcessInstanceId(String id) {
         return dataManager.findJobsByProcessInstanceId(id);
     }
     
+    // 根据子作用域ID和作用域类型查找记录
     @Override
     public List<SuspendedJobEntity> findJobsBySubScopeId(String id) {
         return dataManager.findJobsBySubScopeId(id);
     }
 
+    // 根据查询条件查找记录
     @Override
     public List<Job> findJobsByQueryCriteria(SuspendedJobQueryImpl jobQuery) {
         return dataManager.findJobsByQueryCriteria(jobQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findJobCountByQueryCriteria(SuspendedJobQueryImpl jobQuery) {
         return dataManager.findJobCountByQueryCriteria(jobQuery);
     }
 
+    // 更新指定部署下所有记录的租户ID
     @Override
     public void updateJobTenantIdForDeployment(String deploymentId, String newTenantId) {
         dataManager.updateJobTenantIdForDeployment(deploymentId, newTenantId);
     }
 
+    // 插入记录到数据库
     @Override
     public void insert(SuspendedJobEntity jobEntity, boolean fireCreateEvent) {
         if (serviceConfiguration.getInternalJobManager() != null) {
@@ -81,11 +90,13 @@ public class SuspendedJobEntityManagerImpl
         super.insert(jobEntity, fireCreateEvent);
     }
 
+    // 插入记录到数据库
     @Override
     public void insert(SuspendedJobEntity jobEntity) {
         insert(jobEntity, true);
     }
 
+    // 执行删除操作
     @Override
     public void delete(SuspendedJobEntity jobEntity) {
         delete(jobEntity, false);
@@ -100,6 +111,7 @@ public class SuspendedJobEntityManagerImpl
         }
     }
 
+    // 执行删除操作
     @Override
     public void delete(SuspendedJobEntity jobEntity, boolean fireDeleteEvent) {
         if (serviceConfiguration.getInternalJobManager() != null) {
@@ -109,6 +121,7 @@ public class SuspendedJobEntityManagerImpl
         super.delete(jobEntity, fireDeleteEvent);
     }
 
+    // 创建挂起作业
     protected SuspendedJobEntity createSuspendedJob(AbstractRuntimeJobEntity job) {
         SuspendedJobEntity newSuspendedJobEntity = create();
         newSuspendedJobEntity.setJobHandlerConfiguration(job.getJobHandlerConfiguration());

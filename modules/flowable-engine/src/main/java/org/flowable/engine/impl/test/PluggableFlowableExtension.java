@@ -62,12 +62,14 @@ public class PluggableFlowableExtension extends InternalFlowableExtension {
         }
     }
 
+    // 获取流程引擎
     @Override
     protected ProcessEngine getProcessEngine(ExtensionContext context) {
         String configurationResource = getConfigurationResource(context);
         return getStore(context).computeIfAbsent(configurationResource, this::initializeProcessEngine, ProcessEngine.class);
     }
 
+    // 初始化流程引擎
     protected ProcessEngine initializeProcessEngine(String configurationResource) {
         logger.info("No cached process engine found for test. Retrieving engine from {}.", configurationResource);
 
@@ -82,6 +84,7 @@ public class PluggableFlowableExtension extends InternalFlowableExtension {
         return processEngine;
     }
 
+    // 获取配置
     protected String getConfigurationResource(ExtensionContext context) {
         return AnnotationSupport.findAnnotation(context.getTestClass(), ConfigurationResource.class)
                 .map(ConfigurationResource::value)

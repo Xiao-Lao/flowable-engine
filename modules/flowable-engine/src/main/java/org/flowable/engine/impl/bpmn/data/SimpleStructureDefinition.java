@@ -47,6 +47,7 @@ public class SimpleStructureDefinition implements FieldBaseStructureDefinition {
         return this.id;
     }
 
+    // 设置名称
     public void setFieldName(int index, String fieldName, Class<?> type, Class<?> parameterType) {
         this.growListToContain(index, this.fieldNames);
         this.growListToContain(index, this.fieldTypes);
@@ -56,6 +57,7 @@ public class SimpleStructureDefinition implements FieldBaseStructureDefinition {
         this.fieldParameterTypes.set(index, parameterType);
     }
 
+    // 遍历收集符合条件的数据
     private void growListToContain(int index, List<?> list) {
         if (!(list.size() - 1 >= index)) {
             for (int i = list.size(); i <= index; i++) {

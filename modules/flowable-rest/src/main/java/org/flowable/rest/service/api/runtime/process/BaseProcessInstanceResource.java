@@ -65,6 +65,7 @@ public class BaseProcessInstanceResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 根据查询请求参数构建流程实例查询，设置过滤条件并返回分页结果
     protected DataResponse<ProcessInstanceResponse> getQueryResponse(ProcessInstanceQueryRequest queryRequest, Map<String, String> requestParams) {
 
         ProcessInstanceQuery query = runtimeService.createProcessInstanceQuery();
@@ -275,6 +276,7 @@ public class BaseProcessInstanceResource {
         return responseList;
     }
 
+    // 添加变量相关的查询条件
     protected void addVariables(ProcessInstanceQuery processInstanceQuery, List<QueryVariable> variables) {
         for (QueryVariable variable : variables) {
             if (variable.getVariableOperation() == null) {

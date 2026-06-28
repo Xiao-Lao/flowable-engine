@@ -64,6 +64,7 @@ public class DefaultAsyncJobExecutor extends AbstractAsyncExecutor {
         super(configuration);
     }
 
+    // 执行操作
     @Override
     protected boolean executeAsyncJob(final JobInfo job, Runnable runnable) {
         try {
@@ -79,6 +80,7 @@ public class DefaultAsyncJobExecutor extends AbstractAsyncExecutor {
         }
     }
 
+    // 发送Rejected事件
     protected void sendRejectedEvent(JobInfo job) {
         FlowableEventDispatcher eventDispatcher = jobServiceConfiguration.getEventDispatcher();
         if (eventDispatcher != null && eventDispatcher.isEnabled()) {
@@ -97,6 +99,7 @@ public class DefaultAsyncJobExecutor extends AbstractAsyncExecutor {
 
         CommandConfig commandConfig = new CommandConfig(false, TransactionPropagation.REQUIRES_NEW);
         jobServiceConfiguration.getCommandExecutor().execute(commandConfig, new Command<Void>() {
+            // 执行操作
             @Override
             public Void execute(CommandContext commandContext) {
                 jobServiceConfiguration.getJobManager().unacquire(job);
@@ -105,6 +108,7 @@ public class DefaultAsyncJobExecutor extends AbstractAsyncExecutor {
         });
     }
 
+    // 启动AdditionalComponents
     @Override
     protected void startAdditionalComponents() {
         if (configuration.isUnlockOwnedJobs()) {
@@ -120,6 +124,7 @@ public class DefaultAsyncJobExecutor extends AbstractAsyncExecutor {
         startResetExpiredJobsThread();
     }
 
+    // 停止并清理资源
     @Override
     protected void shutdownAdditionalComponents() {
         stopResetExpiredJobsThread();
@@ -133,6 +138,7 @@ public class DefaultAsyncJobExecutor extends AbstractAsyncExecutor {
 
     }
 
+    // 创建Reset已过期作业可执行任务实例
     @Override
     protected ResetExpiredJobsRunnable createResetExpiredJobsRunnable(String resetRunnableName) {
         return new ResetExpiredJobsRunnable(resetRunnableName, this,
@@ -142,6 +148,7 @@ public class DefaultAsyncJobExecutor extends AbstractAsyncExecutor {
         );
     }
 
+    // 初始化异步作业执行实例线程池，未自定义则使用默认实现
     protected void initAsyncJobExecutionThreadPool() {
         if (taskExecutor == null) {
             // This is for backwards compatibility
@@ -153,6 +160,7 @@ public class DefaultAsyncJobExecutor extends AbstractAsyncExecutor {
         }
     }
 
+    // 停止并清理资源
     protected void stopExecutingAsyncJobs() {
         if (taskExecutor != null && shutdownTaskExecutor) {
             taskExecutor.shutdown();
@@ -170,6 +178,7 @@ public class DefaultAsyncJobExecutor extends AbstractAsyncExecutor {
         }
     }
 
+    // 启动定时器Acquisition线程
     protected void startTimerAcquisitionThread() {
         if (configuration.isTimerJobAcquisitionEnabled()) {
             if (timerJobAcquisitionThread == null) {
@@ -191,6 +200,7 @@ public class DefaultAsyncJobExecutor extends AbstractAsyncExecutor {
         }
     }
 
+    // 停止并清理资源
     protected void stopTimerAcquisitionThread() {
         if (timerJobAcquisitionThread != null) {
             try {
@@ -229,6 +239,7 @@ public class DefaultAsyncJobExecutor extends AbstractAsyncExecutor {
         return configuration.isAsyncJobAcquisitionEnabled();
     }
 
+    // 设置异步作业Acquisition已启用
     public void setAsyncJobAcquisitionEnabled(boolean isAsyncJobAcquisitionEnabled) {
         configuration.setAsyncJobAcquisitionEnabled(isAsyncJobAcquisitionEnabled);
     }
@@ -237,6 +248,7 @@ public class DefaultAsyncJobExecutor extends AbstractAsyncExecutor {
         return configuration.isTimerJobAcquisitionEnabled();
     }
 
+    // 设置定时作业Acquisition已启用
     public void setTimerJobAcquisitionEnabled(boolean isTimerJobAcquisitionEnabled) {
         configuration.setTimerJobAcquisitionEnabled(isTimerJobAcquisitionEnabled);
     }
@@ -245,6 +257,7 @@ public class DefaultAsyncJobExecutor extends AbstractAsyncExecutor {
         return configuration.isResetExpiredJobEnabled();
     }
 
+    // 重置已过期的作业锁，使其可被重新获取
     public void setResetExpiredJobEnabled(boolean isResetExpiredJobEnabled) {
         configuration.setResetExpiredJobEnabled(isResetExpiredJobEnabled);
     }
@@ -277,6 +290,7 @@ public class DefaultAsyncJobExecutor extends AbstractAsyncExecutor {
         return configuration.isUnlockOwnedJobs();
     }
 
+    // 设置UnlockOwned作业
     public void setUnlockOwnedJobs(boolean unlockOwnedJobs) {
         configuration.setUnlockOwnedJobs(unlockOwnedJobs);
     }

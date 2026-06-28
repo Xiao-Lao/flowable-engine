@@ -59,14 +59,18 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
 
     protected ELContext cachedElContext;
 
+    // 加载变量实例
     protected abstract Collection<VariableInstanceEntity> loadVariableInstances();
 
     protected abstract VariableScopeImpl getParentVariableScope();
 
+    // 初始化变量实例反向引用
     protected abstract void initializeVariableInstanceBackPointer(VariableInstance variableInstance);
     
+    // 添加日志ging会话信息
     protected abstract void addLoggingSessionInfo(ObjectNode loggingNode);
 
+    // 确保变量实例条件itialized
     protected void ensureVariableInstancesInitialized() {
         if (variableInstances == null) {
             variableInstances = new HashMap<>();
@@ -89,26 +93,31 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         this.variableInstances = variableInstances;
     }
 
+    // 获取变量
     @Override
     public Map<String, Object> getVariables() {
         return collectVariables(new HashMap<>());
     }
 
+    // 获取变量实例
     @Override
     public Map<String, VariableInstance> getVariableInstances() {
         return collectVariableInstances(new HashMap<>());
     }
 
+    // 获取变量
     @Override
     public Map<String, Object> getVariables(Collection<String> variableNames) {
         return getVariables(variableNames, true);
     }
 
+    // 获取变量实例
     @Override
     public Map<String, VariableInstance> getVariableInstances(Collection<String> variableNames) {
         return getVariableInstances(variableNames, true);
     }
 
+    // 获取变量
     @Override
     public Map<String, Object> getVariables(Collection<String> variableNames, boolean fetchAllVariables) {
 
@@ -155,6 +164,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
 
     }
 
+    // 获取变量实例
     @Override
     public Map<String, VariableInstance> getVariableInstances(Collection<String> variableNames, boolean fetchAllVariables) {
 
@@ -246,11 +256,13 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return variables;
     }
 
+    // 获取变量
     @Override
     public Object getVariable(String variableName) {
         return getVariable(variableName, true);
     }
 
+    // 获取变量实例
     @Override
     public VariableInstance getVariableInstance(String variableName) {
         return getVariableInstance(variableName, true);
@@ -274,6 +286,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return value;
     }
 
+    // 获取变量实例
     @Override
     public VariableInstance getVariableInstance(String variableName, boolean fetchAllVariables) {
 
@@ -324,16 +337,19 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
 
     protected abstract VariableInstanceEntity getSpecificVariable(String variableName);
 
+    // 获取变量本地
     @Override
     public Object getVariableLocal(String variableName) {
         return getVariableLocal(variableName, true);
     }
 
+    // 获取变量实例本地
     @Override
     public VariableInstance getVariableInstanceLocal(String variableName) {
         return getVariableInstanceLocal(variableName, true);
     }
 
+    // 获取变量本地
     @Override
     public Object getVariableLocal(String variableName, boolean fetchAllVariables) {
         Object value = null;
@@ -344,6 +360,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return value;
     }
 
+    // 获取变量实例本地
     @Override
     public VariableInstance getVariableInstanceLocal(String variableName, boolean fetchAllVariables) {
 
@@ -383,6 +400,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return null;
     }
 
+    // 判断是否有变量
     @Override
     public boolean hasVariables() {
         if (transientVariables != null && !transientVariables.isEmpty()) {
@@ -400,6 +418,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return false;
     }
 
+    // 判断是否有变量本地
     @Override
     public boolean hasVariablesLocal() {
         if (transientVariables != null && !transientVariables.isEmpty()) {
@@ -409,6 +428,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return !variableInstances.isEmpty();
     }
 
+    // 判断是否有变量
     @Override
     public boolean hasVariable(String variableName) {
         if (hasVariableLocal(variableName)) {
@@ -421,6 +441,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return false;
     }
 
+    // 判断是否有变量本地
     @Override
     public boolean hasVariableLocal(String variableName) {
         if (transientVariables != null && transientVariables.containsKey(variableName)) {
@@ -446,11 +467,13 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return variableNames;
     }
 
+    // 获取变量名称s
     @Override
     public Set<String> getVariableNames() {
         return collectVariableNames(new HashSet<>());
     }
 
+    // 获取变量本地
     @Override
     public Map<String, Object> getVariablesLocal() {
         Map<String, Object> variables = new HashMap<>();
@@ -469,6 +492,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return variables;
     }
 
+    // 获取变量实例本地
     @Override
     public Map<String, VariableInstance> getVariableInstancesLocal() {
         Map<String, VariableInstance> variables = new HashMap<>();
@@ -485,16 +509,19 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return variables;
     }
 
+    // 获取变量本地
     @Override
     public Map<String, Object> getVariablesLocal(Collection<String> variableNames) {
         return getVariablesLocal(variableNames, true);
     }
 
+    // 获取变量实例本地
     @Override
     public Map<String, VariableInstance> getVariableInstancesLocal(Collection<String> variableNames) {
         return getVariableInstancesLocal(variableNames, true);
     }
 
+    // 获取变量本地
     @Override
     public Map<String, Object> getVariablesLocal(Collection<String> variableNames, boolean fetchAllVariables) {
         Map<String, Object> requestedVariables = new HashMap<>();
@@ -530,6 +557,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return requestedVariables;
     }
 
+    // 获取变量实例本地
     @Override
     public Map<String, VariableInstance> getVariableInstancesLocal(Collection<String> variableNames, boolean fetchAllVariables) {
         Map<String, VariableInstance> requestedVariables = new HashMap<>();
@@ -567,6 +595,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
 
     protected abstract List<VariableInstanceEntity> getSpecificVariables(Collection<String> variableNames);
 
+    // 获取变量名称s本地
     @Override
     public Set<String> getVariableNamesLocal() {
         Set<String> variableNames = new HashSet<>();
@@ -578,6 +607,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return variableNames;
     }
 
+    // 获取变量实例实体
     public Map<String, VariableInstanceEntity> getVariableInstanceEntities() {
         ensureVariableInstancesInitialized();
         return Collections.unmodifiableMap(variableInstances);
@@ -587,6 +617,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return usedVariablesCache;
     }
 
+    // 创建变量本地实例
     public void createVariablesLocal(Map<String, ? extends Object> variables) {
         if (variables != null) {
             for (Map.Entry<String, ? extends Object> entry : variables.entrySet()) {
@@ -595,6 +626,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 设置变量
     @Override
     public void setVariables(Map<String, ? extends Object> variables) {
         if (variables != null) {
@@ -604,6 +636,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 设置变量本地
     @Override
     public void setVariablesLocal(Map<String, ? extends Object> variables) {
         if (variables != null) {
@@ -613,6 +646,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 移除变量
     @Override
     public void removeVariables() {
         ensureVariableInstancesInitialized();
@@ -622,6 +656,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 移除变量本地
     @Override
     public void removeVariablesLocal() {
         List<String> variableNames = new ArrayList<>(getVariableNamesLocal());
@@ -630,6 +665,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 移除变量
     @Override
     public void removeVariables(Collection<String> variableNames) {
         if (variableNames != null) {
@@ -639,6 +675,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 移除变量本地
     @Override
     public void removeVariablesLocal(Collection<String> variableNames) {
         if (variableNames != null) {
@@ -648,6 +685,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 设置变量
     @Override
     public void setVariable(String variableName, Object value) {
         if (isExpression(variableName)) {
@@ -728,6 +766,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
 
     }
 
+    // 设置变量本地
     @Override
     public Object setVariableLocal(String variableName, Object value) {
         return setVariableLocal(variableName, value, true);
@@ -797,6 +836,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         createVariableInstance(variableName, value);
     }
 
+    // 移除变量
     @Override
     public void removeVariable(String variableName) {
         ensureVariableInstancesInitialized();
@@ -810,6 +850,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 移除变量本地
     @Override
     public void removeVariableLocal(String variableName) {
         ensureVariableInstancesInitialized();
@@ -819,6 +860,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 删除指定范围内的变量实例
     protected void deleteVariableInstanceForExplicitUserCall(VariableInstanceEntity variableInstance) {
         VariableServiceConfiguration variableServiceConfiguration = getVariableServiceConfiguration();
         variableServiceConfiguration.getVariableInstanceEntityManager().delete(variableInstance);
@@ -842,6 +884,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 更新变量实例
     protected void updateVariableInstance(VariableInstanceEntity variableInstance, Object newVariableValue) {
 
         Object oldVariableValue = variableInstance.getValue();
@@ -874,6 +917,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 创建变量实例
     protected VariableInstanceEntity createVariableInstance(String variableName, Object value) {
         VariableServiceConfiguration variableServiceConfiguration = getVariableServiceConfiguration();
 
@@ -910,6 +954,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return variableInstance;
     }
 
+    // 存储变量本地
     protected boolean storeVariableLocal(String variableName) {
         return hasVariableLocal(variableName);
     }
@@ -925,6 +970,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 设置瞬态变量本地
     @Override
     public void setTransientVariableLocal(String variableName, Object variableValue) {
         if (transientVariables == null) {
@@ -937,6 +983,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         transientVariables.put(variableName, transientVariableInstance);
     }
 
+    // 设置瞬态变量
     @Override
     public void setTransientVariables(Map<String, Object> transientVariables) {
         for (String variableName : transientVariables.keySet()) {
@@ -944,6 +991,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 设置瞬态变量
     @Override
     public void setTransientVariable(String variableName, Object variableValue) {
         VariableScopeImpl parentVariableScope = getParentVariableScope();
@@ -954,6 +1002,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         setTransientVariableLocal(variableName, variableValue);
     }
 
+    // 获取瞬态变量本地
     @Override
     public Object getTransientVariableLocal(String variableName) {
         if (transientVariables != null && transientVariables.containsKey(variableName)) {
@@ -962,6 +1011,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return null;
     }
 
+    // 获取瞬态变量本地
     @Override
     public Map<String, Object> getTransientVariablesLocal() {
         if (transientVariables != null) {
@@ -975,6 +1025,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 获取瞬态变量
     @Override
     public Object getTransientVariable(String variableName) {
         if (transientVariables != null && transientVariables.containsKey(variableName)) {
@@ -989,6 +1040,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return null;
     }
 
+    // 获取瞬态变量
     @Override
     public Map<String, Object> getTransientVariables() {
         return collectTransientVariables(new HashMap<>());
@@ -1009,6 +1061,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         return variables;
     }
 
+    // 移除瞬态变量本地
     @Override
     public void removeTransientVariableLocal(String variableName) {
         if (transientVariables != null) {
@@ -1016,6 +1069,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 移除瞬态变量本地
     @Override
     public void removeTransientVariablesLocal() {
         if (transientVariables != null) {
@@ -1023,6 +1077,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 移除瞬态变量
     @Override
     public void removeTransientVariable(String variableName) {
         if (transientVariables != null && transientVariables.containsKey(variableName)) {
@@ -1035,6 +1090,7 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         }
     }
 
+    // 移除瞬态变量
     @Override
     public void removeTransientVariables() {
         removeTransientVariablesLocal();
@@ -1062,16 +1118,19 @@ public abstract class VariableScopeImpl extends AbstractEntity implements Serial
         this.cachedElContext = cachedElContext;
     }
 
+    // 获取变量
     @Override
     public <T> T getVariable(String variableName, Class<T> variableClass) {
         return variableClass.cast(getVariable(variableName));
     }
 
+    // 获取变量本地
     @Override
     public <T> T getVariableLocal(String variableName, Class<T> variableClass) {
         return variableClass.cast(getVariableLocal(variableName));
     }
 
+    // 判断是否Expression
     protected boolean isExpression(String variableName) {
         return variableName.startsWith("${") || variableName.startsWith("#{");
     }

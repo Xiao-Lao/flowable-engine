@@ -20,6 +20,7 @@ import org.flowable.variable.service.impl.persistence.entity.HistoricVariableIns
  */
 public class HistoricVariableInstanceByTaskIdMatcher extends CachedEntityMatcherAdapter<HistoricVariableInstanceEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(HistoricVariableInstanceEntity historicVariableInstanceEntity, Object parameter) {
         return historicVariableInstanceEntity.getTaskId() != null

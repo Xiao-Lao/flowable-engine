@@ -32,6 +32,7 @@ public class GenericEventListenerParseHandler extends AbstractPlanItemParseHandl
         return Collections.singletonList(GenericEventListener.class);
     }
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, GenericEventListener genericEventListener) {
         if (StringUtils.isEmpty(genericEventListener.getEventType())) {

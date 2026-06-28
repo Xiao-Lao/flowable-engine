@@ -32,11 +32,13 @@ public class MoveSuspendedJobToExecutableJobCmd implements Command<Job>, Seriali
     protected String jobId;
     protected JobServiceConfiguration jobServiceConfiguration;
 
+    // 将作业移入挂起队列
     public MoveSuspendedJobToExecutableJobCmd(String jobId, JobServiceConfiguration jobServiceConfiguration) {
         this.jobId = jobId;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Job execute(CommandContext commandContext) {
 

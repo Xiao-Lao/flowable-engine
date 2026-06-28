@@ -38,6 +38,7 @@ public class SignalEventHandler extends AbstractEventHandler {
         return EVENT_HANDLER_TYPE;
     }
 
+    // 处理事件
     @SuppressWarnings("unchecked")
     @Override
     public void handleEvent(EventSubscriptionEntity eventSubscription, Object payload, CommandContext commandContext) {
@@ -73,6 +74,7 @@ public class SignalEventHandler extends AbstractEventHandler {
         }
     }
 
+    // 获取PayloadAsMap
     protected Map<String, Object> getPayloadAsMap(Object payload) {
         Map<String, Object> variables = null;
         if (payload instanceof Map) {

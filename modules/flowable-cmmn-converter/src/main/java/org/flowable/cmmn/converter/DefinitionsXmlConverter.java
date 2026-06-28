@@ -39,11 +39,13 @@ public class DefinitionsXmlConverter extends BaseCmmnXmlConverter {
         return CmmnXmlConstants.ELEMENT_DEFINITIONS;
     }
     
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return false;
     }
     
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         CmmnModel model = conversionHelper.getCmmnModel();
@@ -92,6 +94,7 @@ public class DefinitionsXmlConverter extends BaseCmmnXmlConverter {
     }
     
     
+    // 处理XML元素结束标签的逻辑
     @Override
     protected void elementEnd(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         

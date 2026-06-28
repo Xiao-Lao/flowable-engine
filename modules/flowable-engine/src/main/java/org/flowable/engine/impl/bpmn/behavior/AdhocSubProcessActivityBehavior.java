@@ -32,6 +32,7 @@ public class AdhocSubProcessActivityBehavior extends AbstractBpmnActivityBehavio
 
     private static final long serialVersionUID = 1L;
 
+    // 执行子流程的运行时行为
     @Override
     public void execute(DelegateExecution execution) {
         SubProcess subProcess = getSubProcessFromExecution(execution);
@@ -44,6 +45,7 @@ public class AdhocSubProcessActivityBehavior extends AbstractBpmnActivityBehavio
         }
     }
 
+    // 获取执行实例 - 包含查找或计算逻辑
     protected SubProcess getSubProcessFromExecution(DelegateExecution execution) {
         FlowElement flowElement = execution.getCurrentFlowElement();
         SubProcess subProcess = null;
@@ -57,6 +59,7 @@ public class AdhocSubProcessActivityBehavior extends AbstractBpmnActivityBehavio
         return subProcess;
     }
 
+    // 处理数据对象 - 将BPMN数据对象转换为流程变量
     protected Map<String, Object> processDataObjects(Collection<ValuedDataObject> dataObjects) {
         Map<String, Object> variablesMap = new HashMap<>();
         // convert data objects to process variables

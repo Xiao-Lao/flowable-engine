@@ -28,11 +28,13 @@ public class RequiredRuleXmlConverter extends CaseElementXmlConverter {
         return CmmnXmlConstants.ELEMENT_REQUIRED_RULE;
     }
     
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return true;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         if (conversionHelper.getCurrentCmmnElement() instanceof PlanItemControl planItemControl) {

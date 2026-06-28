@@ -37,11 +37,13 @@ public class ResolveTaskCmd extends NeedsActiveTaskCmd<Void> {
         this.variables = variables;
     }
 
+    // 构造函数，初始化相关组件和配置
     public ResolveTaskCmd(String taskId, Map<String, Object> variables, Map<String, Object> transientVariables) {
         this(taskId, variables);
         this.transientVariables = transientVariables;
     }
 
+    // 执行核心操作逻辑
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
         if (variables != null) {

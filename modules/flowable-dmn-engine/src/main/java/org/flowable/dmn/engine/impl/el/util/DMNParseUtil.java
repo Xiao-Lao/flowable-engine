@@ -48,6 +48,7 @@ public class DMNParseUtil {
         return JsonUtil.isArrayNode(collection);
     }
 
+    // 判断字符串是否可解析为集合（包含逗号分隔的值）
     public static boolean isParseableCollection(Object value) {
         if (value instanceof String == false || "".equals(value)) {
             return false;
@@ -56,6 +57,7 @@ public class DMNParseUtil {
         return stringValue.contains(",");
     }
 
+    // 将逗号分隔的字符串解析为指定类型的集合
     public static Collection parseCollection(Object value, Object targetType) {
         String stringValue = String.valueOf(value);
         Class<?> collectionType = getTargetType(targetType);
@@ -67,6 +69,7 @@ public class DMNParseUtil {
         return items;
     }
 
+    // 将JSON数组节点转换为Java集合
     public static Collection getCollectionFromArrayNode(FlowableArrayNode arrayNode) {
         List<Object> values = new ArrayList<>();
         for (FlowableJsonNode node : arrayNode) {
@@ -115,6 +118,7 @@ public class DMNParseUtil {
         return formatElementValue(value, collectionType);
     }
 
+    // 根据目标集合的元素类型格式化单个值
     protected static Object formatElementValue(Object value, Class<?> collectionType) {
         if (value instanceof String stringValue) {
             if (stringValue.isEmpty()) {
@@ -182,6 +186,7 @@ public class DMNParseUtil {
         }
     }
 
+    // 从集合或对象中推断元素类型
     protected static Class<?> getTargetType(Object targetTypeObject) {
         if (targetTypeObject == null) {
             return null;

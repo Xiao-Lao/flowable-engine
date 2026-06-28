@@ -60,6 +60,7 @@ public class ModelCollectionResource extends BaseModelResource {
         allowedSortProperties.put("tenantId", ModelQueryProperty.MODEL_TENANT_ID);
     }
 
+    // 查询模型列表，支持分页和条件过滤
     @ApiOperation(value = "List models", nickname= "listModels", tags = { "Models" }, notes = "For all 'Like' parameters the '%' wildcard character must be URL-encoded as '%25' (for example '?nameLike=acme%25' to match names starting with 'acme').")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "id", dataType = "string", value = "Only return models with the given version.", paramType = "query"),
@@ -150,6 +151,7 @@ public class ModelCollectionResource extends BaseModelResource {
         return paginateList(allRequestParams, modelQuery, "id", allowedSortProperties, restResponseFactory::createModelResponseList);
     }
 
+    // 创建新的模型
     @ApiOperation(value = "Create a model", tags = {
             "Models" }, notes = "All request values are optional. For example, you can only include the name attribute in the request body JSON-object, only setting the name of the model, leaving all other fields null.",
             code = 201)

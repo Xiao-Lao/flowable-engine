@@ -27,6 +27,7 @@ import org.flowable.bpmn.model.Signal;
 import org.flowable.bpmn.model.SignalEventDefinition;
 
 public class SignalAndMessageDefinitionExport implements BpmnXMLConstants {
+    // 将信号sAndMessages写入XML输出流
 
     public static void writeSignalsAndMessages(BpmnModel model, XMLStreamWriter xtw) throws Exception {
 

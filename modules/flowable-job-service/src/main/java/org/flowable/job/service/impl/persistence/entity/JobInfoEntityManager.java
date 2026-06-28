@@ -63,6 +63,7 @@ public interface JobInfoEntityManager <T extends JobInfoEntity> extends EntityMa
         return jobs;
     }
 
+    // 批量更新记录
     void bulkUpdateJobLockWithoutRevisionCheck(List<T> jobEntities, String lockOwner, Date lockExpirationTime);
 
 }

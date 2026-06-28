@@ -46,6 +46,7 @@ public class ExternalWorkerTaskActivityBehavior extends TaskActivityBehavior {
         this.serviceTask = serviceTask;
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
@@ -116,6 +117,7 @@ public class ExternalWorkerTaskActivityBehavior extends TaskActivityBehavior {
         }
     }
 
+    // 获取作业分类
     protected String getJobCategory(BaseElement baseElement) {
         List<ExtensionElement> jobCategoryElements = baseElement.getExtensionElements().get("jobCategory");
         if (jobCategoryElements != null && jobCategoryElements.size() > 0) {

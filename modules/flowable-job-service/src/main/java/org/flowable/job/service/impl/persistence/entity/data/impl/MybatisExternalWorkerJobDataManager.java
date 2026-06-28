@@ -50,26 +50,31 @@ public class MybatisExternalWorkerJobDataManager extends AbstractDataManager<Ext
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 获取托管实体类
     @Override
     public Class<? extends ExternalWorkerJobEntity> getManagedEntityClass() {
         return ExternalWorkerJobEntityImpl.class;
     }
 
+    // 创建新的实体实例
     @Override
     public ExternalWorkerJobEntity create() {
         return new ExternalWorkerJobEntityImpl();
     }
 
+    // 根据关联ID查找作业
     @Override
     public ExternalWorkerJobEntity findJobByCorrelationId(String correlationId) {
         return getEntity("selectExternalWorkerJobByCorrelationId", correlationId, externalWorkerJobByCorrelationIdMatcher, true);
     }
 
+    // 查找作业Execute
     @Override
     public List<ExternalWorkerJobEntity> findJobsToExecute(List<String> enabledCategories, Page page) {
         throw new FlowableException("Use dedicated method for finding external worker jobs to execute");
     }
 
+    // 根据执行实例ID查找关联记录
     @Override
     public List<ExternalWorkerJobEntity> findJobsByExecutionId(final String executionId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -82,12 +87,14 @@ public class MybatisExternalWorkerJobDataManager extends AbstractDataManager<Ext
         return getList(dbSqlSession, "selectExternalWorkerJobsByExecutionId", executionId, jobsByExecutionIdMatcher, true);
     }
 
+    // 根据流程实例ID查找关联记录
     @Override
     @SuppressWarnings("unchecked")
     public List<ExternalWorkerJobEntity> findJobsByProcessInstanceId(final String processInstanceId) {
         return getDbSqlSession().selectList("selectExternalWorkerJobsByProcessInstanceId", processInstanceId);
     }
 
+    // 查找已过期的作业
     @Override
     @SuppressWarnings("unchecked")
     public List<ExternalWorkerJobEntity> findExpiredJobs(List<String> enabledCategories, Page page) {
@@ -101,6 +108,7 @@ public class MybatisExternalWorkerJobDataManager extends AbstractDataManager<Ext
         return getDbSqlSession().selectList("selectExpiredExternalWorkerJobs", params, page);
     }
 
+    // 根据查询条件查找记录
     @Override
     @SuppressWarnings("unchecked")
     public List<ExternalWorkerJob> findJobsByQueryCriteria(ExternalWorkerJobQueryImpl jobQuery) {
@@ -108,11 +116,13 @@ public class MybatisExternalWorkerJobDataManager extends AbstractDataManager<Ext
         return getDbSqlSession().selectList(query, jobQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findJobCountByQueryCriteria(ExternalWorkerJobQueryImpl jobQuery) {
         return (Long) getDbSqlSession().selectOne("selectExternalWorkerJobCountByQueryCriteria", jobQuery);
     }
 
+    // 更新指定部署下所有记录的租户ID
     @Override
     public void updateJobTenantIdForDeployment(String deploymentId, String newTenantId) {
         HashMap<String, Object> params = new HashMap<>();
@@ -121,6 +131,7 @@ public class MybatisExternalWorkerJobDataManager extends AbstractDataManager<Ext
         getDbSqlSession().directUpdate("updateExternalWorkerJobTenantIdForDeployment", params);
     }
 
+    // 批量更新记录
     @Override
     public void bulkUpdateJobLockWithoutRevisionCheck(List<ExternalWorkerJobEntity> externalWorkerJobs, String lockOwner, Date lockExpirationTime) {
         Map<String, Object> params = new HashMap<>(3);
@@ -130,6 +141,7 @@ public class MybatisExternalWorkerJobDataManager extends AbstractDataManager<Ext
         bulkUpdateEntities("updateExternalWorkerJobLocks", params, "externalWorkerJobs", externalWorkerJobs);
     }
 
+    // 重置已过期的作业锁，使其可被重新获取
     @Override
     public void resetExpiredJob(String jobId) {
         Map<String, Object> params = new HashMap<>(2);
@@ -138,6 +150,7 @@ public class MybatisExternalWorkerJobDataManager extends AbstractDataManager<Ext
         getDbSqlSession().directUpdate("resetExpiredExternalWorkerJob", params);
     }
 
+    // 根据执行实例ID删除关联记录
     @Override
     public void deleteJobsByExecutionId(String executionId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -148,12 +161,14 @@ public class MybatisExternalWorkerJobDataManager extends AbstractDataManager<Ext
         }
     }
 
+    // 查找外部作业Execute
     @Override
     @SuppressWarnings("unchecked")
     public List<ExternalWorkerJobEntity> findExternalJobsToExecute(ExternalWorkerJobAcquireBuilderImpl builder, int numberOfJobs) {
         return getDbSqlSession().selectList("selectExternalWorkerJobsToExecute", builder, new Page(0, numberOfJobs));
     }
 
+    // 根据作用域ID和作用域类型查找记录
     @Override
     public List<ExternalWorkerJobEntity> findJobsByScopeIdAndSubScopeId(String scopeId, String subScopeId) {
         Map<String, String> paramMap = new HashMap<>();
@@ -162,11 +177,13 @@ public class MybatisExternalWorkerJobDataManager extends AbstractDataManager<Ext
         return getList(getDbSqlSession(), "selectExternalWorkerJobsByScopeIdAndSubScopeId", paramMap, externalWorkerJobsByScopeIdAndSubScopeIdMatcher, true);
     }
     
+    // 根据工作者ID查找作业
     @Override
     public List<ExternalWorkerJobEntity> findJobsByWorkerId(String workerId) {
         return getList("selectExternalWorkerJobsByWorkerId", workerId);
     }
     
+    // 根据组合条件查找作业
     @Override
     public List<ExternalWorkerJobEntity> findJobsByWorkerIdAndTenantId(String workerId, String tenantId) {
         Map<String, String> paramMap = new HashMap<>();

@@ -44,6 +44,7 @@ public class JsonDataObject extends ValuedDataObject {
             this.value = mapper.convertValue(value, JsonNode.class);
     	}
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public JsonDataObject clone() {

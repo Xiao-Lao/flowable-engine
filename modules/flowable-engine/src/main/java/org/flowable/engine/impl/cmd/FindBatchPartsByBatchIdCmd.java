@@ -34,6 +34,7 @@ public class FindBatchPartsByBatchIdCmd implements Command<List<BatchPart>> {
         this.status = status;
     }
     
+    // 执行查找操作
     @Override
     public List<BatchPart> execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

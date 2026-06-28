@@ -37,6 +37,7 @@ public class DefaultFormHandler implements FormHandler {
     protected String deploymentId;
     protected List<FormPropertyHandler> formPropertyHandlers = new ArrayList<>();
 
+    // 解析配置
     @Override
     public void parseConfiguration(List<org.flowable.bpmn.model.FormProperty> formProperties, String formKey, DeploymentEntity deployment, ProcessDefinition processDefinition) {
         this.deploymentId = deployment.getId();
@@ -75,6 +76,7 @@ public class DefaultFormHandler implements FormHandler {
         }
     }
 
+    // 初始化表单
     protected void initializeFormProperties(FormDataImpl formData, ExecutionEntity execution) {
         List<FormProperty> formProperties = new ArrayList<>();
         for (FormPropertyHandler formPropertyHandler : formPropertyHandlers) {
@@ -86,6 +88,7 @@ public class DefaultFormHandler implements FormHandler {
         formData.setFormProperties(formProperties);
     }
 
+    // 提交表单
     @Override
     public void submitFormProperties(Map<String, String> properties, ExecutionEntity execution) {
         Map<String, String> propertiesCopy = new HashMap<>(properties);

@@ -51,6 +51,7 @@ public class ActivatePlanItemDefinitionMapping extends PlanItemDefinitionMapping
         return newName;
     }
 
+    // 设置迁移后的新名称
     public ActivatePlanItemDefinitionMapping withNewName(String newName) {
         this.newName = newName;
         return this;
@@ -60,6 +61,7 @@ public class ActivatePlanItemDefinitionMapping extends PlanItemDefinitionMapping
         return newAssignee;
     }
 
+    // 设置迁移后的新办理人
     public ActivatePlanItemDefinitionMapping withNewAssignee(String newAssignee) {
         this.newAssignee = newAssignee;
         return this;
@@ -69,6 +71,7 @@ public class ActivatePlanItemDefinitionMapping extends PlanItemDefinitionMapping
         return newOwner;
     }
 
+    // 设置迁移后的新所有者
     public ActivatePlanItemDefinitionMapping withNewOwner(String newOwner) {
         this.newOwner = newOwner;
         return this;
@@ -78,6 +81,7 @@ public class ActivatePlanItemDefinitionMapping extends PlanItemDefinitionMapping
         return newFormKey;
     }
 
+    // 设置迁移后的新表单Key
     public ActivatePlanItemDefinitionMapping withNewFormKey(String newFormKey) {
         this.newFormKey = newFormKey;
         return this;
@@ -87,6 +91,7 @@ public class ActivatePlanItemDefinitionMapping extends PlanItemDefinitionMapping
         return newDueDate;
     }
 
+    // 设置迁移后的新截止日期
     public ActivatePlanItemDefinitionMapping withNewDueDate(String newDueDate) {
         this.newDueDate = newDueDate;
         return this;
@@ -96,6 +101,7 @@ public class ActivatePlanItemDefinitionMapping extends PlanItemDefinitionMapping
         return newPriority;
     }
 
+    // 设置迁移后的新优先级
     public ActivatePlanItemDefinitionMapping withNewPriority(String newPriority) {
         this.newPriority = newPriority;
         return this;
@@ -105,6 +111,7 @@ public class ActivatePlanItemDefinitionMapping extends PlanItemDefinitionMapping
         return newCategory;
     }
 
+    // 设置迁移后的新分类
     public ActivatePlanItemDefinitionMapping withNewCategory(String newCategory) {
         this.newCategory = newCategory;
         return this;
@@ -114,6 +121,7 @@ public class ActivatePlanItemDefinitionMapping extends PlanItemDefinitionMapping
         return newCandidateUsers;
     }
 
+    // 设置迁移后的新候选用户
     public ActivatePlanItemDefinitionMapping withNewCandidateUsers(List<String> newCandidateUsers) {
         this.newCandidateUsers = newCandidateUsers;
         return this;
@@ -123,6 +131,7 @@ public class ActivatePlanItemDefinitionMapping extends PlanItemDefinitionMapping
         return newCandidateGroups;
     }
 
+    // 设置迁移后的新候选用户组
     public ActivatePlanItemDefinitionMapping withNewCandidateGroups(List<String> newCandidateGroups) {
         this.newCandidateGroups = newCandidateGroups;
         return this;
@@ -132,6 +141,7 @@ public class ActivatePlanItemDefinitionMapping extends PlanItemDefinitionMapping
         return withLocalVariables;
     }
 
+    // 设置迁移时的局部变量
     public ActivatePlanItemDefinitionMapping withLocalVariables(Map<String, Object> withLocalVariables) {
         this.withLocalVariables = withLocalVariables;
         return this;

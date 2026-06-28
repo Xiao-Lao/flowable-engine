@@ -42,6 +42,7 @@ public class EntityManagerSessionFactory implements SessionFactory {
         this.closeEntityManager = closeEntityManager;
     }
 
+    // 获取会话类型
     @Override
     public Class<?> getSessionType() {
         return EntityManagerSession.class;

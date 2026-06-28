@@ -53,6 +53,7 @@ public class GetEventModelCmd implements Command<EventModel>, Serializable {
         this.tenantId = tenantId;
     }
 
+    // 根据key/id/tenantId/parentDeploymentId多种组合策略查找事件定义，支持默认租户回退
     @Override
     public EventModel execute(CommandContext commandContext) {
         EventRegistryEngineConfiguration eventEngineConfiguration = CommandContextUtil.getEventRegistryConfiguration(commandContext);

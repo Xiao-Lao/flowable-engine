@@ -69,6 +69,7 @@ public class ProcessInstanceMigrationBuilderImpl implements ProcessInstanceMigra
         return this;
     }
 
+    // 迁移流程定义
     @Override
     public ProcessInstanceMigrationBuilder migrateToProcessDefinition(String processDefinitionKey, int processDefinitionVersion, String processDefinitionTenantId) {
         this.migrationDocumentBuilder.setProcessDefinitionToMigrateTo(processDefinitionKey, processDefinitionVersion);
@@ -142,6 +143,7 @@ public class ProcessInstanceMigrationBuilderImpl implements ProcessInstanceMigra
         return this;
     }
 
+    // 获取流程实例
     @Override
     public ProcessInstanceMigrationDocument getProcessInstanceMigrationDocument() {
         return this.migrationDocumentBuilder.build();
@@ -153,18 +155,21 @@ public class ProcessInstanceMigrationBuilderImpl implements ProcessInstanceMigra
         getProcessMigrationService().migrateProcessInstance(processInstanceId, document);
     }
 
+    // 校验迁移
     @Override
     public ProcessInstanceMigrationValidationResult validateMigration(String processInstanceId) {
         ProcessInstanceMigrationDocument document = migrationDocumentBuilder.build();
         return getProcessMigrationService().validateMigrationForProcessInstance(processInstanceId, document);
     }
 
+    // 迁移流程实例
     @Override
     public void migrateProcessInstances(String processDefinitionId) {
         ProcessInstanceMigrationDocument document = migrationDocumentBuilder.build();
         getProcessMigrationService().migrateProcessInstancesOfProcessDefinition(processDefinitionId, document);
     }
 
+    // 校验流程实例
     @Override
     public ProcessInstanceMigrationValidationResult validateMigrationOfProcessInstances(String processDefinitionId) {
         ProcessInstanceMigrationDocument document = migrationDocumentBuilder.build();
@@ -195,6 +200,7 @@ public class ProcessInstanceMigrationBuilderImpl implements ProcessInstanceMigra
         return getProcessMigrationService().validateMigrationForProcessInstancesOfProcessDefinition(processDefinitionKey, processDefinitionVersion, processDefinitionTenantId, document);
     }
 
+    // 获取流程迁移
     protected ProcessMigrationService getProcessMigrationService() {
         if (processInstanceMigrationService == null) {
             throw new FlowableException("ProcessInstanceMigrationService cannot be null, Obtain your builder instance from the ProcessInstanceMigrationService to access this feature");

@@ -33,6 +33,7 @@ public class StartProgressTaskCmd extends NeedsActiveTaskCmd<Void> {
         this.userId = userId;
     }
 
+    // 执行核心操作逻辑
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);

@@ -38,6 +38,7 @@ public class BaseVariableAggregatorContext implements PlanItemVariableAggregator
         return state;
     }
 
+    // 执行完成逻辑
     public static PlanItemVariableAggregatorContext complete(VariableAggregationDefinition definition) {
         return new BaseVariableAggregatorContext(definition, PlanItemVariableAggregatorContext.COMPLETE);
     }

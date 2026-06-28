@@ -40,6 +40,7 @@ public abstract class AbstractExternalWorkerJobCmd implements Command<Void> {
         this.workerId = workerId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public final Void execute(CommandContext commandContext) {
         ExternalWorkerJobEntity externalWorkerJob = resolveJob(commandContext);
@@ -69,6 +70,7 @@ public abstract class AbstractExternalWorkerJobCmd implements Command<Void> {
                 .deleteIdentityLinksByScopeIdAndType(externalWorkerJob.getCorrelationId(), ScopeTypes.EXTERNAL_WORKER);
     }
 
+    // 解析作业
     protected ExternalWorkerJobEntity resolveJob(CommandContext commandContext) {
         if (StringUtils.isEmpty(externalJobId)) {
             throw new FlowableIllegalArgumentException("externalJobId must not be empty");

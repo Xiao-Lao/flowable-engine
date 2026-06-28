@@ -29,6 +29,7 @@ public class ELExpressionExecutor {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ELExpressionExecutor.class);
 
+    // 执行输入条件表达式：预解析后通过EL引擎求值，返回条件是否满足
     public static Boolean executeInputExpression(InputClause inputClause, UnaryTests inputEntry, ExpressionManager expressionManager, ELExecutionContext executionContext) {
         if (inputClause == null) {
             throw new IllegalArgumentException("input clause is required");
@@ -60,6 +61,7 @@ public class ELExpressionExecutor {
         }
     }
 
+    // 执行输出结论表达式：预解析后通过EL引擎求值，返回输出结果
     public static Object executeOutputExpression(OutputClause outputClause, LiteralExpression outputEntry, ExpressionManager expressionManager, ELExecutionContext executionContext) {
         if (outputClause == null) {
             throw new IllegalArgumentException("output clause is required");

@@ -163,34 +163,42 @@ public abstract class ProcessEngineConfiguration extends AbstractBuildableEngine
     protected ProcessEngineConfiguration() {
     }
 
+    // 根据当前配置构建流程引擎实例
     public ProcessEngine buildProcessEngine() {
         return buildEngine();
     }
 
+    // 从默认配置文件(flowable.cfg.xml)创建流程引擎配置
     public static ProcessEngineConfiguration createProcessEngineConfigurationFromResourceDefault() {
         return createProcessEngineConfigurationFromResource("flowable.cfg.xml", "processEngineConfiguration");
     }
 
+    // 从classpath资源文件创建流程引擎配置
     public static ProcessEngineConfiguration createProcessEngineConfigurationFromResource(String resource) {
         return createProcessEngineConfigurationFromResource(resource, "processEngineConfiguration");
     }
 
+    // 从classpath资源文件创建流程引擎配置
     public static ProcessEngineConfiguration createProcessEngineConfigurationFromResource(String resource, String beanName) {
         return (ProcessEngineConfiguration) BeansConfigurationHelper.parseEngineConfigurationFromResource(resource, beanName);
     }
 
+    // 从输入流创建流程引擎配置
     public static ProcessEngineConfiguration createProcessEngineConfigurationFromInputStream(InputStream inputStream) {
         return createProcessEngineConfigurationFromInputStream(inputStream, "processEngineConfiguration");
     }
 
+    // 从输入流创建流程引擎配置
     public static ProcessEngineConfiguration createProcessEngineConfigurationFromInputStream(InputStream inputStream, String beanName) {
         return (ProcessEngineConfiguration) BeansConfigurationHelper.parseEngineConfigurationFromInputStream(inputStream, beanName);
     }
 
+    // 创建独立运行的流程引擎配置（自管理事务）
     public static ProcessEngineConfiguration createStandaloneProcessEngineConfiguration() {
         return new StandaloneProcessEngineConfiguration();
     }
 
+    // 创建基于内存数据库的独立流程引擎配置（适用于测试）
     public static ProcessEngineConfiguration createStandaloneInMemProcessEngineConfiguration() {
         return new StandaloneInMemProcessEngineConfiguration();
     }

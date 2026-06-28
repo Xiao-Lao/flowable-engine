@@ -25,8 +25,10 @@ public interface ProcessInstanceMigrationDocumentBuilder {
 
     ProcessInstanceMigrationDocumentBuilder setProcessInstanceIdsToMigrate(Set<String> processInstanceIds);
 
+    // 设置迁移的目标流程定义
     ProcessInstanceMigrationDocumentBuilder setProcessDefinitionToMigrateTo(String processDefinitionId);
 
+    // 设置迁移的目标流程定义
     ProcessInstanceMigrationDocumentBuilder setProcessDefinitionToMigrateTo(String processDefinitionKey, Integer processDefinitionVersion);
 
     ProcessInstanceMigrationDocumentBuilder setTenantId(String processDefinitionTenantId);
@@ -45,16 +47,19 @@ public interface ProcessInstanceMigrationDocumentBuilder {
 
     ProcessInstanceMigrationDocumentBuilder addActivityMigrationMappings(List<ActivityMigrationMapping> activityMigrationMappings);
 
+    // 添加活动节点迁移映射
     ProcessInstanceMigrationDocumentBuilder addActivityMigrationMapping(ActivityMigrationMapping activityMigrationMapping);
     
     ProcessInstanceMigrationDocumentBuilder addEnableActivityMappings(List<EnableActivityMapping> enableActivityMappings);
     
     ProcessInstanceMigrationDocumentBuilder addEnableActivityMapping(EnableActivityMapping enableActivityMapping);
 
+    // 添加迁移时要设置的流程变量
     ProcessInstanceMigrationDocumentBuilder addProcessInstanceVariable(String variableName, Object variableValue);
 
     ProcessInstanceMigrationDocumentBuilder addProcessInstanceVariables(Map<String, Object> processInstanceVariables);
 
+    // 构建迁移文档对象
     ProcessInstanceMigrationDocument build();
 
 }

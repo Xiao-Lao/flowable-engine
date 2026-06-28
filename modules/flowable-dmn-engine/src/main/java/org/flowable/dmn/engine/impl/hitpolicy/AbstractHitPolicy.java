@@ -71,6 +71,7 @@ public abstract class AbstractHitPolicy implements ContinueEvaluatingBehavior, C
         auditContainer.setMultipleResults(multipleResults);
     }
 
+    // 将决策结果写回执行上下文的变量栈，供后续规则引用
     @Override
     public void updateStackWithDecisionResults(List<Map<String, Object>> decisionResults, ELExecutionContext executionContext) {
         decisionResults.forEach(result -> result.forEach((k, v) -> executionContext.getStackVariables().put(k, v)));

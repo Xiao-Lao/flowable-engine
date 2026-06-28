@@ -27,10 +27,12 @@ import org.flowable.engine.impl.bpmn.parser.FieldDeclaration;
  */
 public class ClassDelegateUtil {
 
+    // 实例化委托类 - 通过反射创建配置的Java类并注入字段值
     public static Object instantiateDelegate(Class<?> clazz, List<FieldDeclaration> fieldDeclarations) {
         return instantiateDelegate(clazz.getName(), fieldDeclarations);
     }
 
+    // 实例化委托类 - 通过反射创建配置的Java类并注入字段值
     public static Object instantiateDelegate(String className, List<FieldDeclaration> fieldDeclarations) {
         Object object = ReflectUtil.instantiate(className);
         applyFieldDeclaration(fieldDeclarations, object);
@@ -45,6 +47,7 @@ public class ClassDelegateUtil {
         }
     }
 
+    // 根据不同条件分支执行相应的处理逻辑
     public static void applyFieldDeclaration(FieldDeclaration declaration, Object target) {
         Method setterMethod = ReflectUtil.getSetter(declaration.getName(), target.getClass(), declaration.getValue().getClass());
 

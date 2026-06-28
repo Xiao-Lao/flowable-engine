@@ -27,6 +27,7 @@ public class ProcessVariableScopeELResolver extends VariableContainerELResolver 
     public static final String EXECUTION_KEY = "execution";
     public static final String TASK_KEY = "task";
 
+    // 获取Value
     @Override
     public Object getValue(ELContext context, Object base, Object property) {
         if (base == null) {

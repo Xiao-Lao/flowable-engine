@@ -32,6 +32,7 @@ import org.flowable.engine.repository.ProcessDefinition;
  */
 public class MergeByDateDeploymentMergeStrategy implements DeploymentMergeStrategy {
 
+    // 准备Merge
     @Override
     public void prepareMerge(CommandContext commandContext, String deploymentId, String newTenantId) {
         List<ProcessDefinition> processDefinitions = new ProcessDefinitionQueryImpl().deploymentId(deploymentId).list();
@@ -66,6 +67,7 @@ public class MergeByDateDeploymentMergeStrategy implements DeploymentMergeStrate
         }
     }
 
+    // 排序流程定义
     protected List<ProcessDefinition> sortProcessDefinitionsByDeploymentTime(List<ProcessDefinition> allProcessDefinitionsWithKey) {
         List<String> deploymentIds = extractDeploymentIds(allProcessDefinitionsWithKey);
         Map<String, ProcessDefinition> processDefinitionLookupTable = allProcessDefinitionsWithKey
@@ -82,6 +84,7 @@ public class MergeByDateDeploymentMergeStrategy implements DeploymentMergeStrate
                 .collect(Collectors.toList());
     }
 
+    // 提取部署
     protected List<String> extractDeploymentIds(List<ProcessDefinition> allProcessDefinitionsWithKey) {
         return allProcessDefinitionsWithKey
                 .stream()

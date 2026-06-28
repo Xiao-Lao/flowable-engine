@@ -44,6 +44,7 @@ public class ModelEntityImpl extends AbstractBpmnEngineEntity implements ModelEn
 
     }
 
+    // 获取PersistentState
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -173,11 +174,13 @@ public class ModelEntityImpl extends AbstractBpmnEngineEntity implements ModelEn
         this.tenantId = tenantId;
     }
 
+    // 判断是否存在EditorSource
     @Override
     public boolean hasEditorSource() {
         return this.editorSourceValueId != null;
     }
 
+    // 判断是否存在EditorSourceExtra
     @Override
     public boolean hasEditorSourceExtra() {
         return this.editorSourceExtraValueId != null;

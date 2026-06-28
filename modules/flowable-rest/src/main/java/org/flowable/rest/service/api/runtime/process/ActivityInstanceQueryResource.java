@@ -37,6 +37,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Activity Instances" }, authorizations = { @Authorization(value = "basicAuth") })
 public class ActivityInstanceQueryResource extends ActivityInstanceBaseResource {
 
+    // 通过POST请求体中的JSON条件查询活动实例列表
     @ApiOperation(value = "Query for activity instances", tags = {"Runtime", "Query" },
             notes = "All supported JSON parameter fields allowed are exactly the same as the parameters found for getting a collection of historic task instances, but passed in as JSON-body arguments rather than URL-parameters to allow for more advanced querying and preventing errors with request-uri’s that are too long.")
     @ApiImplicitParams({

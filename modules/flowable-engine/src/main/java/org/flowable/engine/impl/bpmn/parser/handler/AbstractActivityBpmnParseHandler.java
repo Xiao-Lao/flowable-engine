@@ -28,6 +28,7 @@ import org.flowable.engine.impl.util.CommandContextUtil;
  */
 public abstract class AbstractActivityBpmnParseHandler<T extends FlowNode> extends AbstractFlowNodeBpmnParseHandler<T> {
 
+    // 解析BPMN XML元素 - 将XML定义转换为引擎内部模型对象
     @Override
     public void parse(BpmnParse bpmnParse, BaseElement element) {
         super.parse(bpmnParse, element);
@@ -37,6 +38,7 @@ public abstract class AbstractActivityBpmnParseHandler<T extends FlowNode> exten
         }
     }
 
+    // 根据解析结果创建实例对象
     protected void createMultiInstanceLoopCharacteristics(BpmnParse bpmnParse, Activity modelActivity) {
 
         MultiInstanceLoopCharacteristics loopCharacteristics = modelActivity.getLoopCharacteristics();
@@ -88,6 +90,7 @@ public abstract class AbstractActivityBpmnParseHandler<T extends FlowNode> exten
         }
     }
     
+    // 根据解析结果创建活动对象
     protected MultiInstanceActivityBehavior createMultiInstanceActivityBehavior(Activity modelActivity, MultiInstanceLoopCharacteristics loopCharacteristics, BpmnParse bpmnParse) {
         MultiInstanceActivityBehavior miActivityBehavior = null;
 

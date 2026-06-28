@@ -33,6 +33,7 @@ public class GetTypeCommentsCmd implements Command<List<Comment>>, Serializable 
         this.type = type;
     }
 
+    // 执行获取指定类型批注
     @Override
     public List<Comment> execute(CommandContext commandContext) {
         return CommandContextUtil.getCommentEntityManager(commandContext).findCommentsByType(type);

@@ -27,6 +27,7 @@ public class ApacheDigester implements PasswordEncoder {
         this.digester = digester;
     }
 
+    // 使用Apache摘要算法对密码进行编码
     @Override
     public String encode(CharSequence rawPassword, PasswordSalt passwordSalt) {
         return encodePassword(rawPassword, passwordSalt);
@@ -41,6 +42,7 @@ public class ApacheDigester implements PasswordEncoder {
         return digester;
     }
 
+    // 对原始密码加盐后进行摘要计算
     private String encodePassword(CharSequence rawPassword, PasswordSalt passwordSalt) {
         String salt = rawPassword + passwordSalt.getSource().getSalt();
         return switch (digester) {

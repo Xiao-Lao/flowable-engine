@@ -42,11 +42,13 @@ public class ClosingDataSource implements DataSource, EngineLifecycleListener {
         this.dataSource = dataSource;
     }
 
+    // 引擎构建完成后的回调，不做额外操作
     @Override
     public void onEngineBuilt(Engine engine) {
         // Nothing to do
     }
 
+    // 引擎关闭时关闭数据库连接池
     @Override
     public void onEngineClosed(Engine engine) {
         if (dataSource instanceof Closeable) {
@@ -65,6 +67,7 @@ public class ClosingDataSource implements DataSource, EngineLifecycleListener {
         return dataSource.getConnection();
     }
 
+    // 代理获取数据库连接
     @Override
     public Connection getConnection(String username, String password) throws SQLException {
         return dataSource.getConnection(username, password);
@@ -75,6 +78,7 @@ public class ClosingDataSource implements DataSource, EngineLifecycleListener {
         return dataSource.unwrap(iface);
     }
 
+    // 判断是否是指定类型的包装器
     @Override
     public boolean isWrapperFor(Class<?> iface) throws SQLException {
         return dataSource.isWrapperFor(iface);

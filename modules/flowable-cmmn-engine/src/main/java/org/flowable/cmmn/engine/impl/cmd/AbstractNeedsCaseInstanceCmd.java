@@ -33,6 +33,7 @@ public abstract class AbstractNeedsCaseInstanceCmd implements Command<Void>, Ser
         this.caseInstanceId = caseInstanceId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         if (caseInstanceId == null) {
@@ -49,6 +50,7 @@ public abstract class AbstractNeedsCaseInstanceCmd implements Command<Void>, Ser
         return null;
     }
     
+    // 内部执行
     protected abstract void internalExecute(CommandContext commandContext, CaseInstanceEntity caseInstanceEntity);
    
 }

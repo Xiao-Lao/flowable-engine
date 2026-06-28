@@ -18,6 +18,7 @@ public interface HasInParameters {
 
     List<IOParameter> getInParameters();
 
+    // 添加输入参数
     void addInParameter(IOParameter inParameter);
 
     void setInParameters(List<IOParameter> inParameters);

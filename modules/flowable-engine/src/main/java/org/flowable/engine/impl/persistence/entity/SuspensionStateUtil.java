@@ -36,6 +36,7 @@ import tools.jackson.databind.node.ObjectNode;
  */
 public class SuspensionStateUtil {
 
+    // 设置SuspensionState
     public static void setSuspensionState(ProcessDefinitionEntity processDefinitionEntity, SuspensionState state) {
         if (processDefinitionEntity.getSuspensionState() == state.getStateCode()) {
             throw new FlowableException("Cannot set suspension state '" + state + "' for " + processDefinitionEntity + "': already in state '" + state + "'.");
@@ -63,6 +64,7 @@ public class SuspensionStateUtil {
         dispatchStateChangeEvent(taskEntity, state);
     }
 
+    // 添加任务
     protected static void addTaskSuspensionStateEntryLog(TaskEntity taskEntity, SuspensionState state) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
         TaskServiceConfiguration taskServiceConfiguration = processEngineConfiguration.getTaskServiceConfiguration();
@@ -79,6 +81,7 @@ public class SuspensionStateUtil {
         }
     }
 
+    // 分发事件
     protected static void dispatchStateChangeEvent(Object entity, SuspensionState state) {
         CommandContext commandContext = Context.getCommandContext();
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

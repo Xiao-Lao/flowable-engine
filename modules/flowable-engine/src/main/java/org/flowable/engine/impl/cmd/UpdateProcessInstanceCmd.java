@@ -40,6 +40,7 @@ public class UpdateProcessInstanceCmd implements Command<Void>, Serializable {
         this.builder = builder;
     }
 
+    // 执行更新流程实例 - 校验参数、查找目标实体、记录历史
     @Override
     public Void execute(CommandContext commandContext) {
         String processInstanceId = builder.getProcessInstanceId();

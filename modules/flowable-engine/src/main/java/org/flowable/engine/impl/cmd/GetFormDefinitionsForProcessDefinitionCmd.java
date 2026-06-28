@@ -48,6 +48,7 @@ public class GetFormDefinitionsForProcessDefinitionCmd implements Command<List<F
         this.processDefinitionId = processDefinitionId;
     }
 
+    // 执行获取流程定义
     @Override
     public List<FormDefinition> execute(CommandContext commandContext) {
         ProcessDefinition processDefinition = ProcessDefinitionUtil.getProcessDefinition(processDefinitionId);
@@ -72,6 +73,7 @@ public class GetFormDefinitionsForProcessDefinitionCmd implements Command<List<F
         return formDefinitions;
     }
 
+    // 获取模型
     protected List<FormDefinition> getFormDefinitionsFromModel(BpmnModel bpmnModel, ProcessDefinition processDefinition) {
         Set<String> formKeys = new HashSet<>();
         List<FormDefinition> formDefinitions = new ArrayList<>();
@@ -101,6 +103,7 @@ public class GetFormDefinitionsForProcessDefinitionCmd implements Command<List<F
         return formDefinitions;
     }
 
+    // 添加表单 - 根据不同条件分支处理
     protected void addFormDefinitionToCollection(List<FormDefinition> formDefinitions, String formKey, ProcessDefinition processDefinition) {
         FormDefinitionQuery formDefinitionQuery = formRepositoryService.createFormDefinitionQuery().formDefinitionKey(formKey);
         Deployment deployment = CommandContextUtil.getDeploymentEntityManager().findById(processDefinition.getDeploymentId());

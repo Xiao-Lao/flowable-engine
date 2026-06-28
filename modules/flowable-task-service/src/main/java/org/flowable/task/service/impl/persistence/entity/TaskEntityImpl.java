@@ -124,6 +124,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
     protected List<IdentityLinkEntity> queryIdentityLinks;
     protected boolean forcedUpdate;
 
+    // 获取持久化状态
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -230,6 +231,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         return getTaskServiceConfiguration().getInternalTaskVariableScopeResolver().resolveParentVariableScope(this);
     }
 
+    // 初始化变量实例反向引用
     @Override
     protected void initializeVariableInstanceBackPointer(VariableInstance variableInstance) {
         variableInstance.setTaskId(id);
@@ -244,16 +246,19 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         }
     }
 
+    // 添加日志ging会话信息
     @Override
     protected void addLoggingSessionInfo(ObjectNode loggingNode) {
         // TODO
     }
 
+    // 加载变量实例
     @Override
     protected List<VariableInstanceEntity> loadVariableInstances() {
         return getVariableServiceConfiguration().getVariableService().createInternalVariableInstanceQuery().taskId(id).list();
     }
     
+    // 创建变量实例
     @Override
     protected VariableInstanceEntity createVariableInstance(String variableName, Object value) {
         VariableInstanceEntity variableInstance = super.createVariableInstance(variableName, value);
@@ -264,6 +269,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         
     }
     
+    // 删除指定范围内的变量实例
     @Override
     protected void deleteVariableInstanceForExplicitUserCall(VariableInstanceEntity variableInstance) {
         super.deleteVariableInstanceForExplicitUserCall(variableInstance);
@@ -284,6 +290,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         return potentialOwners;
     }
 
+    // 获取身份关联
     @Override
     public List<IdentityLinkEntity> getIdentityLinks() {
         if (!isIdentityLinksInitialized) {
@@ -308,6 +315,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         this.description = description;
     }
 
+    // 设置办理人
     @Override
     public void setAssignee(String assignee) {
         this.originalAssignee = this.assignee;
@@ -315,6 +323,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         assigneeUpdatedCount++;
     }
     
+    // 设置办理人值
     @Override
     public void setAssigneeValue(String assignee) {
         InternalTaskAssignmentManager taskAssignmentManager = getTaskAssignmentManager();
@@ -332,6 +341,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         this.owner = owner;
     }
     
+    // 设置负责人值
     @Override
     public void setOwnerValue(String owner) {
         InternalTaskAssignmentManager taskAssignmentManager = getTaskAssignmentManager();
@@ -362,6 +372,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         this.category = category;
     }
 
+    // 添加用户身份关联
     @Override
     public void addUserIdentityLink(String userId, String identityLinkType) {
         IdentityLinkEntityManager identityLinkEntityManager = getIdentityLinkServiceConfiguration().getIdentityLinkEntityManager();
@@ -372,6 +383,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         }
     }
 
+    // 添加组身份关联
     @Override
     public void addGroupIdentityLink(String groupId, String identityLinkType) {
         IdentityLinkEntityManager identityLinkEntityManager = getIdentityLinkServiceConfiguration().getIdentityLinkEntityManager();
@@ -382,16 +394,19 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         }
     }
 
+    // 删除候选人用户
     @Override
     public void deleteCandidateUser(String userId) {
         deleteUserIdentityLink(userId, IdentityLinkType.CANDIDATE);
     }
 
+    // 删除候选人组
     @Override
     public void deleteCandidateGroup(String groupId) {
         deleteGroupIdentityLink(groupId, IdentityLinkType.CANDIDATE);
     }
     
+    // 删除用户身份关联
     @Override
     public void deleteUserIdentityLink(String userId, String identityLinkType) {
         IdentityLinkEntityManager identityLinkEntityManager = getIdentityLinkServiceConfiguration().getIdentityLinkEntityManager();
@@ -405,6 +420,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         }
     }
     
+    // 删除组身份关联
     @Override
     public void deleteGroupIdentityLink(String groupId, String identityLinkType) {
         IdentityLinkEntityManager identityLinkEntityManager = getIdentityLinkServiceConfiguration().getIdentityLinkEntityManager();
@@ -455,6 +471,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
                 .singleResult();
     }
 
+    // 获取Specific变量
     @Override
     protected List<VariableInstanceEntity> getSpecificVariables(Collection<String> variableNames) {
         CommandContext commandContext = Context.getCommandContext();
@@ -488,6 +505,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         this.localizedName = localizedName;
     }
 
+    // 获取Description
     @Override
     public String getDescription() {
         if (localizedDescription != null && localizedDescription.length() > 0) {
@@ -686,6 +704,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         return assignee;
     }
 
+    // 获取Original办理人
     public String getOriginalAssignee() {
         // Don't ask. A stupid hack for v5 compatibility
         if (assigneeUpdatedCount > 1) {
@@ -755,6 +774,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         return delegationState;
     }
     
+    // 添加候选人用户
     @Override
     public void addCandidateUser(String userId) {
         IdentityLinkEntityManager identityLinkEntityManager = getIdentityLinkServiceConfiguration().getIdentityLinkEntityManager();
@@ -765,6 +785,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         }
     }
     
+    // 添加候选人用户s
     @Override
     public void addCandidateUsers(Collection<String> candidateUsers) {
         IdentityLinkEntityManager identityLinkEntityManager = getIdentityLinkServiceConfiguration().getIdentityLinkEntityManager();
@@ -775,6 +796,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         }
     }
     
+    // 添加候选人组
     @Override
     public void addCandidateGroup(String groupId) {
         IdentityLinkEntityManager identityLinkEntityManager = getIdentityLinkServiceConfiguration().getIdentityLinkEntityManager();
@@ -785,6 +807,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         }
     }
     
+    // 添加候选人组s
     @Override
     public void addCandidateGroups(Collection<String> candidateGroups) {
         IdentityLinkEntityManager identityLinkEntityManager = getIdentityLinkServiceConfiguration().getIdentityLinkEntityManager();
@@ -795,11 +818,13 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         }
     }
     
+    // 转换为身份关联
     protected List<IdentityLink> convertToIdentityLinks(List<IdentityLinkEntity> identityLinks) {
         List<IdentityLink> identityLinkObjects = new ArrayList<>(identityLinks);
         return identityLinkObjects;
     }
     
+    // 获取任务Assignment管理器
     protected InternalTaskAssignmentManager getTaskAssignmentManager() {
         TaskServiceConfiguration taskServiceConfiguration = getTaskServiceConfiguration();
         if (taskServiceConfiguration != null) {
@@ -809,19 +834,23 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         return null;
     }
 
+    // 获取任务服务配置
     protected TaskServiceConfiguration getTaskServiceConfiguration() {
         return (TaskServiceConfiguration) getTaskEngineConfiguration().getServiceConfigurations().get(EngineConfigurationConstants.KEY_TASK_SERVICE_CONFIG);
     }
 
+    // 获取身份关联服务配置
     protected IdentityLinkServiceConfiguration getIdentityLinkServiceConfiguration() {
         return (IdentityLinkServiceConfiguration) getTaskEngineConfiguration().getServiceConfigurations().get(EngineConfigurationConstants.KEY_IDENTITY_LINK_SERVICE_CONFIG);
     }
 
+    // 获取变量服务配置
     @Override
     protected VariableServiceConfiguration getVariableServiceConfiguration() {
         return (VariableServiceConfiguration) getTaskEngineConfiguration().getServiceConfigurations().get(EngineConfigurationConstants.KEY_VARIABLE_SERVICE_CONFIG);
     }
 
+    // 获取任务引擎配置
     protected AbstractEngineConfiguration getTaskEngineConfiguration() {
         Map<String, AbstractEngineConfiguration> engineConfigurations = CommandContextUtil.getCommandContext().getEngineConfigurations();
         AbstractEngineConfiguration engineConfiguration = null;
@@ -842,10 +871,12 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         this.delegationState = delegationState;
     }
 
+    // 获取Delegation状态字符串
     public String getDelegationStateString() { // Needed for Activiti 5 compatibility, not exposed in interface
         return (delegationState != null ? delegationState.toString() : null);
     }
 
+    // 设置Delegation状态字符串
     public void setDelegationStateString(String delegationStateString) {
         this.delegationState = (delegationStateString != null ? DelegationState.valueOf(DelegationState.class, delegationStateString) : null);
     }
@@ -875,6 +906,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         return parentTaskId;
     }
 
+    // 获取变量实例实体
     @Override
     public Map<String, VariableInstanceEntity> getVariableInstanceEntities() {
         ensureVariableInstancesInitialized();
@@ -896,11 +928,13 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         return category;
     }
 
+    // 判断是否挂起
     @Override
     public boolean isSuspended() {
         return suspensionState == SuspensionState.SUSPENDED.getStateCode() || Task.SUSPENDED.equals(state);
     }
 
+    // 获取任务本地变量
     @Override
     public Map<String, Object> getTaskLocalVariables() {
         Map<String, Object> variables = new HashMap<>();
@@ -914,6 +948,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         return variables;
     }
 
+    // 获取流程变量
     @Override
     public Map<String, Object> getProcessVariables() {
         Map<String, Object> variables = new HashMap<>();
@@ -928,6 +963,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         return variables;
     }
 
+    // 获取案例变量
     @Override
     public Map<String, Object> getCaseVariables() {
         Map<String, Object> variables = new HashMap<>();
@@ -952,6 +988,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         this.tenantId = tenantId;
     }
 
+    // 获取查询变量
     @Override
     public List<VariableInstanceEntity> getQueryVariables() {
         if (queryVariables == null && Context.getCommandContext() != null) {
@@ -964,6 +1001,7 @@ public class TaskEntityImpl extends AbstractTaskServiceVariableScopeEntity imple
         this.queryVariables = queryVariables;
     }
 
+    // 获取查询身份关联
     public List<IdentityLinkEntity> getQueryIdentityLinks() {
         if (queryIdentityLinks == null) {
             queryIdentityLinks = new LinkedList<>();

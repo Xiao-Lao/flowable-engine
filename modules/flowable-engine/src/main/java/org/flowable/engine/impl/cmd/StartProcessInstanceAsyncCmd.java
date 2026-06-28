@@ -37,6 +37,7 @@ public class StartProcessInstanceAsyncCmd extends StartProcessInstanceCmd {
         super(processInstanceBuilder);
     }
 
+    // 执行启动流程实例 - 委托ProcessInstanceHelper创建执行树、发布引擎事件
     @Override
     public ProcessInstance execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -61,6 +62,7 @@ public class StartProcessInstanceAsyncCmd extends StartProcessInstanceCmd {
         return processInstance;
     }
 
+    // 执行异步
     protected void executeAsynchronous(ExecutionEntity execution, Process process, CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         JobService jobService = processEngineConfiguration.getJobServiceConfiguration().getJobService();

@@ -104,6 +104,7 @@ public class SpringWebClientFlowableHttpClient implements FlowableAsyncHttpClien
         this.initialRequestTimeout = null;
     }
 
+    // 构建HTTP请求对象
     @Override
     public AsyncExecutableHttpRequest prepareRequest(HttpRequest requestInfo) {
         try {
@@ -178,11 +179,13 @@ public class SpringWebClientFlowableHttpClient implements FlowableAsyncHttpClien
 
     }
 
+    // 创建请求URI
     protected URI createUri(String url) throws URISyntaxException {
         String uri = SPACE_CHARACTER_PATTERN.matcher(url).replaceAll(ENCODED_SPACE_CHARACTER);
         return new URI(PLUS_CHARACTER_PATTERN.matcher(uri).replaceAll(ENCODED_PLUS_CHARACTER));
     }
 
+    // 处理文件上传请求
     protected void setRequestEntity(HttpRequest requestInfo, WebClient.RequestBodySpec requestBodySpec) {
         if (requestInfo.getBody() != null) {
             if (StringUtils.isNotEmpty(requestInfo.getBodyEncoding())) {

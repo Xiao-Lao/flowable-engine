@@ -49,6 +49,7 @@ public class AddIdentityLinkCmd extends NeedsActiveTaskCmd<Void> {
         this.identityType = identityType;
     }
 
+    // 校验 - 确保操作前置条件满足
     protected void validateParams(String taskId, String identityId, int identityIdType, String identityType) {
         if (taskId == null) {
             throw new FlowableIllegalArgumentException("taskId is null");
@@ -69,6 +70,7 @@ public class AddIdentityLinkCmd extends NeedsActiveTaskCmd<Void> {
         }
     }
 
+    // 执行添加身份关联(候选人/参与人) - 委托TaskHelper处理任务完成、记录历史、兼容Flowable5旧版本
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

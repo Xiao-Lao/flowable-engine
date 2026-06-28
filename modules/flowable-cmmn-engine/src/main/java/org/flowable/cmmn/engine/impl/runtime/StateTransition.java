@@ -128,6 +128,7 @@ public class StateTransition {
         addEventListenerTransition(PlanItemInstanceState.TERMINATED);
     }
     
+    // 添加计划项转换
     protected static void addPlanItemTransition(String state, String...transitions) {
         PLAN_ITEM_TRANSITIONS.put(state, new HashSet<>(transitions.length));
         for (String transition : transitions) {
@@ -135,6 +136,7 @@ public class StateTransition {
         }
     }
 
+    // 添加事件监听器转换
     protected static void addEventListenerTransition(String state, String...transitions) {
         EVENT_LISTENER_TRANSITIONS.put(state, new HashSet<>(transitions.length));
         for (String transition : transitions) {

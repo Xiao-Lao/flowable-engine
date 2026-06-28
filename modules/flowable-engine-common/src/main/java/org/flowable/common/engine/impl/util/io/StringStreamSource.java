@@ -25,15 +25,18 @@ public class StringStreamSource implements StreamSource {
     protected final String string;
     protected final Charset byteArrayEncoding;
 
+    // 将字符串转换为输入流源
     public StringStreamSource(String string) {
         this(string, StandardCharsets.UTF_8);
     }
 
+    // 将字符串转换为输入流源
     public StringStreamSource(String string, String byteArrayEncoding) {
         this.string = string;
         this.byteArrayEncoding = Charset.forName(byteArrayEncoding);
     }
 
+    // 将字符串转换为输入流源
     public StringStreamSource(String string, Charset byteArrayEncoding) {
         this.string = string;
         this.byteArrayEncoding = byteArrayEncoding;

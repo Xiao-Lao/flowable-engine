@@ -23,6 +23,7 @@ public class ProcessValidatorFactory {
 
     protected ServiceTaskValidator customServiceTaskValidator;
 
+    // 创建流程校验器实例
     public ProcessValidator createDefaultProcessValidator() {
         ProcessValidatorImpl processValidator = new ProcessValidatorImpl();
 

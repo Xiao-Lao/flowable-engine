@@ -64,6 +64,7 @@ public class CaseInstanceEntityManagerImpl
         super(cmmnEngineConfiguration, caseInstanceDataManager);
     }
 
+    // 创建案例实例查询
     @Override
     public CaseInstanceQuery createCaseInstanceQuery() {
         return new CaseInstanceQueryImpl(engineConfiguration.getCommandExecutor(), engineConfiguration);
@@ -94,6 +95,7 @@ public class CaseInstanceEntityManagerImpl
         return dataManager.countByCriteria((CaseInstanceQueryImpl) query);
     }
 
+    // 执行删除操作
     @Override
     public void delete(String caseInstanceId, boolean cascade, String deleteReason) {
         CaseInstanceEntity caseInstanceEntity = dataManager.findById(caseInstanceId);
@@ -209,6 +211,7 @@ public class CaseInstanceEntityManagerImpl
         delete(caseInstanceEntity);
     }
 
+    // 判断是否为根案例实例
     protected boolean isRootCaseInstance(CaseInstanceEntity caseInstanceEntity) {
         // A case instance is a root case instance when it doesn't have a callback or,
         // it is not a child of case or process instance
@@ -217,6 +220,7 @@ public class CaseInstanceEntityManagerImpl
                 && !CallbackTypes.EXECUTION_CHILD_CASE.equals(caseInstanceEntity.getCallbackType()));
     }
 
+    // 收集计划项实例
     protected void collectPlanItemInstances(PlanItemInstanceContainer planItemInstanceContainer,
             List<PlanItemInstanceEntity> stagePlanItemInstanceEntities, List<PlanItemInstanceEntity> childTaskPlanItemInstanceEntities) {
         
@@ -235,6 +239,7 @@ public class CaseInstanceEntityManagerImpl
         }
     }
 
+    // 更新锁定时间
     @Override
     public void updateLockTime(String caseInstanceId, String lockOwner, Date lockTime) {
         Date expirationTime = getClock().getCurrentTime();
@@ -252,6 +257,7 @@ public class CaseInstanceEntityManagerImpl
         dataManager.clearAllLockTimes(lockOwner);
     }
 
+    // 更新案例实例业务键
     @Override
     public void updateCaseInstanceBusinessKey(CaseInstanceEntity caseInstanceEntity, String businessKey) {
         if (businessKey != null) {
@@ -268,12 +274,14 @@ public class CaseInstanceEntityManagerImpl
         }
     }
 
+    // 更新案例实例到期日
     @Override
     public void updateCaseInstanceDueDate(CaseInstanceEntity caseInstanceEntity, Date dueDate) {
         caseInstanceEntity.setDueDate(dueDate);
         engineConfiguration.getCmmnHistoryManager().recordUpdateDueDate(caseInstanceEntity, dueDate);
     }
 
+    // 更新案例实例签收时间
     @Override
     public void updateCaseInstanceClaimTime(CaseInstanceEntity caseInstanceEntity, Date claimTime, String claimedBy) {
         caseInstanceEntity.setClaimTime(claimTime);

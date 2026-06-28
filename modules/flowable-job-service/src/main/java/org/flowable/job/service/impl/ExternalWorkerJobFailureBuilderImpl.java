@@ -61,6 +61,7 @@ public class ExternalWorkerJobFailureBuilderImpl implements ExternalWorkerJobFai
         return this;
     }
 
+    // 重试失败的作业
     @Override
     public ExternalWorkerJobFailureBuilder retryTimeout(Duration retryTimeout) {
         this.retryTimeout = retryTimeout;

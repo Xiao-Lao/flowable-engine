@@ -50,6 +50,7 @@ import org.flowable.variable.api.persistence.entity.VariableInstance;
  */
 public interface CmmnRuntimeService {
 
+    // 创建案例实例构建器
     CaseInstanceBuilder createCaseInstanceBuilder();
 
     /**
@@ -60,38 +61,55 @@ public interface CmmnRuntimeService {
      */
     CaseInstanceUpdateBuilder createCaseInstanceUpdateBuilder(String caseInstanceId);
 
+    // 创建计划项实例状态转换构建器，用于自定义状态转换参数
     PlanItemInstanceTransitionBuilder createPlanItemInstanceTransitionBuilder(String planItemInstanceId);
     
+    // 触发指定的计划项实例，使其执行状态转换
     void triggerPlanItemInstance(String planItemInstanceId);
     
+    // 启用指定的计划项实例
     void enablePlanItemInstance(String planItemInstanceId);
     
+    // 查询启动表单字段
     void startPlanItemInstance(String planItemInstanceId);
     
+    // 禁用指定的计划项实例
     void disablePlanItemInstance(String planItemInstanceId);
 
+    // 完成指定的阶段计划项实例
     void completeStagePlanItemInstance(String planItemInstanceId);
 
+    // 完成指定的阶段计划项实例，可强制完成
     void completeStagePlanItemInstance(String planItemInstanceId, boolean force);
     
+    // 完成指定的案例实例
     void completeCaseInstance(String caseInstanceId);
     
+    // 终止指定的案例实例
     void terminateCaseInstance(String caseInstanceId);
 
+    // 批量终止案例实例
     void bulkTerminateCaseInstances(Collection<String> caseInstanceId);
 
+    // 终止指定的计划项实例
     void terminatePlanItemInstance(String planItemInstanceId);
     
+    // 删除指定的案例实例
     void deleteCaseInstance(String caseInstanceId);
 
+    // 批量删除案例实例
     void bulkDeleteCaseInstances(Collection<String> caseInstanceId);
 
+    // 重新评估指定案例实例的准则条件
     void evaluateCriteria(String caseInstanceId);
     
+    // 完成指定的通用事件监听器实例
     void completeGenericEventListenerInstance(String genericEventListenerInstanceId);
 
+    // 完成指定的用户事件监听器实例
     void completeUserEventListenerInstance(String userEventListenerInstanceId);
     
+    // 完成指定的意图事件监听器实例
     void completeIntentEventListenerInstance(String intentEventListenerInstanceId);
     
     /**
@@ -221,30 +239,43 @@ public interface CmmnRuntimeService {
      */
     boolean hasLocalVariable(String planItemInstanceId, String variableName);
 
+    // 批量设置案例实例作用域内的变量
     void setVariables(String caseInstanceId, Map<String, Object> variables);
     
+    // 设置案例实例作用域内的单个变量
     void setVariable(String caseInstanceId, String variableName, Object variableValue);
     
+    // 批量设置计划项实例的局部变量
     void setLocalVariables(String planItemInstanceId, Map<String, Object> variables);
     
+    // 设置计划项实例的单个局部变量
     void setLocalVariable(String planItemInstanceId, String variableName, Object variableValue);
     
+    // 异步批量设置案例实例作用域内的变量
     void setVariablesAsync(String caseInstanceId, Map<String, Object> variables);
     
+    // 异步设置案例实例作用域内的单个变量
     void setVariableAsync(String caseInstanceId, String variableName, Object variableValue);
     
+    // 异步批量设置计划项实例的局部变量
     void setLocalVariablesAsync(String planItemInstanceId, Map<String, Object> variables);
     
+    // 异步设置计划项实例的单个局部变量
     void setLocalVariableAsync(String planItemInstanceId, String variableName, Object variableValue);
     
+    // 移除指定的变量
     void removeVariable(String caseInstanceId, String variableName);
     
+    // 移除指定的变量
     void removeVariables(String caseInstanceId, Collection<String> variableNames);
     
+    // 移除指定的变量
     void removeLocalVariable(String planItemInstanceId, String variableName);
     
+    // 移除指定的变量
     void removeLocalVariables(String planItemInstanceId, Collection<String> variableNames);
     
+    // 创建变量实例查询对象
     VariableInstanceQuery createVariableInstanceQuery();
 
     /**
@@ -255,18 +286,25 @@ public interface CmmnRuntimeService {
      */
     void setCaseInstanceName(String caseInstanceId, String caseName);
 
+    // 创建案例实例查询对象
     CaseInstanceQuery createCaseInstanceQuery();
     
+    // 创建计划项实例查询对象
     PlanItemInstanceQuery createPlanItemInstanceQuery();
     
+    // 创建里程碑实例查询对象
     MilestoneInstanceQuery createMilestoneInstanceQuery();
     
+    // 创建通用事件监听器Instance查询对象
     GenericEventListenerInstanceQuery createGenericEventListenerInstanceQuery();
     
+    // 创建信号事件监听器Instance查询对象
     SignalEventListenerInstanceQuery createSignalEventListenerInstanceQuery();
     
+    // 创建意图事件监听器Instance查询对象
     IntentEventListenerInstanceQuery createIntentEventListenerInstanceQuery();
 
+    // 创建用户事件监听器Instance查询对象
     UserEventListenerInstanceQuery createUserEventListenerInstanceQuery();
     
     /**

@@ -29,6 +29,7 @@ public class DefaultProcessJobParentStateResolver implements InternalJobParentSt
         this.processEngineConfiguration = processEngineConfiguration;
     }
 
+    // 判断是否Suspended
     @Override
     public boolean isSuspended(Job job) {
         if (StringUtils.isEmpty(job.getProcessInstanceId())) {

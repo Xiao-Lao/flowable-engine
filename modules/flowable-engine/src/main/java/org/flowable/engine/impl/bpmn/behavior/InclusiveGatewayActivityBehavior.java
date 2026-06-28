@@ -41,6 +41,7 @@ public class InclusiveGatewayActivityBehavior extends GatewayActivityBehavior im
 
     private static final Logger LOGGER = LoggerFactory.getLogger(InclusiveGatewayActivityBehavior.class.getName());
 
+    // 执行包容网关的运行时行为 - 将当前执行设为非活动状态
     @Override
     public void execute(DelegateExecution execution) {
         // The join in the inclusive gateway works as follows:
@@ -60,6 +61,7 @@ public class InclusiveGatewayActivityBehavior extends GatewayActivityBehavior im
         executeInclusiveGatewayLogic(executionEntity, true);
     }
 
+    // 执行网关
     protected void executeInclusiveGatewayLogic(ExecutionEntity execution, boolean inactiveCheck) {
         CommandContext commandContext = Context.getCommandContext();
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager(commandContext);

@@ -33,6 +33,7 @@ public class Flowable5Util {
 
     public static final String V5_ENGINE_TAG = "v5";
     
+    // 判断是否流程引擎
     public static boolean isJobHandledByV5Engine(JobInfo jobInfo) {
         if (!(jobInfo instanceof Job job)) { // v5 only knew one type of jobs
             return false;
@@ -52,6 +53,7 @@ public class Flowable5Util {
         return false;
     }
 
+    // 判断是否流程定义
     public static boolean isFlowable5ProcessDefinitionId(CommandContext commandContext, final String processDefinitionId) {
 
         if (processDefinitionId == null) {
@@ -97,6 +99,7 @@ public class Flowable5Util {
         }
     }
 
+    // 判断是否部署
     public static boolean isFlowable5Deployment(Deployment deployment, CommandContext commandContext) {
         return isFlowable5Deployment(deployment, CommandContextUtil.getProcessEngineConfiguration(commandContext));
     }
@@ -109,6 +112,7 @@ public class Flowable5Util {
         return false;
     }
 
+    // 判断是否流程定义
     public static boolean isFlowable5ProcessDefinition(ProcessDefinition processDefinition, CommandContext commandContext) {
         return isFlowable5ProcessDefinition(processDefinition, CommandContextUtil.getProcessEngineConfiguration(commandContext));
     }
@@ -121,6 +125,7 @@ public class Flowable5Util {
         return false;
     }
 
+    // 判断是否实体
     public static boolean isV5Entity(String tag, String id, String entityType, ProcessEngineConfigurationImpl processEngineConfiguration) {
         if (isVersion5Tag(tag)) {
             if (!processEngineConfiguration.isFlowable5CompatibilityEnabled() || processEngineConfiguration.getFlowable5CompatibilityHandler() == null) {
@@ -141,6 +146,7 @@ public class Flowable5Util {
         return V5_ENGINE_TAG.equals(tag) || "activiti-5".equals(tag);
     }
 
+    // 获取处理器
     public static Flowable5CompatibilityHandler getFlowable5CompatibilityHandler() {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
 

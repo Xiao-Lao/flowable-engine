@@ -410,6 +410,7 @@ public abstract class AbstractEngineConfiguration {
 
     protected VariableValueConversionHandler variableValueConversionHandler;
 
+    // 将当前引擎配置注册到全局引擎配置表中，使其他引擎可以通过key查找到本引擎
     protected void initEngineConfigurations() {
         addEngineConfiguration(getEngineCfgKey(), getEngineScopeType(), this);
     }
@@ -417,6 +418,7 @@ public abstract class AbstractEngineConfiguration {
     // DataSource
     // ///////////////////////////////////////////////////////////////
 
+    // 初始化数据源：优先JNDI查找，其次根据JDBC参数创建连接池，最后自动检测数据库类型
     protected void initDataSource() {
         if (dataSource == null) {
             if (dataSourceJndiName != null) {
@@ -473,6 +475,7 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 根据数据源元数据自动检测数据库类型，并为MSSQL调整批量插入参数上限
     public void initDatabaseType() {
         databaseType = DbUtil.determineDatabaseType(dataSource, logger, databaseTypeMappings);
 
@@ -483,6 +486,7 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 初始化数据库Schema管理器，用于引擎启动时的建表、升级、验证操作
     public void initSchemaManager() {
         if (this.commonSchemaManager == null) {
             this.commonSchemaManager = new CommonDbSchemaManager();
@@ -496,6 +500,7 @@ public abstract class AbstractEngineConfiguration {
 
     protected abstract SchemaManager createEngineSchemaManager();
 
+    // 创建Schema管理命令：引擎启动时根据databaseSchemaUpdate策略执行DDL操作
     public void initSchemaManagementCommand() {
         if (schemaManagementCmd == null) {
             if (usingRelationalDatabase && databaseSchemaUpdate != null) {
@@ -521,6 +526,7 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 按顺序初始化命令执行器的各个组件：默认配置、调用器、拦截器链、执行器
     public void initCommandExecutors() {
         initDefaultCommandConfig();
         initSchemaCommandConfig();
@@ -548,6 +554,7 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 组装命令拦截器列表：自定义前置拦截器 + 默认拦截器 + 自定义后置拦截器 + 命令调用器
     public void initCommandInterceptors() {
         if (commandInterceptors == null) {
             commandInterceptors = new ArrayList<>();
@@ -562,6 +569,7 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 构建默认拦截器链：日志 -> CockroachDB重试(可选) -> 事务 -> 命令上下文 -> 事务上下文 -> 附加拦截器
     public Collection<? extends CommandInterceptor> getDefaultCommandInterceptors() {
         if (defaultCommandInterceptors == null) {
             List<CommandInterceptor> interceptors = new ArrayList<>();
@@ -608,6 +616,7 @@ public abstract class AbstractEngineConfiguration {
         return null;
     }
 
+    // 将拦截器列表串联成责任链并创建命令执行器
     public void initCommandExecutor() {
         if (commandExecutor == null) {
             CommandInterceptor first = initInterceptorChain(commandInterceptors);
@@ -615,6 +624,7 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 将拦截器列表串联为链表结构，每个拦截器的next指向下一个，返回链头
     public CommandInterceptor initInterceptorChain(List<CommandInterceptor> chain) {
         if (chain == null || chain.isEmpty()) {
             throw new FlowableException("invalid command interceptor chain configuration: " + chain);
@@ -701,6 +711,8 @@ public abstract class AbstractEngineConfiguration {
     // myBatis SqlSessionFactory
     // ////////////////////////////////////////////////
 
+    // 初始化会话工厂集合：注册DbSqlSession、EntityCache、LoggingSession等工厂
+    // 会话工厂在每次命令执行时创建对应的会话实例，管理数据库操作和缓存
     public void initSessionFactories() {
         if (sessionFactories == null) {
             sessionFactories = new HashMap<>();
@@ -736,6 +748,7 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 创建并配置DbSqlSession工厂：设置数据库类型、表前缀、批量插入参数等
     public void initDbSqlSessionFactory() {
         if (dbSqlSessionFactory == null) {
             dbSqlSessionFactory = createDbSqlSessionFactory();
@@ -754,22 +767,26 @@ public abstract class AbstractEngineConfiguration {
         addSessionFactory(dbSqlSessionFactory);
     }
 
+    // 注册Schema管理数据库配置会话工厂
     protected void initSchemaManagerDatabaseConfigurationSessionFactory() {
         if (!sessionFactories.containsKey(SchemaManagerDatabaseConfiguration.class)) {
             addSessionFactory(new SchemaManagerDatabaseConfigurationSessionFactory());
         }
     }
 
+    // 创建DbSqlSessionFactory实例
     public DbSqlSessionFactory createDbSqlSessionFactory() {
         return new DbSqlSessionFactory(usePrefixId);
     }
 
     protected abstract void initDbSqlSessionFactoryEntitySettings();
 
+    // 设置实体的插入和删除顺序，保证外键约束下的正确执行顺序
     protected void defaultInitDbSqlSessionFactoryEntitySettings(List<Class<? extends Entity>> insertOrder, List<Class<? extends Entity>> deleteOrder) {
         defaultInitDbSqlSessionFactoryEntitySettings(insertOrder, deleteOrder, Collections.emptyList());
     }
 
+    // 默认的实体配置初始化，子类可覆盖
     protected void defaultInitDbSqlSessionFactoryEntitySettings(List<Class<? extends Entity>> insertOrder, List<Class<? extends Entity>> deleteOrder, Collection<Class<? extends Entity>> immutableEntities) {
         if (insertOrder != null) {
             for (Class<? extends Entity> clazz : insertOrder) {
@@ -792,6 +809,7 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 根据事务管理模式选择事务工厂：外部管理用ManagedTransactionFactory，否则用JdbcTransactionFactory
     public void initTransactionFactory() {
         if (transactionFactory == null) {
             if (transactionsExternallyManaged) {
@@ -805,6 +823,7 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 初始化MyBatis SqlSessionFactory：加载XML配置、设置数据库方言属性、注册类型处理器和自定义映射
     public void initSqlSessionFactory() {
         if (sqlSessionFactory == null) {
             InputStream inputStream = null;
@@ -850,10 +869,12 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 返回引擎数据库属性文件的资源路径
     public String pathToEngineDbProperties() {
         return "org/flowable/common/db/properties/" + databaseType + ".properties";
     }
 
+    // 构建MyBatis Configuration：设置环境、注册类型处理器、添加拦截器插件，然后解析XML
     public Configuration initMybatisConfiguration(Environment environment, Reader reader, Properties properties) {
         XMLConfigBuilder parser = new XMLConfigBuilder(reader, "", properties);
         Configuration configuration = parser.getConfiguration();
@@ -874,6 +895,7 @@ public abstract class AbstractEngineConfiguration {
         return configuration;
     }
 
+    // 初始化自定义MyBatis映射器集合
     public void initCustomMybatisMappers(Configuration configuration) {
         if (getCustomMybatisMappers() != null) {
             for (Class<?> clazz : getCustomMybatisMappers()) {
@@ -884,6 +906,8 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 注册MyBatis类型处理器，解决驱动返回特定对象类型的问题
+    // 针对MSSQL的varchar/nvarchar和DB2的编码差异做特殊处理
     public void initMybatisTypeHandlers(Configuration configuration) {
         // When mapping into Map<String, Object> there is currently a problem with MyBatis.
         // It will return objects which are driver specific.
@@ -953,6 +977,7 @@ public abstract class AbstractEngineConfiguration {
         handlerRegistry.register(Object.class, JdbcType.SQLXML, new SqlxmlTypeHandler());
     }
 
+    // 初始化自定义MyBatis拦截器集合
     public void initCustomMybatisInterceptors(Configuration configuration) {
       if (customMybatisInterceptors!=null){
         for (Interceptor interceptor :customMybatisInterceptors){
@@ -961,10 +986,12 @@ public abstract class AbstractEngineConfiguration {
       }
     }
 
+    // 如果启用了SQL日志则添加执行时间统计插件
     public void initMyBatisLogSqlExecutionTimePlugin(Configuration configuration) {
         configuration.addInterceptor(new LogSqlExecutionTimePlugin());
     }
 
+    // 解析MyBatis配置文件构建SqlSessionFactory
     public Configuration parseMybatisConfiguration(XMLConfigBuilder parser) {
         Configuration configuration = parser.parse();
 
@@ -972,6 +999,7 @@ public abstract class AbstractEngineConfiguration {
         return configuration;
     }
 
+    // 应用自定义和依赖引擎的MyBatis配置：类型别名、类型处理器、XML映射文件
     protected void applyCustomMybatisCustomizations(Configuration configuration) {
         initCustomMybatisMappers(configuration);
 
@@ -990,6 +1018,7 @@ public abstract class AbstractEngineConfiguration {
         parseCustomMybatisXMLMappers(configuration);
     }
 
+    // 解析自定义的MyBatis XML映射文件
     public void parseCustomMybatisXMLMappers(Configuration configuration) {
         if (getCustomMybatisXMLMappers() != null) {
             for (String resource : getCustomMybatisXMLMappers()) {
@@ -998,6 +1027,7 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 解析依赖引擎的MyBatis XML映射文件
     public void parseDependentEngineMybatisXMLMappers(Configuration configuration) {
         if (getDependentEngineMyBatisXmlMappers() != null) {
             for (String resource : getDependentEngineMyBatisXmlMappers()) {
@@ -1006,12 +1036,14 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 解析单个MyBatis XML映射文件并注册到配置中
     protected void parseMybatisXmlMapping(Configuration configuration, String resource) {
         // see XMLConfigBuilder.mapperElement()
         XMLMapperBuilder mapperParser = new XMLMapperBuilder(getResourceAsStream(resource), configuration, resource, configuration.getSqlFragments());
         mapperParser.parse();
     }
 
+    // 从类路径加载资源流
     protected InputStream getResourceAsStream(String resource) {
         ClassLoader classLoader = getClassLoader();
         if (classLoader != null) {
@@ -1031,6 +1063,7 @@ public abstract class AbstractEngineConfiguration {
 
     public abstract InputStream getMyBatisXmlConfigurationStream();
     
+    // 收集所有引擎配置器：引擎特有的 + 显式添加的 + ServiceLoader自动发现的，按优先级排序
     public void initConfigurators() {
 
         allConfigurators = new ArrayList<>();
@@ -1065,6 +1098,7 @@ public abstract class AbstractEngineConfiguration {
                 // configurator)
                 allConfigurators.sort(new Comparator<>() {
 
+                    // 按优先级排序引擎配置器
                     @Override
                     public int compare(EngineConfigurator configurator1, EngineConfigurator configurator2) {
                         int priority1 = configurator1.getPriority();
@@ -1090,6 +1124,7 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 关闭引擎时释放资源，如果数据源是引擎内部创建的连接池则强制关闭所有连接
     public void close() {
         if (forceCloseMybatisConnectionPool && dataSource instanceof PooledDataSource) {
             /*
@@ -1106,6 +1141,7 @@ public abstract class AbstractEngineConfiguration {
         return Collections.emptyList();
     }
 
+    // 在引擎初始化之前依次执行所有配置器的beforeInit回调
     public void configuratorsBeforeInit() {
         for (EngineConfigurator configurator : allConfigurators) {
             logger.info("Executing beforeInit() of {} (priority:{})", configurator.getClass(), configurator.getPriority());
@@ -1113,6 +1149,7 @@ public abstract class AbstractEngineConfiguration {
         }
     }
     
+    // 在引擎初始化完成后依次执行所有配置器的configure回调
     public void configuratorsAfterInit() {
         for (EngineConfigurator configurator : allConfigurators) {
             logger.info("Executing configure() of {} (priority:{})", configurator.getClass(), configurator.getPriority());
@@ -1120,6 +1157,7 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 获取或创建指定名称的分布式锁管理器
     public LockManager getLockManager(String lockName) {
         return new LockManagerImpl(commandExecutor, lockName, getLockPollRate(), getEngineCfgKey());
     }
@@ -1147,6 +1185,7 @@ public abstract class AbstractEngineConfiguration {
         return this;
     }
 
+    // 注册引擎生命周期监听器
     public void addEngineLifecycleListener(EngineLifecycleListener engineLifecycleListener) {
         if (this.engineLifecycleListeners == null) {
             this.engineLifecycleListeners = new ArrayList<>();
@@ -1190,6 +1229,7 @@ public abstract class AbstractEngineConfiguration {
         return this;
     }
 
+    // 注册额外的Schema管理器
     public AbstractEngineConfiguration addAdditionalSchemaManager(SchemaManager schemaManager) {
         if (this.additionalSchemaManagers == null) {
             this.additionalSchemaManagers = new HashMap<>();
@@ -1440,6 +1480,7 @@ public abstract class AbstractEngineConfiguration {
         return agendaOperationExecutionListeners;
     }
 
+    // 注册议程操作执行监听器
     public AbstractEngineConfiguration addAgendaOperationExecutionListener(AgendaOperationExecutionListener listener) {
         if (this.agendaOperationExecutionListeners == null) {
             this.agendaOperationExecutionListeners = new ArrayList<>();
@@ -1457,6 +1498,7 @@ public abstract class AbstractEngineConfiguration {
         return customPreCommandInterceptors;
     }
 
+    // 注册自定义前置命令拦截器
     public AbstractEngineConfiguration addCustomPreCommandInterceptor(CommandInterceptor commandInterceptor) {
         if (this.customPreCommandInterceptors == null) {
             this.customPreCommandInterceptors = new ArrayList<>();
@@ -1474,6 +1516,7 @@ public abstract class AbstractEngineConfiguration {
         return customPostCommandInterceptors;
     }
 
+    // 注册自定义后置命令拦截器
     public AbstractEngineConfiguration addCustomPostCommandInterceptor(CommandInterceptor commandInterceptor) {
         if (this.customPostCommandInterceptors == null) {
             this.customPostCommandInterceptors = new ArrayList<>();
@@ -1505,6 +1548,7 @@ public abstract class AbstractEngineConfiguration {
         return this;
     }
 
+    // 注册引擎配置到全局配置映射表
     public void addEngineConfiguration(String key, String scopeType, AbstractEngineConfiguration engineConfiguration) {
         if (engineConfigurations == null) {
             engineConfigurations = new HashMap<>();
@@ -1522,6 +1566,7 @@ public abstract class AbstractEngineConfiguration {
         return this;
     }
 
+    // 注册服务配置到全局服务映射表
     public void addServiceConfiguration(String key, AbstractServiceConfiguration serviceConfiguration) {
         if (serviceConfigurations == null) {
             serviceConfigurations = new HashMap<>();
@@ -1538,6 +1583,7 @@ public abstract class AbstractEngineConfiguration {
         return this;
     }
     
+    // 注册事件注册表消费者
     public void addEventRegistryEventConsumer(String key, EventRegistryEventConsumer eventRegistryEventConsumer) {
         if (eventRegistryEventConsumers == null) {
             eventRegistryEventConsumers = new HashMap<>();
@@ -1671,6 +1717,7 @@ public abstract class AbstractEngineConfiguration {
         return customSessionFactories;
     }
 
+    // 注册自定义会话工厂
     public AbstractEngineConfiguration addCustomSessionFactory(SessionFactory sessionFactory) {
         if (customSessionFactories == null) {
             customSessionFactories = new ArrayList<>();
@@ -1859,6 +1906,7 @@ public abstract class AbstractEngineConfiguration {
         return this;
     }
 
+    // 初始化事件分发器，创建FlowableEventDispatcherImpl
     public void initEventDispatcher() {
         if (this.eventDispatcher == null) {
             this.eventDispatcher = new FlowableEventDispatcherImpl();
@@ -1872,6 +1920,7 @@ public abstract class AbstractEngineConfiguration {
         initTypedEventListeners();
     }
 
+    // 注册配置中指定的事件监听器
     protected void initEventListeners() {
         if (eventListeners != null) {
             for (FlowableEventListener listenerToAdd : eventListeners) {
@@ -1880,12 +1929,14 @@ public abstract class AbstractEngineConfiguration {
         }
     }
 
+    // 注册额外的事件分发动作
     protected void initAdditionalEventDispatchActions() {
         if (this.additionalEventDispatchActions == null) {
             this.additionalEventDispatchActions = new ArrayList<>();
         }
     }
 
+    // 注册按事件类型分类的监听器
     protected void initTypedEventListeners() {
         if (typedEventListeners != null) {
             for (Map.Entry<String, List<FlowableEventListener>> listenersToAdd : typedEventListeners.entrySet()) {
@@ -2070,6 +2121,7 @@ public abstract class AbstractEngineConfiguration {
         return configurators;
     }
 
+    // 注册引擎配置器
     public AbstractEngineConfiguration addConfigurator(EngineConfigurator configurator) {
         if (configurators == null) {
             configurators = new ArrayList<>();

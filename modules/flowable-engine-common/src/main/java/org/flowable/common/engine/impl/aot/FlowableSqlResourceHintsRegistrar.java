@@ -23,6 +23,7 @@ import org.springframework.aot.hint.ResourceHints;
  */
 public class FlowableSqlResourceHintsRegistrar {
 
+    // 注册SQL脚本资源到AOT运行时提示
     public static void registerSqlResources(String baseFolder, ResourceHints resourceHints) {
         Stream.of("create", "drop", "upgrade")
                 .forEach(folder -> resourceHints.registerPattern(baseFolder + "/" + folder + "/*.sql"));

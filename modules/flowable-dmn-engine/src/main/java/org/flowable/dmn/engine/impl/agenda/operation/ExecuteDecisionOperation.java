@@ -35,6 +35,7 @@ public class ExecuteDecisionOperation extends DmnOperation {
         this.decision = decision;
     }
 
+    // 执行单个决策表，结果存入审计容器（若属于决策服务则作为子决策记录）
     @Override
     public void run() {
         DmnEngineConfiguration dmnEngineConfiguration = CommandContextUtil.getDmnEngineConfiguration();

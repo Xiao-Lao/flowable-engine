@@ -46,6 +46,7 @@ public class EventSubscriptionResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 根据ID获取事件订阅详情
     @ApiOperation(value = "Get a single event subscription", tags = { "Event subscriptions" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the event subscription exists and is returned."),

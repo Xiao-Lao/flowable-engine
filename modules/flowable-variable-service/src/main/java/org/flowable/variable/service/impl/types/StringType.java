@@ -50,6 +50,7 @@ public class StringType implements VariableType {
         return valueFields.getTextValue();
     }
 
+    // 设置值
     @Override
     public void setValue(Object value, ValueFields valueFields) {
         if (value == null) {
@@ -61,6 +62,7 @@ public class StringType implements VariableType {
         }
     }
 
+    // 判断是否可存储
     @Override
     public boolean isAbleToStore(Object value) {
         if (value == null) {

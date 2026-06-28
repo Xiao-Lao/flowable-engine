@@ -64,6 +64,7 @@ public class LockCmd implements Command<Boolean> {
         this.forceAcquireAfter = forceAcquireAfter;
     }
 
+    // 尝试在数据库中获取指定名称的锁
     @Override
     public Boolean execute(CommandContext commandContext) {
         AbstractEngineConfiguration engineConfiguration = commandContext.getEngineConfigurations().get(engineType);

@@ -77,11 +77,13 @@ public class PlanItemInstanceEntityManagerImpl
         return new PlanItemInstanceEntityImpl(historicPlanItemInstance);
     }
 
+    // 创建计划项实例实体构建器
     @Override
     public PlanItemInstanceEntityBuilder createPlanItemInstanceEntityBuilder() {
         return new PlanItemInstanceEntityBuilderImpl(this);
     }
 
+    // 创建子级计划项实例
     public PlanItemInstanceEntity createChildPlanItemInstance(PlanItemInstanceEntityBuilderImpl builder) {
         ExpressionManager expressionManager = engineConfiguration.getExpressionManager();
 
@@ -153,6 +155,7 @@ public class PlanItemInstanceEntityManagerImpl
         return planItemInstanceEntity;
     }
     
+    // 添加计划项实例父级
     protected void addPlanItemInstanceToParent(PlanItemInstanceEntity planItemInstanceEntity) {
         if (planItemInstanceEntity.getStageInstanceId() != null) {
             PlanItemInstanceEntity stagePlanItemInstanceEntity = engineConfiguration.getPlanItemInstanceEntityManager()
@@ -388,6 +391,7 @@ public class PlanItemInstanceEntityManagerImpl
         dataManager.deleteByCaseInstanceId(caseInstanceId);
     }
     
+    // 创建计划项实例查询
     @Override
     public PlanItemInstanceQuery createPlanItemInstanceQuery() {
         return new PlanItemInstanceQueryImpl(engineConfiguration.getCommandExecutor(), engineConfiguration);
@@ -439,6 +443,7 @@ public class PlanItemInstanceEntityManagerImpl
         return dataManager.findByCaseInstanceIdAndTypeAndState(caseInstanceId, planItemDefinitionTypes, states, ended);
     }
 
+    // 更新人工任务计划项实例办理人
     @Override
     public PlanItemInstanceEntity updateHumanTaskPlanItemInstanceAssignee(TaskEntity taskEntity, String assignee) {
         PlanItemInstanceEntity planItemInstanceEntity = null;
@@ -455,6 +460,7 @@ public class PlanItemInstanceEntityManagerImpl
         return planItemInstanceEntity;
     }
 
+    // 获取原始办理人
     protected Object getOriginalAssignee(TaskEntity taskEntity) {
         if (taskEntity.getOriginalPersistentState() != null) {
             return ((Map<String, Object>) taskEntity.getOriginalPersistentState()).get("assignee");
@@ -463,6 +469,7 @@ public class PlanItemInstanceEntityManagerImpl
         }
     }
 
+    // 更新人工任务计划项实例已完成
     @Override
     public PlanItemInstanceEntity updateHumanTaskPlanItemInstanceCompletedBy(TaskEntity taskEntity, String completedBy) {
         PlanItemInstanceEntity planItemInstanceEntity = null;
@@ -481,6 +488,7 @@ public class PlanItemInstanceEntityManagerImpl
         return planItemInstanceEntity;
     }
 
+    // 更新计划项实例案例定义ID
     @Override
     public void updatePlanItemInstancesCaseDefinitionId(String caseInstanceId, String caseDefinitionId) {
         CommandContext commandContext = Context.getCommandContext();
@@ -509,6 +517,7 @@ public class PlanItemInstanceEntityManagerImpl
         }
     }
 
+    // 执行删除操作
     @Override
     public void delete(PlanItemInstanceEntity planItemInstanceEntity, boolean fireEvent) {
         CountingPlanItemInstanceEntity countingPlanItemInstanceEntity = (CountingPlanItemInstanceEntity) planItemInstanceEntity;

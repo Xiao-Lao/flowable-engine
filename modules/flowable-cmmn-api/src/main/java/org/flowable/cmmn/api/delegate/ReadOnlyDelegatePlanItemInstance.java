@@ -33,16 +33,19 @@ public interface ReadOnlyDelegatePlanItemInstance extends PlanItemInstance, Vari
         return null;
     }
 
+    // 设置案例实例作用域内的单个变量
     @Override
     default void setVariable(String variableName, Object variableValue) {
         throw new UnsupportedOperationException("Setting variable is not supported for read only delegate execution");
     }
 
+    // 设置Transient变量
     @Override
     default void setTransientVariable(String variableName, Object variableValue) {
         throw new UnsupportedOperationException("Setting transient variable is not supported for read only delegate execution");
     }
 
+    // 设置LocalizedName
     @Override
     default void setLocalizedName(String localizedName) {
         throw new UnsupportedOperationException("Setting localized name is not supported for read only delegate execution");

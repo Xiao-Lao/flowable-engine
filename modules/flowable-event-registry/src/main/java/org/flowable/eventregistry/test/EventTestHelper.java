@@ -45,6 +45,7 @@ public abstract class EventTestHelper {
 
     // Test annotation support /////////////////////////////////////////////
 
+    // 根据测试方法上的@EventDeployment注解自动部署事件/通道资源
     public static String annotationDeploymentSetUp(EventRepositoryService eventRepositoryService, Class<?> testClass, String methodName) {
         Method method = null;
         try {
@@ -59,6 +60,7 @@ public abstract class EventTestHelper {
         return annotationDeploymentSetUp(eventRepositoryService, testClass, method, eventDeploymentAnnotation, channelDeploymentAnnotation);
     }
 
+    // 合并事件和通道部署注解指定的资源进行统一部署
     public static String annotationDeploymentSetUp(EventRepositoryService eventRepositoryService, Class<?> testClass, Method method, 
                     EventDeploymentAnnotation eventDeploymentAnnotation, ChannelDeploymentAnnotation channelDeploymentAnnotation) {
         
@@ -160,6 +162,7 @@ public abstract class EventTestHelper {
     // Engine startup and shutdown helpers
     // ///////////////////////////////////////////////////
 
+    // 按配置文件缓存引擎实例，避免测试间重复创建
     public static EventRegistryEngine getEventRegistryEngine(String configurationResource) {
         EventRegistryEngine eventRegistryEngine = eventRegistryEngines.get(configurationResource);
         if (eventRegistryEngine == null) {

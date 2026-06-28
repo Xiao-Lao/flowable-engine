@@ -41,6 +41,7 @@ public class NativeGroupQueryImpl extends AbstractNativeQuery<NativeGroupQuery, 
         return CommandContextUtil.getGroupEntityManager(commandContext).findGroupsByNativeQuery(parameterMap);
     }
 
+    // 执行计数查询
     @Override
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getGroupEntityManager(commandContext).findGroupCountByNativeQuery(parameterMap);

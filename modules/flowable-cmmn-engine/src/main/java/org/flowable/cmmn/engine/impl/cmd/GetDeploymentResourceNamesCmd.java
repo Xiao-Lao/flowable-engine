@@ -30,6 +30,7 @@ public class GetDeploymentResourceNamesCmd implements Command<List<String>> {
         this.deploymentId = deploymentId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public List<String> execute(CommandContext commandContext) {
         if (deploymentId == null) {

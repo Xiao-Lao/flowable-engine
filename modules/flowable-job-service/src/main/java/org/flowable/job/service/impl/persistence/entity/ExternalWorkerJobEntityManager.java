@@ -63,5 +63,6 @@ public interface ExternalWorkerJobEntityManager extends EntityManager<ExternalWo
      */
     long findJobCountByQueryCriteria(ExternalWorkerJobQueryImpl jobQuery);
 
+    // 查找外部作业Execute
     List<ExternalWorkerJobEntity> findExternalJobsToExecute(ExternalWorkerJobAcquireBuilderImpl builder, int numberOfJobs);
 }

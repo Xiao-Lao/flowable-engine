@@ -77,6 +77,7 @@ public class DelegateHelper {
     /**
      * Returns the current {@link FlowElement} where the {@link DelegateExecution} is currently at.
      */
+    // 从委托执行中获取当前的流程元素（活动节点/网关等）
     public static FlowElement getFlowElement(DelegateExecution execution) {
         BpmnModel bpmnModel = getBpmnModel(execution);
         FlowElement flowElement = bpmnModel.getFlowElement(execution.getCurrentActivityId());
@@ -123,6 +124,7 @@ public class DelegateHelper {
      * If the execution is currently being used for executing an {@link ExecutionListener}, the fields of the listener will be returned. Use {@link #getFlowElementFields(DelegateExecution)} or
      * {@link #getListenerFields(DelegateExecution)} if needing the flow element of listener fields specifically.
      */
+    // 获取当前服务任务/监听器上配置的所有字段扩展
     public static List<FieldExtension> getFields(DelegateExecution execution) {
         if (isExecutingExecutionListener(execution)) {
             return getListenerFields(execution);
@@ -132,6 +134,7 @@ public class DelegateHelper {
     }
 
     public static List<FieldExtension> getFlowElementFields(DelegateExecution execution) {
+        // 从委托执行中获取当前的流程元素（活动节点/网关等）
         FlowElement flowElement = getFlowElement(execution);
         if (flowElement instanceof TaskWithFieldExtensions) {
             return ((TaskWithFieldExtensions) flowElement).getFieldExtensions();
@@ -151,6 +154,7 @@ public class DelegateHelper {
      * If the execution is currently being used for executing an {@link ExecutionListener}, the field of the listener will be returned. Use {@link #getFlowElementField(DelegateExecution, String)} or
      * {@link #getListenerField(DelegateExecution, String)} for specifically getting the field from either the flow element or the listener.
      */
+    // 获取当前服务任务/监听器上指定名称的字段扩展
     public static FieldExtension getField(DelegateExecution execution, String fieldName) {
         if (isExecutingExecutionListener(execution)) {
             return getListenerField(execution, fieldName);
@@ -206,6 +210,7 @@ public class DelegateHelper {
      * {@link #getFlowElementFieldExpression(DelegateExecution, String)} or {@link #getListenerFieldExpression(DelegateExecution, String)} for specifically getting the flow element or listener field
      * expression.
      */
+    // 获取当前服务任务/监听器上指定名称的字段表达式
     public static Expression getFieldExpression(DelegateExecution execution, String fieldName) {
         if (isExecutingExecutionListener(execution)) {
             return getListenerFieldExpression(execution, fieldName);
@@ -217,6 +222,7 @@ public class DelegateHelper {
     /**
      * Similar to {@link #getFieldExpression(DelegateExecution, String)}, but for use within a {@link TaskListener}.
      */
+    // 获取当前服务任务/监听器上指定名称的字段表达式
     public static Expression getFieldExpression(DelegateTask task, String fieldName) {
         String eventHandlerId = task.getEventHandlerId();
         if (eventHandlerId != null && task.getProcessDefinitionId() != null) {

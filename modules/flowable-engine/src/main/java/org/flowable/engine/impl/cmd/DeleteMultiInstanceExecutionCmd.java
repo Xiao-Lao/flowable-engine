@@ -48,6 +48,7 @@ public class DeleteMultiInstanceExecutionCmd implements Command<Void>, Serializa
         this.executionIsCompleted = executionIsCompleted;
     }
 
+    // 执行删除执行实例 - 查找目标实体、兼容Flowable5旧版本、设置流程变量
     @Override
     public Void execute(CommandContext commandContext) {
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager();
@@ -103,6 +104,7 @@ public class DeleteMultiInstanceExecutionCmd implements Command<Void>, Serializa
         return null;
     }
     
+    // 获取执行实例 - 查找并校验目标执行
     protected ExecutionEntity getMultiInstanceRootExecution(ExecutionEntity executionEntity) {
         ExecutionEntity multiInstanceRootExecution = null;
         ExecutionEntity currentExecution = executionEntity;

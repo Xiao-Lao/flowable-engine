@@ -38,6 +38,7 @@ public class GetStartFormCmd implements Command<StartFormData>, Serializable {
         this.processDefinitionId = processDefinitionId;
     }
 
+    // 执行获取启动表单 - 兼容Flowable5旧版本
     @Override
     public StartFormData execute(CommandContext commandContext) {
         ProcessDefinition processDefinition = CommandContextUtil.getProcessEngineConfiguration(commandContext).getDeploymentManager().findDeployedProcessDefinitionById(processDefinitionId);

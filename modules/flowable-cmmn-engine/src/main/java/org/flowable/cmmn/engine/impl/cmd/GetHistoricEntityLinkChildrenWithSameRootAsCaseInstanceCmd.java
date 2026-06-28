@@ -30,6 +30,7 @@ public class GetHistoricEntityLinkChildrenWithSameRootAsCaseInstanceCmd implemen
     
     protected String caseInstanceId;
 
+    // 构造函数，初始化相关组件和配置
     public GetHistoricEntityLinkChildrenWithSameRootAsCaseInstanceCmd(String caseInstanceId) {
         if (caseInstanceId == null) {
             throw new FlowableIllegalArgumentException("caseInstanceId is required");
@@ -37,6 +38,7 @@ public class GetHistoricEntityLinkChildrenWithSameRootAsCaseInstanceCmd implemen
         this.caseInstanceId = caseInstanceId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public List<HistoricEntityLink> execute(CommandContext commandContext) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);

@@ -48,6 +48,7 @@ public class EntityMetaData {
         return idMethod;
     }
 
+    // 设置ID方法
     public void setIdMethod(Method idMethod) {
         this.idMethod = idMethod;
         idMethod.setAccessible(true);
@@ -57,11 +58,13 @@ public class EntityMetaData {
         return idField;
     }
 
+    // 设置ID字段
     public void setIdField(Field idField) {
         this.idField = idField;
         idField.setAccessible(true);
     }
 
+    // 获取ID类型
     public Class<?> getIdType() {
         Class<?> idType = null;
         if (idField != null) {

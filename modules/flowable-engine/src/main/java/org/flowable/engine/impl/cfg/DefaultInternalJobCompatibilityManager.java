@@ -34,6 +34,7 @@ public class DefaultInternalJobCompatibilityManager implements InternalJobCompat
         this.processEngineConfiguration = processEngineConfiguration;
     }
     
+    // 判断是否作业
     @Override
     public boolean isFlowable5Job(Job job) {
         if (job.getProcessDefinitionId() != null) {
@@ -42,12 +43,14 @@ public class DefaultInternalJobCompatibilityManager implements InternalJobCompat
         return false;
     }
 
+    // 执行作业
     @Override
     public void executeV5Job(Job job) {
         Flowable5CompatibilityHandler compatibilityHandler = Flowable5Util.getFlowable5CompatibilityHandler();
         compatibilityHandler.executeJob(job);
     }
 
+    // 执行重试
     @Override
     public void executeV5JobWithLockAndRetry(final Job job) {
 
@@ -65,12 +68,14 @@ public class DefaultInternalJobCompatibilityManager implements InternalJobCompat
         compatibilityHandler.executeJobWithLockAndRetry(job);
     }
     
+    // 删除作业
     @Override
     public void deleteV5Job(String jobId) {
         Flowable5CompatibilityHandler compatibilityHandler = Flowable5Util.getFlowable5CompatibilityHandler();
         compatibilityHandler.deleteJob(jobId);
     }
     
+    // 处理作业
     @Override
     public void handleFailedV5Job(AbstractRuntimeJobEntity job, Throwable exception) {
         Flowable5CompatibilityHandler compatibilityHandler = Flowable5Util.getFlowable5CompatibilityHandler();

@@ -72,6 +72,7 @@ public class EventSubscriptionServiceConfiguration extends AbstractServiceConfig
     // init
     // /////////////////////////////////////////////////////////////////////
 
+    // 初始化服务配置：依次初始化数据管理器和实体管理器，前后执行配置器回调
     public void init() {
         configuratorsBeforeInit();
 
@@ -84,12 +85,14 @@ public class EventSubscriptionServiceConfiguration extends AbstractServiceConfig
     // Data managers
     ///////////////////////////////////////////////////////////
 
+    // 初始化数据管理器，默认使用MyBatis实现
     public void initDataManagers() {
         if (eventSubscriptionDataManager == null) {
             eventSubscriptionDataManager = new MybatisEventSubscriptionDataManager(this);
         }
     }
 
+    // 初始化实体管理器，依赖数据管理器
     public void initEntityManagers() {
         if (eventSubscriptionEntityManager == null) {
             eventSubscriptionEntityManager = new EventSubscriptionEntityManagerImpl(this, eventSubscriptionDataManager);

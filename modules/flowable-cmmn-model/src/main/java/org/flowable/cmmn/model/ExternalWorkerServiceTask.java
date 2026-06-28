@@ -61,6 +61,7 @@ public class ExternalWorkerServiceTask extends Task implements HasInParameters, 
         return inParameters;
     }
 
+    // 添加输入参数
     @Override
     public void addInParameter(IOParameter inParameter) {
         inParameters.add(inParameter);
@@ -76,6 +77,7 @@ public class ExternalWorkerServiceTask extends Task implements HasInParameters, 
         return outParameters;
     }
 
+    // 添加输出参数
     @Override
     public void addOutParameter(IOParameter outParameter) {
         outParameters.add(outParameter);
@@ -86,6 +88,7 @@ public class ExternalWorkerServiceTask extends Task implements HasInParameters, 
         this.outParameters = outParameters;
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public ExternalWorkerServiceTask clone() {
         ExternalWorkerServiceTask clone = new ExternalWorkerServiceTask();

@@ -253,6 +253,7 @@ public class HistoricTaskInstanceEntityImpl extends AbstractTaskServiceEntity im
         return state;
     }
 
+    // 获取开始时间
     @Override
     public Date getStartTime() {
         return getCreateTime(); // For backwards compatible reason implemented with createTime and startTime
@@ -383,6 +384,7 @@ public class HistoricTaskInstanceEntityImpl extends AbstractTaskServiceEntity im
         this.deleteReason = deleteReason;
     }
 
+    // 获取名称
     @Override
     public String getName() {
         if (localizedName != null && localizedName.length() > 0) {
@@ -402,6 +404,7 @@ public class HistoricTaskInstanceEntityImpl extends AbstractTaskServiceEntity im
         this.localizedName = name;
     }
 
+    // 获取Description
     @Override
     public String getDescription() {
         if (localizedDescription != null && localizedDescription.length() > 0) {
@@ -526,11 +529,13 @@ public class HistoricTaskInstanceEntityImpl extends AbstractTaskServiceEntity im
         this.tenantId = tenantId;
     }
 
+    // 获取时间
     @Override
     public Date getTime() {
         return getCreateTime();
     }
 
+    // 获取工作时间（毫秒）
     @Override
     public Long getWorkTimeInMillis() {
         if (endTime == null || claimTime == null) {
@@ -549,6 +554,7 @@ public class HistoricTaskInstanceEntityImpl extends AbstractTaskServiceEntity im
         this.lastUpdateTime = lastUpdateTime;
     }
 
+    // 获取任务本地变量
     @Override
     public Map<String, Object> getTaskLocalVariables() {
         Map<String, Object> variables = new HashMap<>();
@@ -562,6 +568,7 @@ public class HistoricTaskInstanceEntityImpl extends AbstractTaskServiceEntity im
         return variables;
     }
 
+    // 获取流程变量
     @Override
     public Map<String, Object> getProcessVariables() {
         Map<String, Object> variables = new HashMap<>();
@@ -576,6 +583,7 @@ public class HistoricTaskInstanceEntityImpl extends AbstractTaskServiceEntity im
         return variables;
     }
 
+    // 获取案例变量
     @Override
     public Map<String, Object> getCaseVariables() {
         Map<String, Object> variables = new HashMap<>();
@@ -590,6 +598,7 @@ public class HistoricTaskInstanceEntityImpl extends AbstractTaskServiceEntity im
         return variables;
     }
 
+    // 获取查询变量
     @Override
     public List<HistoricVariableInstanceEntity> getQueryVariables() {
         if (queryVariables == null && Context.getCommandContext() != null) {
@@ -603,6 +612,7 @@ public class HistoricTaskInstanceEntityImpl extends AbstractTaskServiceEntity im
         this.queryVariables = queryVariables;
     }
 
+    // 获取身份关联
     @Override
     public List<HistoricIdentityLinkEntity> getIdentityLinks() {
         if (!isIdentityLinksInitialized) {
@@ -617,6 +627,7 @@ public class HistoricTaskInstanceEntityImpl extends AbstractTaskServiceEntity im
         return identityLinks;
     }
 
+    // 获取查询身份关联
     public List<HistoricIdentityLinkEntity> getQueryIdentityLinks() {
         if (queryIdentityLinks == null) {
             queryIdentityLinks = new LinkedList<>();
@@ -628,14 +639,17 @@ public class HistoricTaskInstanceEntityImpl extends AbstractTaskServiceEntity im
         queryIdentityLinks = identityLinks;
     }
     
+    // 获取任务服务配置
     protected TaskServiceConfiguration getTaskServiceConfiguration() {
         return (TaskServiceConfiguration) getTaskEngineConfiguration().getServiceConfigurations().get(EngineConfigurationConstants.KEY_TASK_SERVICE_CONFIG);
     }
     
+    // 获取身份关联服务配置
     protected IdentityLinkServiceConfiguration getIdentityLinkServiceConfiguration() {
         return (IdentityLinkServiceConfiguration) getTaskEngineConfiguration().getServiceConfigurations().get(EngineConfigurationConstants.KEY_IDENTITY_LINK_SERVICE_CONFIG);
     }
     
+    // 获取任务引擎配置
     protected AbstractEngineConfiguration getTaskEngineConfiguration() {
         Map<String, AbstractEngineConfiguration> engineConfigurations = CommandContextUtil.getCommandContext().getEngineConfigurations();
         AbstractEngineConfiguration engineConfiguration = null;

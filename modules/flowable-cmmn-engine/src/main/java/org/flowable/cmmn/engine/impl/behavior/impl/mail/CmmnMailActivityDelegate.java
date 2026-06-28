@@ -26,6 +26,7 @@ import org.flowable.mail.common.api.client.FlowableMailClient;
  */
 public class CmmnMailActivityDelegate extends BaseMailActivityDelegate<DelegatePlanItemInstance> implements PlanItemJavaDelegate {
 
+    // 执行核心操作逻辑
     @Override
     public void execute(DelegatePlanItemInstance planItemInstance) {
         prepareAndExecuteRequest(planItemInstance);
@@ -37,6 +38,7 @@ public class CmmnMailActivityDelegate extends BaseMailActivityDelegate<DelegateP
         return cmmnEngineConfiguration.getMailClientProvider().getMailClient(planItemInstance.getTenantId());
     }
 
+    // 创建表达式
     @Override
     protected Expression createExpression(String expressionText) {
         return CommandContextUtil.getCmmnEngineConfiguration().getExpressionManager().createExpression(expressionText);

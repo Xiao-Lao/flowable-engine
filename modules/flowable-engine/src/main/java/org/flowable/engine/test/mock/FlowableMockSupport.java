@@ -46,10 +46,12 @@ public class FlowableMockSupport {
         return processEngine instanceof ProcessEngineImpl;
     }
 
+    // Mock服务任务的Java类委托实现
     public void mockServiceTaskWithClassDelegate(String originalClassFqn, Class<?> mockedClass) {
         testActivityBehaviorFactory.addClassDelegateMock(originalClassFqn, mockedClass);
     }
 
+    // Mock服务任务的Java类委托实现
     public void mockServiceTaskWithClassDelegate(String originalClassFqn, String mockedClassFqn) {
         testActivityBehaviorFactory.addClassDelegateMock(originalClassFqn, mockedClassFqn);
     }
@@ -82,6 +84,7 @@ public class FlowableMockSupport {
         return Collections.unmodifiableList(NoOpServiceTask.NAMES);
     }
 
+    // 重置所有Mock注册
     public void reset() {
         testActivityBehaviorFactory.reset();
     }

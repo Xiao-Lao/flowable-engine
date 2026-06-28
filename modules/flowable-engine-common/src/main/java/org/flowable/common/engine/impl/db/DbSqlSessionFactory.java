@@ -78,6 +78,7 @@ public class DbSqlSessionFactory implements SessionFactory {
         return DbSqlSession.class;
     }
 
+    // 创建新的DbSqlSession实例
     @Override
     public Session openSession(CommandContext commandContext) {
         DbSqlSession dbSqlSession = createDbSqlSession();
@@ -155,6 +156,7 @@ public class DbSqlSessionFactory implements SessionFactory {
         specificStatements.put(activitiStatement, ibatisStatement);
     }
 
+    // 将语句名映射为带表前缀的完整MyBatis语句ID
     public String mapStatement(String statement) {
         if (statementMappings == null) {
             return statement;
@@ -183,6 +185,7 @@ public class DbSqlSessionFactory implements SessionFactory {
         return bulkInserteableEntityClasses != null && bulkInserteableEntityClasses.contains(entityClass);
     }
 
+    // 获取指定类的批量插入SQL语句名
     @SuppressWarnings("rawtypes")
     public String getBulkInsertStatement(Class clazz) {
         return getStatement(clazz, bulkInsertStatements, "bulkInsert");

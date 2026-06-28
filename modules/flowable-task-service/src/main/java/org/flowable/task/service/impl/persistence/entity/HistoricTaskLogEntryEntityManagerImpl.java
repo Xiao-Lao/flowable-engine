@@ -33,60 +33,72 @@ public class HistoricTaskLogEntryEntityManagerImpl
         super(taskServiceConfiguration, taskLogDataManager);
     }
 
+    // 根据查询条件查找记录
     @Override
     public List<HistoricTaskLogEntry> findHistoricTaskLogEntriesByQueryCriteria(HistoricTaskLogEntryQueryImpl taskLogEntryQuery) {
         return getDataManager().findHistoricTaskLogEntriesByQueryCriteria(taskLogEntryQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findHistoricTaskLogEntriesCountByQueryCriteria(HistoricTaskLogEntryQueryImpl taskLogEntryQuery) {
         return getDataManager().findHistoricTaskLogEntriesCountByQueryCriteria(taskLogEntryQuery);
     }
 
+    // 通过原生SQL查询记录
     @Override
     public List<HistoricTaskLogEntry> findHistoricTaskLogEntriesByNativeQueryCriteria(Map<String, Object> nativeHistoricTaskLogEntryQuery) {
         return getDataManager().findHistoricTaskLogEntriesByNativeQueryCriteria(nativeHistoricTaskLogEntryQuery);
     }
+    // 通过原生SQL查询记录
     @Override
     public long findHistoricTaskLogEntriesCountByNativeQueryCriteria(Map<String, Object> nativeHistoricTaskLogEntryQuery) {
         return getDataManager().findHistoricTaskLogEntriesCountByNativeQueryCriteria(nativeHistoricTaskLogEntryQuery);
     }
 
+    // 删除历史任务日志
     @Override
     public void deleteHistoricTaskLogEntry(long logNr) {
         getDataManager().deleteHistoricTaskLogEntry(logNr);
     }
 
+    // 根据流程定义删除历史任务日志
     @Override
     public void deleteHistoricTaskLogEntriesForProcessDefinition(String processDefinitionId) {
         getDataManager().deleteHistoricTaskLogEntriesByProcessDefinitionId(processDefinitionId);
     }
 
+    // 根据作用域定义删除历史任务日志
     @Override
     public void deleteHistoricTaskLogEntriesForScopeDefinition(String scopeType, String scopeDefinitionId) {
         getDataManager().deleteHistoricTaskLogEntriesByScopeDefinitionId(scopeType, scopeDefinitionId);
     }
 
+    // 根据任务ID删除历史任务日志
     @Override
     public void deleteHistoricTaskLogEntriesForTaskId(String taskId) {
         getDataManager().deleteHistoricTaskLogEntriesByTaskId(taskId);
     }
     
+    // 批量删除记录
     @Override
     public void bulkDeleteHistoricTaskLogEntriesForTaskIds(Collection<String> taskIds) {
         getDataManager().bulkDeleteHistoricTaskLogEntriesForTaskIds(taskIds);
     }
 
+    // 删除历史任务日志中关联不存在的流程实例的记录
     @Override
     public void deleteHistoricTaskLogEntriesForNonExistingProcessInstances() {
         getDataManager().deleteHistoricTaskLogEntriesForNonExistingProcessInstances();
     }
     
+    // 删除历史任务日志中关联不存在的案例实例的记录
     @Override
     public void deleteHistoricTaskLogEntriesForNonExistingCaseInstances() {
         getDataManager().deleteHistoricTaskLogEntriesForNonExistingCaseInstances();
     }
 
+    // 创建历史任务日志实例
     @Override
     public void createHistoricTaskLogEntry(HistoricTaskLogEntryBuilder historicTaskLogEntryBuilder) {
         HistoricTaskLogEntryEntity historicTaskLogEntryEntity = getDataManager().create();

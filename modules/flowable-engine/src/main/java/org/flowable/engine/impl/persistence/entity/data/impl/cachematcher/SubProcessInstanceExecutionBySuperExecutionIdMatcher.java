@@ -20,6 +20,7 @@ import org.flowable.engine.impl.persistence.entity.ExecutionEntity;
  */
 public class SubProcessInstanceExecutionBySuperExecutionIdMatcher implements SingleCachedEntityMatcher<ExecutionEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(ExecutionEntity executionEntity, Object parameter) {
         return executionEntity.getSuperExecutionId() != null

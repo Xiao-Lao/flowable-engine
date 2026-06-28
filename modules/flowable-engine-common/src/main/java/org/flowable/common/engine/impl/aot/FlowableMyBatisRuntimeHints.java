@@ -41,6 +41,7 @@ import org.springframework.aot.hint.RuntimeHintsRegistrar;
  */
 public class FlowableMyBatisRuntimeHints implements RuntimeHintsRegistrar {
 
+    // 注册MyBatis框架类的GraalVM反射提示
     @Override
     public void registerHints(RuntimeHints hints, ClassLoader classLoader) {
         // These hints are coming from https://github.com/mybatis/spring-boot-starter/wiki/MyBatisNativeConfiguration.java

@@ -41,6 +41,7 @@ public class TransformationDataOutputAssociation extends AbstractDataAssociation
         this.transformation = transformation;
     }
 
+    // 评估数据关联表达式 - 执行赋值将源数据映射到目标
     @Override
     public void evaluate(DelegateExecution execution) {
         Object value = this.transformation.getValue(execution);

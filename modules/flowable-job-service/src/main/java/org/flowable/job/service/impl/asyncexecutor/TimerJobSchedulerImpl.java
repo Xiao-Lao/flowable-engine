@@ -51,12 +51,14 @@ public class TimerJobSchedulerImpl implements TimerJobScheduler {
         }
     }
 
+    // 调度定时作业
     @Override
     public void scheduleTimerJob(TimerJobEntity timerJob) {
         scheduleTimer(timerJob);
         sendTimerScheduledEvent(timerJob);
     }
 
+    // 调度定时器
     protected void scheduleTimer(TimerJobEntity timerJob) {
         if (timerJob == null) {
             throw new FlowableException("Empty timer job can not be scheduled");
@@ -65,6 +67,7 @@ public class TimerJobSchedulerImpl implements TimerJobScheduler {
         jobServiceConfiguration.getTimerJobEntityManager().insert(timerJob);
     }
 
+    // 发送定时器Scheduled事件
     protected void sendTimerScheduledEvent(TimerJobEntity timerJob) {
         FlowableEventDispatcher eventDispatcher = jobServiceConfiguration.getEventDispatcher();
         if (eventDispatcher != null && eventDispatcher.isEnabled()) {

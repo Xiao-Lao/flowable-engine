@@ -61,6 +61,7 @@ public class MybatisSentryPartInstanceDataManagerImpl extends AbstractCmmnDataMa
         return getList("selectSentryPartInstanceByPlanItemInstanceId", planItemInstanceId, sentryPartByPlanItemInstanceIdEntityMatched);
     }
 
+    // 删除案例实例ID
     @Override
     public void deleteByCaseInstanceId(String caseInstanceId) {
         bulkDelete("deleteSentryPartInstancesByCaseInstanceId", sentryPartByCaseInstanceIdEntityMatched, caseInstanceId);

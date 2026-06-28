@@ -73,6 +73,7 @@ public class DecisionRequirementsDiagramHelper {
         return CommandContextUtil.getDmnEngineConfiguration().getResourceEntityManager().create();
     }
 
+    // 判断是否需要为决策自动生成需求图（新部署且未提供图片资源时）
     public boolean shouldCreateDiagram(DecisionEntity decision, EngineDeployment deployment) {
         if (deployment.isNew() && decision.hasGraphicalNotation()
                 && CommandContextUtil.getDmnEngineConfiguration().isCreateDiagramOnDeploy()) {

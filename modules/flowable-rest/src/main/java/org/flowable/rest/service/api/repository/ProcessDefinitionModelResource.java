@@ -33,6 +33,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Process Definitions" }, authorizations = { @Authorization(value = "basicAuth") })
 public class ProcessDefinitionModelResource extends BaseProcessDefinitionResource {
 
+    // 获取流程定义BPMN模型的BPMN模型定义(JSON格式)
     @ApiOperation(value = "Get a process definition BPMN model", tags = { "Process Definitions" }, nickname = "getBpmnModelResource")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the process definition was found and the model is returned. The response contains the full process definition model."),

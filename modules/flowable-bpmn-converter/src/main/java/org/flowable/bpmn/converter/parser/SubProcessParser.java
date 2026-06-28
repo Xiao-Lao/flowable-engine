@@ -29,6 +29,7 @@ import org.flowable.bpmn.model.Transaction;
  * @author Tijs Rademakers
  */
 public class SubProcessParser implements BpmnXMLConstants {
+    // 解析子流程的XML内容并设置到模型对象
 
     public void parse(XMLStreamReader xtr, List<SubProcess> activeSubProcessList, Process activeProcess) {
         SubProcess subProcess = null;

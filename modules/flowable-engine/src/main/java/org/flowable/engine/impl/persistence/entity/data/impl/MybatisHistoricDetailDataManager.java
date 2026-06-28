@@ -55,6 +55,7 @@ public class MybatisHistoricDetailDataManager extends AbstractProcessDataManager
         super(processEngineConfiguration);
     }
 
+    // 获取实体
     @Override
     public Class<? extends HistoricDetailEntity> getManagedEntityClass() {
         return HistoricDetailEntityImpl.class;
@@ -71,50 +72,59 @@ public class MybatisHistoricDetailDataManager extends AbstractProcessDataManager
         throw new UnsupportedOperationException();
     }
 
+    // 创建历史明细
     @Override
     public HistoricDetailAssignmentEntity createHistoricDetailAssignment() {
         return new HistoricDetailAssignmentEntityImpl();
     }
 
+    // 创建变量实例
     @Override
     public HistoricDetailVariableInstanceUpdateEntity createHistoricDetailVariableInstanceUpdate() {
         return new HistoricDetailVariableInstanceUpdateEntityImpl();
     }
 
+    // 创建表单属性
     @Override
     public HistoricFormPropertyEntity createHistoricFormProperty() {
         return new HistoricFormPropertyEntityImpl();
     }
 
+    // 查找流程实例
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricDetailEntity> findHistoricDetailsByProcessInstanceId(String processInstanceId) {
         return getList("selectHistoricDetailByProcessInstanceId", processInstanceId, historicDetailsByProcessInstanceIdEntityMatcher);
     }
 
+    // 查找历史明细
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricDetailEntity> findHistoricDetailsByTaskId(String taskId) {
         return getList("selectHistoricDetailByTaskId", taskId, historicDetailsByTaskIdEntityMatcher);
     }
 
+    // 查找历史明细
     @Override
     public long findHistoricDetailCountByQueryCriteria(HistoricDetailQueryImpl historicVariableUpdateQuery) {
         return (Long) getDbSqlSession().selectOne("selectHistoricDetailCountByQueryCriteria", historicVariableUpdateQuery);
     }
 
+    // 查找历史明细
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricDetail> findHistoricDetailsByQueryCriteria(HistoricDetailQueryImpl historicVariableUpdateQuery) {
         return getDbSqlSession().selectList("selectHistoricDetailsByQueryCriteria", historicVariableUpdateQuery);
     }
 
+    // 查找历史明细
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricDetail> findHistoricDetailsByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectHistoricDetailByNativeQuery", parameterMap);
     }
 
+    // 查找历史明细
     @Override
     public long findHistoricDetailCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectHistoricDetailCountByNativeQuery", parameterMap);
@@ -132,6 +142,7 @@ public class MybatisHistoricDetailDataManager extends AbstractProcessDataManager
         getDbSqlSession().delete("bulkDeleteHistoricDetailForTaskIds", createSafeInValuesList(taskIds), HistoricDetailEntity.class);
     }
 
+    // 删除流程实例
     @Override
     public void deleteHistoricDetailForNonExistingProcessInstances() {
         // Using HistoricDetailEntity as the entity, because the deletion order of the ByteArrayEntity is after the HistoricDetailEntity

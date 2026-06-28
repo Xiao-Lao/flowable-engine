@@ -22,5 +22,6 @@ public interface HistoryJobHandler {
 
     String getType();
 
+    // 执行操作
     void execute(HistoryJobEntity job, String configuration, CommandContext commandContext, JobServiceConfiguration jobServiceConfiguration);
 }

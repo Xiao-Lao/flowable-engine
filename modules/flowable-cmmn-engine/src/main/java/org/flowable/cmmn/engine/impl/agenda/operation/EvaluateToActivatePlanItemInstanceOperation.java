@@ -26,6 +26,7 @@ public class EvaluateToActivatePlanItemInstanceOperation extends AbstractEvaluat
         this.planItemInstanceEntity = planItemInstanceEntity;
     }
 
+    // 运行核心逻辑
     @Override
     public void run() {
         PlanItemEvaluationResult evaluationResult = new PlanItemEvaluationResult();

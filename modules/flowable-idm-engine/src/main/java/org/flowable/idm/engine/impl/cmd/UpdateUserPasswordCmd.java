@@ -34,6 +34,7 @@ public class UpdateUserPasswordCmd implements Command<User>, Serializable {
         this.user = user;
     }
 
+    // 执行更新用户密码命令
     @Override
     public User execute(CommandContext commandContext) {
         if (!CommandContextUtil.getUserEntityManager(commandContext).isNewUser(user)) {

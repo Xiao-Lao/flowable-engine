@@ -27,6 +27,7 @@ public class TimeDurationParser extends BaseChildElementParser {
     public String getElementName() {
         return ATTRIBUTE_TIMER_DURATION;
     }
+    // 解析时间间隔内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

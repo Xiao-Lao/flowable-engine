@@ -24,6 +24,7 @@ import org.flowable.validation.validator.ValidatorImpl;
  */
 public class DiagramInterchangeInfoValidator extends ValidatorImpl {
 
+    // 校验流程图交换信息的定义是否符合规范
     @Override
     public void validate(BpmnModel bpmnModel, ProcessValidationContext validationContext) {
         if (!bpmnModel.getLocationMap().isEmpty()) {

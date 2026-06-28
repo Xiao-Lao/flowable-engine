@@ -226,6 +226,7 @@ public class BPMNLayout extends mxGraphLayout {
     public void setNodeDistance(int nodeDistance) {
         this.nodeDistance = nodeDistance;
     }
+    // 执行BPMN流程图的自动布局算法，计算所有元素的坐标位置
 
     @Override
     public void execute(Object parent) {
@@ -415,6 +416,7 @@ public class BPMNLayout extends mxGraphLayout {
             }
         }
     }
+    // 执行水平方向的布局计算
 
     protected mxRectangle horizontalLayout(TreeNode node, double x0, double y0, mxRectangle bounds) {
         node.x += x0 + node.offsetX;
@@ -436,6 +438,7 @@ public class BPMNLayout extends mxGraphLayout {
 
         return bounds;
     }
+    // 执行垂直方向的布局计算
 
     protected mxRectangle verticalLayout(TreeNode node, Object parent, double x0, double y0, mxRectangle bounds) {
         node.x += x0 + node.offsetY;

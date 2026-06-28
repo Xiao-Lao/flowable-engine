@@ -33,6 +33,7 @@ public class ExpressionCustomPropertiesResolver implements CustomPropertiesResol
         this.expression = expression;
     }
 
+    // 获取CustomPropertiesMap
     @Override
     public Map<String, Object> getCustomPropertiesMap(DelegateExecution execution) {
         Object expressionValue = expression.getValue(execution);

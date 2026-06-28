@@ -31,6 +31,7 @@ public class UserEventListenerParseHandler extends AbstractPlanItemParseHandler<
         return Collections.singletonList(UserEventListener.class);
     }
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, UserEventListener userEventListener) {
         planItem.setBehavior(cmmnParser.getActivityBehaviorFactory().createUserEventListenerActivityBehavior(planItem, userEventListener));

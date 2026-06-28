@@ -49,6 +49,7 @@ public class FlowableCmmnEventBuilder {
         return new FlowableCaseBusinessStatusUpdatedEventImpl(caseInstance, oldBusinessStatus, newBusinessStatus);
     }
 
+    // 创建任务已创建事件
     public static FlowableEntityEvent createTaskCreatedEvent(Task task) {
         FlowableEntityEventImpl event = new FlowableEntityEventImpl(task, FlowableEngineEventType.TASK_CREATED);
 
@@ -71,6 +72,7 @@ public class FlowableCmmnEventBuilder {
         return event;
     }
 
+    // 创建任务已完成事件
     public static FlowableEntityEvent createTaskCompletedEvent(Task task) {
         FlowableEntityEventImpl event = new FlowableEntityEventImpl(task, FlowableEngineEventType.TASK_COMPLETED);
 

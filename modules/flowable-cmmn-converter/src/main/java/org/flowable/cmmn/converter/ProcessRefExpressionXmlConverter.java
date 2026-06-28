@@ -30,11 +30,13 @@ public class ProcessRefExpressionXmlConverter extends CaseElementXmlConverter {
         return CmmnXmlConstants.ELEMENT_PROCESS_REF_EXPRESSION;
     }
     
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return false;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         try {

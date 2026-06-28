@@ -32,6 +32,7 @@ public abstract class AbstractChangeCaseInstanceStateOperation extends AbstractC
         super(commandContext, null, caseInstanceEntity);
     }
 
+    // 运行核心逻辑
     @Override
     public void run() {
         preRunCheck();
@@ -70,10 +71,13 @@ public abstract class AbstractChangeCaseInstanceStateOperation extends AbstractC
         // Meant to be overridden
     }
     
+    // 获取新状态
     public abstract String getNewState();
 
+    // 内部执行
     public abstract void internalExecute();
 
+    // 变更状态子级计划项实例
     public abstract void changeStateForChildPlanItemInstance(PlanItemInstanceEntity planItemInstanceEntity);
 
 }

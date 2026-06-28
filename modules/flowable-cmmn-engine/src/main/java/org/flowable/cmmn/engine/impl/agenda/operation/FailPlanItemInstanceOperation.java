@@ -47,6 +47,7 @@ public class FailPlanItemInstanceOperation extends AbstractMovePlanItemInstanceT
         this.businessError = businessError;
     }
 
+    // 创建计划项生命周期事件
     @Override
     protected PlanItemLifeCycleEvent createPlanItemLifeCycleEvent() {
         PlanItemLifeCycleEvent event = super.createPlanItemLifeCycleEvent();
@@ -81,6 +82,7 @@ public class FailPlanItemInstanceOperation extends AbstractMovePlanItemInstanceT
         return false;
     }
 
+    // 内部执行
     @Override
     protected void internalExecute() {
         // When a stage faults (because a fault propagated through it and was caught at the parent level),
@@ -94,6 +96,7 @@ public class FailPlanItemInstanceOperation extends AbstractMovePlanItemInstanceT
         CommandContextUtil.getCmmnHistoryManager(commandContext).recordPlanItemInstanceFailed(planItemInstanceEntity);
     }
 
+    // 获取异步离开转换元数据
     @Override
     protected Map<String, String> getAsyncLeaveTransitionMetadata() {
         Map<String, String> metadata = new HashMap<>();

@@ -120,29 +120,35 @@ public class CmmnRuntimeServiceImpl extends CommonEngineServiceImpl<CmmnEngineCo
         super(engineConfiguration);
     }
 
+    // 创建案例实例构建器
     @Override
     public CaseInstanceBuilder createCaseInstanceBuilder() {
         return new CaseInstanceBuilderImpl(this);
     }
 
+    // 创建案例实例更新构建器
     @Override
     public CaseInstanceUpdateBuilder createCaseInstanceUpdateBuilder(String caseInstanceId) {
         return new CaseInstanceUpdateBuilderImpl(this, caseInstanceId);
     }
 
+    // 更新案例实例
     public void updateCaseInstance(CaseInstanceUpdateBuilderImpl builder) {
         commandExecutor.execute(new UpdateCaseInstanceCmd(builder));
     }
 
+    // 创建计划项实例转换构建器
     @Override
     public PlanItemInstanceTransitionBuilder createPlanItemInstanceTransitionBuilder(String planItemInstanceId) {
         return new PlanItemInstanceTransitionBuilderImpl(commandExecutor, planItemInstanceId);
     }
 
+    // 启动案例实例
     public CaseInstance startCaseInstance(CaseInstanceBuilder caseInstanceBuilder) {
         return commandExecutor.execute(new StartCaseInstanceCmd(caseInstanceBuilder));
     }
     
+    // 启动案例实例异步
     public CaseInstance startCaseInstanceAsync(CaseInstanceBuilder caseInstanceBuilder) {
         return commandExecutor.execute(new StartCaseInstanceAsyncCmd(caseInstanceBuilder));
     }
@@ -152,76 +158,91 @@ public class CmmnRuntimeServiceImpl extends CommonEngineServiceImpl<CmmnEngineCo
         return commandExecutor.execute(new GetStartFormModelCmd(caseDefinitionId, caseInstanceId));
     }
 
+    // 触发计划项实例
     @Override 
     public void triggerPlanItemInstance(String planItemInstanceId) {
         commandExecutor.execute(new TriggerPlanItemInstanceCmd(planItemInstanceId));
     }
     
+    // 启用计划项实例
     @Override
     public void enablePlanItemInstance(String planItemInstanceId) {
         commandExecutor.execute(new EnablePlanItemInstanceCmd(planItemInstanceId));
     }
     
+    // 禁用计划项实例
     @Override
     public void disablePlanItemInstance(String planItemInstanceId) {
         commandExecutor.execute(new DisablePlanItemInstanceCmd(planItemInstanceId));
     }
     
+    // 完成阶段计划项实例
     @Override
     public void completeStagePlanItemInstance(String planItemInstanceId) {
         commandExecutor.execute(new CompleteStagePlanItemInstanceCmd(planItemInstanceId));
     }
 
+    // 完成阶段计划项实例
     @Override
     public void completeStagePlanItemInstance(String planItemInstanceId, boolean force) {
         commandExecutor.execute(new CompleteStagePlanItemInstanceCmd(planItemInstanceId, force));
     }
 
+    // 启动计划项实例
     @Override
     public void startPlanItemInstance(String planItemInstanceId) {
         commandExecutor.execute(new StartPlanItemInstanceCmd(planItemInstanceId));
     }
     
+    // 完成案例实例
     @Override
     public void completeCaseInstance(String caseInstanceId) {
         commandExecutor.execute(new CompleteCaseInstanceCmd(caseInstanceId));
     }
 
+    // 终止案例实例
     @Override
     public void terminateCaseInstance(String caseInstanceId) {
         commandExecutor.execute(new TerminateCaseInstanceCmd(caseInstanceId));
     }
 
+    // 批量终止案例实例
     @Override
     public void bulkTerminateCaseInstances(Collection<String> caseInstanceIds) {
         commandExecutor.execute(new BulkTerminateCaseInstancesCmd(caseInstanceIds));
     }
 
+    // 终止计划项实例
     @Override
     public void terminatePlanItemInstance(String planItemInstanceId) {
         commandExecutor.execute(new TerminatePlanItemInstanceCmd(planItemInstanceId));
     }
     
+    // 删除案例实例
     @Override
     public void deleteCaseInstance(String caseInstanceId) {
         commandExecutor.execute(new DeleteCaseInstanceCmd(caseInstanceId));
     }
 
+    // 批量删除案例实例
     @Override
     public void bulkDeleteCaseInstances(Collection<String> caseInstanceIds) {
         commandExecutor.execute(new BulkDeleteCaseInstancesCmd(caseInstanceIds));
     }
 
+    // 评估条件
     @Override
     public void evaluateCriteria(String caseInstanceId) {
         commandExecutor.execute(new EvaluateCriteriaCmd(caseInstanceId));
     }
     
+    // 完成泛型事件监听器实例
     @Override
     public void completeGenericEventListenerInstance(String genericEventListenerInstanceId) {
         commandExecutor.execute(new TriggerPlanItemInstanceCmd(genericEventListenerInstanceId));
     }
 
+    // 完成用户事件监听器实例
     @Override
     public void completeUserEventListenerInstance(String userEventListenerInstanceId) {
         commandExecutor.execute(new TriggerPlanItemInstanceCmd(userEventListenerInstanceId));
@@ -232,131 +253,157 @@ public class CmmnRuntimeServiceImpl extends CommonEngineServiceImpl<CmmnEngineCo
         commandExecutor.execute(new TriggerPlanItemInstanceCmd(intentEventListenerInstanceId));
     }
 
+    // 获取变量
     @Override
     public Map<String, Object> getVariables(String caseInstanceId) {
         return commandExecutor.execute(new GetVariablesCmd(caseInstanceId, Collections.emptyList()));
     }
     
+    // 获取变量
     @Override
     public Map<String, Object> getVariables(String caseInstanceId, Collection<String> variableNames) {
         return commandExecutor.execute(new GetVariablesCmd(caseInstanceId, variableNames));
     }
 
+    // 获取变量实例
     @Override
     public Map<String, VariableInstance> getVariableInstances(String caseInstanceId) {
         return commandExecutor.execute(new GetCaseVariableInstancesCmd(caseInstanceId));
     }
 
+    // 获取本地变量
     @Override
     public Map<String, Object> getLocalVariables(String planItemInstanceId) {
         return commandExecutor.execute(new GetLocalVariablesCmd(planItemInstanceId, Collections.emptyList()));
     }
 
+    // 获取本地变量
     @Override
     public Map<String, Object> getLocalVariables(String planItemInstanceId, Collection<String> variableNames) {
         return commandExecutor.execute(new GetLocalVariablesCmd(planItemInstanceId, variableNames));
     }
     
+    // 获取本地变量实例
     @Override
     public Map<String, VariableInstance> getLocalVariableInstances(String planItemInstanceId) {
         return commandExecutor.execute(new GetPlanItemVariableInstancesCmd(planItemInstanceId));
     }
 
+    // 获取变量
     @Override
     public Object getVariable(String caseInstanceId, String variableName) {
         return commandExecutor.execute(new GetVariableCmd(caseInstanceId, variableName));
     }
     
+    // 获取变量实例
     @Override
     public VariableInstance getVariableInstance(String caseInstanceId, String variableName) {
         return commandExecutor.execute(new GetCaseVariableInstanceCmd(caseInstanceId, variableName));
     }
     
+    // 获取本地变量
     @Override
     public Object getLocalVariable(String planItemInstanceId, String variableName) {
         return commandExecutor.execute(new GetLocalVariableCmd(planItemInstanceId, variableName));
     }
     
+    // 获取本地变量实例
     @Override
     public VariableInstance getLocalVariableInstance(String planItemInstanceId, String variableName) {
         return commandExecutor.execute(new GetPlanItemVariableInstanceCmd(planItemInstanceId, variableName));
     }
     
+    // 判断是否存在变量
     @Override
     public boolean hasVariable(String caseInstanceId, String variableName) {
         return commandExecutor.execute(new HasCaseInstanceVariableCmd(caseInstanceId, variableName, false));
     }
     
+    // 判断是否存在本地变量
     @Override
     public boolean hasLocalVariable(String planItemInstanceId, String variableName) {
         return commandExecutor.execute(new HasPlanItemInstanceVariableCmd(planItemInstanceId, variableName));
     }
 
+    // 设置变量
     @Override
     public void setVariable(String caseInstanceId, String variableName, Object variableValue) {
         commandExecutor.execute(new SetVariableCmd(caseInstanceId, variableName, variableValue));
     }
 
+    // 设置变量
     @Override
     public void setVariables(String caseInstanceId, Map<String, Object> variables) {
         commandExecutor.execute(new SetVariablesCmd(caseInstanceId, variables));
     }
     
+    // 设置本地变量
     @Override
     public void setLocalVariable(String planItemInstanceId, String variableName, Object variableValue) {
         commandExecutor.execute(new SetLocalVariableCmd(planItemInstanceId, variableName, variableValue));
     }
     
+    // 设置本地变量
     @Override
     public void setLocalVariables(String planItemInstanceId, Map<String, Object> variables) {
         commandExecutor.execute(new SetLocalVariablesCmd(planItemInstanceId, variables));
     }
     
+    // 设置变量异步
     @Override
     public void setVariableAsync(String caseInstanceId, String variableName, Object variableValue) {
         commandExecutor.execute(new SetVariableAsyncCmd(caseInstanceId, variableName, variableValue));
     }
 
+    // 设置变量异步
     @Override
     public void setVariablesAsync(String caseInstanceId, Map<String, Object> variables) {
         commandExecutor.execute(new SetVariablesAsyncCmd(caseInstanceId, variables));
     }
     
+    // 设置本地变量异步
     @Override
     public void setLocalVariableAsync(String planItemInstanceId, String variableName, Object variableValue) {
         commandExecutor.execute(new SetLocalVariableAsyncCmd(planItemInstanceId, variableName, variableValue));
     }
     
+    // 设置本地变量异步
     @Override
     public void setLocalVariablesAsync(String planItemInstanceId, Map<String, Object> variables) {
         commandExecutor.execute(new SetLocalVariablesAsyncCmd(planItemInstanceId, variables));
     }
 
+    // 移除变量
     @Override
     public void removeVariable(String caseInstanceId, String variableName) {
         commandExecutor.execute(new RemoveVariableCmd(caseInstanceId, variableName));
     }
     
+    // 移除变量
     @Override
     public void removeVariables(String caseInstanceId, Collection<String> variableNames) {
         commandExecutor.execute(new RemoveVariablesCmd(caseInstanceId, variableNames));
     }
     
+    // 移除本地变量
     @Override
     public void removeLocalVariable(String planItemInstanceId, String variableName) {
         commandExecutor.execute(new RemoveLocalVariableCmd(planItemInstanceId, variableName));
     }
     
+    // 移除本地变量
     @Override
     public void removeLocalVariables(String planItemInstanceId, Collection<String> variableNames) {
         commandExecutor.execute(new RemoveLocalVariablesCmd(planItemInstanceId, variableNames));
     }
     
+    // 创建变量实例查询
     @Override
     public VariableInstanceQuery createVariableInstanceQuery() {
         return new CmmnVariableInstanceQueryImpl(commandExecutor, configuration);
     }
 
+    // 设置案例实例名称
     @Override
     public void setCaseInstanceName(String caseInstanceId, String caseName) {
         commandExecutor.execute(new SetCaseInstanceNameCmd(caseInstanceId, caseName));
@@ -377,11 +424,13 @@ public class CmmnRuntimeServiceImpl extends CommonEngineServiceImpl<CmmnEngineCo
         return configuration.getMilestoneInstanceEntityManager().createMilestoneInstanceQuery();
     }
     
+    // 创建泛型事件监听器实例查询
     @Override
     public GenericEventListenerInstanceQuery createGenericEventListenerInstanceQuery() {
         return new GenericEventListenerInstanceQueryImpl(configuration.getCommandExecutor(), configuration);
     }
     
+    // 创建信号事件监听器实例查询
     @Override
     public SignalEventListenerInstanceQuery createSignalEventListenerInstanceQuery() {
         return new SignalEventListenerInstanceQueryImpl(configuration.getCommandExecutor(), configuration);
@@ -392,6 +441,7 @@ public class CmmnRuntimeServiceImpl extends CommonEngineServiceImpl<CmmnEngineCo
         return new IntentEventListenerInstanceQueryImpl(configuration.getCommandExecutor(), configuration);
     }
 
+    // 创建用户事件监听器实例查询
     @Override
     public UserEventListenerInstanceQuery createUserEventListenerInstanceQuery() {
         return new UserEventListenerInstanceQueryImpl(configuration.getCommandExecutor(), configuration);
@@ -407,56 +457,67 @@ public class CmmnRuntimeServiceImpl extends CommonEngineServiceImpl<CmmnEngineCo
         return commandExecutor.execute(new GetStageOverviewCmd(caseInstanceId));
     }
 
+    // 设置所有者
     @Override
     public void setOwner(String caseInstanceId, String userId) {
         commandExecutor.execute(new SetCaseInstanceOwnerCmd(caseInstanceId, userId));
     }
 
+    // 移除所有者
     @Override
     public void removeOwner(String caseInstanceId) {
         commandExecutor.execute(new RemoveCaseInstanceOwnerCmd(caseInstanceId));
     }
 
+    // 设置办理人
     @Override
     public void setAssignee(String caseInstanceId, String userId) {
         commandExecutor.execute(new SetCaseInstanceAssigneeCmd(caseInstanceId, userId));
     }
 
+    // 移除办理人
     @Override
     public void removeAssignee(String caseInstanceId) {
         commandExecutor.execute(new RemoveCaseInstanceAssigneeCmd(caseInstanceId));
     }
 
+    // 添加用户身份关联
     @Override
     public void addUserIdentityLink(String caseInstanceId, String userId, String identityLinkType) {
         commandExecutor.execute(new AddIdentityLinkForCaseInstanceCmd(caseInstanceId, userId, null, identityLinkType));
     }
 
+    // 添加组身份关联
     @Override
     public void addGroupIdentityLink(String caseInstanceId, String groupId, String identityLinkType) {
         commandExecutor.execute(new AddIdentityLinkForCaseInstanceCmd(caseInstanceId, null, groupId, identityLinkType));
     }
 
+    // 删除用户身份关联
     @Override
     public void deleteUserIdentityLink(String caseInstanceId, String userId, String identityLinkType) {
         commandExecutor.execute(new DeleteIdentityLinkForCaseInstanceCmd(caseInstanceId, userId, null, identityLinkType));
     }
 
+    // 删除组身份关联
     @Override
     public void deleteGroupIdentityLink(String caseInstanceId, String groupId, String identityLinkType) {
         commandExecutor.execute(new DeleteIdentityLinkForCaseInstanceCmd(caseInstanceId, null, groupId, identityLinkType));
     }
 
+    // 获取身份关联案例实例
     @Override
     public List<IdentityLink> getIdentityLinksForCaseInstance(String caseInstanceId) {
         return commandExecutor.execute(new GetIdentityLinksForCaseInstanceCmd(caseInstanceId));
     }
     
+    // 获取身份关联计划项实例
     @Override
     public List<IdentityLink> getIdentityLinksForPlanItemInstance(String planItemInstanceId) {
         return commandExecutor.execute(new GetIdentityLinksForPlanItemInstanceCmd(planItemInstanceId));
     }
     
+    // 获取实体关联子项案例实例
     @Override
     public List<EntityLink> getEntityLinkChildrenForCaseInstance(String caseInstanceId) {
         return commandExecutor.execute(new GetEntityLinkChildrenForCaseInstanceCmd(caseInstanceId));
@@ -472,11 +533,13 @@ public class CmmnRuntimeServiceImpl extends CommonEngineServiceImpl<CmmnEngineCo
         return commandExecutor.execute(new GetEntityLinkParentsForCaseInstanceCmd(caseInstanceId));
     }
 
+    // 创建变更计划项状态构建器
     @Override
     public ChangePlanItemStateBuilder createChangePlanItemStateBuilder() {
         return new ChangePlanItemStateBuilderImpl(this);
     }
 
+    // 更新业务键
     @Override
     public void updateBusinessKey(String caseInstanceId, String businessKey) {
         commandExecutor.execute(new SetCaseInstanceBusinessKeyCmd(caseInstanceId, businessKey));
@@ -487,40 +550,48 @@ public class CmmnRuntimeServiceImpl extends CommonEngineServiceImpl<CmmnEngineCo
         commandExecutor.execute(new SetCaseInstanceBusinessStatusCmd(caseInstanceId, businessStatus));
     }
 
+    // 设置案例实例到期日
     @Override
     public void setCaseInstanceDueDate(String caseInstanceId, Date dueDate) {
         commandExecutor.execute(new SetCaseInstanceDueDateCmd(caseInstanceId, dueDate));
     }
 
+    // 签收案例实例
     @Override
     public void claimCaseInstance(String caseInstanceId, String userId) {
         commandExecutor.execute(new CaseInstanceClaimCmd(caseInstanceId, userId));
     }
 
+    // 取消签收案例实例
     @Override
     public void unclaimCaseInstance(String caseInstanceId) {
         commandExecutor.execute(new CaseInstanceClaimCmd(caseInstanceId, null));
     }
 
+    // 变更计划项状态
     public void changePlanItemState(ChangePlanItemStateBuilderImpl changePlanItemStateBuilder) {
         commandExecutor.execute(new ChangePlanItemStateCmd(changePlanItemStateBuilder, configuration));
     }
 
+    // 添加事件监听器
     @Override
     public void addEventListener(FlowableEventListener listenerToAdd) {
         commandExecutor.execute(new AddEventListenerCommand(listenerToAdd));
     }
 
+    // 添加事件监听器
     @Override
     public void addEventListener(FlowableEventListener listenerToAdd, FlowableEngineEventType... types) {
         commandExecutor.execute(new AddEventListenerCommand(listenerToAdd, types));
     }
 
+    // 移除事件监听器
     @Override
     public void removeEventListener(FlowableEventListener listenerToRemove) {
         commandExecutor.execute(new RemoveEventListenerCommand(listenerToRemove));
     }
 
+    // 分发事件
     @Override
     public void dispatchEvent(FlowableEvent event) {
         commandExecutor.execute(new DispatchEventCommand(event));

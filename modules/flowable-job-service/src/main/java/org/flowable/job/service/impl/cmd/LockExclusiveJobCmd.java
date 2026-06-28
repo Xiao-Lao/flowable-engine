@@ -36,11 +36,13 @@ public class LockExclusiveJobCmd implements Command<Object>, Serializable {
 
     protected Job job;
 
+    // 加锁以防止并发访问
     public LockExclusiveJobCmd(Job job, JobServiceConfiguration jobServiceConfiguration) {
         this.job = job;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Object execute(CommandContext commandContext) {
 

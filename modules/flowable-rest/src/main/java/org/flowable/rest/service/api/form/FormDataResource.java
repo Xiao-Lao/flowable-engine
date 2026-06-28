@@ -57,6 +57,7 @@ public class FormDataResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 获取Form的二进制数据内容
     @ApiOperation(value = "Get form data", tags = { "Forms" }, notes = "")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates that form data could be queried."),
@@ -94,6 +95,7 @@ public class FormDataResource {
         return restResponseFactory.createFormDataResponse(formData);
     }
 
+    // 提交表单数据
     @ApiOperation(value = "Submit task form data", tags = { "Forms" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates request was successful and the form data was submitted"),

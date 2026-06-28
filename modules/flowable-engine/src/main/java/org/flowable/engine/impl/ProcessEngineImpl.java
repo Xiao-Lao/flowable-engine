@@ -61,6 +61,7 @@ public class ProcessEngineImpl implements ProcessEngine {
     protected TransactionContextFactory transactionContextFactory;
     protected ProcessEngineConfigurationImpl processEngineConfiguration;
 
+    // 构造流程引擎，并注册到引擎中
     public ProcessEngineImpl(ProcessEngineConfigurationImpl processEngineConfiguration) {
         this.processEngineConfiguration = processEngineConfiguration;
         this.name = processEngineConfiguration.getEngineName();
@@ -92,6 +93,7 @@ public class ProcessEngineImpl implements ProcessEngine {
         ProcessEngines.registerProcessEngine(this);
     }
 
+    // 启动异步执行器（作业执行器和历史执行器）
     @Override
     public void startExecutors() {
         if (asyncExecutor != null && asyncExecutor.isAutoActivate()) {
@@ -111,6 +113,7 @@ public class ProcessEngineImpl implements ProcessEngine {
         }
     }
 
+    // 关闭引擎，停止异步执行器并释放资源
     @Override
     public void close() {
         ProcessEngines.unregister(this);

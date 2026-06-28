@@ -51,12 +51,14 @@ public class DefaultHistoryConfigurationSettings implements HistoryConfiguration
         return processEngineConfiguration.isEnableProcessDefinitionHistoryLevel();
     }
 
+    // 判断是否HistoryEnabled
     @Override
     public boolean isHistoryEnabled() {
         HistoryLevel engineHistoryLevel = processEngineConfiguration.getHistoryLevel();
         return engineHistoryLevel != HistoryLevel.NONE;
     }
 
+    // 获取流程定义
     protected HistoryLevel getProcessDefinitionHistoryLevel(String processDefinitionId) {
         HistoryLevel processDefinitionHistoryLevel = null;
 
@@ -115,6 +117,7 @@ public class DefaultHistoryConfigurationSettings implements HistoryConfiguration
         }
     }
 
+    // 判断是否历史级别
     @Override
     public boolean isHistoryLevelAtLeast(HistoryLevel level, String processDefinitionId) {
         HistoryLevel engineHistoryLevel = processEngineConfiguration.getHistoryLevel();
@@ -142,11 +145,13 @@ public class DefaultHistoryConfigurationSettings implements HistoryConfiguration
         }
     }
 
+    // 判断是否流程实例
     @Override
     public boolean isHistoryEnabledForProcessInstance(ExecutionEntity processInstanceExecution) {
         return isHistoryLevelAtLeast(HistoryLevel.INSTANCE, processInstanceExecution.getProcessDefinitionId());
     }
 
+    // 判断是否HistoryEnabledForActivity
     @Override
     public boolean isHistoryEnabledForActivity(ActivityInstance activityInstance) {
         return isHistoryEnabledForActivity(activityInstance.getProcessDefinitionId(), activityInstance.getActivityId());
@@ -213,6 +218,7 @@ public class DefaultHistoryConfigurationSettings implements HistoryConfiguration
         return includeInHistory;
     }
 
+    // 判断是否用户任务
     @Override
     public boolean isHistoryEnabledForUserTask(TaskInfo taskInfo) {
         return isHistoryEnabledForUserTask(taskInfo.getProcessDefinitionId());
@@ -256,6 +262,7 @@ public class DefaultHistoryConfigurationSettings implements HistoryConfiguration
         }
     }
 
+    // 判断是否存在历史级别
     protected boolean hasTaskHistoryLevel(HistoryLevel historyLevel) {
         boolean taskHistoryLevel = false;
         if (HistoryLevel.TASK.equals(historyLevel)) {
@@ -268,6 +275,7 @@ public class DefaultHistoryConfigurationSettings implements HistoryConfiguration
         return taskHistoryLevel;
     }
 
+    // 判断是否变量实例
     @Override
     public boolean isHistoryEnabledForVariableInstance(VariableInstanceEntity variableInstanceEntity) {
         String processDefinitionId = null;
@@ -283,11 +291,13 @@ public class DefaultHistoryConfigurationSettings implements HistoryConfiguration
         return isHistoryLevelAtLeast(HistoryLevel.ACTIVITY, processDefinitionId);
     }
 
+    // 判断是否变量
     @Override
     public boolean isHistoryEnabledForVariables(String processDefinitionId) {
         return isHistoryLevelAtLeast(HistoryLevel.ACTIVITY, processDefinitionId);
     }
 
+    // 判断是否身份关联
     @Override
     public boolean isHistoryEnabledForIdentityLink(IdentityLinkEntity identityLink) {
         String processDefinitionId = getProcessDefinitionId(identityLink);
@@ -297,6 +307,7 @@ public class DefaultHistoryConfigurationSettings implements HistoryConfiguration
         return isHistoryLevelAtLeast(HistoryLevel.INSTANCE, processDefinitionId);
     }
 
+    // 获取流程定义
     protected String getProcessDefinitionId(IdentityLinkEntity identityLink) {
         String processDefinitionId = null;
         if (identityLink.getProcessInstanceId() != null) {
@@ -313,6 +324,7 @@ public class DefaultHistoryConfigurationSettings implements HistoryConfiguration
         return processDefinitionId;
     }
 
+    // 判断是否实体关联
     @Override
     public boolean isHistoryEnabledForEntityLink(EntityLinkEntity entityLink) {
         // Check if history is enabled for the source scope

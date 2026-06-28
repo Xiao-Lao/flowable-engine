@@ -27,6 +27,7 @@ public class TextAnnotationTextParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_TEXT_ANNOTATION_TEXT;
     }
+    // 解析文本注解Text内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

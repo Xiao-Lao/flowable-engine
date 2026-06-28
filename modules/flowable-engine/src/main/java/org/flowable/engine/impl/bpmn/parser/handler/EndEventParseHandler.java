@@ -33,6 +33,7 @@ public class EndEventParseHandler extends AbstractActivityBpmnParseHandler<EndEv
         return EndEvent.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, EndEvent endEvent) {
         if (endEvent.getEventDefinitions().isEmpty()) {

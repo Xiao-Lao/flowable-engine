@@ -62,11 +62,13 @@ public class CaseInstanceMigrationDocumentImpl implements CaseInstanceMigrationD
         this.migrateToCaseDefinitionId = caseDefinitionId;
     }
 
+    // 设置迁移案例定义
     public void setMigrateToCaseDefinition(String caseDefinitionKey, Integer caseDefinitionVersion) {
         this.migrateToCaseDefinitionKey = caseDefinitionKey;
         this.migrateToCaseDefinitionVersion = caseDefinitionVersion;
     }
 
+    // 设置迁移案例定义
     public void setMigrateToCaseDefinition(String caseDefinitionKey, Integer caseDefinitionVersion, String caseDefinitionTenantId) {
         this.migrateToCaseDefinitionKey = caseDefinitionKey;
         this.migrateToCaseDefinitionVersion = caseDefinitionVersion;
@@ -114,6 +116,7 @@ public class CaseInstanceMigrationDocumentImpl implements CaseInstanceMigrationD
         this.changePlanItemDefinitionWithNewTargetIdsMappings = changePlanItemDefinitionWithNewTargetIdsMappings;
     }
 
+    // 设置案例实例变量
     public void setCaseInstanceVariables(Map<String, Object> caseInstanceVariables) {
         this.caseInstanceVariables = caseInstanceVariables;
     }

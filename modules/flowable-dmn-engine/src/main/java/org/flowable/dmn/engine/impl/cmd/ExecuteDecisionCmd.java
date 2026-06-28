@@ -53,6 +53,7 @@ public class ExecuteDecisionCmd extends AbstractExecuteDecisionCmd implements Co
         super(executeDecisionContext);
     }
 
+    // 解析决策定义并触发决策表执行
     @Override
     public Void execute(CommandContext commandContext) {
         if (executeDecisionContext.getDecisionKey() == null) {

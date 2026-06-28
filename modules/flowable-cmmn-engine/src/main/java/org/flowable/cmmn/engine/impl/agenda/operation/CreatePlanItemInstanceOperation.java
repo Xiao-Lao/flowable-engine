@@ -37,6 +37,7 @@ public class CreatePlanItemInstanceOperation extends AbstractChangePlanItemInsta
         super(commandContext, planItemInstanceEntity);
     }
 
+    // 内部执行
     @Override
     protected void internalExecute() {
         RepetitionRule repetitionRule = ExpressionUtil.getRepetitionRule(planItemInstanceEntity);
@@ -72,6 +73,7 @@ public class CreatePlanItemInstanceOperation extends AbstractChangePlanItemInsta
         }
     }
 
+    // 获取新状态
     @Override
     public String getNewState() {
         if (isEventListenerWithAvailableCondition(planItemInstanceEntity.getPlanItem())) {

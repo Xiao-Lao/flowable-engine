@@ -39,6 +39,7 @@ public class AddIdentityLinkForCaseInstanceCmd implements Command<Void>, Seriali
 
     protected String type;
 
+    // 构造函数，初始化相关组件和配置
     public AddIdentityLinkForCaseInstanceCmd(String caseInstanceId, String userId, String groupId, String type) {
         validateParams(caseInstanceId, userId, groupId, type);
         this.caseInstanceId = caseInstanceId;
@@ -47,6 +48,7 @@ public class AddIdentityLinkForCaseInstanceCmd implements Command<Void>, Seriali
         this.type = type;
     }
 
+    // 校验参数
     protected void validateParams(String caseInstanceId, String userId, String groupId, String type) {
 
         if (caseInstanceId == null) {
@@ -63,6 +65,7 @@ public class AddIdentityLinkForCaseInstanceCmd implements Command<Void>, Seriali
 
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);

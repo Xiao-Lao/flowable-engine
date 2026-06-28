@@ -38,6 +38,7 @@ public class GetVariablesCmd implements Command<Map<String, Object>> {
         this.variableNames = variableNames;
     }
     
+    // 执行核心操作逻辑
     @Override
     public Map<String, Object> execute(CommandContext commandContext) {
         if (caseInstanceId == null) {

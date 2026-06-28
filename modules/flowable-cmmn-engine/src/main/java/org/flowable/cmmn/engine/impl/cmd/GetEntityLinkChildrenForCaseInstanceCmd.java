@@ -39,6 +39,7 @@ public class GetEntityLinkChildrenForCaseInstanceCmd implements Command<List<Ent
         this.caseInstanceId = caseInstanceId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public List<EntityLink> execute(CommandContext commandContext) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);

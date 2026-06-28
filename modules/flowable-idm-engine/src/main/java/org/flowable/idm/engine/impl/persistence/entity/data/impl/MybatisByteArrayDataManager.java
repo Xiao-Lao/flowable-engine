@@ -29,6 +29,7 @@ public class MybatisByteArrayDataManager extends AbstractIdmDataManager<IdmByteA
         super(idmEngineConfiguration);
     }
 
+    // 创建新的字节数组实例
     @Override
     public IdmByteArrayEntity create() {
         return new IdmByteArrayEntityImpl();
@@ -39,12 +40,14 @@ public class MybatisByteArrayDataManager extends AbstractIdmDataManager<IdmByteA
         return IdmByteArrayEntityImpl.class;
     }
 
+    // 查询所有记录
     @Override
     @SuppressWarnings("unchecked")
     public List<IdmByteArrayEntity> findAll() {
         return getDbSqlSession().selectList("selectIdmByteArrays");
     }
 
+    // 删除字节数组（不检查版本号）
     @Override
     public void deleteByteArrayNoRevisionCheck(String byteArrayEntityId) {
         getDbSqlSession().delete("deleteIdmByteArrayNoRevisionCheck", byteArrayEntityId, getManagedEntityClass());

@@ -163,6 +163,7 @@ public class FlowableVersions {
         return findMatchingVersionIndex(flowableVersion.mainVersion);
     }
     
+    // 在版本列表中查找与指定版本号匹配的索引
     public static int findMatchingVersionIndex(String dbVersion) {
         int index = 0;
         int matchingVersionIndex = -1;
@@ -176,6 +177,7 @@ public class FlowableVersions {
         return matchingVersionIndex;
     }
     
+    // 获取指定版本的前一个版本
     public static FlowableVersion getPreviousVersion(String version) {
         int currentVersion = findMatchingVersionIndex(version);
         if (currentVersion > 0) {
@@ -184,6 +186,7 @@ public class FlowableVersions {
         return null;
     }
     
+    // 根据数据库版本号确定在版本序列中的位置，支持旧版本(5.x/fox)兼容
     public static int getFlowableVersionIndexForDbVersion(String dbVersion) {
         int matchingVersionIndex;
         
@@ -208,6 +211,7 @@ public class FlowableVersions {
         return matchingVersionIndex;
     }
 
+    // 检查指定版本是否有Camunda迁移版本
     public static boolean hasCamMigrationVersion(String version) {
         int index = findMatchingCamMigrationIndex(version);
         if (index >= 0) {

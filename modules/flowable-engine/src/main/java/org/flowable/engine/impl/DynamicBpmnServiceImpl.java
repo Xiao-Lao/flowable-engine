@@ -46,36 +46,43 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         super(processEngineConfiguration);
     }
     
+    // 通过命令模式执行流程实例操作
     @Override
     public void injectUserTaskInProcessInstance(String processInstanceId, DynamicUserTaskBuilder dynamicUserTaskBuilder) {
         commandExecutor.execute(new InjectUserTaskInProcessInstanceCmd(processInstanceId, dynamicUserTaskBuilder));
     }
 
+    // 通过命令模式执行用户任务操作
     @Override
     public void injectParallelUserTask(String taskId, DynamicUserTaskBuilder dynamicUserTaskBuilder) {
         commandExecutor.execute(new InjectParallelUserTaskCmd(taskId, dynamicUserTaskBuilder));
     }
     
+    // 通过命令模式执行流程实例操作
     @Override
     public void injectEmbeddedSubProcessInProcessInstance(String processInstanceId, DynamicEmbeddedSubProcessBuilder dynamicEmbeddedSubProcessBuilder) {
         commandExecutor.execute(new InjectEmbeddedSubProcessInProcessInstanceCmd(processInstanceId, dynamicEmbeddedSubProcessBuilder));
     }
 
+    // 通过命令模式执行子流程操作
     @Override
     public void injectParallelEmbeddedSubProcess(String taskId, DynamicEmbeddedSubProcessBuilder dynamicEmbeddedSubProcessBuilder) {
         commandExecutor.execute(new InjectParallelEmbeddedSubProcessCmd(taskId, dynamicEmbeddedSubProcessBuilder));
     }
 
+    // 通过命令模式执行流程定义信息操作
     @Override
     public ObjectNode getProcessDefinitionInfo(String processDefinitionId) {
         return commandExecutor.execute(new GetProcessDefinitionInfoCmd(processDefinitionId));
     }
 
+    // 通过命令模式执行流程定义信息操作
     @Override
     public void saveProcessDefinitionInfo(String processDefinitionId, ObjectNode infoNode) {
         commandExecutor.execute(new SaveProcessDefinitionInfoCmd(processDefinitionId, infoNode));
     }
 
+    // 变更服务任务
     @Override
     public ObjectNode changeServiceTaskClassName(String id, String className) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -88,6 +95,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, SERVICE_TASK_CLASS_NAME, className, infoNode);
     }
 
+    // 变更服务任务
     @Override
     public ObjectNode changeServiceTaskExpression(String id, String expression) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -100,6 +108,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, SERVICE_TASK_EXPRESSION, expression, infoNode);
     }
 
+    // 变更服务任务
     @Override
     public ObjectNode changeServiceTaskDelegateExpression(String id, String expression) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -112,6 +121,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, SERVICE_TASK_DELEGATE_EXPRESSION, expression, infoNode);
     }
 
+    // 变更脚本
     @Override
     public ObjectNode changeScriptTaskScript(String id, String script) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -124,6 +134,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, SCRIPT_TASK_SCRIPT, script, infoNode);
     }
 
+    // 变更表达式
     @Override
     public ObjectNode changeSkipExpression(String id, String skipExpression) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -136,11 +147,13 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, TASK_SKIP_EXPRESSION, skipExpression, infoNode);
     }
 
+    // 移除表达式
     @Override
     public void removeSkipExpression(String id, ObjectNode infoNode) {
         removeElementProperty(id, TASK_SKIP_EXPRESSION, infoNode);
     }
 
+    // 启用表达式
     @Override
     public ObjectNode enableSkipExpression() {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -153,11 +166,13 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(GLOBAL_PROCESS_DEFINITION_PROPERTIES, ENABLE_SKIP_EXPRESSION, "true", infoNode);
     }
 
+    // 移除表达式
     @Override
     public void removeEnableSkipExpression(ObjectNode infoNode) {
         removeElementProperty(GLOBAL_PROCESS_DEFINITION_PROPERTIES, ENABLE_SKIP_EXPRESSION, infoNode);
     }
 
+    // 变更用户任务
     @Override
     public ObjectNode changeUserTaskName(String id, String name) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -170,6 +185,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, USER_TASK_NAME, name, infoNode);
     }
 
+    // 变更用户任务
     @Override
     public ObjectNode changeUserTaskDescription(String id, String description) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -182,6 +198,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, USER_TASK_DESCRIPTION, description, infoNode);
     }
 
+    // 变更用户任务
     @Override
     public ObjectNode changeUserTaskDueDate(String id, String dueDate) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -194,6 +211,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, USER_TASK_DUEDATE, dueDate, infoNode);
     }
 
+    // 变更用户任务
     @Override
     public ObjectNode changeUserTaskPriority(String id, String priority) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -206,6 +224,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, USER_TASK_PRIORITY, priority, infoNode);
     }
 
+    // 变更用户任务
     @Override
     public ObjectNode changeUserTaskCategory(String id, String category) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -218,6 +237,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, USER_TASK_CATEGORY, category, infoNode);
     }
 
+    // 变更用户任务
     @Override
     public ObjectNode changeUserTaskFormKey(String id, String formKey) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -230,6 +250,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, USER_TASK_FORM_KEY, formKey, infoNode);
     }
 
+    // 变更用户任务
     @Override
     public ObjectNode changeUserTaskAssignee(String id, String assignee) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -242,6 +263,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, USER_TASK_ASSIGNEE, assignee, infoNode);
     }
 
+    // 变更用户任务
     @Override
     public ObjectNode changeUserTaskOwner(String id, String owner) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -254,6 +276,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, USER_TASK_OWNER, owner, infoNode);
     }
 
+    // 变更候选
     @Override
     public ObjectNode changeUserTaskCandidateUser(String id, String candidateUser, boolean overwriteOtherChangedEntries) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -280,6 +303,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, USER_TASK_CANDIDATE_USERS, valuesNode, infoNode);
     }
 
+    // 变更候选
     @Override
     public ObjectNode changeUserTaskCandidateGroup(String id, String candidateGroup, boolean overwriteOtherChangedEntries) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -306,6 +330,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, USER_TASK_CANDIDATE_GROUPS, valuesNode, infoNode);
     }
 
+    // 变更候选
     @Override
     public ObjectNode changeUserTaskCandidateUsers(String id, List<String> candidateUsers) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -322,6 +347,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, USER_TASK_CANDIDATE_USERS, candidateUsersNode, infoNode);
     }
 
+    // 变更候选
     @Override
     public ObjectNode changeUserTaskCandidateGroups(String id, List<String> candidateGroups) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -338,6 +364,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, USER_TASK_CANDIDATE_GROUPS, candidateGroupsNode, infoNode);
     }
     
+    // 变更多实例
     @Override
     public ObjectNode changeMultiInstanceCompletionCondition(String id, String completionCondition) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -350,6 +377,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, MULTI_INSTANCE_COMPLETION_CONDITION, completionCondition, infoNode);
     }
 
+    // 变更任务
     @Override
     public ObjectNode changeDmnTaskDecisionTableKey(String id, String decisionTableKey) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -362,6 +390,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, DMN_TASK_DECISION_TABLE_KEY, decisionTableKey, infoNode);
     }
 
+    // 变更顺序流
     @Override
     public ObjectNode changeSequenceFlowCondition(String id, String condition) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -374,6 +403,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, SEQUENCE_FLOW_CONDITION, condition, infoNode);
     }
 
+    // 变更CallActivityCalledElement
     @Override
     public ObjectNode changeCallActivityCalledElement(String id, String calledElement){
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -386,6 +416,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setElementProperty(id, CALL_ACTIVITY_CALLED_ELEMENT, calledElement, infoNode);
     }
 
+    // 获取BpmnElementProperties
     @Override
     public ObjectNode getBpmnElementProperties(String id, ObjectNode infoNode) {
         ObjectNode propertiesNode = null;
@@ -396,6 +427,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         return propertiesNode;
     }
 
+    // 变更本地化
     @Override
     public ObjectNode changeLocalizationName(String language, String id, String value) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -408,6 +440,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setLocalizationProperty(language, id, LOCALIZATION_NAME, value, infoNode);
     }
 
+    // 变更本地化
     @Override
     public ObjectNode changeLocalizationDescription(String language, String id, String value) {
         ObjectNode infoNode = configuration.getObjectMapper().createObjectNode();
@@ -420,6 +453,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         setLocalizationProperty(language, id, LOCALIZATION_DESCRIPTION, value, infoNode);
     }
 
+    // 获取本地化
     @Override
     public ObjectNode getLocalizationElementProperties(String language, String id, ObjectNode infoNode) {
         ObjectNode propertiesNode = null;
@@ -444,6 +478,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         return exists;
     }
 
+    // 重置属性
     @Override
     public void resetProperty(String elementId, String property, ObjectNode infoNode) {
         ObjectNode path = (ObjectNode) infoNode.path(BPMN_NODE).path(elementId);
@@ -452,6 +487,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         }
     }
 
+    // 通过命令模式执行BPMN模型操作
     @Override
     public DynamicProcessDefinitionSummary getDynamicProcessDefinitionSummary(String processDefinitionId) {
         ObjectNode infoNode = getProcessDefinitionInfo(processDefinitionId);
@@ -472,6 +508,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         return new DynamicProcessDefinitionSummary(bpmnModel, infoNode, objectMapper);
     }
 
+    // 设置属性
     protected void setElementProperty(String id, String propertyName, String propertyValue, ObjectNode infoNode) {
         ObjectNode bpmnNode = createOrGetBpmnNode(infoNode);
         if (!bpmnNode.has(id)) {
@@ -490,6 +527,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         ((ObjectNode) bpmnNode.get(id)).set(propertyName, propertyValue);
     }
     
+    // 移除属性
     protected void removeElementProperty(String id, String propertyName, ObjectNode infoNode) {
         ObjectNode bpmnNode = createOrGetBpmnNode(infoNode);
         if (bpmnNode.has(id)) {
@@ -500,6 +538,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         }
     }
 
+    // 创建OrGetBpmnNode
     protected ObjectNode createOrGetBpmnNode(ObjectNode infoNode) {
         if (!infoNode.has(BPMN_NODE)) {
             infoNode.putObject(BPMN_NODE);
@@ -507,10 +546,12 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         return (ObjectNode) infoNode.get(BPMN_NODE);
     }
 
+    // 获取BpmnNode
     protected ObjectNode getBpmnNode(ObjectNode infoNode) {
         return (ObjectNode) infoNode.get(BPMN_NODE);
     }
 
+    // 设置本地化
     protected void setLocalizationProperty(String language, String id, String propertyName, String propertyValue, ObjectNode infoNode) {
         ObjectNode localizationNode = createOrGetLocalizationNode(infoNode);
         if (!localizationNode.has(language)) {
@@ -525,6 +566,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         ((ObjectNode) languageNode.get(id)).put(propertyName, propertyValue);
     }
 
+    // 创建本地化
     protected ObjectNode createOrGetLocalizationNode(ObjectNode infoNode) {
         if (!infoNode.has(LOCALIZATION_NODE)) {
             infoNode.putObject(LOCALIZATION_NODE);
@@ -532,6 +574,7 @@ public class DynamicBpmnServiceImpl extends CommonEngineServiceImpl<ProcessEngin
         return (ObjectNode) infoNode.get(LOCALIZATION_NODE);
     }
 
+    // 获取本地化
     protected ObjectNode getLocalizationNode(ObjectNode infoNode) {
         return (ObjectNode) infoNode.get(LOCALIZATION_NODE);
     }

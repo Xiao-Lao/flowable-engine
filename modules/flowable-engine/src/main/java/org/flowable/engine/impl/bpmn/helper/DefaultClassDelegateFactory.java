@@ -19,6 +19,7 @@ import org.flowable.common.engine.api.delegate.Expression;
 import org.flowable.engine.impl.bpmn.parser.FieldDeclaration;
 
 public class DefaultClassDelegateFactory implements ClassDelegateFactory {
+    // 实例化委托类 - 通过反射创建配置的Java类并注入字段值
     @Override
     public ClassDelegate create(String id, String className, List<FieldDeclaration> fieldDeclarations,
             boolean triggerable, Expression skipExpression, List<MapExceptionEntry> mapExceptions) {

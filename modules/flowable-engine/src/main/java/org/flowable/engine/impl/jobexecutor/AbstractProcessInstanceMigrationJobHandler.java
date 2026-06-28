@@ -30,6 +30,7 @@ public abstract class AbstractProcessInstanceMigrationJobHandler implements JobH
     protected static final String CFG_LABEL_BATCH_ID = "batchId";
     protected static final String CFG_LABEL_BATCH_PART_ID = "batchPartId";
     
+    // 获取处理器
     protected static String getBatchIdFromHandlerCfg(String handlerCfg) {
         try {
             JsonNode cfgAsJson = getObjectMapper().readTree(handlerCfg);
@@ -42,6 +43,7 @@ public abstract class AbstractProcessInstanceMigrationJobHandler implements JobH
         }
     }
 
+    // 获取批次部分
     protected static String getBatchPartIdFromHandlerCfg(String handlerCfg) {
         try {
             JsonNode cfgAsJson = getObjectMapper().readTree(handlerCfg);
@@ -54,18 +56,21 @@ public abstract class AbstractProcessInstanceMigrationJobHandler implements JobH
         }
     }
     
+    // 获取处理器
     public static String getHandlerCfgForBatchId(String batchId) {
         ObjectNode handlerCfg = getObjectMapper().createObjectNode();
         handlerCfg.put(CFG_LABEL_BATCH_ID, batchId);
         return handlerCfg.toString();
     }
 
+    // 获取批次部分
     public static String getHandlerCfgForBatchPartId(String batchPartId) {
         ObjectNode handlerCfg = getObjectMapper().createObjectNode();
         handlerCfg.put(CFG_LABEL_BATCH_PART_ID, batchPartId);
         return handlerCfg.toString();
     }
 
+    // 获取ObjectMapper
     protected static ObjectMapper getObjectMapper() {
         if (CommandContextUtil.getCommandContext() != null) {
             return CommandContextUtil.getProcessEngineConfiguration().getObjectMapper();

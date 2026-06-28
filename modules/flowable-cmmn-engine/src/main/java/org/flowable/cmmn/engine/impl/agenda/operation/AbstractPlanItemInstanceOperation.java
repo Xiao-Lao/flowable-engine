@@ -47,6 +47,7 @@ public abstract class AbstractPlanItemInstanceOperation extends CmmnOperation {
         CommandContextUtil.getPlanItemInstanceEntityManager(commandContext).deleteSentryRelatedData(planItemInstanceEntity.getId());
     }
 
+    // 获取当前时间
     protected Date getCurrentTime(CommandContext commandContext) {
         return CommandContextUtil.getCmmnEngineConfiguration(commandContext).getClock().getCurrentTime();
     }

@@ -25,6 +25,7 @@ import org.flowable.cmmn.model.ScriptInfo;
  */
 public class ListenerXmlConverterUtil {
 
+    // 转换ToListener
     public static FlowableListener convertToListener(XMLStreamReader xtr) throws Exception {
         FlowableListener listener = new FlowableListener();
         CmmnXmlUtil.addXMLLocation(listener, xtr);
@@ -52,6 +53,7 @@ public class ListenerXmlConverterUtil {
         return listener;
     }
 
+    // 解析ScriptInfo
     public static ScriptInfo parseScriptInfo(XMLStreamReader xtr) throws Exception {
         boolean readyWithChildElements = false;
         while (!readyWithChildElements && xtr.hasNext()) {
@@ -67,6 +69,7 @@ public class ListenerXmlConverterUtil {
         return null;
     }
 
+    // 创建ScriptInfo
     protected static ScriptInfo createScriptInfo(XMLStreamReader xtr) throws Exception {
         ScriptInfo script = new ScriptInfo();
         CmmnXmlUtil.addXMLLocation(script, xtr);

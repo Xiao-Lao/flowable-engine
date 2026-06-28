@@ -77,10 +77,12 @@ public class DbUtil {
         return databaseTypeMappings;
     }
 
+    // 通过JDBC元数据自动检测数据库产品类型
     public static String determineDatabaseType(DataSource dataSource, Logger logger) {
         return determineDatabaseType(dataSource, logger, getDefaultDatabaseTypeMappings());
     }
 
+    // 通过JDBC元数据自动检测数据库产品类型
     public static String determineDatabaseType(DataSource dataSource, Logger logger, Properties databaseTypeMappings) {
         Connection connection = null;
         String databaseType = null;

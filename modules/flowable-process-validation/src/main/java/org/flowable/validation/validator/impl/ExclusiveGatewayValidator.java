@@ -29,6 +29,7 @@ import org.flowable.validation.validator.ProcessLevelValidator;
  */
 public class ExclusiveGatewayValidator extends ProcessLevelValidator {
 
+    // 执行具体的校验逻辑
     @Override
     protected void executeValidation(BpmnModel bpmnModel, Process process, ProcessValidationContext validationContext) {
         List<ExclusiveGateway> gateways = process.findFlowElementsOfType(ExclusiveGateway.class);
@@ -37,6 +38,7 @@ public class ExclusiveGatewayValidator extends ProcessLevelValidator {
         }
     }
 
+    // 校验排他网关配置的合法性
     public void validateExclusiveGateway(Process process, ExclusiveGateway exclusiveGateway, ProcessValidationContext validationContext) {
         if (exclusiveGateway.getOutgoingFlows().isEmpty()) {
             validationContext.addError(Problems.EXCLUSIVE_GATEWAY_NO_OUTGOING_SEQ_FLOW, process, exclusiveGateway, "Exclusive gateway has no outgoing sequence flow");

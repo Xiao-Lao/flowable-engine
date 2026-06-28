@@ -42,6 +42,7 @@ public class GetTaskFormCmd implements Command<TaskFormData>, Serializable {
         this.taskId = taskId;
     }
 
+    // 执行获取任务表单 - 兼容Flowable5旧版本
     @Override
     public TaskFormData execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

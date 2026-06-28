@@ -37,6 +37,7 @@ public class PersistHistoricDecisionExecutionCmd implements Command<Void> {
         this.executeDecisionContext = executeDecisionContext;
     }
 
+    // 将决策执行上下文序列化为JSON并持久化为历史记录
     @Override
     public Void execute(CommandContext commandContext) {
 

@@ -44,6 +44,7 @@ import org.flowable.validation.validator.impl.UserTaskValidator;
  */
 public class ValidatorSetFactory {
 
+    // 创建校验器集合，注册所有内置的校验器
     public ValidatorSet createFlowableExecutableProcessValidatorSet() {
         ValidatorSet validatorSet = new ValidatorSet(ValidatorSetNames.FLOWABLE_EXECUTABLE_PROCESS);
 

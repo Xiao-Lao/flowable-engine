@@ -28,5 +28,6 @@ import org.flowable.cmmn.model.EventListener;
 @FunctionalInterface
 public interface CustomEventListenerXmlFactory {
 
+    // 创建
     EventListener create(XMLStreamReader xtr);
 }

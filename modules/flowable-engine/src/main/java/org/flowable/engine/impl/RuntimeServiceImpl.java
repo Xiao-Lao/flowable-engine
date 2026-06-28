@@ -133,6 +133,7 @@ public class RuntimeServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         super(configuration);
     }
 
+    // 启动流程实例
     @Override
     public ProcessInstance startProcessInstanceByKey(String processDefinitionKey) {
         return commandExecutor.execute(new StartProcessInstanceCmd<ProcessInstance>(processDefinitionKey, null, null, null));
@@ -153,6 +154,7 @@ public class RuntimeServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         return commandExecutor.execute(new StartProcessInstanceCmd<ProcessInstance>(processDefinitionKey, null, businessKey, variables));
     }
 
+    // 启动流程实例
     @Override
     public ProcessInstance startProcessInstanceByKeyAndTenantId(String processDefinitionKey, String tenantId) {
         return commandExecutor.execute(new StartProcessInstanceCmd<ProcessInstance>(processDefinitionKey, null, null, null, tenantId));
@@ -173,6 +175,7 @@ public class RuntimeServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         return commandExecutor.execute(new StartProcessInstanceCmd<ProcessInstance>(processDefinitionKey, null, businessKey, variables, tenantId));
     }
 
+    // 启动流程实例
     @Override
     public ProcessInstance startProcessInstanceById(String processDefinitionId) {
         return commandExecutor.execute(new StartProcessInstanceCmd<ProcessInstance>(null, processDefinitionId, null, null));
@@ -193,6 +196,7 @@ public class RuntimeServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         return commandExecutor.execute(new StartProcessInstanceCmd<ProcessInstance>(null, processDefinitionId, businessKey, variables));
     }
 
+    // 启动流程实例
     @Override
     public ProcessInstance startProcessInstanceWithForm(String processDefinitionId, String outcome, Map<String, Object> variables, String processInstanceName) {
         ProcessInstanceBuilder processInstanceBuilder = createProcessInstanceBuilder()
@@ -203,66 +207,79 @@ public class RuntimeServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         return processInstanceBuilder.start();
     }
 
+    // 获取启动表单模型
     @Override
     public FormInfo getStartFormModel(String processDefinitionId, String processInstanceId) {
         return commandExecutor.execute(new GetStartFormModelCmd(processDefinitionId, processInstanceId));
     }
 
+    // 删除流程实例
     @Override
     public void deleteProcessInstance(String processInstanceId, String deleteReason) {
         commandExecutor.execute(new DeleteProcessInstanceCmd(processInstanceId, deleteReason));
     }
 
+    // 批量删除流程实例
     @Override
     public void bulkDeleteProcessInstances(Collection<String> processInstanceIds, String deleteReason) {
         commandExecutor.execute(new DeleteProcessInstancesByIdCmd(processInstanceIds, deleteReason));
     }
 
+    // 创建执行实例查询对象
     @Override
     public ExecutionQuery createExecutionQuery() {
         return new ExecutionQueryImpl(commandExecutor, configuration);
     }
 
+    // 创建执行实例查询对象
     @Override
     public NativeExecutionQuery createNativeExecutionQuery() {
         return new NativeExecutionQueryImpl(commandExecutor);
     }
 
+    // 创建流程实例查询对象
     @Override
     public NativeProcessInstanceQuery createNativeProcessInstanceQuery() {
         return new NativeProcessInstanceQueryImpl(commandExecutor);
     }
 
+    // 创建活动实例查询对象
     @Override
     public NativeActivityInstanceQueryImpl createNativeActivityInstanceQuery() {
         return new NativeActivityInstanceQueryImpl(commandExecutor);
     }
 
+    // 创建事件订阅查询对象
     @Override
     public EventSubscriptionQuery createEventSubscriptionQuery() {
         return new EventSubscriptionQueryImpl(commandExecutor, configuration.getEventSubscriptionServiceConfiguration());
     }
 
+    // 更新流程实例的业务键
     @Override
     public void updateBusinessKey(String processInstanceId, String businessKey) {
         commandExecutor.execute(new SetProcessInstanceBusinessKeyCmd(processInstanceId, businessKey));
     }
     
+    // 更新流程实例的业务状态
     @Override
     public void updateBusinessStatus(String processInstanceId, String businessStatus) {
         commandExecutor.execute(new SetProcessInstanceBusinessStatusCmd(processInstanceId, businessStatus));
     }
 
+    // 设置流程实例的到期日期
     @Override
     public void setProcessInstanceDueDate(String processInstanceId, Date dueDate) {
         commandExecutor.execute(new SetProcessInstanceDueDateCmd(processInstanceId, dueDate));
     }
 
+    // 认领流程实例
     @Override
     public void claimProcessInstance(String processInstanceId, String userId) {
         commandExecutor.execute(new ProcessInstanceClaimCmd(processInstanceId, userId));
     }
 
+    // 取消认领流程实例
     @Override
     public void unclaimProcessInstance(String processInstanceId) {
         commandExecutor.execute(new ProcessInstanceClaimCmd(processInstanceId, null));
@@ -437,11 +454,13 @@ public class RuntimeServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         commandExecutor.execute(new RemoveExecutionVariablesCmd(executionId, variableNames, true));
     }
     
+    // 创建变量实例查询对象
     @Override
     public VariableInstanceQuery createVariableInstanceQuery() {
         return new VariableInstanceQueryImpl(commandExecutor, configuration.getVariableServiceConfiguration());
     }
 
+    // 创建变量实例查询对象
     @Override
     public NativeVariableInstanceQuery createNativeVariableInstanceQuery() {
         return new NativeVariableInstanceQueryImpl(commandExecutor, configuration.getVariableServiceConfiguration());
@@ -507,15 +526,18 @@ public class RuntimeServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         return commandExecutor.execute(new GetDataObjectCmd(executionId, dataObjectName, true, locale, withLocalizationFallback));
     }
 
+    // 发送信号触发执行实例
     public void signal(String executionId) {
         commandExecutor.execute(new TriggerCmd(executionId, null));
     }
 
+    // 触发等待中的执行实例继续执行
     @Override
     public void trigger(String executionId) {
         commandExecutor.execute(new TriggerCmd(executionId, null));
     }
 
+    // 触发等待中的执行实例继续执行
     @Override
     public void triggerAsync(String executionId) {
         commandExecutor.execute(new TriggerCmd(executionId, null, true));
@@ -540,6 +562,7 @@ public class RuntimeServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         commandExecutor.execute(new TriggerCmd(executionId, processVariables, transientVariables));
     }
     
+    // 评估条件事件
     @Override
     public void evaluateConditionalEvents(String processInstanceId) {
         commandExecutor.execute(new EvaluateConditionalEventsCmd(processInstanceId, null));
@@ -550,130 +573,156 @@ public class RuntimeServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         commandExecutor.execute(new EvaluateConditionalEventsCmd(processInstanceId, processVariables));
     }
 
+    // 设置流程实例的拥有者
     @Override
     public void setOwner(String processInstanceId, String userId) {
         commandExecutor.execute(new SetProcessInstanceOwnerCmd(processInstanceId, userId));
     }
 
+    // 移除流程实例的拥有者
     @Override
     public void removeOwner(String processInstanceId) {
         commandExecutor.execute(new RemoveProcessInstanceOwnerCmd(processInstanceId));
     }
 
+    // 设置流程实例的受理人
     @Override
     public void setAssignee(String processInstanceId, String userId) {
         commandExecutor.execute(new SetProcessInstanceAssigneeCmd(processInstanceId, userId));
     }
 
+    // 移除流程实例的受理人
     @Override
     public void removeAssignee(String processInstanceId) {
         commandExecutor.execute(new RemoveProcessInstanceAssigneeCmd(processInstanceId));
     }
 
+    // 为流程实例添加用户身份关联
     @Override
     public void addUserIdentityLink(String processInstanceId, String userId, String identityLinkType) {
         commandExecutor.execute(new AddIdentityLinkForProcessInstanceCmd(processInstanceId, userId, null, identityLinkType));
     }
 
+    // 为流程实例添加组身份关联
     @Override
     public void addGroupIdentityLink(String processInstanceId, String groupId, String identityLinkType) {
         commandExecutor.execute(new AddIdentityLinkForProcessInstanceCmd(processInstanceId, null, groupId, identityLinkType));
     }
 
+    // 添加流程实例的参与用户
     @Override
     public void addParticipantUser(String processInstanceId, String userId) {
         commandExecutor.execute(new AddIdentityLinkForProcessInstanceCmd(processInstanceId, userId, null, IdentityLinkType.PARTICIPANT));
     }
 
+    // 添加流程实例的参与组
     @Override
     public void addParticipantGroup(String processInstanceId, String groupId) {
         commandExecutor.execute(new AddIdentityLinkForProcessInstanceCmd(processInstanceId, null, groupId, IdentityLinkType.PARTICIPANT));
     }
 
+    // 删除流程实例的参与用户
     @Override
     public void deleteParticipantUser(String processInstanceId, String userId) {
         commandExecutor.execute(new DeleteIdentityLinkForProcessInstanceCmd(processInstanceId, userId, null, IdentityLinkType.PARTICIPANT));
     }
 
+    // 删除流程实例的参与组
     @Override
     public void deleteParticipantGroup(String processInstanceId, String groupId) {
         commandExecutor.execute(new DeleteIdentityLinkForProcessInstanceCmd(processInstanceId, null, groupId, IdentityLinkType.PARTICIPANT));
     }
 
+    // 删除流程实例的用户身份关联
     @Override
     public void deleteUserIdentityLink(String processInstanceId, String userId, String identityLinkType) {
         commandExecutor.execute(new DeleteIdentityLinkForProcessInstanceCmd(processInstanceId, userId, null, identityLinkType));
     }
 
+    // 删除流程实例的组身份关联
     @Override
     public void deleteGroupIdentityLink(String processInstanceId, String groupId, String identityLinkType) {
         commandExecutor.execute(new DeleteIdentityLinkForProcessInstanceCmd(processInstanceId, null, groupId, identityLinkType));
     }
 
+    // 获取流程实例的身份关联列表
     @Override
     public List<IdentityLink> getIdentityLinksForProcessInstance(String processInstanceId) {
         return commandExecutor.execute(new GetIdentityLinksForProcessInstanceCmd(processInstanceId));
     }
 
+    // 获取实体关联的子节点
     @Override
     public List<EntityLink> getEntityLinkChildrenForProcessInstance(String processInstanceId) {
         return commandExecutor.execute(new GetEntityLinkChildrenForProcessInstanceCmd(processInstanceId));
     }
 
+    // 获取实体关联的子节点
     @Override
     public List<EntityLink> getEntityLinkChildrenWithSameRootAsProcessInstance(String processInstanceId) {
         return commandExecutor.execute(new GetEntityLinkChildrenWithSameRootAsProcessInstanceCmd(processInstanceId));
     }
 
+    // 获取实体关联的子节点
     @Override
     public List<EntityLink> getEntityLinkChildrenForTask(String taskId) {
         return commandExecutor.execute(new GetEntityLinkChildrenForTaskCmd(taskId));
     }
 
+    // 获取实体关联的父节点
     @Override
     public List<EntityLink> getEntityLinkParentsForProcessInstance(String processInstanceId) {
         return commandExecutor.execute(new GetEntityLinkParentsForProcessInstanceCmd(processInstanceId));
     }
 
+    // 获取实体关联的父节点
     @Override
     public List<EntityLink> getEntityLinkParentsForTask(String taskId) {
         return commandExecutor.execute(new GetEntityLinkParentsForTaskCmd(taskId));
     }
 
+    // 创建流程实例查询对象
     @Override
     public ProcessInstanceQuery createProcessInstanceQuery() {
         return new ProcessInstanceQueryImpl(commandExecutor, configuration);
     }
 
+    // 创建活动实例查询对象
     @Override
     public ActivityInstanceQueryImpl createActivityInstanceQuery() {
         return new ActivityInstanceQueryImpl(commandExecutor);
     }
 
+    // 通过命令模式执行活动ID操作
     @Override
     public List<String> getActiveActivityIds(String executionId) {
         return commandExecutor.execute(new FindActiveActivityIdsCmd(executionId));
     }
 
+    // 通过命令模式执行启动表单操作
     public FormData getFormInstanceById(String processDefinitionId) {
         return commandExecutor.execute(new GetStartFormCmd(processDefinitionId));
     }
 
+    // 挂起流程实例
     @Override
     public void suspendProcessInstanceById(String processInstanceId) {
         commandExecutor.execute(new SuspendProcessInstanceCmd(processInstanceId));
     }
 
+    // 激活流程实例
     @Override
     public void activateProcessInstanceById(String processInstanceId) {
         commandExecutor.execute(new ActivateProcessInstanceCmd(processInstanceId));
     }
 
+    // 启动流程实例
     @Override
     public ProcessInstance startProcessInstanceByMessage(String messageName) {
         return commandExecutor.execute(new StartProcessInstanceByMessageCmd(messageName, null, null, null));
     }
 
+    // 启动流程实例
     @Override
     public ProcessInstance startProcessInstanceByMessageAndTenantId(String messageName, String tenantId) {
         return commandExecutor.execute(new StartProcessInstanceByMessageCmd(messageName, null, null, tenantId));
@@ -709,21 +758,25 @@ public class RuntimeServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         return commandExecutor.execute(new StartProcessInstanceByMessageCmd(messageName, businessKey, processVariables, tenantId));
     }
 
+    // 接收信号事件并触发所有监听该信号的执行
     @Override
     public void signalEventReceived(String signalName) {
         commandExecutor.execute(new SignalEventReceivedCmd(signalName, null, null, null));
     }
 
+    // 接收信号事件并触发所有监听该信号的执行
     @Override
     public void signalEventReceivedWithTenantId(String signalName, String tenantId) {
         commandExecutor.execute(new SignalEventReceivedCmd(signalName, null, null, tenantId));
     }
 
+    // 接收信号事件并触发所有监听该信号的执行
     @Override
     public void signalEventReceivedAsync(String signalName) {
         commandExecutor.execute(new SignalEventReceivedCmd(signalName, null, true, null));
     }
 
+    // 接收信号事件并触发所有监听该信号的执行
     @Override
     public void signalEventReceivedAsyncWithTenantId(String signalName, String tenantId) {
         commandExecutor.execute(new SignalEventReceivedCmd(signalName, null, true, tenantId));
@@ -754,6 +807,7 @@ public class RuntimeServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         commandExecutor.execute(new SignalEventReceivedCmd(signalName, executionId, true, null));
     }
 
+    // 接收消息事件并触发对应的执行
     @Override
     public void messageEventReceived(String messageName, String executionId) {
         commandExecutor.execute(new MessageEventReceivedCmd(messageName, executionId, null));
@@ -764,11 +818,13 @@ public class RuntimeServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         commandExecutor.execute(new MessageEventReceivedCmd(messageName, executionId, processVariables));
     }
 
+    // 通过命令模式执行消息操作
     @Override
     public void messageEventReceivedAsync(String messageName, String executionId) {
         commandExecutor.execute(new MessageEventReceivedCmd(messageName, executionId, true));
     }
 
+    // 注册事件监听器
     @Override
     public void addEventListener(FlowableEventListener listenerToAdd) {
         commandExecutor.execute(new AddEventListenerCommand(listenerToAdd));
@@ -779,100 +835,120 @@ public class RuntimeServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         commandExecutor.execute(new AddEventListenerCommand(listenerToAdd, types));
     }
 
+    // 移除事件监听器
     @Override
     public void removeEventListener(FlowableEventListener listenerToRemove) {
         commandExecutor.execute(new RemoveEventListenerCommand(listenerToRemove));
     }
 
+    // 分发流程事件
     @Override
     public void dispatchEvent(FlowableEvent event) {
         commandExecutor.execute(new DispatchEventCommand(event));
     }
     
+    // 通过命令模式执行事件消费者操作
     @Override
     public void addEventRegistryConsumer(EventRegistryEventConsumer eventConsumer) {
         commandExecutor.execute(new AddEventConsumerCommand(eventConsumer));
     }
     
+    // 通过命令模式执行事件消费者操作
     @Override
     public void removeEventRegistryConsumer(EventRegistryEventConsumer eventConsumer) {
         commandExecutor.execute(new RemoveEventConsumerCommand(eventConsumer));
     }
 
+    // 创建事件订阅构建器
     @Override
     public ProcessInstanceStartEventSubscriptionBuilder createProcessInstanceStartEventSubscriptionBuilder() {
         return new ProcessInstanceStartEventSubscriptionBuilderImpl(this);
     }
 
+    // 创建事件订阅构建器
     @Override
     public ProcessInstanceStartEventSubscriptionModificationBuilder createProcessInstanceStartEventSubscriptionModificationBuilder() {
         return new ProcessInstanceStartEventSubscriptionModificationBuilderImpl(this);
     }
 
+    // 创建事件订阅构建器
     @Override
     public ProcessInstanceStartEventSubscriptionDeletionBuilder createProcessInstanceStartEventSubscriptionDeletionBuilder() {
         return new ProcessInstanceStartEventSubscriptionDeletionBuilderImpl(this);
     }
 
+    // 设置流程实例名称
     @Override
     public void setProcessInstanceName(String processInstanceId, String name) {
         commandExecutor.execute(new SetProcessInstanceNameCmd(processInstanceId, name));
     }
 
+    // 获取流程实例的事件列表
     @Override
     public List<Event> getProcessInstanceEvents(String processInstanceId) {
         return commandExecutor.execute(new GetProcessInstanceEventsCmd(processInstanceId));
     }
 
+    // 通过命令模式执行子流程操作
     @Override
     public List<Execution> getAdhocSubProcessExecutions(String processInstanceId) {
         return commandExecutor.execute(new GetActiveAdhocSubProcessesCmd(processInstanceId));
     }
 
+    // 通过命令模式执行子流程操作
     @Override
     public List<FlowNode> getEnabledActivitiesFromAdhocSubProcess(String executionId) {
         return commandExecutor.execute(new GetEnabledActivitiesForAdhocSubProcessCmd(executionId));
     }
 
+    // 在AdHoc子流程中执行指定活动
     @Override
     public Execution executeActivityInAdhocSubProcess(String executionId, String activityId) {
         return commandExecutor.execute(new ExecuteActivityForAdhocSubProcessCmd(executionId, activityId));
     }
 
+    // 完成AdHoc子流程
     @Override
     public void completeAdhocSubProcess(String executionId) {
         commandExecutor.execute(new CompleteAdhocSubProcessCmd(executionId));
     }
 
+    // 创建流程实例构建器
     @Override
     public ProcessInstanceBuilder createProcessInstanceBuilder() {
         return new ProcessInstanceBuilderImpl(this);
     }
 
+    // 创建流程实例构建器
     @Override
     public ProcessInstanceUpdateBuilder createProcessInstanceUpdateBuilder(String processInstanceId) {
         return new ProcessInstanceUpdateBuilderImpl(this, processInstanceId);
     }
 
+    // 通过命令模式执行流程实例操作
     public void updateProcessInstance(ProcessInstanceUpdateBuilderImpl builder) {
         commandExecutor.execute(new UpdateProcessInstanceCmd(builder));
     }
 
+    // 创建活动状态变更构建器
     @Override
     public ChangeActivityStateBuilder createChangeActivityStateBuilder() {
         return new ChangeActivityStateBuilderImpl(this);
     }
 
+    // 为多实例活动添加新的执行实例
     @Override
     public Execution addMultiInstanceExecution(String activityId, String parentExecutionId, Map<String, Object> executionVariables) {
         return commandExecutor.execute(new AddMultiInstanceExecutionCmd(activityId, parentExecutionId, executionVariables));
     }
 
+    // 删除多实例活动中的执行实例
     @Override
     public void deleteMultiInstanceExecution(String executionId, boolean executionIsCompleted) {
         commandExecutor.execute(new DeleteMultiInstanceExecutionCmd(executionId, executionIsCompleted));
     }
 
+    // 启动流程实例
     public ProcessInstance startProcessInstance(ProcessInstanceBuilderImpl processInstanceBuilder) {
         if (processInstanceBuilder.getProcessDefinitionId() != null || processInstanceBuilder.getProcessDefinitionKey() != null) {
             return commandExecutor.execute(new StartProcessInstanceCmd<ProcessInstance>(processInstanceBuilder));
@@ -883,6 +959,7 @@ public class RuntimeServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         }
     }
 
+    // 启动流程实例
     public ProcessInstance startProcessInstanceAsync(ProcessInstanceBuilderImpl processInstanceBuilder) {
         if (processInstanceBuilder.getProcessDefinitionId() != null || processInstanceBuilder.getProcessDefinitionKey() != null) {
             return (ProcessInstance) commandExecutor.execute(new StartProcessInstanceAsyncCmd(processInstanceBuilder));
@@ -891,18 +968,22 @@ public class RuntimeServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         }
     }
 
+    // 通过命令模式执行事件订阅操作
     public EventSubscription registerProcessInstanceStartEventSubscription(ProcessInstanceStartEventSubscriptionBuilderImpl builder) {
         return commandExecutor.execute(new RegisterProcessInstanceStartEventSubscriptionCmd(builder));
     }
 
+    // 迁移流程实例
     public void migrateProcessInstanceStartEventSubscriptionsToProcessDefinitionVersion(ProcessInstanceStartEventSubscriptionModificationBuilderImpl builder) {
         commandExecutor.execute(new ModifyProcessInstanceStartEventSubscriptionCmd(builder));
     }
 
+    // 删除流程实例
     public void deleteProcessInstanceStartEventSubscriptions(ProcessInstanceStartEventSubscriptionDeletionBuilderImpl builder) {
         commandExecutor.execute(new DeleteProcessInstanceStartEventSubscriptionCmd(builder));
     }
 
+    // 通过命令模式执行活动状态变更操作
     public void changeActivityState(ChangeActivityStateBuilderImpl changeActivityStateBuilder) {
         commandExecutor.execute(new ChangeActivityStateCmd(changeActivityStateBuilder));
     }

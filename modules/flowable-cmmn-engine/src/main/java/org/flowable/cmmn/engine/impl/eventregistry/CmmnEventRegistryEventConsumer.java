@@ -65,6 +65,7 @@ public class CmmnEventRegistryEventConsumer extends BaseEventRegistryEventConsum
         return "cmmnEventConsumer";
     }
     
+    // 查找定义键ID
     @Override
     public String findDefinitionKeyById(String definitionId) {
         String caseefinitionKey = null;
@@ -223,6 +224,7 @@ public class CmmnEventRegistryEventConsumer extends BaseEventRegistryEventConsum
         return true;
     }
 
+    // 统计案例实例数量
     protected long countCaseInstances(CmmnRuntimeService cmmnRuntimeService, EventInstance eventInstance,
             CorrelationKey correlationKey, CaseDefinition caseDefinition) {
 
@@ -238,6 +240,7 @@ public class CmmnEventRegistryEventConsumer extends BaseEventRegistryEventConsum
         return caseInstanceQuery.count();
     }
 
+    // 启动案例实例
     protected void startCaseInstance(CmmnRuntimeService cmmnRuntimeService, EventSubscription eventSubscription, EventInstance eventInstance,
             CorrelationKey correlationKey) {
         CaseInstanceBuilder caseInstanceBuilder = cmmnRuntimeService.createCaseInstanceBuilder()

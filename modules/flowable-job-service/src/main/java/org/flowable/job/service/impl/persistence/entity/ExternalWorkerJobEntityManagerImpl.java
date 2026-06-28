@@ -32,16 +32,19 @@ public class ExternalWorkerJobEntityManagerImpl
         super(jobServiceConfiguration, jobDataManager);
     }
 
+    // 插入外部工作者作业实体记录到数据库
     @Override
     public boolean insertExternalWorkerJobEntity(ExternalWorkerJobEntity jobEntity) {
         return doInsert(jobEntity, true);
     }
 
+    // 插入记录到数据库
     @Override
     public void insert(ExternalWorkerJobEntity jobEntity, boolean fireCreateEvent) {
         doInsert(jobEntity, fireCreateEvent);
     }
 
+    // 执行条件sert
     protected boolean doInsert(ExternalWorkerJobEntity jobEntity, boolean fireCreateEvent) {
         if (serviceConfiguration.getInternalJobManager() != null) {
             boolean handledJob = serviceConfiguration.getInternalJobManager().handleJobInsert(jobEntity);
@@ -58,41 +61,49 @@ public class ExternalWorkerJobEntityManagerImpl
         return true;
     }
 
+    // 根据关联ID查找作业
     @Override
     public ExternalWorkerJobEntity findJobByCorrelationId(String correlationId) {
         return dataManager.findJobByCorrelationId(correlationId);
     }
 
+    // 根据作用域ID和作用域类型查找记录
     @Override
     public List<ExternalWorkerJobEntity> findJobsByScopeIdAndSubScopeId(String scopeId, String subScopeId) {
         return dataManager.findJobsByScopeIdAndSubScopeId(scopeId, subScopeId);
     }
     
+    // 根据工作者ID查找作业
     @Override
     public List<ExternalWorkerJobEntity> findJobsByWorkerId(String workerId) {
         return dataManager.findJobsByWorkerId(workerId);
     }
     
+    // 根据组合条件查找作业
     @Override
     public List<ExternalWorkerJobEntity> findJobsByWorkerIdAndTenantId(String workerId, String tenantId) {
         return dataManager.findJobsByWorkerIdAndTenantId(workerId, tenantId);
     }
 
+    // 根据查询条件查找记录
     @Override
     public List<ExternalWorkerJob> findJobsByQueryCriteria(ExternalWorkerJobQueryImpl jobQuery) {
         return dataManager.findJobsByQueryCriteria(jobQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findJobCountByQueryCriteria(ExternalWorkerJobQueryImpl jobQuery) {
         return dataManager.findJobCountByQueryCriteria(jobQuery);
     }
 
+    // 查找外部作业Execute
     @Override
     public List<ExternalWorkerJobEntity> findExternalJobsToExecute(ExternalWorkerJobAcquireBuilderImpl builder, int numberOfJobs) {
         return dataManager.findExternalJobsToExecute(builder, numberOfJobs);
     }
 
+    // 执行删除操作
     @Override
     public void delete(ExternalWorkerJobEntity entity, boolean fireDeleteEvent) {
         deleteByteArrayRef(entity.getExceptionByteArrayRef());

@@ -51,6 +51,7 @@ public class CaseInstanceMigrationDocumentConverter implements CaseInstanceMigra
 
     protected static ObjectMapper objectMapper = JsonMapper.shared();
 
+    // 转换JSON
     public static JsonNode convertToJson(CaseInstanceMigrationDocument caseInstanceMigrationDocument) {
         ObjectNode documentNode = objectMapper.createObjectNode();
 
@@ -304,6 +305,7 @@ public class CaseInstanceMigrationDocumentConverter implements CaseInstanceMigra
         return mappingsArray;
     }
 
+    // 转换JSON
     public static CaseInstanceMigrationDocument convertFromJson(String jsonCaseInstanceMigrationDocument) {
 
         try {
@@ -502,6 +504,7 @@ public class CaseInstanceMigrationDocumentConverter implements CaseInstanceMigra
         }
     }
 
+    // 转换JSON案例实例变量
     protected static JsonNode convertToJsonCaseInstanceVariables(CaseInstanceMigrationDocument caseInstanceMigrationDocument, ObjectMapper objectMapper) {
         Map<String, Object> caseInstanceVariables = caseInstanceMigrationDocument.getCaseInstanceVariables();
         if (caseInstanceVariables != null && !caseInstanceVariables.isEmpty()) {
@@ -510,12 +513,14 @@ public class CaseInstanceMigrationDocumentConverter implements CaseInstanceMigra
         return null;
     }
     
+    // 转换JSON节点对象
     protected static <T> T convertFromJsonNodeToObject(JsonNode jsonNode, ObjectMapper objectMapper) {
         return objectMapper.convertValue(jsonNode, new TypeReference<>() {
 
         });
     }
     
+    // 获取JSON属性
     protected static String getJsonProperty(String propertyName, JsonNode jsonNode) {
         if (jsonNode.has(propertyName) && !jsonNode.get(propertyName).isNull()) {
             return jsonNode.get(propertyName).asString();
@@ -540,6 +545,7 @@ public class CaseInstanceMigrationDocumentConverter implements CaseInstanceMigra
         return null;
     }
 
+    // 获取本地变量JSON
     protected static <V> V getLocalVariablesFromJson(JsonNode jsonNode, ObjectMapper objectMapper) {
         JsonNode localVariablesNode = jsonNode.get(LOCAL_VARIABLES_JSON_SECTION);
         if (localVariablesNode != null) {

@@ -30,6 +30,7 @@ public class ValidateExecutionRelatedEntityCountCfgCmd implements Command<Void> 
 
     public static final String PROPERTY_EXECUTION_RELATED_ENTITY_COUNT = "cfg.execution-related-entities-count";
 
+    // 执行校验执行实例 - 查找目标实体、持久化新实体
     @Override
     public Void execute(CommandContext commandContext) {
 

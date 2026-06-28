@@ -67,6 +67,7 @@ public class DefaultInternalJobManager extends ScopeAwareInternalJobManager {
         this.processEngineConfiguration = processEngineConfiguration;
     }
     
+    // 解析变量
     @Override
     protected VariableScope resolveVariableScopeInternal(Job job) {
         if (job.getExecutionId() != null) {
@@ -75,6 +76,7 @@ public class DefaultInternalJobManager extends ScopeAwareInternalJobManager {
         return null;
     }
 
+    // 解析外部工作者作业
     @Override
     public Map<String, Object> resolveVariablesForExternalWorkerJobInternal(ExternalWorkerJob job) {
         String executionId = job.getExecutionId();
@@ -108,6 +110,7 @@ public class DefaultInternalJobManager extends ScopeAwareInternalJobManager {
         return null;
     }
 
+    // 处理作业
     @Override
     protected boolean handleJobInsertInternal(Job job) {
         // add link to execution
@@ -156,6 +159,7 @@ public class DefaultInternalJobManager extends ScopeAwareInternalJobManager {
         return true;
     }
 
+    // 处理作业
     @Override
     protected void handleJobDeleteInternal(Job job) {
         if (job.getExecutionId() != null && CountingEntityUtil.isExecutionRelatedEntityCountEnabledGlobally()) {
@@ -180,6 +184,7 @@ public class DefaultInternalJobManager extends ScopeAwareInternalJobManager {
         }
     }
 
+    // 锁定作用域
     @Override
     protected void lockJobScopeInternal(Job job) {
         ExecutionEntityManager executionEntityManager = getExecutionEntityManager();
@@ -214,6 +219,7 @@ public class DefaultInternalJobManager extends ScopeAwareInternalJobManager {
 
     }
 
+    // 清除作用域
     @Override
     protected void clearJobScopeLockInternal(Job job) {
         ExecutionEntityManager executionEntityManager = getExecutionEntityManager();
@@ -282,6 +288,7 @@ public class DefaultInternalJobManager extends ScopeAwareInternalJobManager {
         // Nothing to do
     }
 
+    // 获取MaxIterations
     protected int getMaxIterations(org.flowable.bpmn.model.Process process, String activityId) {
         FlowElement flowElement = process.getFlowElement(activityId, true);
         if (flowElement != null) {
@@ -318,6 +325,7 @@ public class DefaultInternalJobManager extends ScopeAwareInternalJobManager {
         return times;
     }
     
+    // 获取BusinessCalendarName
     protected String getBusinessCalendarName(String calendarName, VariableScope variableScope) {
         String businessCalendarName = CycleBusinessCalendar.NAME;
         if (StringUtils.isNotEmpty(calendarName)) {

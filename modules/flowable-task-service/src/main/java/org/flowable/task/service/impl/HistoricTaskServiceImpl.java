@@ -54,51 +54,61 @@ public class HistoricTaskServiceImpl extends CommonServiceImpl<TaskServiceConfig
         return getHistoricTaskInstanceEntityManager().findById(id);
     }
 
+    // 根据父任务ID查找子任务
     @Override
     public List<HistoricTaskInstanceEntity> findHistoricTasksByParentTaskId(String parentTaskId) {
         return getHistoricTaskInstanceEntityManager().findHistoricTasksByParentTaskId(parentTaskId);
     }
 
+    // 根据父任务ID查找子任务
     @Override
     public List<String> findHistoricTaskIdsByParentTaskIds(Collection<String> parentTaskIds) {
         return getHistoricTaskInstanceEntityManager().findHistoricTaskIdsByParentTaskIds(parentTaskIds);
     }
 
+    // 根据流程实例ID查找关联记录
     @Override
     public List<HistoricTaskInstanceEntity> findHistoricTasksByProcessInstanceId(String processInstanceId) {
         return getHistoricTaskInstanceEntityManager().findHistoricTasksByProcessInstanceId(processInstanceId);
     }
 
+    // 根据查询条件查找记录
     @Override
     public List<HistoricTaskInstance> findHistoricTaskInstancesByQueryCriteria(HistoricTaskInstanceQueryImpl historicTaskInstanceQuery) {
         return getHistoricTaskInstanceEntityManager().findHistoricTaskInstancesByQueryCriteria(historicTaskInstanceQuery);
     }
 
+    // 创建历史任务实例
     @Override
     public HistoricTaskInstanceEntity createHistoricTask() {
         return getHistoricTaskInstanceEntityManager().create();
     }
 
+    // 创建历史任务实例
     @Override
     public HistoricTaskInstanceEntity createHistoricTask(TaskEntity taskEntity) {
         return getHistoricTaskInstanceEntityManager().create(taskEntity);
     }
     
+    // 更新历史任务
     @Override
     public void updateHistoricTask(HistoricTaskInstanceEntity historicTaskInstanceEntity, boolean fireUpdateEvent) {
         getHistoricTaskInstanceEntityManager().update(historicTaskInstanceEntity, fireUpdateEvent);
     }
 
+    // 插入历史任务记录到数据库
     @Override
     public void insertHistoricTask(HistoricTaskInstanceEntity historicTaskInstanceEntity, boolean fireCreateEvent) {
         getHistoricTaskInstanceEntityManager().insert(historicTaskInstanceEntity, fireCreateEvent);
     }
 
+    // 删除历史任务
     @Override
     public void deleteHistoricTask(HistoricTaskInstanceEntity HistoricTaskInstance) {
         getHistoricTaskInstanceEntityManager().delete(HistoricTaskInstance);
     }
 
+    // 记录任务的创建事件到历史
     @Override
     public HistoricTaskInstanceEntity recordTaskCreated(TaskEntity task) {
         HistoricTaskInstanceEntityManager historicTaskInstanceEntityManager = getHistoricTaskInstanceEntityManager();
@@ -107,6 +117,7 @@ public class HistoricTaskServiceImpl extends CommonServiceImpl<TaskServiceConfig
         return historicTaskInstanceEntity;
     }
 
+    // 记录任务的结束事件到历史
     @Override
     public HistoricTaskInstanceEntity recordTaskEnd(TaskEntity task, String deleteReason, Date endTime) {
         HistoricTaskInstanceEntity historicTaskInstanceEntity = getHistoricTaskInstanceEntityManager().findById(task.getId());
@@ -116,6 +127,7 @@ public class HistoricTaskServiceImpl extends CommonServiceImpl<TaskServiceConfig
         return historicTaskInstanceEntity;
     }
 
+    // 记录任务的信息变更到历史
     @Override
     public HistoricTaskInstanceEntity recordTaskInfoChange(TaskEntity taskEntity, Date changeTime, AbstractEngineConfiguration engineConfiguration) {
         HistoricTaskInstanceEntity historicTaskInstance = getHistoricTaskInstanceEntityManager().findById(taskEntity.getId());
@@ -154,11 +166,13 @@ public class HistoricTaskServiceImpl extends CommonServiceImpl<TaskServiceConfig
         return historicTaskInstance;
     }
 
+    // 删除历史任务日志
     @Override
     public void deleteHistoricTaskLogEntry(long logNumber) {
         getHistoricTaskLogEntryEntityManager().deleteHistoricTaskLogEntry(logNumber);
     }
 
+    // 添加历史任务日志
     @Override
     public void addHistoricTaskLogEntry(TaskInfo task, String logEntryType, String data) {
         if (this.configuration.isEnableHistoricTaskLogging()) {
@@ -179,6 +193,7 @@ public class HistoricTaskServiceImpl extends CommonServiceImpl<TaskServiceConfig
         }
     }
 
+    // 创建历史任务日志实例
     @Override
     public void createHistoricTaskLogEntry(HistoricTaskLogEntryBuilder historicTaskLogEntryBuilder) {
         if (this.configuration.isEnableHistoricTaskLogging()) {
@@ -186,11 +201,13 @@ public class HistoricTaskServiceImpl extends CommonServiceImpl<TaskServiceConfig
         }
     }
 
+    // 创建历史任务日志查询对象
     @Override
     public HistoricTaskLogEntryQuery createHistoricTaskLogEntryQuery(CommandExecutor commandExecutor) {
         return new HistoricTaskLogEntryQueryImpl(commandExecutor, configuration);
     }
 
+    // 根据流程定义删除历史任务日志
     @Override
     public void deleteHistoricTaskLogEntriesForProcessDefinition(String processDefinitionId) {
         if (this.configuration.isEnableHistoricTaskLogging()) {
@@ -198,6 +215,7 @@ public class HistoricTaskServiceImpl extends CommonServiceImpl<TaskServiceConfig
         }
     }
 
+    // 根据作用域定义删除历史任务日志
     @Override
     public void deleteHistoricTaskLogEntriesForScopeDefinition(String scopeType, String scopeDefinitionId) {
         if (this.configuration.isEnableHistoricTaskLogging()) {
@@ -205,6 +223,7 @@ public class HistoricTaskServiceImpl extends CommonServiceImpl<TaskServiceConfig
         }
     }
 
+    // 根据任务ID删除历史任务日志
     @Override
     public void deleteHistoricTaskLogEntriesForTaskId(String taskId) {
         if (this.configuration.isEnableHistoricTaskLogging()) {
@@ -212,6 +231,7 @@ public class HistoricTaskServiceImpl extends CommonServiceImpl<TaskServiceConfig
         }
     }
     
+    // 批量删除记录
     @Override
     public void bulkDeleteHistoricTaskLogEntriesForTaskIds(Collection<String> taskIds) {
         if (this.configuration.isEnableHistoricTaskLogging()) {
@@ -219,6 +239,7 @@ public class HistoricTaskServiceImpl extends CommonServiceImpl<TaskServiceConfig
         }
     }
     
+    // 删除历史任务日志中关联不存在的流程实例的记录
     @Override
     public void deleteHistoricTaskLogEntriesForNonExistingProcessInstances() {
         if (this.configuration.isEnableHistoricTaskLogging()) {
@@ -226,6 +247,7 @@ public class HistoricTaskServiceImpl extends CommonServiceImpl<TaskServiceConfig
         }
     }
     
+    // 删除历史任务日志中关联不存在的案例实例的记录
     @Override
     public void deleteHistoricTaskLogEntriesForNonExistingCaseInstances() {
         if (this.configuration.isEnableHistoricTaskLogging()) {
@@ -233,26 +255,31 @@ public class HistoricTaskServiceImpl extends CommonServiceImpl<TaskServiceConfig
         }
     }
     
+    // 删除历史任务实例
     @Override
     public void deleteHistoricTaskInstances(HistoricTaskInstanceQueryImpl historicTaskInstanceQuery) {
         getHistoricTaskInstanceEntityManager().deleteHistoricTaskInstances(historicTaskInstanceQuery);
     }
 
+    // 批量删除记录
     @Override
     public void bulkDeleteHistoricTaskInstances(Collection<String> taskIds) {
         getHistoricTaskInstanceEntityManager().bulkDeleteHistoricTaskInstancesForIds(taskIds);
     }
 
+    // 删除历史任务实例中关联不存在的流程实例的记录
     @Override
     public void deleteHistoricTaskInstancesForNonExistingProcessInstances() {
         getHistoricTaskInstanceEntityManager().deleteHistoricTaskInstancesForNonExistingProcessInstances();
     }
     
+    // 删除历史任务实例中关联不存在的案例实例的记录
     @Override
     public void deleteHistoricTaskInstancesForNonExistingCaseInstances() {
         getHistoricTaskInstanceEntityManager().deleteHistoricTaskInstancesForNonExistingCaseInstances();
     }
 
+    // 创建原生历史任务日志查询对象
     @Override
     public NativeHistoricTaskLogEntryQuery createNativeHistoricTaskLogEntryQuery(CommandExecutor commandExecutor) {
         return new NativeHistoricTaskLogEntryQueryImpl(commandExecutor, configuration);
@@ -262,6 +289,7 @@ public class HistoricTaskServiceImpl extends CommonServiceImpl<TaskServiceConfig
         return configuration.getHistoricTaskLogEntryEntityManager();
     }
 
+    // 创建历史身份关联实例
     protected void createHistoricIdentityLink(String taskId, String type, String userId, AbstractEngineConfiguration engineConfiguration) {
         HistoricIdentityLinkService historicIdentityLinkService = getIdentityLinkServiceConfiguration(engineConfiguration).getHistoricIdentityLinkService();
         HistoricIdentityLinkEntity historicIdentityLinkEntity = historicIdentityLinkService.createHistoricIdentityLink();
@@ -276,6 +304,7 @@ public class HistoricTaskServiceImpl extends CommonServiceImpl<TaskServiceConfig
         return configuration.getHistoricTaskInstanceEntityManager();
     }
 
+    // 获取身份关联服务配置
     protected IdentityLinkServiceConfiguration getIdentityLinkServiceConfiguration(AbstractEngineConfiguration engineConfiguration) {
         return (IdentityLinkServiceConfiguration) engineConfiguration.getServiceConfigurations().get(EngineConfigurationConstants.KEY_IDENTITY_LINK_SERVICE_CONFIG);
     }

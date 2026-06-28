@@ -34,6 +34,7 @@ public abstract class NeedsActiveProcessDefinitionCmd<T> implements Command<T>, 
         this.processDefinitionId = processDefinitionId;
     }
 
+    // 执行命令 - 检查挂起状态
     @Override
     public T execute(CommandContext commandContext) {
         ProcessDefinitionEntity processDefinition = ProcessDefinitionUtil.getProcessDefinitionFromDatabase(processDefinitionId);

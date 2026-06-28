@@ -33,6 +33,7 @@ public class EntityLinkEntityManagerImpl
         super(entityLinkServiceConfiguration, entityLinkServiceConfiguration.getEngineName(), entityLinkDataManager);
     }
     
+    // 创建新的实体关联实例
     @Override
     public EntityLinkEntity create() {
         EntityLinkEntity entityLinkEntity = super.create();
@@ -40,21 +41,25 @@ public class EntityLinkEntityManagerImpl
         return entityLinkEntity;
     }
 
+    // 查询与指定实体共享相同根作用域的实体关联
     @Override
     public List<EntityLink> findEntityLinksWithSameRootScopeForScopeIdAndScopeType(String scopeId, String scopeType, String linkType) {
         return dataManager.findEntityLinksWithSameRootScopeForScopeIdAndScopeType(scopeId, scopeType, linkType);
     }
 
+    // 创建实体关联实例
     @Override
     public InternalEntityLinkQuery<EntityLinkEntity> createInternalEntityLinkQuery() {
         return new InternalEntityLinkQueryImpl<>(dataManager::findEntityLinksByQuery, dataManager::findEntityLinkByQuery);
     }
 
+    // 删除实体关联
     @Override
     public void deleteEntityLinksByScopeIdAndScopeType(String scopeId, String scopeType) {
         dataManager.deleteEntityLinksByScopeIdAndScopeType(scopeId, scopeType);
     }
 
+    // 按根作用域ID和类型删除实体关联
     @Override
     public void deleteEntityLinksByRootScopeIdAndType(String scopeId, String scopeType) {
         dataManager.deleteEntityLinksByRootScopeIdAndType(scopeId, scopeType);

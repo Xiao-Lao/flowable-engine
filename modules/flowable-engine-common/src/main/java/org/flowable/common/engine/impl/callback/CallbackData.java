@@ -26,6 +26,7 @@ public class CallbackData {
     protected String newState;
     protected Map<String, Object> additionalData = null;
 
+    // 创建回调数据对象
     public CallbackData(String callbackId, String callbackType, String instanceId, String oldState, String newState, Map<String, Object> additionalData) {
         this.callbackId = callbackId;
         this.callbackType = callbackType;
@@ -34,6 +35,7 @@ public class CallbackData {
         this.newState = newState;
     }
 
+    // 创建回调数据对象
     public CallbackData(String callbackId, String callbackType, String instanceId, String oldState, String newState) {
         this(callbackId, callbackType, instanceId, oldState, newState, null);
     }

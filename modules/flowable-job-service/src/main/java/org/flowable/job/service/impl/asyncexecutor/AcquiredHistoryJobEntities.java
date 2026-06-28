@@ -25,6 +25,7 @@ public class AcquiredHistoryJobEntities {
 
     protected Map<String, HistoryJobEntity> acquiredJobs = new HashMap<>();
 
+    // 添加作业
     public void addJob(HistoryJobEntity job) {
         acquiredJobs.put(job.getId(), job);
     }

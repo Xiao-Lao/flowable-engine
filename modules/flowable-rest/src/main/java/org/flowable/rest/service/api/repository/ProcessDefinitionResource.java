@@ -69,6 +69,7 @@ public class ProcessDefinitionResource extends BaseProcessDefinitionResource {
     @Autowired(required=false)
     protected FormHandlerRestApiInterceptor formHandlerRestApiInterceptor;
 
+    // 根据ID获取流程定义详情
     @ApiOperation(value = "Get a process definition", tags = { "Process Definitions" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates request was successful and the process-definitions are returned"),
@@ -130,6 +131,7 @@ public class ProcessDefinitionResource extends BaseProcessDefinitionResource {
         }
     }
     
+    // 获取流程定义的表单数据
     @ApiOperation(value = "Get a process definition start form", tags = { "Process Definitions" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates request was successful and the process definition form is returned"),
@@ -156,6 +158,7 @@ public class ProcessDefinitionResource extends BaseProcessDefinitionResource {
         }
     }
     
+    // 执行流程定义的流程迁移
     @ApiOperation(value = "Migrate all instances of process definition", tags = { "Process Definitions" }, notes = "")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates process instances were found and migration was executed."),
@@ -175,6 +178,7 @@ public class ProcessDefinitionResource extends BaseProcessDefinitionResource {
         processMigrationService.migrateProcessInstancesOfProcessDefinition(processDefinitionId, migrationDocument);
     }
     
+    // 执行流程定义的流程迁移
     @ApiOperation(value = "Batch migrate all instances of process definition", tags = { "Process Definitions" }, notes = "")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates process instances were found and batch migration was started."),
@@ -195,6 +199,7 @@ public class ProcessDefinitionResource extends BaseProcessDefinitionResource {
         return restResponseFactory.createBatchResponse(batch);
     }
     
+    // 获取指定资源，不存在则抛出404异常
     protected FormInfo getStartForm(FormRepositoryService formRepositoryService, ProcessDefinition processDefinition) {
         FormInfo formInfo = null;
         BpmnModel bpmnModel = repositoryService.getBpmnModel(processDefinition.getId());

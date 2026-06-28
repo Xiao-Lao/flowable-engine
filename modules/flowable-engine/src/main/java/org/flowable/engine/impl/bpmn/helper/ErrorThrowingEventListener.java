@@ -33,6 +33,7 @@ public class ErrorThrowingEventListener extends BaseDelegateEventListener {
 
     protected String errorCode;
 
+    // 监听引擎事件并抛出BPMN错误
     @Override
     public void onEvent(FlowableEvent event) {
         if (isValidEvent(event) && event instanceof FlowableEngineEvent engineEvent) {

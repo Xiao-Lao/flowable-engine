@@ -32,6 +32,7 @@ public class GetAttachmentCmd implements Command<Attachment>, Serializable {
         this.attachmentId = attachmentId;
     }
 
+    // 执行获取附件 - 查找目标实体
     @Override
     public Attachment execute(CommandContext commandContext) {
         return CommandContextUtil.getAttachmentEntityManager().findById(attachmentId);

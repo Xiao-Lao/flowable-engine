@@ -51,6 +51,7 @@ public class HttpServiceTask extends ServiceTask {
         this.parallelInSameTransaction = parallelInSameTransaction;
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public HttpServiceTask clone() {
         HttpServiceTask clone = new HttpServiceTask();

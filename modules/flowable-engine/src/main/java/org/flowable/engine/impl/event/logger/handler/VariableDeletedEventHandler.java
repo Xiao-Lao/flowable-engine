@@ -23,6 +23,7 @@ import org.flowable.variable.api.event.FlowableVariableEvent;
  */
 public class VariableDeletedEventHandler extends VariableEventHandler {
 
+    // 生成事件
     @Override
     public EventLogEntryEntity generateEventLogEntry(CommandContext commandContext) {
         FlowableVariableEvent variableEvent = (FlowableVariableEvent) event;

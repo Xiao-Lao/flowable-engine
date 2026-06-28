@@ -61,11 +61,13 @@ public class ActivityInstanceQueryImpl extends AbstractQuery<ActivityInstanceQue
         super(commandExecutor);
     }
 
+    // 执行Count
     @Override
     public long executeCount(CommandContext commandContext) {
         return CommandContextUtil.getActivityInstanceEntityManager(commandContext).findActivityInstanceCountByQueryCriteria(this);
     }
 
+    // 执行List
     @Override
     public List<ActivityInstance> executeList(CommandContext commandContext) {
         return CommandContextUtil.getActivityInstanceEntityManager(commandContext).findActivityInstancesByQueryCriteria(this);
@@ -77,6 +79,7 @@ public class ActivityInstanceQueryImpl extends AbstractQuery<ActivityInstanceQue
         return this;
     }
 
+    // 处理InstanceIds
     @Override
     public ActivityInstanceQuery processInstanceIds(Set<String> processInstanceIds) {
         if (processInstanceIds == null) {

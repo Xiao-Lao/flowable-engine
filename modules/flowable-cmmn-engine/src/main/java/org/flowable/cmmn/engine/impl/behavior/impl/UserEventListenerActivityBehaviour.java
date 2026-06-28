@@ -40,11 +40,13 @@ public class UserEventListenerActivityBehaviour extends CoreCmmnTriggerableActiv
         this.authorizedRoleRefs = userEventListener.getAuthorizedRoleRefs();
     }
 
+    // 当状态转换时的回调处理
     @Override
     public void onStateTransition(CommandContext commandContext, DelegatePlanItemInstance planItemInstance, String transition) {
 
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         if (planItemInstanceEntity.getPlanItemDefinition() instanceof ReactivateEventListener) {
@@ -67,6 +69,7 @@ public class UserEventListenerActivityBehaviour extends CoreCmmnTriggerableActiv
         }
     }
 
+    // 触发后续操作
     @Override
     public void trigger(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         execute(commandContext, planItemInstanceEntity);

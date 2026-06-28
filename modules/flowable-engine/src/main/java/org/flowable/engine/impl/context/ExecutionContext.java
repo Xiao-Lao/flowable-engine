@@ -38,10 +38,12 @@ public class ExecutionContext {
         return execution.getProcessInstance();
     }
 
+    // 获取流程定义
     public ProcessDefinition getProcessDefinition() {
         return ProcessDefinitionUtil.getProcessDefinition(execution.getProcessDefinitionId());
     }
 
+    // 获取部署
     public DeploymentEntity getDeployment() {
         String deploymentId = getProcessDefinition().getDeploymentId();
         DeploymentEntity deployment = CommandContextUtil.getDeploymentEntityManager().findById(deploymentId);

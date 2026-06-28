@@ -29,11 +29,13 @@ public class CmmnHistoryVariableManager implements InternalHistoryVariableManage
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 记录变量创建
     @Override
     public void recordVariableCreate(VariableInstanceEntity variable, Date createTime) {
         cmmnEngineConfiguration.getCmmnHistoryManager().recordVariableCreate(variable, createTime);
     }
 
+    // 记录变量更新
     @Override
     public void recordVariableUpdate(VariableInstanceEntity variable, Date updateTime) {
         cmmnEngineConfiguration.getCmmnHistoryManager().recordVariableUpdate(variable, updateTime);

@@ -23,6 +23,7 @@ public class LogInterceptor extends AbstractCommandInterceptor {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(LogInterceptor.class);
 
+    // 拦截器链的入口：记录命令执行的开始和结束日志
     @Override
     public <T> T execute(CommandConfig config, Command<T> command, CommandExecutor commandExecutor) {
         if (!LOGGER.isDebugEnabled()) {

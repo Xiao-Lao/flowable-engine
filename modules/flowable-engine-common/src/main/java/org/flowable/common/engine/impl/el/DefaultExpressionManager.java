@@ -69,6 +69,7 @@ public class DefaultExpressionManager implements ExpressionManager {
         this.beans = beans;
     }
 
+    // 将字符串表达式编译为可执行的Expression对象
     @Override
     public Expression createExpression(String text) {
         
@@ -123,6 +124,7 @@ public class DefaultExpressionManager implements ExpressionManager {
         return staticElResolver;
     }
 
+    // 构建EL解析器链：变量解析器->数组/列表/Map解析器->JSON解析器->Bean解析器
     protected List<ELResolver> createDefaultElResolvers() {
         List<ELResolver> elResolvers = new ArrayList<>();
         elResolvers.add(createVariableElResolver());

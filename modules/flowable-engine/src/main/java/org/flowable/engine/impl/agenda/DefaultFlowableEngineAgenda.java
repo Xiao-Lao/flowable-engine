@@ -58,6 +58,7 @@ public class DefaultFlowableEngineAgenda extends AbstractAgenda implements Flowa
         }
     }
 
+    // 获取议程
     @Override
     protected AgendaFutureMaxWaitTimeoutProvider getAgendaFutureMaxWaitTimeoutProvider() {
         return CommandContextUtil.getProcessEngineConfiguration(commandContext).getAgendaFutureMaxWaitTimeoutProvider();
@@ -65,6 +66,7 @@ public class DefaultFlowableEngineAgenda extends AbstractAgenda implements Flowa
 
     /* SPECIFIC operations */
 
+    // 规划继续流程执行操作
     @Override
     public void planContinueProcessOperation(ExecutionEntity execution) {
         planOperation(new ContinueProcessOperation(commandContext, execution), execution);
@@ -85,11 +87,13 @@ public class DefaultFlowableEngineAgenda extends AbstractAgenda implements Flowa
         planOperation(new ContinueProcessOperation(commandContext, execution, false, true, null), execution);
     }
 
+    // 规划继续多实例执行操作
     @Override
     public void planContinueMultiInstanceOperation(ExecutionEntity execution, ExecutionEntity multiInstanceRootExecution, int loopCounter) {
         planOperation(new ContinueMultiInstanceOperation(commandContext, execution, multiInstanceRootExecution, loopCounter), execution);
     }
 
+    // 规划执行出口顺序流操作
     @Override
     public void planTakeOutgoingSequenceFlowsOperation(ExecutionEntity execution, boolean evaluateConditions) {
         planOperation(new TakeOutgoingSequenceFlowsOperation(commandContext, execution, evaluateConditions, false), execution);
@@ -100,6 +104,7 @@ public class DefaultFlowableEngineAgenda extends AbstractAgenda implements Flowa
         planOperation(new TakeOutgoingSequenceFlowsOperation(commandContext, execution, evaluateConditions, true), execution);
     }
 
+    // 规划结束执行操作
     @Override
     public void planEndExecutionOperation(ExecutionEntity execution) {
         planOperation(new EndExecutionOperation(commandContext, execution), execution);
@@ -110,6 +115,7 @@ public class DefaultFlowableEngineAgenda extends AbstractAgenda implements Flowa
         planOperation(new EndExecutionOperation(commandContext, execution, true), execution);
     }
 
+    // 规划触发执行操作
     @Override
     public void planTriggerExecutionOperation(ExecutionEntity execution) {
         planOperation(new TriggerExecutionOperation(commandContext, execution), execution);
@@ -120,6 +126,7 @@ public class DefaultFlowableEngineAgenda extends AbstractAgenda implements Flowa
         planOperation(new TriggerExecutionOperation(commandContext, execution, true), execution);
     }
     
+    // 规划评估条件事件操作
     @Override
     public void planEvaluateConditionalEventsOperation(ExecutionEntity execution) {
         planOperation(new EvaluateConditionalEventsOperation(commandContext, execution), execution);
@@ -130,6 +137,7 @@ public class DefaultFlowableEngineAgenda extends AbstractAgenda implements Flowa
         planOperation(new EvaluateVariableListenerEventDefinitionsOperation(commandContext, processDefinitionId, processInstanceId));
     }
 
+    // 规划销毁作用域操作
     @Override
     public void planDestroyScopeOperation(ExecutionEntity execution) {
         planOperation(new DestroyScopeOperation(commandContext, execution), execution);

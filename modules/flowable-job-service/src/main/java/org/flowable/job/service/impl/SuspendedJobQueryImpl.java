@@ -81,14 +81,17 @@ public class SuspendedJobQueryImpl extends AbstractQuery<SuspendedJobQuery, Job>
     protected SuspendedJobQueryImpl currentOrQueryObject;
     protected boolean inOrStatement;
 
+    // 挂起操作
     public SuspendedJobQueryImpl() {
     }
 
+    // 挂起操作
     public SuspendedJobQueryImpl(CommandContext commandContext, JobServiceConfiguration jobServiceConfiguration) {
         super(commandContext);
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 挂起操作
     public SuspendedJobQueryImpl(CommandExecutor commandExecutor, JobServiceConfiguration jobServiceConfiguration) {
         super(commandExecutor);
         this.jobServiceConfiguration = jobServiceConfiguration;
@@ -120,6 +123,7 @@ public class SuspendedJobQueryImpl extends AbstractQuery<SuspendedJobQuery, Job>
         return this;
     }
 
+    // 处理实例ID
     @Override
     public SuspendedJobQueryImpl processInstanceId(String processInstanceId) {
         if (processInstanceId == null) {
@@ -143,6 +147,7 @@ public class SuspendedJobQueryImpl extends AbstractQuery<SuspendedJobQuery, Job>
         return this;
     }
 
+    // 处理定义ID
     @Override
     public SuspendedJobQueryImpl processDefinitionId(String processDefinitionId) {
         if (processDefinitionId == null) {
@@ -156,6 +161,7 @@ public class SuspendedJobQueryImpl extends AbstractQuery<SuspendedJobQuery, Job>
         return this;
     }
 
+    // 处理定义键
     @Override
     public SuspendedJobQueryImpl processDefinitionKey(String processDefinitionKey) {
         if (processDefinitionKey == null) {
@@ -362,6 +368,7 @@ public class SuspendedJobQueryImpl extends AbstractQuery<SuspendedJobQuery, Job>
         return this;
     }
 
+    // 处理r类型
     @Override
     public SuspendedJobQueryImpl handlerType(String handlerType) {
         if (handlerType == null) {
@@ -375,6 +382,7 @@ public class SuspendedJobQueryImpl extends AbstractQuery<SuspendedJobQuery, Job>
         return this;
     }
 
+    // 处理r类型
     @Override
     public SuspendedJobQueryImpl handlerTypes(Collection<String> handlerTypes) {
         if (handlerTypes == null) {
@@ -620,31 +628,37 @@ public class SuspendedJobQueryImpl extends AbstractQuery<SuspendedJobQuery, Job>
         return orderBy(JobQueryProperty.DUEDATE);
     }
 
+    // 排序数据
     @Override
     public SuspendedJobQuery orderByJobCreateTime() {
         return orderBy(JobQueryProperty.CREATE_TIME);
     }
 
+    // 排序数据
     @Override
     public SuspendedJobQuery orderByExecutionId() {
         return orderBy(JobQueryProperty.EXECUTION_ID);
     }
 
+    // 排序数据
     @Override
     public SuspendedJobQuery orderByJobId() {
         return orderBy(JobQueryProperty.JOB_ID);
     }
 
+    // 排序数据
     @Override
     public SuspendedJobQuery orderByProcessInstanceId() {
         return orderBy(JobQueryProperty.PROCESS_INSTANCE_ID);
     }
 
+    // 排序数据
     @Override
     public SuspendedJobQuery orderByJobRetries() {
         return orderBy(JobQueryProperty.RETRIES);
     }
 
+    // 排序数据
     @Override
     public SuspendedJobQuery orderByTenantId() {
         return orderBy(JobQueryProperty.TENANT_ID);
@@ -657,6 +671,7 @@ public class SuspendedJobQueryImpl extends AbstractQuery<SuspendedJobQuery, Job>
         return jobServiceConfiguration.getSuspendedJobEntityManager().findJobCountByQueryCriteria(this);
     }
 
+    // 执行操作
     @Override
     public List<Job> executeList(CommandContext commandContext) {
         return jobServiceConfiguration.getSuspendedJobEntityManager().findJobsByQueryCriteria(this);
@@ -692,6 +707,7 @@ public class SuspendedJobQueryImpl extends AbstractQuery<SuspendedJobQuery, Job>
         return executable;
     }
 
+    // 获取Now
     public Date getNow() {
         return jobServiceConfiguration.getClock().getCurrentTime();
     }

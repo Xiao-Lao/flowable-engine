@@ -28,6 +28,7 @@ public class ProcessInstanceStartedEventHandler extends AbstractDatabaseEventLog
 
     private static final String TYPE = "PROCESSINSTANCE_START";
 
+    // 生成事件
     @Override
     public EventLogEntryEntity generateEventLogEntry(CommandContext commandContext) {
 

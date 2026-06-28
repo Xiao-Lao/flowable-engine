@@ -38,6 +38,7 @@ public class BpmnMailActivityDelegate extends BaseMailActivityDelegate<DelegateE
         return processEngineConfiguration.getMailClientProvider().getMailClient(execution.getTenantId());
     }
 
+    // 创建Expression
     @Override
     protected Expression createExpression(String expressionText) {
         return CommandContextUtil.getProcessEngineConfiguration().getExpressionManager().createExpression(expressionText);

@@ -43,6 +43,7 @@ public class DelegateExpressionHttpHandler implements HttpRequestHandler, HttpRe
         this.fieldExtensions = fieldDeclarations;
     }
 
+    // 处理HTTP请求
     @Override
     public void handleHttpRequest(VariableContainer execution, HttpRequest httpRequest, FlowableHttpClient client) {
         Object delegate = DelegateExpressionUtil.resolveDelegateExpression(expression, execution, fieldExtensions);
@@ -53,6 +54,7 @@ public class DelegateExpressionHttpHandler implements HttpRequestHandler, HttpRe
         }
     }
 
+    // 处理HTTP响应
     @Override
     public void handleHttpResponse(VariableContainer execution, HttpResponse httpResponse) {
         Object delegate = resolveDelegateExpression(expression, execution, fieldExtensions);
@@ -70,6 +72,7 @@ public class DelegateExpressionHttpHandler implements HttpRequestHandler, HttpRe
         return expression.getExpressionText();
     }
 
+    // 解析委托表达式
     public static Object resolveDelegateExpression(Expression expression,
                                                    VariableContainer variableScope, List<FieldExtension> fieldExtensions) {
 

@@ -57,6 +57,7 @@ public class HistoricTaskInstanceResource extends HistoricTaskInstanceBaseResour
     @Autowired(required=false)
     protected FormHandlerRestApiInterceptor formHandlerRestApiInterceptor;
     
+    // 根据ID获取历史任务实例详情
     @ApiOperation(value = "Get a single historic task instance", tags = { "History Task" }, notes = "")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates that the historic task instances could be found."),
@@ -66,6 +67,7 @@ public class HistoricTaskInstanceResource extends HistoricTaskInstanceBaseResour
         return restResponseFactory.createHistoricTaskInstanceResponse(getHistoricTaskInstanceFromRequest(taskId));
     }
 
+    // 删除指定的历史任务实例
     @ApiOperation(value = "Delete a historic task instance", tags = { "History Task" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates that the historic task instance was deleted."),
@@ -82,6 +84,7 @@ public class HistoricTaskInstanceResource extends HistoricTaskInstanceBaseResour
         historyService.deleteHistoricTaskInstance(taskId);
     }
     
+    // 获取历史任务实例的表单数据
     @ApiOperation(value = "Get a historic task instance form", tags = { "History Task" }, nickname = "getHistoricTaskForm")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates request was successful and the task form is returned"),

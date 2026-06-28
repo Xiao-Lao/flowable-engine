@@ -50,6 +50,7 @@ public class RegisterProcessInstanceStartEventSubscriptionCmd extends AbstractPr
         this.builder = builder;
     }
 
+    // 执行命令 - 校验参数
     @Override
     public EventSubscription execute(CommandContext commandContext) {
         ProcessDefinition processDefinition = getLatestProcessDefinitionByKey(builder.getProcessDefinitionKey(), builder.getTenantId(), commandContext);
@@ -90,6 +91,7 @@ public class RegisterProcessInstanceStartEventSubscriptionCmd extends AbstractPr
         return eventSubscription;
     }
 
+    // 事件
     protected EventSubscription insertEventRegistryEvent(String eventDefinitionKey, boolean doNotUpdateToLatestVersionAutomatically, StartEvent startEvent,
             ProcessDefinition processDefinition, String correlationKey, CommandContext commandContext) {
         

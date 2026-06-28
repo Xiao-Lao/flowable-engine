@@ -71,6 +71,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         return cmmnEngineConfiguration.getCmmnHistoryConfigurationSettings();
     }
 
+    // 记录案例实例启动
     @Override
     public void recordCaseInstanceStart(CaseInstanceEntity caseInstanceEntity) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForCaseInstance(caseInstanceEntity)) {
@@ -80,6 +81,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录案例实例结束
     @Override
     public void recordCaseInstanceEnd(CaseInstanceEntity caseInstanceEntity, String state, Date endTime) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForCaseInstance(caseInstanceEntity)) {
@@ -95,6 +97,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录历史案例实例已重新激活
     @Override
     public void recordHistoricCaseInstanceReactivated(CaseInstanceEntity caseInstanceEntity) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForCaseInstance(caseInstanceEntity)) {
@@ -111,6 +114,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录更新案例实例名称
     @Override
     public void recordUpdateCaseInstanceName(CaseInstanceEntity caseInstanceEntity, String name) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForCaseInstance(caseInstanceEntity)) {
@@ -122,6 +126,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录更新业务键
     @Override
     public void recordUpdateBusinessKey(CaseInstanceEntity caseInstanceEntity, String businessKey) {
         if (caseInstanceEntity != null) {
@@ -148,6 +153,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录更新到期日
     @Override
     public void recordUpdateDueDate(CaseInstanceEntity caseInstanceEntity, Date dueDate) {
         if (caseInstanceEntity != null) {
@@ -161,6 +167,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录更新签收时间
     @Override
     public void recordUpdateClaimTime(CaseInstanceEntity caseInstanceEntity, Date claimTime, String claimedBy) {
         if (caseInstanceEntity != null) {
@@ -191,6 +198,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录历史案例实例已删除
     @Override
     public void recordHistoricCaseInstanceDeleted(String caseInstanceId, String tenantId) {
         if (getHistoryConfigurationSettings().isHistoryEnabled()) {
@@ -233,6 +241,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录批量删除历史案例实例
     @Override
     public void recordBulkDeleteHistoricCaseInstances(Collection<String> caseInstanceIds) {
         if (getHistoryConfigurationSettings().isHistoryEnabled()) {
@@ -245,6 +254,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         this.recordIdentityLinkCreated(null, identityLink);
     }
 
+    // 记录身份关联已创建
     @Override
     public void recordIdentityLinkCreated(CaseInstanceEntity caseInstance, IdentityLinkEntity identityLink) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForIdentityLink(identityLink)
@@ -264,6 +274,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录身份关联已删除
     @Override
     public void recordIdentityLinkDeleted(IdentityLinkEntity identityLink) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForIdentityLink(identityLink)) {
@@ -271,6 +282,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
     
+    // 记录实体关联已创建
     @Override
     public void recordEntityLinkCreated(EntityLinkEntity entityLink) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForEntityLink(entityLink) && entityLink.getScopeId() != null) {
@@ -294,6 +306,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录实体关联已删除
     @Override
     public void recordEntityLinkDeleted(EntityLinkEntity entityLink) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForEntityLink(entityLink)) {
@@ -301,6 +314,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录变量创建
     @Override
     public void recordVariableCreate(VariableInstanceEntity variableInstanceEntity, Date createTime) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForVariableInstance(variableInstanceEntity)) {
@@ -308,6 +322,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录变量更新
     @Override
     public void recordVariableUpdate(VariableInstanceEntity variableInstanceEntity, Date updateTime) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForVariableInstance(variableInstanceEntity)) {
@@ -322,6 +337,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录任务已创建
     @Override
     public void recordTaskCreated(TaskEntity task) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForHumanTask(task)) {
@@ -329,6 +345,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录任务结束
     @Override
     public void recordTaskEnd(TaskEntity task, String userId, String deleteReason, Date endTime) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForHumanTask(task)) {
@@ -341,6 +358,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录任务信息变更
     @Override
     public void recordTaskInfoChange(TaskEntity task, Date changeTime) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForHumanTask(task)) {
@@ -348,6 +366,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录历史任务已删除
     @Override
     public void recordHistoricTaskDeleted(HistoricTaskInstance task) {
         if (task != null && getHistoryConfigurationSettings().isHistoryEnabledForHumanTask(task)) {
@@ -355,6 +374,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录计划项实例已创建
     @Override
     public void recordPlanItemInstanceCreated(PlanItemInstanceEntity planItemInstanceEntity) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForPlanItemInstance(planItemInstanceEntity)) {
@@ -366,6 +386,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录计划项实例已重新激活
     @Override
     public void recordPlanItemInstanceReactivated(PlanItemInstanceEntity planItemInstanceEntity) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForPlanItemInstance(planItemInstanceEntity)) {
@@ -378,6 +399,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录计划项实例已更新
     @Override
     public void recordPlanItemInstanceUpdated(PlanItemInstanceEntity planItemInstanceEntity) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForPlanItemInstance(planItemInstanceEntity)) {
@@ -393,6 +415,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录计划项实例可用
     @Override
     public void recordPlanItemInstanceAvailable(PlanItemInstanceEntity planItemInstanceEntity) {
         recordHistoricPlanItemInstanceEntity(planItemInstanceEntity, planItemInstanceEntity.getLastAvailableTime(),
@@ -405,12 +428,14 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
             h -> h.setLastUnavailableTime(planItemInstanceEntity.getLastUnavailableTime()));
     }
 
+    // 记录计划项实例已启用
     @Override
     public void recordPlanItemInstanceEnabled(PlanItemInstanceEntity planItemInstanceEntity) {
         recordHistoricPlanItemInstanceEntity(planItemInstanceEntity, planItemInstanceEntity.getLastEnabledTime(),
             h -> h.setLastEnabledTime(planItemInstanceEntity.getLastEnabledTime()));
     }
 
+    // 记录计划项实例已禁用
     @Override
     public void recordPlanItemInstanceDisabled(PlanItemInstanceEntity planItemInstanceEntity) {
         recordHistoricPlanItemInstanceEntity(planItemInstanceEntity, planItemInstanceEntity.getLastDisabledTime(),
@@ -430,12 +455,14 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
             });
     }
 
+    // 记录计划项实例已挂起
     @Override
     public void recordPlanItemInstanceSuspended(PlanItemInstanceEntity planItemInstanceEntity) {
         recordHistoricPlanItemInstanceEntity(planItemInstanceEntity, planItemInstanceEntity.getLastSuspendedTime(),
             h -> h.setLastSuspendedTime(planItemInstanceEntity.getLastSuspendedTime()));
     }
 
+    // 记录计划项实例已完成
     @Override
     public void recordPlanItemInstanceCompleted(PlanItemInstanceEntity planItemInstanceEntity) {
         Date completedTime = planItemInstanceEntity.getCompletedTime();
@@ -447,6 +474,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
             });
     }
 
+    // 记录计划项实例已终止
     @Override
     public void recordPlanItemInstanceTerminated(PlanItemInstanceEntity planItemInstanceEntity) {
         Date terminatedTime = planItemInstanceEntity.getTerminatedTime();
@@ -480,6 +508,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         });
     }
 
+    // 记录计划项实例退出
     @Override
     public void recordPlanItemInstanceExit(PlanItemInstanceEntity planItemInstanceEntity) {
         Date exitTime = planItemInstanceEntity.getExitTime();
@@ -490,6 +519,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
             });
     }
     
+    // 更新案例定义ID历史
     @Override
     public void updateCaseDefinitionIdInHistory(CaseDefinition caseDefinition, CaseInstanceEntity caseInstance) {
         if (getHistoryConfigurationSettings().isHistoryEnabled(caseDefinition.getId())) {
@@ -543,6 +573,7 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录历史用户任务日志进入
     @Override
     public void recordHistoricUserTaskLogEntry(HistoricTaskLogEntryBuilder taskLogEntryBuilder) {
         if (getHistoryConfigurationSettings().isHistoryEnabled(taskLogEntryBuilder.getScopeDefinitionId())) {
@@ -550,11 +581,13 @@ public class DefaultCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 删除历史用户任务日志进入
     @Override
     public void deleteHistoricUserTaskLogEntry(long logNumber) {
         cmmnEngineConfiguration.getTaskServiceConfiguration().getHistoricTaskService().deleteHistoricTaskLogEntry(logNumber);
     }
 
+    // 记录历史计划项实例实体
     protected void recordHistoricPlanItemInstanceEntity(PlanItemInstanceEntity planItemInstanceEntity, Date lastUpdatedTime, Consumer<HistoricPlanItemInstanceEntity> changes) {
         if (getHistoryConfigurationSettings().isHistoryEnabledForPlanItemInstance(planItemInstanceEntity)) {
             HistoricPlanItemInstanceEntityManager historicPlanItemInstanceEntityManager = cmmnEngineConfiguration.getHistoricPlanItemInstanceEntityManager();

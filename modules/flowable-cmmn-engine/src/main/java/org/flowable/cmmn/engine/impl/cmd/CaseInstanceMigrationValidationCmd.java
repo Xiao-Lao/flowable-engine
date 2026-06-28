@@ -35,6 +35,7 @@ public class CaseInstanceMigrationValidationCmd implements Command<CaseInstanceM
     protected String caseDefinitionTenantId;
     protected CaseInstanceMigrationDocument caseInstanceMigrationDocument;
 
+    // 构造函数，初始化相关组件和配置
     public CaseInstanceMigrationValidationCmd(String caseInstanceId, CaseInstanceMigrationDocument caseInstanceMigrationDocument,
             CmmnEngineConfiguration cmmnEngineConfiguration) {
         
@@ -49,6 +50,7 @@ public class CaseInstanceMigrationValidationCmd implements Command<CaseInstanceM
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 构造函数，初始化相关组件和配置
     public CaseInstanceMigrationValidationCmd(CaseInstanceMigrationDocument caseInstanceMigrationDocument, String caseDefinitionId,
             CmmnEngineConfiguration cmmnEngineConfiguration) {
         
@@ -63,6 +65,7 @@ public class CaseInstanceMigrationValidationCmd implements Command<CaseInstanceM
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 构造函数，初始化相关组件和配置
     public CaseInstanceMigrationValidationCmd(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId, 
             CaseInstanceMigrationDocument caseInstanceMigrationDocument, CmmnEngineConfiguration cmmnEngineConfiguration) {
         
@@ -82,6 +85,7 @@ public class CaseInstanceMigrationValidationCmd implements Command<CaseInstanceM
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 执行核心操作逻辑
     @Override
     public CaseInstanceMigrationValidationResult execute(CommandContext commandContext) {
         CaseInstanceMigrationManager migrationManager = cmmnEngineConfiguration.getCaseInstanceMigrationManager();

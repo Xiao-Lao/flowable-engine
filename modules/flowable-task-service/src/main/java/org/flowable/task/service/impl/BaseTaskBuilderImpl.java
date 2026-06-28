@@ -49,6 +49,7 @@ public abstract class BaseTaskBuilderImpl implements TaskBuilder {
         this.commandExecutor = commandExecutor;
     }
 
+    // 创建新的实体实例
     @Override
     public abstract Task create();
 
@@ -82,6 +83,7 @@ public abstract class BaseTaskBuilderImpl implements TaskBuilder {
         return this;
     }
 
+    // 分配任务给指定用户
     @Override
     public TaskBuilder assignee(String assigneId) {
         this.assigneeId = assigneId;

@@ -52,6 +52,7 @@ public abstract class InternalFlowableDmnExtension implements BeforeEachCallback
 
     protected final Logger logger = LoggerFactory.getLogger(getClass());
 
+    // 测试前根据@DmnDeployment注解自动部署DMN资源
     @Override
     public void beforeEach(ExtensionContext context) {
         DmnEngine dmnEngine = getDmnEngine(context);
@@ -64,6 +65,7 @@ public abstract class InternalFlowableDmnExtension implements BeforeEachCallback
 
     }
 
+    // 测试后清理部署资源、重置时钟并校验数据库清洁性
     @Override
     public void afterEach(ExtensionContext context) {
         DmnEngine dmnEngine = getDmnEngine(context);
@@ -94,6 +96,7 @@ public abstract class InternalFlowableDmnExtension implements BeforeEachCallback
         return DmnEngine.class.equals(parameterType) || parameterContext.isAnnotated(DmnDeploymentId.class);
     }
 
+    // 解析测试方法参数，注入DmnEngine或部署ID
     @Override
     public Object resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext) throws ParameterResolutionException {
         if (parameterContext.isAnnotated(DmnDeploymentId.class)) {

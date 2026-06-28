@@ -36,11 +36,13 @@ public class NativeActivityInstanceQueryImpl extends AbstractNativeQuery<NativeA
 
     // results ////////////////////////////////////////////////////////////////
 
+    // 执行List
     @Override
     public List<ActivityInstance> executeList(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getActivityInstanceEntityManager(commandContext).findActivityInstancesByNativeQuery(parameterMap);
     }
 
+    // 执行Count
     @Override
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getActivityInstanceEntityManager(commandContext).findActivityInstanceCountByNativeQuery(parameterMap);

@@ -55,10 +55,12 @@ public class CmmnRepositoryServiceImpl extends CommonEngineServiceImpl<CmmnEngin
         super(engineConfiguration);
     }
 
+    // 创建部署
     @Override
     public CmmnDeploymentBuilder createDeployment() {
         return commandExecutor.execute(new Command<>() {
 
+            // 执行核心操作逻辑
             @Override
             public CmmnDeploymentBuilder execute(CommandContext commandContext) {
                 return new CmmnDeploymentBuilderImpl();
@@ -66,6 +68,7 @@ public class CmmnRepositoryServiceImpl extends CommonEngineServiceImpl<CmmnEngin
         });
     }
     
+    // 获取部署资源名称
     @Override
     public List<String> getDeploymentResourceNames(String deploymentId) {
        return commandExecutor.execute(new GetDeploymentResourceNamesCmd(deploymentId));
@@ -76,25 +79,30 @@ public class CmmnRepositoryServiceImpl extends CommonEngineServiceImpl<CmmnEngin
         return commandExecutor.execute(new GetDeploymentResourceCmd(deploymentId, resourceName));
     }
     
+    // 执行部署操作
     public CmmnDeployment deploy(CmmnDeploymentBuilderImpl deploymentBuilder) {
         return commandExecutor.execute(new DeployCmd(deploymentBuilder));
     }
     
+    // 获取案例定义
     @Override
     public CaseDefinition getCaseDefinition(String caseDefinitionId) {
         return commandExecutor.execute(new GetDeploymentCaseDefinitionCmd(caseDefinitionId));
     }
     
+    // 获取CMMN模型
     @Override
     public CmmnModel getCmmnModel(String caseDefinitionId) {
         return commandExecutor.execute(new GetCmmnModelCmd(caseDefinitionId));
     }
     
+    // 获取案例图
     @Override
     public InputStream getCaseDiagram(String caseDefinitionId) {
         return commandExecutor.execute(new GetDeploymentCaseDiagramCmd(caseDefinitionId));
     }
     
+    // 删除部署
     @Override
     public void deleteDeployment(String deploymentId, boolean cascade) {
         commandExecutor.execute(new DeleteDeploymentCmd(deploymentId, cascade));
@@ -130,16 +138,19 @@ public class CmmnRepositoryServiceImpl extends CommonEngineServiceImpl<CmmnEngin
         commandExecutor.execute(new DeleteIdentityLinkForCaseDefinitionCmd(caseDefinitionId, userId, null));
     }
 
+    // 获取身份关联案例定义
     @Override
     public List<IdentityLink> getIdentityLinksForCaseDefinition(String caseDefinitionId) {
         return commandExecutor.execute(new GetIdentityLinksForCaseDefinitionCmd(caseDefinitionId));
     }
 
+    // 设置案例定义分类
     @Override
     public void setCaseDefinitionCategory(String caseDefinitionId, String category) {
         commandExecutor.execute(new SetCaseDefinitionCategoryCmd(caseDefinitionId, category));
     }
     
+    // 变更部署父级部署ID
     @Override
     public void changeDeploymentParentDeploymentId(String deploymentId, String newParentDeploymentId) {
         commandExecutor.execute(new SetDeploymentParentDeploymentIdCmd(deploymentId, newParentDeploymentId));

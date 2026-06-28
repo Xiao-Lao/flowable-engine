@@ -22,6 +22,7 @@ import org.flowable.task.service.impl.persistence.entity.TaskEntity;
  */
 public class TasksBySubScopeIdAndScopeTypeMatcher extends CachedEntityMatcherAdapter<TaskEntity> {
 
+    // 判断是否Retained
     @SuppressWarnings("unchecked")
     @Override
     public boolean isRetained(TaskEntity taskEntity, Object parameter) {

@@ -44,6 +44,7 @@ public class ParsedDeploymentBuilder {
         this.deploymentSettings = deploymentSettings;
     }
 
+    // 解析部署中的所有DMN资源文件，构建决策实体与解析结果的映射
     public ParsedDeployment build() {
         List<DecisionEntity> decisions = new ArrayList<>();
         Map<DecisionEntity, DmnParse> decisionToDmnParseMap = new LinkedHashMap<>();
@@ -65,6 +66,7 @@ public class ParsedDeploymentBuilder {
         return new ParsedDeployment(deployment, decisions, decisionToDmnParseMap, decisionToResourceMap);
     }
 
+    // 从资源创建DMN解析器并执行解析，根据配置决定是否启用XSD校验
     protected DmnParse createDmnParseFromResource(EngineResource resource) {
         String resourceName = resource.getName();
         ByteArrayInputStream inputStream = new ByteArrayInputStream(resource.getBytes());
@@ -91,6 +93,7 @@ public class ParsedDeploymentBuilder {
         return dmnParse;
     }
 
+    // 处理图形交互信息，标记具有图形表示的决策服务
     protected void processDI(DmnDefinition dmnDefinition, List<DecisionEntity> decisions) {
         if (decisions.isEmpty()) {
             return;

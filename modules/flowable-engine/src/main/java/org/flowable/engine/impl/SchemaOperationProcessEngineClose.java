@@ -24,6 +24,7 @@ import org.flowable.engine.impl.util.CommandContextUtil;
  */
 public class SchemaOperationProcessEngineClose implements Command<Void> {
 
+    // 执行核心处理逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

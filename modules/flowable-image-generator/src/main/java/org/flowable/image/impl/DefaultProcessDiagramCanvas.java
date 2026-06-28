@@ -198,6 +198,7 @@ public class DefaultProcessDiagramCanvas {
         initialize(imageType);
     }
 
+    // 初始化相关组件和配置
     public void initialize(String imageType) {
         if ("png".equalsIgnoreCase(imageType)) {
             this.processDiagram = new BufferedImage(canvasWidth, canvasHeight, BufferedImage.TYPE_INT_ARGB);
@@ -297,26 +298,32 @@ public class DefaultProcessDiagramCanvas {
         closed = true;
     }
 
+    // 绘制空启动事件图形
     public void drawNoneStartEvent(GraphicInfo graphicInfo) {
         drawStartEvent(graphicInfo, null, 1.0);
     }
 
+    // 绘制定时启动事件图形
     public void drawTimerStartEvent(GraphicInfo graphicInfo, double scaleFactor) {
         drawStartEvent(graphicInfo, TIMER_IMAGE, scaleFactor);
     }
 
+    // 绘制信号启动事件图形
     public void drawSignalStartEvent(GraphicInfo graphicInfo, double scaleFactor) {
         drawStartEvent(graphicInfo, SIGNAL_CATCH_IMAGE, scaleFactor);
     }
 
+    // 绘制消息启动事件图形
     public void drawMessageStartEvent(GraphicInfo graphicInfo, double scaleFactor) {
         drawStartEvent(graphicInfo, MESSAGE_CATCH_IMAGE, scaleFactor);
     }
     
+    // 绘制事件注册启动事件图形
     public void drawEventRegistryStartEvent(GraphicInfo graphicInfo, double scaleFactor) {
         drawStartEvent(graphicInfo, MESSAGE_CATCH_IMAGE, scaleFactor);
     }
 
+    // 绘制启动事件图形
     public void drawStartEvent(GraphicInfo graphicInfo, BufferedImage image, double scaleFactor) {
         Paint originalPaint = g.getPaint();
         g.setPaint(EVENT_COLOR);
@@ -336,6 +343,7 @@ public class DefaultProcessDiagramCanvas {
 
     }
 
+    // 绘制结束事件图形
     public void drawNoneEndEvent(GraphicInfo graphicInfo, double scaleFactor) {
         Paint originalPaint = g.getPaint();
         Stroke originalStroke = g.getStroke();
@@ -354,6 +362,7 @@ public class DefaultProcessDiagramCanvas {
         g.setPaint(originalPaint);
     }
 
+    // 绘制错误结束事件图形
     public void drawErrorEndEvent(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawErrorEndEvent(graphicInfo, scaleFactor);
         if (scaleFactor == 1.0) {
@@ -361,6 +370,7 @@ public class DefaultProcessDiagramCanvas {
         }
     }
     
+    // 绘制升级结束事件图形
     public void drawEscalationEndEvent(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawEscalationEndEvent(graphicInfo, scaleFactor);
         if (scaleFactor == 1.0) {
@@ -368,6 +378,7 @@ public class DefaultProcessDiagramCanvas {
         }
     }
 
+    // 绘制错误结束事件图形
     public void drawErrorEndEvent(GraphicInfo graphicInfo, double scaleFactor) {
         drawNoneEndEvent(graphicInfo, scaleFactor);
         g.drawImage(ERROR_THROW_IMAGE, (int) (graphicInfo.getX() + (graphicInfo.getWidth() / 4)),
@@ -376,6 +387,7 @@ public class DefaultProcessDiagramCanvas {
                 (int) (ERROR_THROW_IMAGE.getHeight() / scaleFactor), null);
     }
     
+    // 绘制升级结束事件图形
     public void drawEscalationEndEvent(GraphicInfo graphicInfo, double scaleFactor) {
         drawNoneEndEvent(graphicInfo, scaleFactor);
         g.drawImage(ESCALATION_THROW_IMAGE, (int) (graphicInfo.getX() + (graphicInfo.getWidth() / 4)),
@@ -384,6 +396,7 @@ public class DefaultProcessDiagramCanvas {
                 (int) (ESCALATION_THROW_IMAGE.getHeight() / scaleFactor), null);
     }
 
+    // 绘制错误启动事件图形
     public void drawErrorStartEvent(GraphicInfo graphicInfo, double scaleFactor) {
         drawNoneStartEvent(graphicInfo);
         g.drawImage(ERROR_CATCH_IMAGE, (int) (graphicInfo.getX() + (graphicInfo.getWidth() / 4)),
@@ -392,6 +405,7 @@ public class DefaultProcessDiagramCanvas {
                 (int) (ERROR_CATCH_IMAGE.getHeight() / scaleFactor), null);
     }
     
+    // 绘制升级启动事件图形
     public void drawEscalationStartEvent(GraphicInfo graphicInfo, double scaleFactor) {
         drawNoneStartEvent(graphicInfo);
         g.drawImage(ESCALATION_CATCH_IMAGE, (int) (graphicInfo.getX() + (graphicInfo.getWidth() / 4)),
@@ -400,6 +414,7 @@ public class DefaultProcessDiagramCanvas {
                 (int) (ESCALATION_CATCH_IMAGE.getHeight() / scaleFactor), null);
     }
     
+    // 绘制条件启动事件图形
     public void drawConditionalStartEvent(GraphicInfo graphicInfo, double scaleFactor) {
         drawNoneStartEvent(graphicInfo);
         g.drawImage(CONDITIONAL_CATCH_IMAGE, (int) (graphicInfo.getX() + (graphicInfo.getWidth() / 4)),
@@ -408,6 +423,7 @@ public class DefaultProcessDiagramCanvas {
                 (int) (CONDITIONAL_CATCH_IMAGE.getHeight() / scaleFactor), null);
     }
 
+    // 绘制捕获事件图形
     public void drawCatchingEvent(GraphicInfo graphicInfo, boolean isInterrupting,
             BufferedImage image, String eventType, double scaleFactor) {
 
@@ -455,93 +471,114 @@ public class DefaultProcessDiagramCanvas {
         }
     }
 
+    // 绘制补偿捕获事件图形
     public void drawCatchingCompensateEvent(String name, GraphicInfo graphicInfo, boolean isInterrupting, double scaleFactor) {
         drawCatchingCompensateEvent(graphicInfo, isInterrupting, scaleFactor);
         drawLabel(name, graphicInfo);
     }
 
+    // 绘制补偿捕获事件图形
     public void drawCatchingCompensateEvent(GraphicInfo graphicInfo, boolean isInterrupting, double scaleFactor) {
         drawCatchingEvent(graphicInfo, isInterrupting, COMPENSATE_CATCH_IMAGE, "compensate", scaleFactor);
     }
     
+    // 绘制条件捕获事件图形
     public void drawCatchingConditionalEvent(String name, GraphicInfo graphicInfo, boolean isInterrupting, double scaleFactor) {
         drawCatchingConditionalEvent(graphicInfo, isInterrupting, scaleFactor);
         drawLabel(name, graphicInfo);
     }
     
+    // 绘制条件捕获事件图形
     public void drawCatchingConditionalEvent(GraphicInfo graphicInfo, boolean isInterrupting, double scaleFactor) {
         drawCatchingEvent(graphicInfo, isInterrupting, CONDITIONAL_CATCH_IMAGE, "conditional", scaleFactor);
     }
 
+    // 绘制定时捕获事件图形
     public void drawCatchingTimerEvent(String name, GraphicInfo graphicInfo, boolean isInterrupting, double scaleFactor) {
         drawCatchingTimerEvent(graphicInfo, isInterrupting, scaleFactor);
         drawLabel(name, graphicInfo);
     }
 
+    // 绘制定时捕获事件图形
     public void drawCatchingTimerEvent(GraphicInfo graphicInfo, boolean isInterrupting, double scaleFactor) {
         drawCatchingEvent(graphicInfo, isInterrupting, TIMER_IMAGE, "timer", scaleFactor);
     }
 
+    // 绘制错误捕获事件图形
     public void drawCatchingErrorEvent(String name, GraphicInfo graphicInfo, boolean isInterrupting, double scaleFactor) {
         drawCatchingErrorEvent(graphicInfo, isInterrupting, scaleFactor);
         drawLabel(name, graphicInfo);
     }
 
+    // 绘制错误捕获事件图形
     public void drawCatchingErrorEvent(GraphicInfo graphicInfo, boolean isInterrupting, double scaleFactor) {
         drawCatchingEvent(graphicInfo, isInterrupting, ERROR_CATCH_IMAGE, "error", scaleFactor);
     }
     
+    // 绘制升级捕获事件图形
     public void drawCatchingEscalationEvent(GraphicInfo graphicInfo, boolean isInterrupting, double scaleFactor) {
         drawCatchingEvent(graphicInfo, isInterrupting, ESCALATION_CATCH_IMAGE, "escalation", scaleFactor);
     }
 
+    // 绘制信号捕获事件图形
     public void drawCatchingSignalEvent(String name, GraphicInfo graphicInfo, boolean isInterrupting, double scaleFactor) {
         drawCatchingSignalEvent(graphicInfo, isInterrupting, scaleFactor);
         drawLabel(name, graphicInfo);
     }
 
+    // 绘制信号捕获事件图形
     public void drawCatchingSignalEvent(GraphicInfo graphicInfo, boolean isInterrupting, double scaleFactor) {
         drawCatchingEvent(graphicInfo, isInterrupting, SIGNAL_CATCH_IMAGE, "signal", scaleFactor);
     }
 
+    // 绘制消息捕获事件图形
     public void drawCatchingMessageEvent(GraphicInfo graphicInfo, boolean isInterrupting, double scaleFactor) {
         drawCatchingEvent(graphicInfo, isInterrupting, MESSAGE_CATCH_IMAGE, "message", scaleFactor);
     }
     
+    // 绘制事件注册捕获事件图形
     public void drawCatchingEventRegistryEvent(GraphicInfo graphicInfo, boolean isInterrupting, double scaleFactor) {
         drawCatchingEvent(graphicInfo, isInterrupting, MESSAGE_CATCH_IMAGE, "message", scaleFactor);
     }
 
+    // 绘制消息捕获事件图形
     public void drawCatchingMessageEvent(String name, GraphicInfo graphicInfo, boolean isInterrupting, double scaleFactor) {
         drawCatchingEvent(graphicInfo, isInterrupting, MESSAGE_CATCH_IMAGE, "message", scaleFactor);
         drawLabel(name, graphicInfo);
     }
     
+    // 绘制事件注册捕获事件图形
     public void drawCatchingEventRegistryEvent(String name, GraphicInfo graphicInfo, boolean isInterrupting, double scaleFactor) {
         drawCatchingEvent(graphicInfo, isInterrupting, MESSAGE_CATCH_IMAGE, "message", scaleFactor);
         drawLabel(name, graphicInfo);
     }
 
+    // 绘制补偿抛出事件图形
     public void drawThrowingCompensateEvent(GraphicInfo graphicInfo, double scaleFactor) {
         drawCatchingEvent(graphicInfo, true, COMPENSATE_THROW_IMAGE, "compensate", scaleFactor);
     }
 
+    // 绘制信号抛出事件图形
     public void drawThrowingSignalEvent(GraphicInfo graphicInfo, double scaleFactor) {
         drawCatchingEvent(graphicInfo, true, SIGNAL_THROW_IMAGE, "signal", scaleFactor);
     }
     
+    // 绘制升级抛出事件图形
     public void drawThrowingEscalationEvent(GraphicInfo graphicInfo, double scaleFactor) {
         drawCatchingEvent(graphicInfo, true, ESCALATION_THROW_IMAGE, "escalation", scaleFactor);
     }
 
+    // 绘制空抛出事件图形
     public void drawThrowingNoneEvent(GraphicInfo graphicInfo, double scaleFactor) {
         drawCatchingEvent(graphicInfo, true, null, "none", scaleFactor);
     }
 
+    // 绘制顺序流图形
     public void drawSequenceflow(int srcX, int srcY, int targetX, int targetY, boolean conditional, double scaleFactor) {
         drawSequenceflow(srcX, srcY, targetX, targetY, conditional, false, scaleFactor);
     }
 
+    // 绘制顺序流图形
     public void drawSequenceflow(int srcX, int srcY, int targetX, int targetY, boolean conditional, boolean highLighted, double scaleFactor) {
         Paint originalPaint = g.getPaint();
         if (highLighted) {
@@ -561,16 +598,19 @@ public class DefaultProcessDiagramCanvas {
         }
     }
 
+    // 绘制关联线图形
     public void drawAssociation(int[] xPoints, int[] yPoints, AssociationDirection associationDirection, boolean highLighted, double scaleFactor) {
         boolean conditional = false;
         boolean isDefault = false;
         drawConnection(xPoints, yPoints, conditional, isDefault, "association", associationDirection, highLighted, scaleFactor);
     }
 
+    // 绘制顺序流图形
     public void drawSequenceflow(int[] xPoints, int[] yPoints, boolean conditional, boolean isDefault, boolean highLighted, double scaleFactor) {
         drawConnection(xPoints, yPoints, conditional, isDefault, "sequenceFlow", AssociationDirection.ONE, highLighted, scaleFactor);
     }
 
+    // 绘制连接线图形
     public void drawConnection(int[] xPoints, int[] yPoints, boolean conditional, boolean isDefault, String connectionType,
             AssociationDirection associationDirection, boolean highLighted, double scaleFactor) {
 
@@ -616,10 +656,12 @@ public class DefaultProcessDiagramCanvas {
         g.setStroke(originalStroke);
     }
 
+    // 绘制无箭头顺序流图形
     public void drawSequenceflowWithoutArrow(int srcX, int srcY, int targetX, int targetY, boolean conditional, double scaleFactor) {
         drawSequenceflowWithoutArrow(srcX, srcY, targetX, targetY, conditional, false, scaleFactor);
     }
 
+    // 绘制无箭头顺序流图形
     public void drawSequenceflowWithoutArrow(int srcX, int srcY, int targetX, int targetY, boolean conditional, boolean highLighted, double scaleFactor) {
         Paint originalPaint = g.getPaint();
         if (highLighted) {
@@ -638,6 +680,7 @@ public class DefaultProcessDiagramCanvas {
         }
     }
 
+    // 绘制箭头图形
     public void drawArrowHead(Line2D.Double line, double scaleFactor) {
         int doubleArrowWidth = (int) (2 * ARROW_WIDTH / scaleFactor);
         if (doubleArrowWidth == 0) {
@@ -668,6 +711,7 @@ public class DefaultProcessDiagramCanvas {
         g.setTransform(originalTransformation);
     }
 
+    // 绘制默认顺序流指示器图形
     public void drawDefaultSequenceFlowIndicator(Line2D.Double line, double scaleFactor) {
         double length = DEFAULT_INDICATOR_WIDTH / scaleFactor;
         double halfOfLength = length / 2;
@@ -692,6 +736,7 @@ public class DefaultProcessDiagramCanvas {
         g.setTransform(originalTransformation);
     }
 
+    // 绘制条件顺序流指示器图形
     public void drawConditionalSequenceFlowIndicator(Line2D.Double line, double scaleFactor) {
         if (scaleFactor > 1.0) {
             return;
@@ -724,6 +769,7 @@ public class DefaultProcessDiagramCanvas {
         g.setTransform(originalTransformation);
     }
 
+    // 绘制任务节点图形
     public void drawTask(BufferedImage icon, String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawTask(name, graphicInfo, scaleFactor);
         g.drawImage(icon, (int) (graphicInfo.getX() + ICON_PADDING / scaleFactor),
@@ -731,10 +777,12 @@ public class DefaultProcessDiagramCanvas {
                 (int) (icon.getWidth() / scaleFactor), (int) (icon.getHeight() / scaleFactor), null);
     }
 
+    // 绘制任务节点图形
     public void drawTask(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawTask(name, graphicInfo, false, scaleFactor);
     }
 
+    // 绘制泳池图形
     public void drawPoolOrLane(String name, GraphicInfo graphicInfo, double scaleFactor) {
         int x = (int) graphicInfo.getX();
         int y = (int) graphicInfo.getY();
@@ -764,6 +812,7 @@ public class DefaultProcessDiagramCanvas {
         }
     }
 
+    // 绘制任务节点图形
     protected void drawTask(String name, GraphicInfo graphicInfo, boolean thickBorder, double scaleFactor) {
         Paint originalPaint = g.getPaint();
         int x = (int) graphicInfo.getX();
@@ -805,14 +854,17 @@ public class DefaultProcessDiagramCanvas {
         }
     }
 
+    // 绘制多行居中文本
     protected void drawMultilineCentredText(String text, int x, int y, int boxWidth, int boxHeight) {
         drawMultilineText(text, x, y, boxWidth, boxHeight, true);
     }
 
+    // 绘制多行注释文本
     protected void drawMultilineAnnotationText(String text, int x, int y, int boxWidth, int boxHeight) {
         drawMultilineText(text, x, y, boxWidth, boxHeight, false);
     }
 
+    // 绘制多行文本
     protected void drawMultilineText(String text, int x, int y, int boxWidth, int boxHeight, boolean centered) {
         // Create an attributed string based in input text
         AttributedString attributedString = new AttributedString(text);
@@ -894,58 +946,72 @@ public class DefaultProcessDiagramCanvas {
         return text;
     }
 
+    // 绘制用户任务图形
     public void drawUserTask(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawTask(USERTASK_IMAGE, name, graphicInfo, scaleFactor);
     }
 
+    // 绘制脚本任务图形
     public void drawScriptTask(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawTask(SCRIPTTASK_IMAGE, name, graphicInfo, scaleFactor);
     }
 
+    // 绘制服务任务图形
     public void drawServiceTask(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawTask(SERVICETASK_IMAGE, name, graphicInfo, scaleFactor);
     }
 
+    // 绘制接收任务图形
     public void drawReceiveTask(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawTask(RECEIVETASK_IMAGE, name, graphicInfo, scaleFactor);
     }
 
+    // 绘制发送任务图形
     public void drawSendTask(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawTask(SENDTASK_IMAGE, name, graphicInfo, scaleFactor);
     }
 
+    // 绘制手动任务图形
     public void drawManualTask(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawTask(MANUALTASK_IMAGE, name, graphicInfo, scaleFactor);
     }
     
+    // 绘制发送事件服务任务图形
     public void drawSendEventServiceTask(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawTask(SENDTASK_IMAGE, name, graphicInfo, scaleFactor);
     }
     
+    // 绘制Case服务任务图形
     public void drawCaseServiceTask(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawTask(CASETASK_IMAGE, name, graphicInfo, scaleFactor);
     }
 
+    // 绘制业务规则任务图形
     public void drawBusinessRuleTask(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawTask(BUSINESS_RULE_TASK_IMAGE, name, graphicInfo, scaleFactor);
     }
 
+    // 绘制Shell任务图形
     public void drawShellTask(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawTask(SHELL_TASK_IMAGE, name, graphicInfo, scaleFactor);
     }
 
+    // 绘制DMNTask图形元素
     public void drawDMNTask(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawTask(DMN_TASK_IMAGE, name, graphicInfo, scaleFactor);
     }
 
+    // 绘制Camel任务图形
     public void drawCamelTask(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawTask(CAMEL_TASK_IMAGE, name, graphicInfo, scaleFactor);
     }
 
+    // 绘制HTTP任务图形
     public void drawHttpTask(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawTask(HTTP_TASK_IMAGE, name, graphicInfo, scaleFactor);
     }
 
+    // 绘制展开的子流程图形
     public void drawExpandedSubProcess(String name, GraphicInfo graphicInfo, boolean isTriggeredByEvent, double scaleFactor) {
         RoundRectangle2D rect = new RoundRectangle2D.Double(graphicInfo.getX(), graphicInfo.getY(),
                 graphicInfo.getWidth(), graphicInfo.getHeight(), 8, 8);
@@ -969,6 +1035,7 @@ public class DefaultProcessDiagramCanvas {
             g.drawString(text, (int) graphicInfo.getX() + 10, (int) graphicInfo.getY() + 15);
         }
     }
+    // 绘制展开的事务图形
     public void drawExpandedTransaction(String name, GraphicInfo graphicInfo, double scaleFactor) {
         RoundRectangle2D rect = new RoundRectangle2D.Double(graphicInfo.getX(), graphicInfo.getY(),
                 graphicInfo.getWidth(), graphicInfo.getHeight(), 8, 8);
@@ -995,19 +1062,23 @@ public class DefaultProcessDiagramCanvas {
         }
     }
 
+    // 绘制折叠子流程图形
     public void drawCollapsedSubProcess(String name, GraphicInfo graphicInfo, Boolean isTriggeredByEvent, double scaleFactor) {
         drawCollapsedTask(name, graphicInfo, false, scaleFactor);
     }
 
+    // 绘制折叠调用活动图形
     public void drawCollapsedCallActivity(String name, GraphicInfo graphicInfo, double scaleFactor) {
         drawCollapsedTask(name, graphicInfo, true, scaleFactor);
     }
 
+    // 绘制折叠任务图形
     protected void drawCollapsedTask(String name, GraphicInfo graphicInfo, boolean thickBorder, double scaleFactor) {
         // The collapsed marker is now visualized separately
         drawTask(name, graphicInfo, thickBorder, scaleFactor);
     }
 
+    // 绘制折叠标记图形
     public void drawCollapsedMarker(int x, int y, int width, int height) {
         // rectangle
         int rectangleWidth = MARKER_WIDTH;
@@ -1022,6 +1093,7 @@ public class DefaultProcessDiagramCanvas {
         g.draw(line);
     }
 
+    // 绘制活动标记图形
     public void drawActivityMarkers(int x, int y, int width, int height, boolean multiInstanceSequential, boolean multiInstanceParallel, boolean collapsed) {
         if (collapsed) {
             if (!multiInstanceSequential && !multiInstanceParallel) {
@@ -1043,6 +1115,7 @@ public class DefaultProcessDiagramCanvas {
         }
     }
 
+    // 绘制网关图形
     public void drawGateway(GraphicInfo graphicInfo) {
         Polygon rhombus = new Polygon();
         int x = (int) graphicInfo.getX();
@@ -1057,6 +1130,7 @@ public class DefaultProcessDiagramCanvas {
         g.draw(rhombus);
     }
 
+    // 绘制并行网关图形
     public void drawParallelGateway(GraphicInfo graphicInfo, double scaleFactor) {
         // rhombus
         drawGateway(graphicInfo);
@@ -1077,6 +1151,7 @@ public class DefaultProcessDiagramCanvas {
         }
     }
 
+    // 绘制排他网关图形
     public void drawExclusiveGateway(GraphicInfo graphicInfo, double scaleFactor) {
         // rhombus
         drawGateway(graphicInfo);
@@ -1100,6 +1175,7 @@ public class DefaultProcessDiagramCanvas {
         }
     }
 
+    // 绘制包容网关图形
     public void drawInclusiveGateway(GraphicInfo graphicInfo, double scaleFactor) {
         // rhombus
         drawGateway(graphicInfo);
@@ -1120,6 +1196,7 @@ public class DefaultProcessDiagramCanvas {
         }
     }
 
+    // 绘制事件网关图形
     public void drawEventBasedGateway(GraphicInfo graphicInfo, double scaleFactor) {
         // rhombus
         drawGateway(graphicInfo);
@@ -1157,6 +1234,7 @@ public class DefaultProcessDiagramCanvas {
         }
     }
 
+    // 绘制多实例标记图形
     public void drawMultiInstanceMarker(boolean sequential, int x, int y, int width, int height) {
         int rectangleWidth = MARKER_WIDTH;
         int rectangleHeight = MARKER_WIDTH;
@@ -1179,6 +1257,7 @@ public class DefaultProcessDiagramCanvas {
         g.setStroke(originalStroke);
     }
 
+    // 绘制高亮图形
     public void drawHighLight(int x, int y, int width, int height) {
         Paint originalPaint = g.getPaint();
         Stroke originalStroke = g.getStroke();
@@ -1193,6 +1272,7 @@ public class DefaultProcessDiagramCanvas {
         g.setStroke(originalStroke);
     }
 
+    // 绘制文本注释图形
     public void drawTextAnnotation(String text, GraphicInfo graphicInfo, double scaleFactor) {
         int x = (int) graphicInfo.getX();
         int y = (int) graphicInfo.getY();
@@ -1233,10 +1313,12 @@ public class DefaultProcessDiagramCanvas {
         g.setStroke(originalStroke);
     }
 
+    // 绘制标签文本图形
     public void drawLabel(String text, GraphicInfo graphicInfo) {
         drawLabel(text, graphicInfo, true);
     }
 
+    // 绘制标签文本图形
     public void drawLabel(String text, GraphicInfo graphicInfo, boolean centered) {
         float interline = 1.0f;
 

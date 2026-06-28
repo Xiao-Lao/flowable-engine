@@ -24,6 +24,7 @@ import org.flowable.common.rest.api.RequestUtil;
  */
 public class DateRestVariableConverter implements RestVariableConverter {
 
+    // 返回此转换器对应的REST变量类型名称
     @Override
     public String getRestTypeName() {
         return "date";
@@ -49,6 +50,7 @@ public class DateRestVariableConverter implements RestVariableConverter {
         return null;
     }
 
+    // 将Date类型的变量值转换为REST表示形式
     @Override
     public void convertVariableValue(Object variableValue, EngineRestVariable result) {
         if (variableValue != null) {

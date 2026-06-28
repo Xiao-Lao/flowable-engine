@@ -49,6 +49,7 @@ public class CatchEventXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_EVENT_CATCH;
     }
+    // 解析捕获事件的XML属性和子元素，构建对应的模型对象
 
     @Override
     @SuppressWarnings("unchecked")
@@ -63,17 +64,20 @@ public class CatchEventXMLConverter extends BaseBpmnXMLConverter {
         parseChildElements(getXMLElementName(), catchEvent, childParserMap, model, xtr);
         return catchEvent;
     }
+    // 输出捕获事件特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
 
     }
+    // 将扩展子元素写入XML
     
     @Override
     protected boolean writeExtensionChildElements(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         IntermediateCatchEvent catchEvent = (IntermediateCatchEvent) element;
         return BpmnXMLUtil.writeCustomEventDefinitionExtensionElements(catchEvent, didWriteExtensionStartElement, xtw);
     }
+    // 输出捕获事件特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {

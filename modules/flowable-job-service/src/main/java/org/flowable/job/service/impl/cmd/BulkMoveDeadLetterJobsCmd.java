@@ -38,12 +38,14 @@ public class BulkMoveDeadLetterJobsCmd implements Command<Void> {
     protected Collection<String> deadLetterJobIds;
     protected int retries;
 
+    // 批量移动记录
     public BulkMoveDeadLetterJobsCmd(Collection<String> deadLetterJobIds, int retries, JobServiceConfiguration jobServiceConfiguration) {
         this.deadLetterJobIds = deadLetterJobIds;
         this.retries = retries;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Void execute(CommandContext commandContext) {
         if (deadLetterJobIds == null) {

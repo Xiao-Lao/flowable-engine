@@ -64,6 +64,7 @@ import org.flowable.identitylink.api.IdentityLinkType;
  */
 public class ProcessInstanceHelper {
 
+    // 创建流程实例
     public ProcessInstance createProcessInstance(ProcessDefinition processDefinition, String businessKey, String businessStatus, String processInstanceName,
             Map<String, Object> variables, Map<String, Object> transientVariables, String ownerId, String assigneeId) {
 
@@ -121,6 +122,7 @@ public class ProcessInstanceHelper {
                 callbackId, callbackType, referenceId, referenceType, ownerId, assigneeId, stageInstanceId, startProcessInstance);
     }
 
+    // 创建流程实例
     public ProcessInstance createAndStartProcessInstanceByMessage(ProcessDefinition processDefinition, String messageName, String businessKey,
             String businessStatus, Map<String, Object> variables, Map<String, Object> transientVariables, String callbackId, String callbackType,
             String referenceId, String referenceType, String ownerId, String assigneeId) {
@@ -163,6 +165,7 @@ public class ProcessInstanceHelper {
                 process, variables, transientVariables, callbackId, callbackType, referenceId, referenceType, ownerId, assigneeId, null, true);
     }
     
+    // 创建流程实例
     public ProcessInstance createAndStartProcessInstanceWithInitialFlowElement(ProcessDefinition processDefinition,
             String businessKey, String businessStatus, String processInstanceName, FlowElement initialFlowElement, Process process,
             Map<String, Object> variables,
@@ -289,6 +292,7 @@ public class ProcessInstanceHelper {
         return processInstance;
     }
 
+    // 启动流程实例
     public void startProcessInstance(ExecutionEntity processInstance, CommandContext commandContext, Map<String, Object> variables) {
 
         Process process = ProcessDefinitionUtil.getProcess(processInstance.getProcessDefinitionId());
@@ -306,6 +310,7 @@ public class ProcessInstanceHelper {
         }
     }
     
+    // 处理子流程
     public void processAvailableEventSubProcesses(ExecutionEntity parentExecution, FlowElementsContainer parentContainer, CommandContext commandContext) {
 
         for (FlowElement flowElement : parentContainer.getFlowElements()) {
@@ -316,6 +321,7 @@ public class ProcessInstanceHelper {
         }
     }
 
+    // 处理子流程
     public void processEventSubProcess(ExecutionEntity parentExecution, EventSubProcess eventSubProcess, CommandContext commandContext) {
         List<EventSubscriptionEntity> messageEventSubscriptions = new LinkedList<>();
         List<EventSubscriptionEntity> signalEventSubscriptions = new LinkedList<>();
@@ -348,6 +354,7 @@ public class ProcessInstanceHelper {
         }
     }
     
+    // 处理子流程
     public void processEventSubProcessStartEvent(FlowElement subElement, ExecutionEntity parentExecution, 
             ProcessEngineConfigurationImpl processEngineConfiguration, CommandContext commandContext) {
     
@@ -370,6 +377,7 @@ public class ProcessInstanceHelper {
         }
     }
 
+    // 处理数据对象
     protected Map<String, Object> processDataObjects(Collection<ValuedDataObject> dataObjects) {
         Map<String, Object> variablesMap = new HashMap<>();
         // convert data objects to process variables
@@ -381,6 +389,7 @@ public class ProcessInstanceHelper {
         return variablesMap;
     }
     
+    // 解析流程定义
     public ProcessDefinition resolveProcessDefinition(String processDefinitionKey, String tenantId,
             boolean fallbackToDefaultTenant, String parentDeploymentId,
             ProcessEngineConfigurationImpl processEngineConfiguration) {

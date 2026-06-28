@@ -27,6 +27,7 @@ public class TimerJobEntityImpl extends AbstractJobEntityImpl implements TimerJo
     protected String lockOwner;
     protected Date lockExpirationTime;
 
+    // 获取持久化状态
     @SuppressWarnings("unchecked")
     @Override
     public Object getPersistentState() {

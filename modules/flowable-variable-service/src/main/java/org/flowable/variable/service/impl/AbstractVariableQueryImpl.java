@@ -60,9 +60,11 @@ public abstract class AbstractVariableQueryImpl<T extends Query<?, ?>, U> extend
         this.variableValueProvider = variableValueProvider;
     }
 
+    // 执行计数查询并返回结果
     @Override
     public abstract long executeCount(CommandContext commandContext);
 
+    // 执行操作
     @Override
     public abstract List<U> executeList(CommandContext commandContext);
 
@@ -292,10 +294,12 @@ public abstract class AbstractVariableQueryImpl<T extends Query<?, ?>, U> extend
         return (T) this;
     }
 
+    // 添加变量
     protected void addVariable(String name, Object value, QueryOperator operator, boolean localScope) {
         this.addVariable(name, value, operator, null, localScope);
     }
 
+    // 添加变量
     protected void addVariable(String name, Object value, QueryOperator operator, String scopeType, boolean localScope) {
         if (name == null) {
             throw new FlowableIllegalArgumentException("name is null");
@@ -331,6 +335,7 @@ public abstract class AbstractVariableQueryImpl<T extends Query<?, ?>, U> extend
         queryVariableValues.add(new QueryVariableValue(name, value, operator, localScope, scopeType));
     }
 
+    // 判断是否布尔
     protected boolean isBoolean(Object value) {
         if (value == null) {
             return false;
@@ -338,6 +343,7 @@ public abstract class AbstractVariableQueryImpl<T extends Query<?, ?>, U> extend
         return Boolean.class.isAssignableFrom(value.getClass()) || boolean.class.isAssignableFrom(value.getClass());
     }
 
+    // 确保变量条件itialized
     protected void ensureVariablesInitialized() {
         if (!queryVariableValues.isEmpty()) {
             for (QueryVariableValue queryVariableValue : queryVariableValues) {
@@ -350,6 +356,7 @@ public abstract class AbstractVariableQueryImpl<T extends Query<?, ?>, U> extend
         return queryVariableValues;
     }
     
+    // 判断是否有值Comparison查询变量
     public boolean hasValueComparisonQueryVariables() {
         for (QueryVariableValue qvv : queryVariableValues) {
             if (!QueryOperator.EXISTS.toString().equals(qvv.getOperator()) && !QueryOperator.NOT_EXISTS.toString().equals(qvv.getOperator())) {
@@ -359,6 +366,7 @@ public abstract class AbstractVariableQueryImpl<T extends Query<?, ?>, U> extend
         return false;
     }
 
+    // 判断是否有本地查询变量值
     public boolean hasLocalQueryVariableValue() {
         for (QueryVariableValue qvv : queryVariableValues) {
             if (qvv.isLocal()) {
@@ -368,6 +376,7 @@ public abstract class AbstractVariableQueryImpl<T extends Query<?, ?>, U> extend
         return false;
     }
 
+    // 判断是否有Non本地查询变量值
     public boolean hasNonLocalQueryVariableValue() {
         for (QueryVariableValue qvv : queryVariableValues) {
             if (!qvv.isLocal()) {

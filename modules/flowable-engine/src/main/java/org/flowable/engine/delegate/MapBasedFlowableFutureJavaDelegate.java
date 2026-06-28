@@ -29,6 +29,7 @@ public interface MapBasedFlowableFutureJavaDelegate extends FlowableFutureJavaDe
     }
 
     @Override
+    // 异步执行完成后将输出Map中的数据写入流程变量
     default void afterExecution(DelegateExecution execution, Map<String, Object> executionData) {
         if (executionData != null) {
             for (Map.Entry<String, Object> entry : executionData.entrySet()) {

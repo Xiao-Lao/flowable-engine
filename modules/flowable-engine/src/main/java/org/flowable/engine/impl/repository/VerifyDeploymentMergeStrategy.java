@@ -21,6 +21,7 @@ import org.flowable.engine.repository.DeploymentMergeStrategy;
  */
 public class VerifyDeploymentMergeStrategy implements DeploymentMergeStrategy {
 
+    // 准备Merge
     @Override
     public void prepareMerge(CommandContext commandContext, String deploymentId, String newTenantId) {
     }

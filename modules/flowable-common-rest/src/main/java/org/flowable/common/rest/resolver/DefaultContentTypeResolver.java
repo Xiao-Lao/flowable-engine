@@ -48,6 +48,7 @@ public class DefaultContentTypeResolver implements ContentTypeResolver {
         this.fileExtensionToContentType.put("channel", MediaType.APPLICATION_JSON_VALUE);
     }
 
+    // 解析请求的内容类型
     @Override
     public String resolveContentType(String resourceName) {
         if (resourceName != null && !resourceName.isEmpty()) {

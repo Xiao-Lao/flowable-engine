@@ -74,6 +74,7 @@ public abstract class FlowElement extends BaseElement implements HasExecutionLis
 
     @Override
     public abstract FlowElement clone();
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(FlowElement otherElement) {
         super.setValues(otherElement);

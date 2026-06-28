@@ -56,6 +56,7 @@ public abstract class FlowNodeActivityBehavior implements TriggerableActivityBeh
         throw new FlowableException("this activity isn't waiting for a trigger for " + execution);
     }
 
+    // 解析活动
     protected String parseActivityType(FlowNode flowNode) {
         String elementType = flowNode.getClass().getSimpleName();
         elementType = elementType.substring(0, 1).toLowerCase() + elementType.substring(1);

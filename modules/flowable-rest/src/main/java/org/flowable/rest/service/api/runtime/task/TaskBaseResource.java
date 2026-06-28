@@ -127,6 +127,7 @@ public class TaskBaseResource {
         }
     }
 
+    // 从请求中批量获取任务列表
     protected void populateTasksFromRequest(Collection<Task> taskList, BulkTasksRequest bulkTasksRequest) {
         for (Task task : taskList) {
             populateTaskFromRequest(task, bulkTasksRequest);
@@ -137,6 +138,7 @@ public class TaskBaseResource {
         return taskService.createTaskQuery().taskIds(taskIds).list();
     }
 
+    // 构建分页查询并返回分页结果列表
     protected DataResponse<TaskResponse> getTasksFromQueryRequest(TaskQueryRequest request, Map<String, String> requestParams) {
 
         TaskQuery taskQuery = taskService.createTaskQuery();
@@ -381,6 +383,7 @@ public class TaskBaseResource {
         return paginateList(requestParams, request, taskQuery, "id", properties, restResponseFactory::createTaskResponseList);
     }
 
+    // 添加Taskvariables
     protected void addTaskvariables(TaskQuery taskQuery, List<QueryVariable> variables) {
 
         for (QueryVariable variable : variables) {
@@ -478,6 +481,7 @@ public class TaskBaseResource {
         }
     }
 
+    // 添加Processvariables
     protected void addProcessvariables(TaskQuery taskQuery, List<QueryVariable> variables) {
         for (QueryVariable variable : variables) {
             if (variable.getVariableOperation() == null) {

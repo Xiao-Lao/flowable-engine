@@ -23,6 +23,7 @@ import org.flowable.engine.impl.persistence.entity.HistoricActivityInstanceEntit
  */
 public class UnfinishedHistoricActivityInstanceByProcessInstanceIdMatcher extends CachedEntityMatcherAdapter<HistoricActivityInstanceEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(HistoricActivityInstanceEntity entity, Object parameter) {
         Map<String, String> paramMap = (Map<String, String>) parameter;

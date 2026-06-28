@@ -31,29 +31,42 @@ public interface HistoricVariableService {
     
     HistoricVariableInstanceEntity getHistoricVariableInstance(String id);
     
+    // 创建历史变量实例
     HistoricVariableInstanceEntity createHistoricVariableInstance();
     
+    // 根据查询条件查找记录
     List<HistoricVariableInstance> findHistoricVariableInstancesByQueryCriteria(HistoricVariableInstanceQueryImpl query);
     
+    // 插入历史变量实例记录到数据库
     void insertHistoricVariableInstance(HistoricVariableInstanceEntity variable);
     
+    // 创建并插入实体到数据库
     HistoricVariableInstanceEntity createAndInsert(VariableInstanceEntity variable, Date createTime);
 
+    // 记录变量Update事件
     void recordVariableUpdate(VariableInstanceEntity variableInstanceEntity, Date updateTime);
 
+    // 记录变量Removed事件
     void recordVariableRemoved(VariableInstanceEntity variableInstanceEntity);
     
+    // 删除历史变量实例
     void deleteHistoricVariableInstance(HistoricVariableInstanceEntity historicVariable);
     
+    // 根据流程实例ID删除关联记录
     void deleteHistoricVariableInstancesByProcessInstanceId(String processInstanceId);
     
+    // 根据任务ID删除关联记录
     void deleteHistoricVariableInstancesByTaskId(String taskId);
     
+    // 批量删除记录
     void bulkDeleteHistoricVariableInstancesByProcessInstanceIds(Collection<String> processInstanceIds);
     
+    // 批量删除记录
     void bulkDeleteHistoricVariableInstancesByTaskIds(Collection<String> taskIds);
     
+    // 删除历史变量实例中关联不存在的流程实例的记录
     void deleteHistoricVariableInstancesForNonExistingProcessInstances();
     
+    // 删除历史变量实例中关联不存在的案例实例的记录
     void deleteHistoricVariableInstancesForNonExistingCaseInstances();
 }

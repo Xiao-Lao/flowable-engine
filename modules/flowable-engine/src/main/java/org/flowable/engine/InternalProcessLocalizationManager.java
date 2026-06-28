@@ -21,7 +21,9 @@ import org.flowable.engine.runtime.ProcessInstance;
  */
 public interface InternalProcessLocalizationManager {
 
+    // 对流程元素执行本地化处理，填充对应语言的名称和描述
     void localize(ProcessInstance processInstance, String locale, boolean withLocalizationFallback);
 
+    // 对流程元素执行本地化处理，填充对应语言的名称和描述
     void localize(HistoricProcessInstance historicProcessInstance, String locale, boolean withLocalizationFallback);
 }

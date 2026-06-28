@@ -54,6 +54,7 @@ public class GetHistoricStageOverviewCmd implements Command<List<StageResponse>>
         this.caseInstanceId = caseInstanceId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public List<StageResponse> execute(CommandContext commandContext) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
@@ -136,12 +137,14 @@ public class GetHistoricStageOverviewCmd implements Command<List<StageResponse>>
         return stageResponses;
     }
     
+    // 获取计划项实例结束时间
     protected Date getPlanItemInstanceEndTime(List<HistoricPlanItemInstance> planItemInstances, PlanItemDefinition planItemDefinition) {
         return getPlanItemInstance(planItemInstances, planItemDefinition)
             .map(HistoricPlanItemInstance::getEndedTime)
             .orElse(null);
     }
 
+    // 获取计划项实例
     protected Optional<HistoricPlanItemInstance> getPlanItemInstance(List<HistoricPlanItemInstance> planItemInstances, PlanItemDefinition planItemDefinition) {
         HistoricPlanItemInstance planItemInstance = null;
         for (HistoricPlanItemInstance p : planItemInstances) {

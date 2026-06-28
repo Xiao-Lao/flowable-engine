@@ -39,6 +39,7 @@ public class PlanItemFutureJavaDelegateActivityBehavior extends CoreCmmnActivity
         this.planItemJavaDelegate = (PlanItemFutureJavaDelegate<Object>) planItemJavaDelegate;
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
@@ -59,6 +60,7 @@ public class PlanItemFutureJavaDelegateActivityBehavior extends CoreCmmnActivity
         protected final PlanItemInstanceEntity planItemInstance;
         protected final boolean loggingSessionEnabled;
 
+        // 委托完成动作
         public DelegateCompleteAction(PlanItemInstanceEntity planItemInstance, boolean loggingSessionEnabled) {
             this.planItemInstance = planItemInstance;
             this.loggingSessionEnabled = loggingSessionEnabled;

@@ -70,10 +70,12 @@ public class CaseDefinitionDiagramHelper {
         return resource;
     }
 
+    // 创建资源实体
     protected CmmnResourceEntity createResourceEntity() {
         return CommandContextUtil.getCmmnEngineConfiguration().getCmmnResourceEntityManager().create();
     }
 
+    // 判断是否应该创建图
     public boolean shouldCreateDiagram(CaseDefinitionEntity caseDefinition, EngineDeployment deployment) {
         if (NativeUtil.inNativeImage()) {
             // Do not create diagram in native image

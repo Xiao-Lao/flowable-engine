@@ -35,6 +35,7 @@ public class DefinitionsParser implements BpmnXMLConstants {
             new ExtensionAttribute(ATTRIBUTE_EXPORTER),
             new ExtensionAttribute(ATTRIBUTE_EXPORTER_VERSION)
         );
+    // 解析定义的XML内容并设置到模型对象
 
     @SuppressWarnings("unchecked")
     public void parse(XMLStreamReader xtr, BpmnModel model) throws Exception {

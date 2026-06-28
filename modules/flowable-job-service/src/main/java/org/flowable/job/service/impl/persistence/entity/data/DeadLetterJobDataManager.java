@@ -24,16 +24,22 @@ import org.flowable.job.service.impl.persistence.entity.DeadLetterJobEntity;
  */
 public interface DeadLetterJobDataManager extends DataManager<DeadLetterJobEntity> {
 
+    // 根据关联ID查找作业
     DeadLetterJobEntity findJobByCorrelationId(String correlationId);
 
+    // 根据执行实例ID查找关联记录
     List<DeadLetterJobEntity> findJobsByExecutionId(String executionId);
     
+    // 根据流程实例ID查找关联记录
     List<DeadLetterJobEntity> findJobsByProcessInstanceId(String processInstanceId);
 
+    // 根据查询条件查找记录
     List<Job> findJobsByQueryCriteria(DeadLetterJobQueryImpl jobQuery);
 
+    // 根据查询条件查找记录
     long findJobCountByQueryCriteria(DeadLetterJobQueryImpl jobQuery);
 
+    // 更新指定部署下所有记录的租户ID
     void updateJobTenantIdForDeployment(String deploymentId, String newTenantId);
     
 }

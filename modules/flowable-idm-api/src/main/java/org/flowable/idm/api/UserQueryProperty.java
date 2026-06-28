@@ -37,6 +37,7 @@ public class UserQueryProperty implements QueryProperty {
 
     private String name;
 
+    // 构造并初始化UserQueryProperty
     public UserQueryProperty(String name) {
         this.name = name;
         properties.put(name, this);

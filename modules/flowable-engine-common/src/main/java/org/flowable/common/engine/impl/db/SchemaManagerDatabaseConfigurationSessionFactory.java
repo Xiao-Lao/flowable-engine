@@ -26,6 +26,7 @@ public class SchemaManagerDatabaseConfigurationSessionFactory implements Session
         return SchemaManagerDatabaseConfiguration.class;
     }
 
+    // 创建包含数据库配置信息的Schema管理会话
     @Override
     public Session openSession(CommandContext commandContext) {
         return new DbSqlSessionSchemaManagerConfiguration(commandContext.getSession(DbSqlSession.class));

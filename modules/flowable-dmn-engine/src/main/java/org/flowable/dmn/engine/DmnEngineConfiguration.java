@@ -201,6 +201,7 @@ public class DmnEngineConfiguration extends AbstractBuildableEngineConfiguration
      */
     protected boolean strictMode = true;
 
+    // 从类路径默认配置文件(flowable.dmn.cfg.xml)创建DMN引擎配置
     public static DmnEngineConfiguration createDmnEngineConfigurationFromResourceDefault() {
         return createDmnEngineConfigurationFromResource("flowable.dmn.cfg.xml", "dmnEngineConfiguration");
     }
@@ -221,10 +222,12 @@ public class DmnEngineConfiguration extends AbstractBuildableEngineConfiguration
         return (DmnEngineConfiguration) BeansConfigurationHelper.parseEngineConfigurationFromInputStream(inputStream, beanName);
     }
 
+    // 创建独立运行的DMN引擎配置（自带事务管理）
     public static DmnEngineConfiguration createStandaloneDmnEngineConfiguration() {
         return new StandaloneDmnEngineConfiguration();
     }
 
+    // 创建独立运行的内存DMN引擎配置（使用H2内存数据库）
     public static DmnEngineConfiguration createStandaloneInMemDmnEngineConfiguration() {
         return new StandaloneInMemDmnEngineConfiguration();
     }
@@ -249,6 +252,7 @@ public class DmnEngineConfiguration extends AbstractBuildableEngineConfiguration
     // init
     // /////////////////////////////////////////////////////////////////////
 
+    // 初始化DMN引擎的所有组件：数据源、服务、部署器、命中策略、规则执行器等
     @Override
     protected void init() {
         initEngineConfigurations();
@@ -398,6 +402,7 @@ public class DmnEngineConfiguration extends AbstractBuildableEngineConfiguration
         return null;
     }
 
+    // 初始化表达式函数委托（日期函数、集合函数等）
     public void initFunctionDelegates() {
         if (this.flowableFunctionDelegates == null) {
             this.flowableFunctionDelegates = new ArrayList<>();
@@ -422,6 +427,7 @@ public class DmnEngineConfiguration extends AbstractBuildableEngineConfiguration
         }
     }
 
+    // 初始化表达式管理器，配置EL解析器和函数委托
     public void initExpressionManager() {
         if (expressionManager == null) {
             DefaultExpressionManager dmnExpressionManager = new DefaultExpressionManager(beans);
@@ -468,6 +474,7 @@ public class DmnEngineConfiguration extends AbstractBuildableEngineConfiguration
     // deployers
     // ////////////////////////////////////////////////////////////////
 
+    // 初始化部署器链和决策缓存，组装部署管理器
     protected void initDeployers() {
         if (dmnParseFactory == null) {
             dmnParseFactory = new DmnParseFactory();
@@ -499,6 +506,7 @@ public class DmnEngineConfiguration extends AbstractBuildableEngineConfiguration
         deploymentManager.setDecisionEntityManager(decisionEntityManager);
     }
 
+    // 创建默认的DMN部署器并注入依赖组件
     public Collection<? extends Deployer> getDefaultDeployers() {
         List<Deployer> defaultDeployers = new ArrayList<>();
 
@@ -519,6 +527,7 @@ public class DmnEngineConfiguration extends AbstractBuildableEngineConfiguration
         return defaultDeployers;
     }
 
+    // 初始化部署器的依赖组件：解析工厂、部署助手、缓存管理器、图表助手
     public void initDmnDeployerDependencies() {
         if (parsedDeploymentBuilderFactory == null) {
             parsedDeploymentBuilderFactory = new ParsedDeploymentBuilderFactory();
@@ -551,6 +560,7 @@ public class DmnEngineConfiguration extends AbstractBuildableEngineConfiguration
 
     // hit policy behaviors
     /////////////////////////////////////////////////////////
+    // 初始化命中策略行为映射，支持自定义策略覆盖
     public void initHitPolicyBehaviors() {
         if (hitPolicyBehaviors == null) {
             hitPolicyBehaviors = getDefaultHitPolicyBehaviors();
@@ -561,6 +571,7 @@ public class DmnEngineConfiguration extends AbstractBuildableEngineConfiguration
         }
     }
 
+    // 创建默认命中策略行为集（UNIQUE/ANY/FIRST/RULE_ORDER/PRIORITY/OUTPUT_ORDER/COLLECT）
     public Map<String, AbstractHitPolicy> getDefaultHitPolicyBehaviors() {
         Map<String, AbstractHitPolicy> defaultHitPolicyBehaviors = new HashMap<>();
 
@@ -597,6 +608,7 @@ public class DmnEngineConfiguration extends AbstractBuildableEngineConfiguration
 
     // rule engine executor
     /////////////////////////////////////////////////////////////
+    // 初始化规则引擎执行器，设置命中策略、表达式管理器和ObjectMapper
     public void initRuleEngineExecutor() {
     	if (ruleEngineExecutor == null) {
 	        ruleEngineExecutor = new RuleEngineExecutorImpl(hitPolicyBehaviors, expressionManager, objectMapper, this);

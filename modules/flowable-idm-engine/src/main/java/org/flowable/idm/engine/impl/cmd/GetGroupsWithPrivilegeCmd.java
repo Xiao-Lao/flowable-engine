@@ -31,6 +31,7 @@ public class GetGroupsWithPrivilegeCmd implements Command<List<Group>>, Serializ
 
     protected String name;
 
+    // 构造并初始化GetGroupsWithPrivilegeCmd
     public GetGroupsWithPrivilegeCmd(String name) {
         if (name == null) {
             throw new FlowableIllegalArgumentException("name is null");
@@ -38,6 +39,7 @@ public class GetGroupsWithPrivilegeCmd implements Command<List<Group>>, Serializ
         this.name = name;
     }
 
+    // 执行查询拥有指定权限的组命令
     @Override
     public List<Group> execute(CommandContext commandContext) {
         return CommandContextUtil.getGroupEntityManager(commandContext).findGroupsByPrivilegeId(name);

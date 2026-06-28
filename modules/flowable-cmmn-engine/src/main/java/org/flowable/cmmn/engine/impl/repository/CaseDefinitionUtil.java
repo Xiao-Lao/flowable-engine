@@ -27,6 +27,7 @@ import org.flowable.cmmn.model.CmmnModel;
  */
 public class CaseDefinitionUtil {
     
+    // 获取案例定义
     public static CaseDefinition getCaseDefinition(String caseDefinitionId) {
         CmmnDeploymentManager deploymentManager = CommandContextUtil.getCmmnEngineConfiguration().getDeploymentManager();
         CaseDefinitionCacheEntry cacheEntry = deploymentManager.getCaseDefinitionCache().get(caseDefinitionId);
@@ -37,6 +38,7 @@ public class CaseDefinitionUtil {
         return getDefinitionDeploymentId(caseDefinitionId, CommandContextUtil.getCmmnEngineConfiguration());
     }
 
+    // 获取定义部署ID
     public static String getDefinitionDeploymentId(String caseDefinitionId, CmmnEngineConfiguration cmmnEngineConfiguration) {
         CmmnDeploymentManager deploymentManager = cmmnEngineConfiguration.getDeploymentManager();
         CaseDefinitionCacheEntry cacheEntry = deploymentManager.getCaseDefinitionCache().get(caseDefinitionId);
@@ -44,6 +46,7 @@ public class CaseDefinitionUtil {
         return getDefinitionDeploymentId(caseDefinition, cmmnEngineConfiguration);
     }
 
+    // 获取定义部署ID
     public static String getDefinitionDeploymentId(CaseDefinition caseDefinition, CmmnEngineConfiguration cmmnEngineConfiguration) {
         CmmnDeploymentManager deploymentManager = cmmnEngineConfiguration.getDeploymentManager();
         CmmnDeploymentEntity caseDeployment = deploymentManager.getDeploymentEntityManager().findById(caseDefinition.getDeploymentId());
@@ -53,6 +56,7 @@ public class CaseDefinitionUtil {
         return caseDeployment.getParentDeploymentId();
     }
     
+    // 获取案例定义
     protected static CaseDefinition getCaseDefinition(String caseDefinitionId, CmmnDeploymentManager deploymentManager, CaseDefinitionCacheEntry cacheEntry) {
         if (cacheEntry != null) {
             return cacheEntry.getCaseDefinition();
@@ -60,6 +64,7 @@ public class CaseDefinitionUtil {
         return deploymentManager.findDeployedCaseDefinitionById(caseDefinitionId);
     }
 
+    // 获取CMMN模型
     public static CmmnModel getCmmnModel(String caseDefinitionId) {
         CmmnDeploymentManager deploymentManager = CommandContextUtil.getCmmnEngineConfiguration().getDeploymentManager();
         CaseDefinitionCacheEntry cacheEntry = deploymentManager.getCaseDefinitionCache().get(caseDefinitionId);

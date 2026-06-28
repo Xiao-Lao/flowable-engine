@@ -16,7 +16,9 @@ import org.flowable.cmmn.engine.impl.persistence.entity.CaseInstanceEntity;
 
 public interface CaseInstanceStateInterceptor {
 
+    // 处理签收
     void handleClaim(CaseInstanceEntity caseInstance, String userId);
 
+    // 处理取消签收
     void handleUnclaim(CaseInstanceEntity caseInstance, String userId);
 }

@@ -36,11 +36,13 @@ public class ExecuteHistoryJobCmd implements Command<Void> {
     
     protected String historyJobId;
 
+    // 执行操作
     public ExecuteHistoryJobCmd(String historyJobId, JobServiceConfiguration jobServiceConfiguration) {
         this.historyJobId = historyJobId;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Void execute(CommandContext commandContext) {
         if (historyJobId == null) {

@@ -27,6 +27,7 @@ public class FlowableScriptEvaluationException extends FlowableException {
 
     protected ScriptTrace errorTrace;
 
+    // 包装脚本执行异常，包含脚本追踪信息
     public FlowableScriptEvaluationException(ScriptTrace errorTrace, Throwable cause) {
         super(createErrorMessage(errorTrace), cause);
         this.errorTrace = errorTrace;

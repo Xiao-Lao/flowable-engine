@@ -24,6 +24,7 @@ import org.flowable.bpmn.model.Process;
  * @author Tijs Rademakers
  */
 public class LaneParser implements BpmnXMLConstants {
+    // 解析泳道的XML内容并设置到模型对象
 
     public void parse(XMLStreamReader xtr, Process activeProcess, BpmnModel model) throws Exception {
         Lane lane = new Lane();

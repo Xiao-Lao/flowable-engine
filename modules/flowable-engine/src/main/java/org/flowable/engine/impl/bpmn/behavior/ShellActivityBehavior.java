@@ -81,6 +81,7 @@ public class ShellActivityBehavior extends AbstractBpmnActivityBehavior {
 
     }
 
+    // 执行Shell命令的运行时行为
     @Override
     public void execute(DelegateExecution execution) {
 
@@ -140,6 +141,7 @@ public class ShellActivityBehavior extends AbstractBpmnActivityBehavior {
         leave(execution);
     }
 
+    // 转换StreamToStr
     public static String convertStreamToStr(InputStream is) throws IOException {
 
         if (is != null) {
@@ -161,6 +163,7 @@ public class ShellActivityBehavior extends AbstractBpmnActivityBehavior {
         }
     }
 
+    // 获取StringFromField
     protected String getStringFromField(Expression expression, DelegateExecution execution) {
         if (expression != null) {
             Object value = expression.getValue(execution);

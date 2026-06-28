@@ -34,6 +34,7 @@ public class DefaultMailClientProvider implements MailClientProvider {
         this.tenantMailClients = new HashMap<>();
     }
 
+    // 获取邮件客户端实例
     @Override
     public FlowableMailClient getMailClient(String tenantId) {
         if (StringUtils.isNotBlank(tenantId)) {

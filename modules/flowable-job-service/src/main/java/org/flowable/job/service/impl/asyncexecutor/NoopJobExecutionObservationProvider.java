@@ -19,6 +19,7 @@ import org.flowable.job.api.JobInfo;
  */
 public class NoopJobExecutionObservationProvider implements JobExecutionObservationProvider {
 
+    // 创建新的实体实例
     @Override
     public JobExecutionObservation create(JobInfo job) {
         return JobExecutionObservation.NOOP;
@@ -26,21 +27,25 @@ public class NoopJobExecutionObservationProvider implements JobExecutionObservat
 
     static class NoopJobExecutionObservation implements JobExecutionObservation {
 
+        // 启动
         @Override
         public void start() {
             // Do nothing
         }
 
+        // 停止并清理资源
         @Override
         public void stop() {
             // Do nothing
         }
 
+        // 加锁以防止并发访问
         @Override
         public Scope lockScope() {
             return NoopScope.INSTANCE;
         }
 
+        // 加锁以防止并发访问
         @Override
         public void lockError(Throwable lockException) {
             // Do nothing
@@ -61,6 +66,7 @@ public class NoopJobExecutionObservationProvider implements JobExecutionObservat
 
         static final NoopScope INSTANCE = new NoopScope();
 
+        // 关闭并释放资源
         @Override
         public void close() {
             // Do nothing

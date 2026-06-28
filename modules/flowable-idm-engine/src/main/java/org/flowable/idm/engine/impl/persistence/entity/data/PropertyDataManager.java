@@ -22,6 +22,7 @@ import org.flowable.idm.engine.impl.persistence.entity.IdmPropertyEntity;
  */
 public interface PropertyDataManager extends DataManager<IdmPropertyEntity> {
 
+    // 查询所有记录
     List<IdmPropertyEntity> findAll();
 
 }

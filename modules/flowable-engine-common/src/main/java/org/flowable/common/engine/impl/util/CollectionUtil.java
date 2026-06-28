@@ -63,10 +63,12 @@ public class CollectionUtil {
         return map;
     }
 
+    // 判断Collection是否为空（null或无元素）
     public static boolean isEmpty(@SuppressWarnings("rawtypes") Collection collection) {
         return (collection == null || collection.isEmpty());
     }
 
+    // 判断Collection是否非空
     public static boolean isNotEmpty(@SuppressWarnings("rawtypes") Collection collection) {
         return !isEmpty(collection);
     }

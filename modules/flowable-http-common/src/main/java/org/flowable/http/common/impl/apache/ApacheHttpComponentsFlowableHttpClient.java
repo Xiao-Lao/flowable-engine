@@ -112,6 +112,7 @@ public class ApacheHttpComponentsFlowableHttpClient implements FlowableHttpClien
         this(config, clientBuilder -> {});
     }
 
+    // 处理文件上传请求
     public ApacheHttpComponentsFlowableHttpClient(HttpClientConfig config, Consumer<HttpClientBuilder> clientBuilderCustomizer) {
         HttpClientBuilder httpClientBuilder = HttpClientBuilder.create();
 
@@ -156,6 +157,7 @@ public class ApacheHttpComponentsFlowableHttpClient implements FlowableHttpClien
         this.connectionRequestTimeout = config.getConnectionRequestTimeout();
     }
 
+    // 处理文件上传请求
     public ApacheHttpComponentsFlowableHttpClient(HttpClientBuilder clientBuilder, int socketTimeout, int connectTimeout,
             int connectionRequestTimeout) {
         this.clientBuilder = clientBuilder;
@@ -165,6 +167,7 @@ public class ApacheHttpComponentsFlowableHttpClient implements FlowableHttpClien
         this.connectionRequestTimeout = connectionRequestTimeout;
     }
 
+    // 解析多部分传输模式
     protected static HttpMultipartMode resolveMultipartMode(String mode) {
         if (mode == null) {
             return HttpMultipartMode.STRICT;
@@ -177,6 +180,7 @@ public class ApacheHttpComponentsFlowableHttpClient implements FlowableHttpClien
         };
     }
 
+    // 构建HTTP请求对象
     @Override
     public ExecutableHttpRequest prepareRequest(HttpRequest requestInfo) {
         try {
@@ -235,11 +239,13 @@ public class ApacheHttpComponentsFlowableHttpClient implements FlowableHttpClien
         }
     }
 
+    // 创建请求URI
     protected URI createUri(String url) throws URISyntaxException {
         String uri = SPACE_CHARACTER_PATTERN.matcher(url).replaceAll(ENCODED_SPACE_CHARACTER);
         return new URI(PLUS_CHARACTER_PATTERN.matcher(uri).replaceAll(ENCODED_PLUS_CHARACTER));
     }
 
+    // 处理文件上传请求
     protected void setRequestEntity(HttpRequest requestInfo, HttpEntityEnclosingRequestBase requestBase) throws UnsupportedEncodingException {
         if (requestInfo.getBody() != null) {
             if (StringUtils.isNotEmpty(requestInfo.getBodyEncoding())) {
@@ -380,6 +386,7 @@ public class ApacheHttpComponentsFlowableHttpClient implements FlowableHttpClien
         return null;
     }
 
+    // 委托执行HTTP请求
     @Override
     public org.apache.http.HttpResponse execute(HttpUriRequest request) throws IOException, ClientProtocolException {
         try (CloseableHttpClient httpClient = clientBuilder.build()) {
@@ -387,6 +394,7 @@ public class ApacheHttpComponentsFlowableHttpClient implements FlowableHttpClien
         }
     }
 
+    // 委托执行HTTP请求
     @Override
     public org.apache.http.HttpResponse execute(HttpUriRequest request, HttpContext context) throws IOException, ClientProtocolException {
         try (CloseableHttpClient httpClient = clientBuilder.build()) {
@@ -394,6 +402,7 @@ public class ApacheHttpComponentsFlowableHttpClient implements FlowableHttpClien
         }
     }
 
+    // 委托执行HTTP请求
     @Override
     public org.apache.http.HttpResponse execute(HttpHost target, org.apache.http.HttpRequest request) throws IOException, ClientProtocolException {
         try (CloseableHttpClient httpClient = clientBuilder.build()) {
@@ -401,6 +410,7 @@ public class ApacheHttpComponentsFlowableHttpClient implements FlowableHttpClien
         }
     }
 
+    // 委托执行HTTP请求
     @Override
     public org.apache.http.HttpResponse execute(HttpHost target, org.apache.http.HttpRequest request, HttpContext context)
             throws IOException, ClientProtocolException {
@@ -409,6 +419,7 @@ public class ApacheHttpComponentsFlowableHttpClient implements FlowableHttpClien
         }
     }
 
+    // 委托执行HTTP请求
     @Override
     public <T> T execute(HttpUriRequest request, ResponseHandler<? extends T> responseHandler) throws IOException, ClientProtocolException {
         try (CloseableHttpClient httpClient = clientBuilder.build()) {
@@ -416,6 +427,7 @@ public class ApacheHttpComponentsFlowableHttpClient implements FlowableHttpClien
         }
     }
 
+    // 委托执行HTTP请求
     @Override
     public <T> T execute(HttpUriRequest request, ResponseHandler<? extends T> responseHandler, HttpContext context)
             throws IOException, ClientProtocolException {
@@ -424,6 +436,7 @@ public class ApacheHttpComponentsFlowableHttpClient implements FlowableHttpClien
         }
     }
 
+    // 委托执行HTTP请求
     @Override
     public <T> T execute(HttpHost target, org.apache.http.HttpRequest request, ResponseHandler<? extends T> responseHandler)
             throws IOException, ClientProtocolException {
@@ -432,6 +445,7 @@ public class ApacheHttpComponentsFlowableHttpClient implements FlowableHttpClien
         }
     }
 
+    // 委托执行HTTP请求
     @Override
     public <T> T execute(HttpHost target, org.apache.http.HttpRequest request, ResponseHandler<? extends T> responseHandler, HttpContext context)
             throws IOException, ClientProtocolException {
@@ -448,6 +462,7 @@ public class ApacheHttpComponentsFlowableHttpClient implements FlowableHttpClien
             this.request = request;
         }
 
+        // 发送HTTP请求并返回响应结果
         @Override
         public HttpResponse call() {
             try (CloseableHttpClient httpClient = clientBuilder.build()) {

@@ -25,6 +25,7 @@ public class DefaultFlowable5CompatibilityHandlerFactory implements Flowable5Com
     protected String compatibilityHandlerClassName;
 
     @Override
+    // 创建V5兼容处理器实例
     public Flowable5CompatibilityHandler createFlowable5CompatibilityHandler() {
 
         if (compatibilityHandlerClassName == null) {

@@ -46,9 +46,11 @@ public abstract class CmmnOperation implements Runnable {
     protected CommandContext commandContext;
     protected boolean isNoop = false; // flag indicating whether this operation did something. False by default, as all operation should typically do something.
     
+    // CMMN操作
     public CmmnOperation() {
     }
 
+    // CMMN操作
     public CmmnOperation(CommandContext commandContext) {
         this.commandContext = commandContext;
     }
@@ -80,6 +82,7 @@ public abstract class CmmnOperation implements Runnable {
         return CommandContextUtil.getCaseInstanceEntityManager(commandContext).findById(caseId);
     }
 
+    // 获取阶段
     protected Stage getStage(PlanItemInstanceEntity planItemInstanceEntity) {
         PlanItemDefinition planItemDefinition = planItemInstanceEntity.getPlanItem().getPlanItemDefinition();
         if (planItemDefinition instanceof Stage) {
@@ -89,12 +92,14 @@ public abstract class CmmnOperation implements Runnable {
         }
     }
 
+    // 判断是否为阶段
     public boolean isStage(PlanItemInstanceEntity planItemInstanceEntity) {
         return (planItemInstanceEntity.getPlanItem() != null
                 && planItemInstanceEntity.getPlanItem().getPlanItemDefinition() != null
                 && planItemInstanceEntity.getPlanItem().getPlanItemDefinition() instanceof Stage);
     }
 
+    // 获取计划模型
     public Stage getPlanModel(CaseInstanceEntity caseInstanceEntity) {
         return CaseDefinitionUtil.getCase(caseInstanceEntity.getCaseDefinitionId()).getPlanModel();
     }
@@ -222,6 +227,7 @@ public abstract class CmmnOperation implements Runnable {
         return false;
     }
 
+    // 判断是否为事件监听器可用条件
     public boolean isEventListenerWithAvailableCondition(PlanItem planItem) {
         if (planItem != null && planItem.getPlanItemDefinition() != null && planItem.getPlanItemDefinition() instanceof EventListener eventListener) {
             return StringUtils.isNotEmpty(eventListener.getAvailableConditionExpression());

@@ -16,6 +16,7 @@ package org.flowable.bpmn.model;
  * @author Tijs Rademakers
  */
 public class FlowableHttpRequestHandler extends AbstractFlowableHttpHandler {
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public FlowableHttpRequestHandler clone() {

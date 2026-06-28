@@ -78,6 +78,7 @@ public class UserTaskXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_TASK_USER;
     }
+    // 解析用户任务的XML属性和子元素，构建对应的模型对象
 
     @Override
     @SuppressWarnings("unchecked")
@@ -134,6 +135,7 @@ public class UserTaskXMLConverter extends BaseBpmnXMLConverter {
 
         return userTask;
     }
+    // 输出用户任务特有的XML属性
 
     @Override
     @SuppressWarnings("unchecked")
@@ -171,6 +173,7 @@ public class UserTaskXMLConverter extends BaseBpmnXMLConverter {
         BpmnXMLUtil.writeCustomAttributes(userTask.getAttributes().values(), xtw, defaultElementAttributes,
                 defaultActivityAttributes, defaultUserTaskAttributes);
     }
+    // 将扩展子元素写入XML
 
     @Override
     protected boolean writeExtensionChildElements(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
@@ -195,6 +198,7 @@ public class UserTaskXMLConverter extends BaseBpmnXMLConverter {
         }
         return didWriteExtensionStartElement;
     }
+    // 将CustomIdentities写入XML
 
     protected boolean writeCustomIdentities(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         UserTask userTask = (UserTask) element;
@@ -215,6 +219,7 @@ public class UserTaskXMLConverter extends BaseBpmnXMLConverter {
 
         return didWriteExtensionStartElement;
     }
+    // 将CustomIdentities写入XML
 
     protected void writeCustomIdentities(UserTask userTask, String identityType, Set<String> users, Set<String> groups, XMLStreamWriter xtw) throws Exception {
         xtw.writeStartElement(FLOWABLE_EXTENSIONS_PREFIX, ELEMENT_CUSTOM_RESOURCE, FLOWABLE_EXTENSIONS_NAMESPACE);
@@ -244,6 +249,7 @@ public class UserTaskXMLConverter extends BaseBpmnXMLConverter {
 
         xtw.writeEndElement(); // End ELEMENT_CUSTOM_RESOURCE
     }
+    // 输出用户任务特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
@@ -255,6 +261,7 @@ public class UserTaskXMLConverter extends BaseBpmnXMLConverter {
         public String getElementName() {
             return "humanPerformer";
         }
+        // 从XML中解析子元素的值
 
         @Override
         public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
@@ -274,6 +281,7 @@ public class UserTaskXMLConverter extends BaseBpmnXMLConverter {
         public String getElementName() {
             return "potentialOwner";
         }
+        // 从XML中解析子元素的值
 
         @Override
         public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
@@ -328,6 +336,7 @@ public class UserTaskXMLConverter extends BaseBpmnXMLConverter {
         public String getElementName() {
             return ELEMENT_CUSTOM_RESOURCE;
         }
+        // 从XML中解析子元素的值
 
         @Override
         public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

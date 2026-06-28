@@ -33,6 +33,7 @@ public class XmlElementsToMapPayloadExtractor implements InboundEventPayloadExtr
 
     private static final Logger LOGGER = LoggerFactory.getLogger(XmlElementsToMapPayloadExtractor.class);
 
+    // 根据事件模型定义的载荷字段从XML文档中提取对应元素值
     @Override
     public Collection<EventPayloadInstance> extractPayload(EventModel eventModel, Document payload, String parentDeploymentId, String tenantId) {
         return eventModel.getPayload().stream()

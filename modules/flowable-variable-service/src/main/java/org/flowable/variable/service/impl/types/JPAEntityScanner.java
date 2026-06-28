@@ -60,6 +60,7 @@ public class JPAEntityScanner {
         return metaData;
     }
 
+    // 获取ID方法
     private Method getIdMethod(Class<?> clazz) {
         Method idMethod = null;
         // Get all public declared methods on the class. According to spec, @Id should only be
@@ -76,6 +77,7 @@ public class JPAEntityScanner {
         return idMethod;
     }
 
+    // 获取ID字段
     private Field getIdField(Class<?> clazz) {
         Field idField = null;
         Field[] fields = clazz.getDeclaredFields();
@@ -100,6 +102,7 @@ public class JPAEntityScanner {
         return idField;
     }
 
+    // 判断是否实体AnnotationPresent
     private boolean isEntityAnnotationPresent(Class<?> clazz) {
         return (clazz.getAnnotation(Entity.class) != null);
     }

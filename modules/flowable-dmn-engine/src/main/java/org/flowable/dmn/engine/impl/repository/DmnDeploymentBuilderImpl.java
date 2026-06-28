@@ -114,6 +114,7 @@ public class DmnDeploymentBuilderImpl implements DmnDeploymentBuilder, Serializa
         return this;
     }
 
+    // 将DMN模型对象转换为XML字符串后添加为部署资源
     @Override
     public DmnDeploymentBuilder addDmnModel(String resourceName, DmnDefinition dmnDefinition) {
         DmnXMLConverter dmnXMLConverter = new DmnXMLConverter();

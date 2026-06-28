@@ -58,6 +58,7 @@ public class DefaultCmmnHistoryConfigurationSettings implements CmmnHistoryConfi
         return cmmnEngineConfiguration.isEnableCaseDefinitionHistoryLevel();
     }
 
+    // 判断是否为历史已启用
     @Override
     public boolean isHistoryEnabled(String caseDefinitionId) {
         HistoryLevel engineHistoryLevel = cmmnEngineConfiguration.getHistoryLevel();
@@ -110,12 +111,14 @@ public class DefaultCmmnHistoryConfigurationSettings implements CmmnHistoryConfi
         }
     }
 
+    // 判断是否为历史已启用案例实例
     @Override
     public boolean isHistoryEnabledForCaseInstance(CaseInstanceEntity caseInstanceEntity) {
         String caseDefinitionId = caseInstanceEntity.getCaseDefinitionId();
         return isHistoryLevelAtLeast(HistoryLevel.INSTANCE, caseDefinitionId);
     }
 
+    // 判断是否为历史已启用活动
     protected boolean isHistoryEnabledForActivity(String caseDefinitionId, String activityId) {
         HistoryLevel engineHistoryLevel = cmmnEngineConfiguration.getHistoryLevel();
         if (isEnableCaseDefinitionHistoryLevel() && caseDefinitionId != null) {
@@ -159,22 +162,26 @@ public class DefaultCmmnHistoryConfigurationSettings implements CmmnHistoryConfi
         }
     }
 
+    // 判断是否为历史已启用里程碑
     @Override
     public boolean isHistoryEnabledForMilestone(MilestoneInstanceEntity milestoneInstanceEntity) {
         return isHistoryEnabledForActivity(milestoneInstanceEntity.getCaseDefinitionId(), milestoneInstanceEntity.getElementId());
     }
 
+    // 判断是否为历史已启用计划项实例
     @Override
     public boolean isHistoryEnabledForPlanItemInstance(PlanItemInstanceEntity planItemInstanceEntity) {
         return isHistoryEnabledForActivity(planItemInstanceEntity.getCaseDefinitionId(), planItemInstanceEntity.getPlanItemDefinitionId());
     }
 
+    // 判断是否为历史已启用人工任务
     @Override
     public boolean isHistoryEnabledForHumanTask(TaskInfo taskInfo) {
         String scopeDefinitionId = taskInfo.getScopeDefinitionId();
         return isHistoryEnabledForHumanTask(scopeDefinitionId);
     }
     
+    // 判断是否为历史已启用人工任务
     @Override
     public boolean isHistoryEnabledForHumanTask(String caseDefinitionId) {
         HistoryLevel engineHistoryLevel = cmmnEngineConfiguration.getHistoryLevel();
@@ -202,6 +209,7 @@ public class DefaultCmmnHistoryConfigurationSettings implements CmmnHistoryConfi
         }
     }
 
+    // 判断是否存在任务历史级别
     protected boolean hasTaskHistoryLevel(HistoryLevel historyLevel) {
         boolean taskHistoryLevel = false;
         if (HistoryLevel.TASK.equals(historyLevel)) {
@@ -214,6 +222,7 @@ public class DefaultCmmnHistoryConfigurationSettings implements CmmnHistoryConfi
         return taskHistoryLevel;
     }
 
+    // 判断是否为历史已启用变量实例
     @Override
     public boolean isHistoryEnabledForVariableInstance(VariableInstanceEntity variableInstanceEntity) {
         String caseDefinitionId = null;
@@ -224,6 +233,7 @@ public class DefaultCmmnHistoryConfigurationSettings implements CmmnHistoryConfi
         return isHistoryLevelAtLeast(HistoryLevel.AUDIT, caseDefinitionId);
     }
 
+    // 判断是否为历史已启用身份关联
     @Override
     public boolean isHistoryEnabledForIdentityLink(IdentityLinkEntity identityLinkEntity) {
         String caseDefinitionId = getCaseDefinitionId(identityLinkEntity);
@@ -233,6 +243,7 @@ public class DefaultCmmnHistoryConfigurationSettings implements CmmnHistoryConfi
         return isHistoryLevelAtLeast(HistoryLevel.INSTANCE, caseDefinitionId);
     }
 
+    // 获取案例定义ID
     protected String getCaseDefinitionId(IdentityLinkEntity identityLink) {
         String caseDefinitionId = null;
         if (identityLink.getScopeDefinitionId() != null) {
@@ -252,6 +263,7 @@ public class DefaultCmmnHistoryConfigurationSettings implements CmmnHistoryConfi
         return caseDefinitionId;
     }
 
+    // 判断是否为历史已启用实体关联
     @Override
     public boolean isHistoryEnabledForEntityLink(EntityLinkEntity entityLink) {
         // Check if history is enabled for the source scope
@@ -302,6 +314,7 @@ public class DefaultCmmnHistoryConfigurationSettings implements CmmnHistoryConfi
         return cmmnEngineConfiguration.getHistoryLevel().isAtLeast(HistoryLevel.ACTIVITY);
     }
 
+    // 获取案例定义ID
     protected String getCaseDefinitionId(EntityLinkEntity entityLink) {
         String caseDefinitionId = null;
         if (ScopeTypes.CMMN.equals(entityLink.getScopeType()) && entityLink.getScopeId() != null) {
@@ -319,6 +332,7 @@ public class DefaultCmmnHistoryConfigurationSettings implements CmmnHistoryConfi
         return caseDefinitionId;
     }
 
+    // 获取案例定义历史级别
     protected HistoryLevel getCaseDefinitionHistoryLevel(String caseDefinitionId) {
         HistoryLevel caseDefinitionHistoryLevel = null;
 

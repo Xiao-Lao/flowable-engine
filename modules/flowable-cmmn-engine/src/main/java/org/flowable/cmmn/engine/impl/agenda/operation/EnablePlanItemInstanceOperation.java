@@ -40,6 +40,7 @@ public class EnablePlanItemInstanceOperation extends AbstractChangePlanItemInsta
         return PlanItemInstanceState.ENABLED;
     }
     
+    // 内部执行
     @Override
     protected void internalExecute() {
 

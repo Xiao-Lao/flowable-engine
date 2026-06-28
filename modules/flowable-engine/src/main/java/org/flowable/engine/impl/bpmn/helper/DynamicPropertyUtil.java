@@ -17,6 +17,7 @@ import tools.jackson.databind.node.ObjectNode;
 
 public class DynamicPropertyUtil {
     
+    // 获取动态属性的生效值 - 优先使用运行时覆盖值，否则使用模型定义值
     public static String getActiveValue(String originalValue, String propertyName, ObjectNode taskElementProperties) {
         String activeValue = originalValue;
         if (taskElementProperties != null) {

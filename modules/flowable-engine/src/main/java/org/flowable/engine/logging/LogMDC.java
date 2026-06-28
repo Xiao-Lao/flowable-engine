@@ -39,6 +39,7 @@ public class LogMDC {
         enabled = b;
     }
 
+    // 将执行实例信息写入MDC，用于日志上下文追踪
     public static void putMDCExecution(ExecutionEntity e) {
         if (e.getId() != null) {
             MDC.put(LOG_MDC_EXECUTION_ID, e.getId());
@@ -55,6 +56,7 @@ public class LogMDC {
 
     }
 
+    // 清除MDC中的流程相关上下文信息
     public static void clear() {
         MDC.clear();
     }

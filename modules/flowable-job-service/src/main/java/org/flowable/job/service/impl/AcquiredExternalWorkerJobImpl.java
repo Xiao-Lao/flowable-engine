@@ -27,6 +27,7 @@ public class AcquiredExternalWorkerJobImpl implements AcquiredExternalWorkerJob 
     protected final ExternalWorkerJobEntity job;
     protected final Map<String, Object> variables;
 
+    // 获取并锁定待处理的d外部工作者作业实现
     public AcquiredExternalWorkerJobImpl(ExternalWorkerJobEntity job, Map<String, Object> variables) {
         this.job = job;
         this.variables = variables;

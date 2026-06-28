@@ -105,6 +105,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 解析计划项CMMN模型定义ID
     protected PlanItem resolvePlanItemFromCmmnModelWithDefinitionId(String planItemDefinitionId, String caseDefinitionId) {
         CmmnModel cmmnModel = CaseDefinitionUtil.getCmmnModel(caseDefinitionId);
         PlanItem planItem = cmmnModel.findPlanItemByPlanItemDefinitionId(planItemDefinitionId);
@@ -114,6 +115,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         return planItem;
     }
 
+    // 解析计划项CMMN模型
     protected PlanItem resolvePlanItemFromCmmnModel(CmmnModel cmmnModel, String planItemId, String caseDefinitionId) {
         PlanItem planItem = cmmnModel.findPlanItem(planItemId);
         if (planItem == null) {
@@ -122,6 +124,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         return planItem;
     }
 
+    // 实际移动计划项状态
     protected void doMovePlanItemState(CaseInstanceChangeState caseInstanceChangeState, String originalCaseDefinitionId, CommandContext commandContext) {
         CaseInstanceEntityManager caseInstanceEntityManager = cmmnEngineConfiguration.getCaseInstanceEntityManager();
         CaseInstanceEntity caseInstance = caseInstanceEntityManager.findById(caseInstanceChangeState.getCaseInstanceId());
@@ -159,6 +162,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         agenda.planEvaluateCriteriaOperation(caseInstance.getId(), migrationContext);
     }
     
+    // 执行变更计划项ID列表
     protected void executeChangePlanItemIds(CaseInstanceChangeState caseInstanceChangeState, String originalCaseDefinitionId, CommandContext commandContext) {
         if ((caseInstanceChangeState.getChangePlanItemIds() == null || caseInstanceChangeState.getChangePlanItemIds().isEmpty()) &&
                 (caseInstanceChangeState.getChangePlanItemIdsWithDefinitionId() == null || caseInstanceChangeState.getChangePlanItemIdsWithDefinitionId().isEmpty())) {
@@ -217,6 +221,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         }
     }
     
+    // 执行变更计划项定义新目标ID列表
     protected void executeChangePlanItemDefinitionWithNewTargetIds(CaseInstanceChangeState caseInstanceChangeState, String originalCaseDefinitionId, CommandContext commandContext) {
         if ((caseInstanceChangeState.getChangePlanItemDefinitionWithNewTargetIds() == null || caseInstanceChangeState.getChangePlanItemDefinitionWithNewTargetIds().isEmpty())) {
             return;
@@ -263,6 +268,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         }
     }
     
+    // 执行激活计划项实例
     protected void executeActivatePlanItemInstances(CaseInstanceChangeState caseInstanceChangeState, CaseInstanceEntity caseInstance, 
                     boolean onlyStages, CommandContext commandContext) {
         
@@ -334,6 +340,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         }
     }
     
+    // 执行变更计划项实例可用状态
     protected void executeChangePlanItemInstancesToAvailableState(CaseInstanceChangeState caseInstanceChangeState, 
                     CaseInstanceEntity caseInstance, boolean onlyStages, CommandContext commandContext) {
         
@@ -469,6 +476,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         }
     }
     
+    // 执行添加等待中重复计划项实例
     protected void executeAddWaitingForRepetitionPlanItemInstances(CaseInstanceChangeState caseInstanceChangeState, 
             CaseInstanceEntity caseInstance, CommandContext commandContext) {
 
@@ -541,6 +549,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         }
     }
     
+    // 执行移除等待中重复计划项实例
     protected void executeRemoveWaitingForRepetitionPlanItemInstances(CaseInstanceChangeState caseInstanceChangeState, 
             CaseInstanceEntity caseInstance, CommandContext commandContext) {
 
@@ -833,6 +842,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         }
     }
 
+    // 执行终止计划项实例
     protected void executeTerminatePlanItemInstances(CaseInstanceChangeState caseInstanceChangeState, CaseInstanceEntity caseInstance, CommandContext commandContext) {
         if (caseInstanceChangeState.getTerminatePlanItemDefinitions() == null || caseInstanceChangeState.getTerminatePlanItemDefinitions().isEmpty()) {
             return;
@@ -895,6 +905,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         return stagesByPlanItemDefinitionId;
     }
     
+    // 设置案例定义ID计划项实例
     protected void setCaseDefinitionIdForPlanItemInstances(Map<String, List<PlanItemInstanceEntity>> stagesByPlanItemDefinitionId, CaseDefinition caseDefinition) {
         if (caseDefinition != null) {
             for (List<PlanItemInstanceEntity> planItemInstances : stagesByPlanItemDefinitionId.values()) {
@@ -962,6 +973,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         return isUsed.isPresent();
     }
 
+    // 解析父级计划项实例删除
     protected PlanItemInstanceEntity resolveParentPlanItemInstanceToDelete(PlanItemInstanceEntity planItemInstance, List<PlanItemMoveEntry> moveToPlanItems) {
         if (planItemInstance.getStageInstanceId() == null) {
             return  null;
@@ -981,6 +993,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         return null;
     }
     
+    // 创建阶段和计划项实例
     protected PlanItemInstanceEntity createStagesAndPlanItemInstances(PlanItem planItem, CaseInstanceEntity caseInstance, 
             CaseInstanceChangeState caseInstanceChangeState, ActivatePlanItemDefinitionMapping planItemDefinitionMapping, CommandContext commandContext) {
         
@@ -1080,6 +1093,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         return newPlanItemInstance;
     }
 
+    // 创建子级计划项实例阶段
     protected void createChildPlanItemInstancesForStage(List<PlanItemInstanceEntity> newPlanItemInstances, Map<String, List<PlanItemInstanceEntity>> runtimePlanItemInstanceMap,
             Map<String, PlanItemInstanceEntity> terminatedPlanItemInstances, Set<String> newPlanItemInstanceIds, 
             CaseInstanceChangeState caseInstanceChangeState, CommandContext commandContext) {
@@ -1192,6 +1206,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         return newPlanItemInstance;
     }
     
+    // 终止计划项实例
     protected void terminatePlanItemInstance(PlanItemInstanceEntity planItemInstance, CommandContext commandContext) {
         String currentPlanItemInstanceState = planItemInstance.getState();
         
@@ -1265,6 +1280,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         }
     }
     
+    // 删除子级计划项实例
     protected void deleteChildPlanItemInstances(PlanItemInstanceEntity planItemInstance, CommandContext commandContext) {
         List<PlanItemInstanceEntity> childPlanItemInstances = planItemInstance.getChildPlanItemInstances();
         if (childPlanItemInstances != null) {
@@ -1275,6 +1291,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         }
     }
 
+    // 处理人工任务新办理人
     protected void handleHumanTaskNewAssignee(PlanItemInstanceEntity taskPlanItemInstance, String newAssigneeId, CommandContext commandContext) {
         TaskService taskService = cmmnEngineConfiguration.getTaskServiceConfiguration().getTaskService();
         TaskEntityImpl task = (TaskEntityImpl) taskService.createTaskQuery(cmmnEngineConfiguration.getCommandExecutor(), cmmnEngineConfiguration)
@@ -1282,6 +1299,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         TaskHelper.changeTaskAssignee(task, newAssigneeId, cmmnEngineConfiguration);
     }
 
+    // 判断是否存在重复规则
     protected boolean hasRepetitionRule(PlanItemInstanceEntity planItemInstanceEntity) {
         if (planItemInstanceEntity != null && planItemInstanceEntity.getPlanItem() != null) {
             return planItemInstanceEntity.getPlanItem().getItemControl() != null && 
@@ -1290,6 +1308,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         return false;
     }
     
+    // 评估重复规则
     protected boolean evaluateRepetitionRule(PlanItemInstanceEntity planItemInstanceEntity, CommandContext commandContext) {
         if (hasRepetitionRule(planItemInstanceEntity)) {
             String repetitionCondition = planItemInstanceEntity.getPlanItem().getItemControl().getRepetitionRule().getCondition();
@@ -1298,6 +1317,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         return false;
     }
 
+    // 评估重复规则
     protected boolean evaluateRepetitionRule(VariableContainer variableContainer, String repetitionCondition, CommandContext commandContext) {
         if (StringUtils.isNotEmpty(repetitionCondition)) {
             return ExpressionUtil.evaluateBooleanExpression(commandContext, variableContainer, repetitionCondition);
@@ -1319,6 +1339,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         return childPlanItemInstanceEntity;
     }
     
+    // 复制和插入计划项实例
     protected PlanItemInstanceEntity copyAndInsertPlanItemInstance(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntityToCopy, boolean addToParent) {
         PlanItemInstance stagePlanItem = planItemInstanceEntityToCopy.getStagePlanItemInstanceEntity();
         if (stagePlanItem == null && planItemInstanceEntityToCopy.getStageInstanceId() != null) {
@@ -1363,10 +1384,12 @@ public abstract class AbstractCmmnDynamicStateManager {
         return repetitionCounterVariableName;
     }
     
+    // 判断是否为表达式
     protected boolean isExpression(String variableName) {
         return variableName.startsWith("${") || variableName.startsWith("#{");
     }
 
+    // 解析案例定义
     protected CaseDefinition resolveCaseDefinition(String caseDefinitionKey, Integer caseDefinitionVersion, String tenantId, CommandContext commandContext) {
         CaseDefinitionEntityManager caseDefinitionEntityManager = CommandContextUtil.getCaseDefinitionEntityManager(commandContext);
         CaseDefinition caseDefinition = null;
@@ -1391,6 +1414,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         return caseDefinition;
     }
 
+    // 获取案例定义ID迁移
     protected String getCaseDefinitionIdToMigrateTo(CaseInstanceChangeState caseInstanceChangeState) {
         String caseDefinitionIdToMigrateTo = null;
         if (caseInstanceChangeState.getCaseDefinitionToMigrateTo() != null) {
@@ -1399,6 +1423,7 @@ public abstract class AbstractCmmnDynamicStateManager {
         return caseDefinitionIdToMigrateTo;
     }
 
+    // 评估条件
     protected <T extends PlanItemDefinitionMapping> boolean evaluateCondition(VariableContainer variableContainer, T planItemDefinitionMapping) {
         if (planItemDefinitionMapping.getCondition() != null) {
             Object conditionResult = cmmnEngineConfiguration.getExpressionManager().createExpression(planItemDefinitionMapping.getCondition())

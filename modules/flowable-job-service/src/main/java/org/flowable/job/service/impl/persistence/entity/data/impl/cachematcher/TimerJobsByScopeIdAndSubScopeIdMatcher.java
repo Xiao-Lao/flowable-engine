@@ -22,6 +22,7 @@ import org.flowable.job.service.impl.persistence.entity.TimerJobEntity;
  */
 public class TimerJobsByScopeIdAndSubScopeIdMatcher extends CachedEntityMatcherAdapter<TimerJobEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(TimerJobEntity timerJobEntity, Object param) {
         Map<String, String> paramMap = (Map<String, String>) param;

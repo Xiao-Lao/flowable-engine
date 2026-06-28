@@ -60,11 +60,13 @@ public class BpmnEventRegistryEventConsumer extends BaseEventRegistryEventConsum
         this.processEngineConfiguration = processEngineConfiguration;
     }
 
+    // 获取ConsumerKey
     @Override
     public String getConsumerKey() {
         return "bpmnEventConsumer";
     }
     
+    // 查找DefinitionKeyById
     @Override
     public String findDefinitionKeyById(String definitionId) {
         String processDefinitionKey = null;
@@ -102,6 +104,7 @@ public class BpmnEventRegistryEventConsumer extends BaseEventRegistryEventConsum
         return eventRegistryProcessingInfo;
     }
 
+    // 处理事件订阅
     protected void handleEventSubscription(RuntimeService runtimeService, EventSubscription eventSubscription,
             EventInstance eventInstance, Collection<CorrelationKey> correlationKeys, EventConsumerInfo eventConsumerInfo) {
 
@@ -212,6 +215,7 @@ public class BpmnEventRegistryEventConsumer extends BaseEventRegistryEventConsum
 
     }
 
+    // 统计流程实例数量
     protected long countProcessInstances(RuntimeService runtimeService, EventInstance eventInstance,
             CorrelationKey correlationKey, ProcessDefinition processDefinition) {
 
@@ -227,6 +231,7 @@ public class BpmnEventRegistryEventConsumer extends BaseEventRegistryEventConsum
         return processInstanceQuery.count();
     }
 
+    // 启动流程实例
     protected void startProcessInstance(RuntimeService runtimeService, EventSubscription eventSubscription, EventInstance eventInstance,
             CorrelationKey correlationKey) {
         ProcessInstanceBuilder processInstanceBuilder = runtimeService.createProcessInstanceBuilder()
@@ -271,6 +276,7 @@ public class BpmnEventRegistryEventConsumer extends BaseEventRegistryEventConsum
         }
     }
 
+    // 获取配置
     protected String getStartCorrelationConfiguration(EventSubscription eventSubscription) {
         BpmnModel bpmnModel = processEngineConfiguration.getRepositoryService().getBpmnModel(eventSubscription.getProcessDefinitionId());
         if (bpmnModel != null) {
@@ -296,6 +302,7 @@ public class BpmnEventRegistryEventConsumer extends BaseEventRegistryEventConsum
         return null;
     }
 
+    // 创建事件订阅查询对象
     @Override
     protected EventSubscriptionQuery createEventSubscriptionQuery() {
         return new EventSubscriptionQueryImpl(commandExecutor, processEngineConfiguration.getEventSubscriptionServiceConfiguration());

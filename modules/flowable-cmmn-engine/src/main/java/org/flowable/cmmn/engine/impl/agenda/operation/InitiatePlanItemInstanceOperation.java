@@ -29,6 +29,7 @@ public class InitiatePlanItemInstanceOperation extends AbstractChangePlanItemIns
         super(commandContext, planItemInstanceEntity);
     }
 
+    // 内部执行
     @Override
     protected void internalExecute() {
         planItemInstanceEntity.setLastAvailableTime(getCurrentTime(commandContext));

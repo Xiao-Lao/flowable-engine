@@ -92,6 +92,7 @@ public class PlanItem extends CaseElement implements HasEntryCriteria, HasExitCr
         this.itemControl = itemControl;
     }
 
+    // 添加准则引用
     public void addCriteriaRef(String entryCriteriaRef) {
         this.criteriaRefs.add(entryCriteriaRef);
     }
@@ -104,6 +105,7 @@ public class PlanItem extends CaseElement implements HasEntryCriteria, HasExitCr
         this.criteriaRefs = criteriaRefs;
     }
     
+    // 添加准则
     @Override
     public void addEntryCriterion(Criterion entryCriterion) {
         this.entryCriteria.add(entryCriterion);
@@ -119,6 +121,7 @@ public class PlanItem extends CaseElement implements HasEntryCriteria, HasExitCr
         this.entryCriteria = entryCriteria;
     }
     
+    // 添加准则
     @Override
     public void addExitCriterion(Criterion exitCriterion) {
         this.exitCriteria.add(exitCriterion);
@@ -134,6 +137,7 @@ public class PlanItem extends CaseElement implements HasEntryCriteria, HasExitCr
         this.exitCriteria = exitCriteria;
     }
     
+    // 添加关联
     @Override
     public void addIncomingAssociation(Association association) {
         this.incomingAssociations.add(association);
@@ -149,6 +153,7 @@ public class PlanItem extends CaseElement implements HasEntryCriteria, HasExitCr
         this.incomingAssociations = incomingAssociations;
     }
     
+    // 添加关联
     @Override
     public void addOutgoingAssociation(Association association) {
         this.outgoingAssociations.add(association);
@@ -196,6 +201,7 @@ public class PlanItem extends CaseElement implements HasEntryCriteria, HasExitCr
         this.entryDependentPlanItems = entryDependentPlanItems;
     }
 
+    // 添加计划项
     public void addEntryDependentPlanItem(PlanItem planItem) {
         Optional<PlanItem> planItemWithSameId = entryDependentPlanItems.stream().filter(p -> p.getId().equals(planItem.getId())).findFirst();
         if (!planItemWithSameId.isPresent()) {
@@ -211,6 +217,7 @@ public class PlanItem extends CaseElement implements HasEntryCriteria, HasExitCr
         this.exitDependentPlanItems = exitDependentPlanItems;
     }
 
+    // 添加计划项
     public void addExitDependentPlanItem(PlanItem planItem) {
         Optional<PlanItem> planItemWithSameId = exitDependentPlanItems.stream().filter(p -> p.getId().equals(planItem.getId())).findFirst();
         if (!planItemWithSameId.isPresent()) {

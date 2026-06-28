@@ -49,6 +49,7 @@ public class UserInfoCollectionResource extends BaseUserResource {
     @Autowired
     protected IdentityService identityService;
 
+    // 查询用户信息列表，支持分页和条件过滤
     @ApiOperation(value = "List user’s info", tags = { "Users" }, nickname = "listUserInfo")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the user was found and list of info (key and url) is returned."),
@@ -61,6 +62,7 @@ public class UserInfoCollectionResource extends BaseUserResource {
         return restResponseFactory.createUserInfoKeysResponse(identityService.getUserInfoKeys(user.getId()), user.getId());
     }
 
+    // 创建新的用户信息
     @ApiOperation(value = "Create a new user’s info entry", tags = { "Users" }, nickname = "createUserInfo", code = 201)
     @ApiResponses(value = {
             @ApiResponse(code = 201, message = "Indicates the user was found and the info has been created."),

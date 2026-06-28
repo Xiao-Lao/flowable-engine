@@ -105,6 +105,7 @@ public class CasePageTask extends Task {
         this.candidateGroups = candidateGroups;
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public CasePageTask clone() {
         CasePageTask clone = new CasePageTask();

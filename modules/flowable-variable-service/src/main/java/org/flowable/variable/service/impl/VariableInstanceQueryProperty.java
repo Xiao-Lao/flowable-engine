@@ -46,6 +46,7 @@ public class VariableInstanceQueryProperty implements QueryProperty {
         return name;
     }
 
+    // 根据名称查找记录
     public static VariableInstanceQueryProperty findByName(String propertyName) {
         return properties.get(propertyName);
     }

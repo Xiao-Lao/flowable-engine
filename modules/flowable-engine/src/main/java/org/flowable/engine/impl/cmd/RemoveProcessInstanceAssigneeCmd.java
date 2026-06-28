@@ -32,6 +32,7 @@ public class RemoveProcessInstanceAssigneeCmd extends AbstractProcessInstanceIde
         this.processInstanceId = processInstanceId;
     }
 
+    // 执行移除流程实例
     @Override
     public Void execute(CommandContext commandContext) {
         // remove ALL assignee identity links (there should only be one of course)

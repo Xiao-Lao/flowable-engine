@@ -36,11 +36,13 @@ public class NativeProcessDefinitionQueryImpl extends AbstractNativeQuery<Native
 
     // results ////////////////////////////////////////////////////////////////
 
+    // 执行List
     @Override
     public List<ProcessDefinition> executeList(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getProcessDefinitionEntityManager(commandContext).findProcessDefinitionsByNativeQuery(parameterMap);
     }
 
+    // 执行Count
     @Override
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getProcessDefinitionEntityManager(commandContext).findProcessDefinitionCountByNativeQuery(parameterMap);

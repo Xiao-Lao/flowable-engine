@@ -30,6 +30,7 @@ public class DisablePlanItemInstanceCmd extends AbstractNeedsPlanItemInstanceCmd
         super(planItemInstanceId);
     }
 
+    // 构造函数，初始化相关组件和配置
     public DisablePlanItemInstanceCmd(String planItemInstanceId, Map<String, Object> variables,
             Map<String, Object> formVariables, String formOutcome, FormInfo formInfo,
             Map<String, Object> localVariables,
@@ -39,6 +40,7 @@ public class DisablePlanItemInstanceCmd extends AbstractNeedsPlanItemInstanceCmd
                 localVariables, transientVariables);
     }
 
+    // 内部执行
     @Override
     protected void internalExecute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         if (!PlanItemInstanceState.ENABLED.equals(planItemInstanceEntity.getState())) {

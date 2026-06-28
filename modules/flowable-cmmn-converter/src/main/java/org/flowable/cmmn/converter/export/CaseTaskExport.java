@@ -26,11 +26,13 @@ public class CaseTaskExport extends AbstractChildTaskExport<CaseTask> {
         return CaseTask.class;
     }
 
+    // 获取获取计划项定义XMLElementValue的字符串值
     @Override
     protected String getPlanItemDefinitionXmlElementValue(CaseTask caseTask) {
         return ELEMENT_CASE_TASK;
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionSpecificAttributes(CaseTask caseTask, XMLStreamWriter xtw) throws Exception {
         super.writePlanItemDefinitionSpecificAttributes(caseTask, xtw);
@@ -46,6 +48,7 @@ public class CaseTaskExport extends AbstractChildTaskExport<CaseTask> {
         }
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionBody(CmmnModel model, CaseTask caseTask, XMLStreamWriter xtw, CmmnXmlConverterOptions options) throws Exception {
         super.writePlanItemDefinitionBody(model, caseTask, xtw, options);

@@ -33,6 +33,7 @@ public class ValidateBpmnModelCmd implements Command<List<ValidationError>> {
         this.bpmnModel = bpmnModel;
     }
 
+    // 执行校验模型 - 校验参数
     @Override
     public List<ValidationError> execute(CommandContext commandContext) {
         ProcessValidator processValidator = CommandContextUtil.getProcessEngineConfiguration(commandContext).getProcessValidator();

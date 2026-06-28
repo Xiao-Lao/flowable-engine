@@ -45,6 +45,7 @@ public class ExternalWorkerJobCompleteCmd extends AbstractExternalWorkerJobCmd i
         this.variables = variables;
     }
 
+    // 作业 - 根据不同条件分支处理
     @Override
     protected void runJobLogic(ExternalWorkerJobEntity externalWorkerJob, CommandContext commandContext) {
         // We need to remove the job handler configuration
@@ -84,6 +85,7 @@ public class ExternalWorkerJobCompleteCmd extends AbstractExternalWorkerJobCmd i
         moveExternalWorkerJobToExecutableJob(externalWorkerJob, commandContext);
     }
 
+    // 添加变量
     protected void addVariable(ExternalWorkerJobEntity externalWorkerJob, VariableService variableService, String varName, Object varValue) {
         VariableInstanceEntity variableInstance = variableService.createVariableInstance(varName);
         variableInstance.setScopeId(externalWorkerJob.getProcessInstanceId());

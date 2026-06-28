@@ -52,6 +52,7 @@ public class EventSubProcessTimerStartEventActivityBehavior extends AbstractBpmn
         this.timerEventDefinition = timerEventDefinition;
     }
 
+    // 初始化执行所需的上下文和资源
     @Override
     public void initializeEventSubProcessStart(EventSubProcessStartEventInitializerContext context) {
         StartEvent startEvent = context.getStartEvent();
@@ -64,6 +65,7 @@ public class EventSubProcessTimerStartEventActivityBehavior extends AbstractBpmn
         context.getProcessEngineConfiguration().getJobServiceConfiguration().getTimerJobService().scheduleTimerJob(timerJob);
     }
 
+    // 执行子流程的运行时行为
     @Override
     public void execute(DelegateExecution execution) {
         StartEvent startEvent = (StartEvent) execution.getCurrentFlowElement();
@@ -78,6 +80,7 @@ public class EventSubProcessTimerStartEventActivityBehavior extends AbstractBpmn
         }
     }
 
+    // 触发回调 - 子流程等待条件满足后继续流程执行
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
         CommandContext commandContext = Context.getCommandContext();
@@ -116,6 +119,7 @@ public class EventSubProcessTimerStartEventActivityBehavior extends AbstractBpmn
         leave(outgoingFlowExecution);
     }
 
+    // 处理数据对象 - 将BPMN数据对象转换为流程变量
     protected Map<String, Object> processDataObjects(Collection<ValuedDataObject> dataObjects) {
         Map<String, Object> variablesMap = new HashMap<>();
         // convert data objects to process variables

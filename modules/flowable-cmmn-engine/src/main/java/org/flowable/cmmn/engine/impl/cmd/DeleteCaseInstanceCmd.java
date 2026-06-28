@@ -24,6 +24,7 @@ public class DeleteCaseInstanceCmd extends AbstractNeedsCaseInstanceCmd {
         super(caseInstanceId);
     }
     
+    // 内部执行
     @Override
     protected void internalExecute(CommandContext commandContext, CaseInstanceEntity caseInstanceEntity) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);

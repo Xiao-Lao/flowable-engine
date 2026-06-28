@@ -29,20 +29,27 @@ import org.flowable.idm.engine.impl.UserQueryImpl;
  */
 public interface UserEntityManager extends EntityManager<UserEntity> {
 
+    // 创建用户实例
     User createNewUser(String userId);
 
     void updateUser(User updatedUser);
 
+    // 查询用户
     List<User> findUserByQueryCriteria(UserQueryImpl query);
 
+    // 查询用户
     long findUserCountByQueryCriteria(UserQueryImpl query);
 
+    // 创建用户实例
     UserQuery createNewUserQuery();
 
+    // 验证用户密码是否正确
     Boolean checkPassword(String userId, String password, PasswordEncoder passwordEncoder, PasswordSalt passwordSalt);
 
+    // 查询用户
     List<User> findUsersByNativeQuery(Map<String, Object> parameterMap);
 
+    // 查询用户
     long findUserCountByNativeQuery(Map<String, Object> parameterMap);
 
     boolean isNewUser(User user);
@@ -51,8 +58,10 @@ public interface UserEntityManager extends EntityManager<UserEntity> {
 
     void setUserPicture(User user, Picture picture);
 
+    // 删除用户
     void deletePicture(User user);
 
+    // 按权限ID查询用户
     List<User> findUsersByPrivilegeId(String privilegeId);
 
 }

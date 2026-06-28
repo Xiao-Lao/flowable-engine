@@ -21,6 +21,7 @@ public class ELInputEntryExpressionPreParser {
 
     protected static final String[] OPERATORS = new String[]{"==", "!=", "<", ">", ">=", "<="};
 
+    // 将DMN输入条目表达式转换为EL表达式，自动拼接输入变量和比较运算符
     public static String parse(String expression, String inputVariable, String inputVariableType) {
         
         expression = expression.replaceAll("fn_date", "date:toDate");
@@ -50,6 +51,7 @@ public class ELInputEntryExpressionPreParser {
         return parsedExpressionBuilder.toString();
     }
 
+    // 解析表达式段，若缺少比较运算符则默认添加 ==
     protected static String parseSegmentWithOperator(String expression) {
         String parsedExpressionSegment;
         if (expression.length() < 2 || !StringUtils.startsWithAny(expression, OPERATORS)) {

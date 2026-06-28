@@ -82,6 +82,7 @@ public class CaseInstanceEntityImpl extends AbstractCmmnEngineVariableScopeEntit
     public CaseInstanceEntityImpl() {
     }
 
+    // 构造函数，初始化相关组件和配置
     public CaseInstanceEntityImpl(HistoricCaseInstance historicCaseInstance, Map<String, VariableInstanceEntity> variables) {
         this.id = historicCaseInstance.getId();
         this.businessKey = historicCaseInstance.getBusinessKey();
@@ -107,6 +108,7 @@ public class CaseInstanceEntityImpl extends AbstractCmmnEngineVariableScopeEntit
         this.variableInstances = variables;
     }
 
+    // 获取持久状态
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -148,6 +150,7 @@ public class CaseInstanceEntityImpl extends AbstractCmmnEngineVariableScopeEntit
     public void setBusinessStatus(String businessStatus) {
         this.businessStatus = businessStatus;
     }
+    // 获取名称
     @Override
     public String getName() {
         if(StringUtils.isNotBlank(localizedName)) {
@@ -326,6 +329,7 @@ public class CaseInstanceEntityImpl extends AbstractCmmnEngineVariableScopeEntit
         this.lockOwner = lockOwner;
     }
 
+    // 获取规划项
     @Override
     public List<PlanItem> getPlanItems() {
         if (caseDefinitionId != null) {
@@ -387,6 +391,7 @@ public class CaseInstanceEntityImpl extends AbstractCmmnEngineVariableScopeEntit
         CmmnLoggingSessionUtil.fillLoggingData(loggingNode, this);
     }
 
+    // 获取特定变量
     @Override
     protected VariableInstanceEntity getSpecificVariable(String variableName) {
         return getVariableServiceConfiguration().getVariableService()
@@ -398,6 +403,7 @@ public class CaseInstanceEntityImpl extends AbstractCmmnEngineVariableScopeEntit
                 .singleResult();
     }
 
+    // 获取特定变量
     @Override
     protected List<VariableInstanceEntity> getSpecificVariables(Collection<String> variableNames) {
         return getVariableServiceConfiguration().getVariableService()
@@ -409,6 +415,7 @@ public class CaseInstanceEntityImpl extends AbstractCmmnEngineVariableScopeEntit
                 .list();
     }
     
+    // 创建变量实例
     @Override
     protected VariableInstanceEntity createVariableInstance(String variableName, Object value) {
         VariableInstanceEntity variableInstance = super.createVariableInstance(variableName, value);
@@ -420,6 +427,7 @@ public class CaseInstanceEntityImpl extends AbstractCmmnEngineVariableScopeEntit
         return variableInstance;
     }
     
+    // 更新变量实例
     @Override
     protected void updateVariableInstance(VariableInstanceEntity variableInstance, Object value) {
         super.updateVariableInstance(variableInstance, value);
@@ -439,6 +447,7 @@ public class CaseInstanceEntityImpl extends AbstractCmmnEngineVariableScopeEntit
         return CommandContextUtil.getCmmnEngineConfiguration().getVariableServiceConfiguration();
     }
 
+    // 获取案例变量
     @Override
     public Map<String, Object> getCaseVariables() {
         Map<String, Object> caseVariables = new HashMap<>();
@@ -470,6 +479,7 @@ public class CaseInstanceEntityImpl extends AbstractCmmnEngineVariableScopeEntit
         this.localizedName = localizedName;
     }
 
+    // 获取查询变量
     @Override
     public List<VariableInstanceEntity> getQueryVariables() {
         if (queryVariables == null && Context.getCommandContext() != null) {

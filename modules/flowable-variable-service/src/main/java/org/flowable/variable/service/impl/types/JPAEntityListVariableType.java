@@ -59,6 +59,7 @@ public class JPAEntityListVariableType implements VariableType, CacheableVariabl
         return forceCachedValue;
     }
 
+    // 判断是否可存储
     @Override
     public boolean isAbleToStore(Object value) {
         boolean canStore = false;
@@ -84,6 +85,7 @@ public class JPAEntityListVariableType implements VariableType, CacheableVariabl
         return canStore;
     }
 
+    // 设置值
     @Override
     public void setValue(Object value, ValueFields valueFields) {
         EntityManagerSession entityManagerSession = Context.getCommandContext().getSession(EntityManagerSession.class);
@@ -119,6 +121,7 @@ public class JPAEntityListVariableType implements VariableType, CacheableVariabl
 
     }
 
+    // 获取值
     @Override
     public Object getValue(ValueFields valueFields) {
         byte[] bytes = valueFields.getBytes();
@@ -153,6 +156,7 @@ public class JPAEntityListVariableType implements VariableType, CacheableVariabl
         }
     }
 
+    // 反序列化数据
     protected String[] deserializeIds(byte[] bytes) {
         try {
             ByteArrayInputStream bais = new ByteArrayInputStream(bytes);

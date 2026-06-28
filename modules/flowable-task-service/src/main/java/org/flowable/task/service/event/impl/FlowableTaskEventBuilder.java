@@ -39,6 +39,7 @@ public class FlowableTaskEventBuilder {
         return newEvent;
     }
     
+    // 填充对象属性值
     protected static void populateEventWithCurrentContext(FlowableEngineEventImpl event) {
         if (event instanceof FlowableEntityEvent) {
             Object persistedObject = ((FlowableEntityEvent) event).getEntity();

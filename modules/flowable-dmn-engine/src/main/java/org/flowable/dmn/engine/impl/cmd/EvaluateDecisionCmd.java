@@ -55,6 +55,7 @@ public class EvaluateDecisionCmd extends AbstractExecuteDecisionCmd implements C
         super(executeDecisionContext);
     }
 
+    // 解析并执行决策定义
     @Override
     public Void execute(CommandContext commandContext) {
         if (executeDecisionContext.getDecisionKey() == null) {
@@ -68,6 +69,7 @@ public class EvaluateDecisionCmd extends AbstractExecuteDecisionCmd implements C
         return null;
     }
 
+    // 优先尝试以决策服务执行，找不到则回退为单个决策表执行
     @Override
     protected void execute(CommandContext commandContext, DmnDefinition definition) {
         DecisionService decisionService = definition.getDecisionServiceById(executeDecisionContext.getDecisionKey());

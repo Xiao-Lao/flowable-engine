@@ -37,6 +37,7 @@ public class ActivateTaskCmd implements Command<Void> {
         this.userId = userId;
     }
 
+    // 执行激活任务 - 校验参数、检查挂起状态
     @Override
     public Void execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

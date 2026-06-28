@@ -33,6 +33,7 @@ public class GetBpmnModelCmd implements Command<BpmnModel>, Serializable {
         this.processDefinitionId = processDefinitionId;
     }
 
+    // 执行获取BPMN模型 - 校验参数
     @Override
     public BpmnModel execute(CommandContext commandContext) {
         if (processDefinitionId == null) {

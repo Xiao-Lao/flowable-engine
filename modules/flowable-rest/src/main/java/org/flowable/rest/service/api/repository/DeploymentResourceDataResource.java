@@ -34,6 +34,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Deployment" }, authorizations = { @Authorization(value = "basicAuth") })
 public class DeploymentResourceDataResource extends BaseDeploymentResourceDataResource {
 
+     // 获取部署资源的二进制数据内容
     @ApiOperation(value = "Get a deployment resource content", tags = {
             "Deployment" }, nickname = "getDeploymentResourceData", notes = "The response body will contain the binary resource-content for the requested resource. The response content-type will be the same as the type returned in the resources mimeType property. Also, a content-disposition header is set, allowing browsers to download the file instead of displaying it.")
     @ApiResponses(value = {

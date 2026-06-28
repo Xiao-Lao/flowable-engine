@@ -23,14 +23,17 @@ import org.flowable.job.service.JobServiceConfiguration;
 
 public class UnacquireAsyncHistoryJobExceptionHandler implements AsyncRunnableExecutionExceptionHandler {
     
+    // 处理异常，执行异常恢复或重试
     @Override
     public boolean handleException(final JobServiceConfiguration jobServiceConfiguration, final JobInfo job, final Throwable exception) {
         if (job != null && getAsyncHistoryJobHandlerTypes(jobServiceConfiguration).contains(job.getJobHandlerType())) {
             return jobServiceConfiguration.getCommandExecutor().execute(new Command<>() {
+                // 执行操作
                 @Override
                 public Boolean execute(CommandContext commandContext) {
                     CommandConfig commandConfig = jobServiceConfiguration.getCommandExecutor().getDefaultConfig().transactionRequiresNew();
                     return jobServiceConfiguration.getCommandExecutor().execute(commandConfig, new Command<>() {
+                        // 执行操作
                         @Override
                         public Boolean execute(CommandContext commandContext2) {
                             jobServiceConfiguration.getJobManager().unacquireWithDecrementRetries(job, exception);
@@ -43,6 +46,7 @@ public class UnacquireAsyncHistoryJobExceptionHandler implements AsyncRunnableEx
         return false;
     }
     
+    // 获取异步历史作业处理器类型
     protected Set<String> getAsyncHistoryJobHandlerTypes(JobServiceConfiguration jobServiceConfiguration) {
         if (jobServiceConfiguration.getHistoryJobHandlers() != null) {
             return jobServiceConfiguration.getHistoryJobHandlers().keySet();

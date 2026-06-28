@@ -36,6 +36,7 @@ public class ReactivatePlanModelInstanceOperation extends AbstractCaseInstanceOp
         this.directlyReactivatedPlanItems = directlyReactivatedPlanItems;
     }
 
+    // 运行核心逻辑
     @Override
     public void run() {
         super.run();

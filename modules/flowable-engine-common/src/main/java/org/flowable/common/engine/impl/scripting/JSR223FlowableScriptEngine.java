@@ -56,11 +56,13 @@ public class JSR223FlowableScriptEngine implements FlowableScriptEngine {
         cachedEngines = new HashMap<>();
     }
 
+    // 创建JSR-223脚本执行请求
     @Override
     public FlowableScriptEvaluationRequest createEvaluationRequest() {
         return new JavaScriptingFlowableScriptEvaluationRequest();
     }
 
+    // 按语言名获取脚本引擎，支持线程安全的引擎缓存
     protected ScriptEngine getEngineByName(String language) {
         ScriptEngine scriptEngine = null;
 
@@ -184,6 +186,7 @@ public class JSR223FlowableScriptEngine implements FlowableScriptEngine {
             return this;
         }
 
+        // 使用JSR-223脚本引擎执行脚本
         @Override
         public ScriptEvaluation evaluate() throws FlowableScriptException {
             if (StringUtils.isEmpty(language)) {
@@ -204,6 +207,7 @@ public class JSR223FlowableScriptEngine implements FlowableScriptEngine {
             }
         }
 
+        // 创建脚本变量绑定
         protected Bindings createBindings() {
             return new ScriptBindings(Collections.singletonList(resolver), scopeContainer, inputVariableContainer, storeScriptVariables);
         }

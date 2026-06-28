@@ -30,6 +30,7 @@ public class DefaultCmmnDynamicStateManager extends AbstractCmmnDynamicStateMana
         super(cmmnEngineConfiguration);
     }
 
+    // 移动计划项实例状态
     @Override
     public void movePlanItemInstanceState(ChangePlanItemStateBuilderImpl changePlanItemStateBuilder, CommandContext commandContext) {
         String caseInstanceId = changePlanItemStateBuilder.getCaseInstanceId();

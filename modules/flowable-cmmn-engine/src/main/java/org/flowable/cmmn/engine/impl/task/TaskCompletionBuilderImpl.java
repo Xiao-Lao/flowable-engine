@@ -42,30 +42,35 @@ public class TaskCompletionBuilderImpl implements TaskCompletionBuilder {
         this.commandExecutor = commandExecutor;
     }
 
+    // 变量
     @Override
     public TaskCompletionBuilder variables(Map<String, Object> variables) {
         this.variables = variables;
         return this;
     }
 
+    // 变量本地
     @Override
     public TaskCompletionBuilder variablesLocal(Map<String, Object> variablesLocal) {
         this.variablesLocal = variablesLocal;
         return this;
     }
 
+    // 瞬态变量
     @Override
     public TaskCompletionBuilder transientVariables(Map<String, Object> transientVariables) {
         this.transientVariables = transientVariables;
         return this;
     }
 
+    // 瞬态变量本地
     @Override
     public TaskCompletionBuilder transientVariablesLocal(Map<String, Object> transientVariablesLocal) {
         this.transientVariablesLocal = transientVariablesLocal;
         return this;
     }
 
+    // 变量
     @Override
     public TaskCompletionBuilder variable(String variableName, Object variableValue) {
         if (this.variables == null) {
@@ -75,6 +80,7 @@ public class TaskCompletionBuilderImpl implements TaskCompletionBuilder {
         return this;
     }
 
+    // 变量本地
     @Override
     public TaskCompletionBuilder variableLocal(String variableName, Object variableValue) {
         if (this.variablesLocal == null) {
@@ -84,6 +90,7 @@ public class TaskCompletionBuilderImpl implements TaskCompletionBuilder {
         return this;
     }
 
+    // 瞬态变量
     @Override
     public TaskCompletionBuilder transientVariable(String variableName, Object variableValue) {
         if (this.transientVariables == null) {
@@ -93,6 +100,7 @@ public class TaskCompletionBuilderImpl implements TaskCompletionBuilder {
         return this;
     }
 
+    // 瞬态变量本地
     @Override
     public TaskCompletionBuilder transientVariableLocal(String variableName, Object variableValue) {
         if (this.transientVariablesLocal == null) {
@@ -102,6 +110,7 @@ public class TaskCompletionBuilderImpl implements TaskCompletionBuilder {
         return this;
     }
 
+    // 任务ID
     @Override
     public TaskCompletionBuilder taskId(String id) {
         this.taskId = id;
@@ -120,6 +129,7 @@ public class TaskCompletionBuilderImpl implements TaskCompletionBuilder {
         return this;
     }
 
+    // 完成任务
     protected void completeTask() {
         this.commandExecutor.execute(new CompleteTaskCmd(this.taskId, variables, variablesLocal, transientVariables, transientVariablesLocal));
     }
@@ -129,6 +139,7 @@ public class TaskCompletionBuilderImpl implements TaskCompletionBuilder {
             variables, variablesLocal, transientVariables, transientVariablesLocal));
     }
 
+    // 执行完成逻辑
     @Override
     public void complete() {
         if (this.formDefinitionId != null) {

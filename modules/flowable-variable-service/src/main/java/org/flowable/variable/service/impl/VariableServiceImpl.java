@@ -29,36 +29,43 @@ public class VariableServiceImpl extends CommonServiceImpl<VariableServiceConfig
         super(variableServiceConfiguration);
     }
 
+    // 创建内部变量实例查询对象
     @Override
     public InternalVariableInstanceQuery createInternalVariableInstanceQuery() {
         return getVariableInstanceEntityManager().createInternalVariableInstanceQuery();
     }
 
+    // 创建变量实例
     @Override
     public VariableInstanceEntity createVariableInstance(String name) {
         return getVariableInstanceEntityManager().create(name);
     }
 
+    // 插入变量实例记录到数据库
     @Override
     public void insertVariableInstance(VariableInstanceEntity variable) {
         getVariableInstanceEntityManager().insert(variable);
     }
 
+    // 插入变量实例记录到数据库
     @Override
     public void insertVariableInstanceWithValue(VariableInstanceEntity variable, Object value, String tenantId) {
         getVariableInstanceEntityManager().insertWithValue(variable, value, tenantId);
     }
 
+    // 删除变量实例
     @Override
     public void deleteVariableInstance(VariableInstanceEntity variable) {
         getVariableInstanceEntityManager().delete(variable);
     }
 
+    // 根据执行实例ID删除关联记录
     @Override
     public void deleteVariablesByExecutionId(String executionId) {
         getVariableInstanceEntityManager().deleteVariablesByExecutionId(executionId);
     }
     
+    // 根据任务ID删除关联记录
     @Override
     public void deleteVariablesByTaskId(String taskId) {
         getVariableInstanceEntityManager().deleteVariablesByTaskId(taskId);

@@ -26,6 +26,7 @@ public class AgendaSessionFactory implements SessionFactory {
         this.flowableEngineAgendaFactory = flowableEngineAgendaFactory;
     }
 
+    // 获取SessionType
     @Override
     public Class<?> getSessionType() {
         return FlowableEngineAgenda.class;

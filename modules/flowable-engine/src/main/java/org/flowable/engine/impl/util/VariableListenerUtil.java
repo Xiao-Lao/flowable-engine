@@ -22,11 +22,13 @@ public class VariableListenerUtil {
     
     private static final Logger LOGGER = LoggerFactory.getLogger(VariableListenerUtil.class);
 
+    // 判断是否存在变量
     public static boolean hasVariableListenerEventDefinitions(String processDefinitionId) {
         BpmnModel bpmnModel = ProcessDefinitionUtil.getBpmnModel(processDefinitionId);
         return bpmnModel.hasVariableListeners();
     }
     
+    // 判断是否存在变量
     public static boolean hasVariableListenerEventDefinitionsForVariableName(String processDefinitionId, String variableName) {
         BpmnModel bpmnModel = ProcessDefinitionUtil.getBpmnModel(processDefinitionId);
         if (bpmnModel.containsVariableListenerForVariableName(variableName)) {
@@ -36,6 +38,7 @@ public class VariableListenerUtil {
         return false;
     }
     
+    // 判断是否存在变量
     public static boolean hasVariableListenerEventDefinitionsForVariableNames(String processDefinitionId, Set<String> variableNames) {
         BpmnModel bpmnModel = ProcessDefinitionUtil.getBpmnModel(processDefinitionId);
         for (String variableName : variableNames) {

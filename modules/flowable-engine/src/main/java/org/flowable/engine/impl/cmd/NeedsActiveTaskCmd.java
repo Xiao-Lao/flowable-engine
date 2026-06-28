@@ -39,6 +39,7 @@ public abstract class NeedsActiveTaskCmd<T> implements Command<T>, Serializable 
         this.taskId = taskId;
     }
 
+    // 执行命令 - 校验参数、检查挂起状态
     @Override
     public T execute(CommandContext commandContext) {
 

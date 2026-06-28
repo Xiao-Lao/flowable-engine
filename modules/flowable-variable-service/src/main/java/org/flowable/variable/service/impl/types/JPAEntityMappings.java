@@ -41,6 +41,7 @@ public class JPAEntityMappings {
         enitityScanner = new JPAEntityScanner();
     }
 
+    // 判断是否JPA实体
     public boolean isJPAEntity(Object value) {
         if (value != null) {
             // EntityMetaData will be added for all classes, even those who are
@@ -50,6 +51,7 @@ public class JPAEntityMappings {
         return false;
     }
 
+    // 获取实体Meta数据
     public EntityMetaData getEntityMetaData(Class<?> clazz) {
         EntityMetaData metaData = classMetaDatamap.get(clazz.getName());
         if (metaData == null) {
@@ -64,6 +66,7 @@ public class JPAEntityMappings {
         return enitityScanner.scanClass(clazz);
     }
 
+    // 获取JPA类字符串
     public String getJPAClassString(Object value) {
         if (value == null) {
             throw new FlowableIllegalArgumentException("null value cannot be saved");
@@ -78,6 +81,7 @@ public class JPAEntityMappings {
         return metaData.getEntityClass().getName();
     }
 
+    // 获取JPAID字符串
     public String getJPAIdString(Object value) {
         EntityMetaData metaData = getEntityMetaData(value.getClass());
         if (!metaData.isJPAEntity()) {
@@ -87,6 +91,7 @@ public class JPAEntityMappings {
         return getIdString(idValue);
     }
 
+    // 获取ID值
     public Object getIdValue(Object value, EntityMetaData metaData) {
         try {
             if (metaData.getIdMethod() != null) {
@@ -106,6 +111,7 @@ public class JPAEntityMappings {
         throw new FlowableException("Cannot get id from JPA Entity, no id method/field set");
     }
 
+    // 获取JPA实体
     public Object getJPAEntity(String className, String idString) {
         Class<?> entityClass = null;
         entityClass = ReflectUtil.loadClass(className);
@@ -117,6 +123,7 @@ public class JPAEntityMappings {
         return findEntity(entityClass, primaryKey);
     }
 
+    // 查找实体
     private Object findEntity(Class<?> entityClass, Object primaryKey) {
         EntityManager em = Context.getCommandContext().getSession(EntityManagerSession.class).getEntityManager();
 
@@ -127,6 +134,7 @@ public class JPAEntityMappings {
         return entity;
     }
 
+    // 创建ID实例
     public Object createId(EntityMetaData metaData, String string) {
         Class<?> type = metaData.getIdType();
         // According to JPA-spec all primitive types (and wrappers) are
@@ -163,6 +171,7 @@ public class JPAEntityMappings {
         }
     }
 
+    // 获取ID字符串
     public String getIdString(Object value) {
         if (value == null) {
             throw new FlowableIllegalArgumentException("Value of primary key for JPA-Entity cannot be null");

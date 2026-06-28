@@ -56,20 +56,24 @@ public class ActivityInstanceEntityManagerImpl
         this.usePrefixId = processEngineConfiguration.isUsePrefixId();
     }
 
+    // 根据活动ID查找活动实例
     protected List<ActivityInstanceEntity> findUnfinishedActivityInstancesByExecutionAndActivityId(String executionId, String activityId) {
         return dataManager.findUnfinishedActivityInstancesByExecutionAndActivityId(executionId, activityId);
     }
     
+    // 根据活动ID查找活动实例
     @Override
     public List<ActivityInstanceEntity> findActivityInstancesByExecutionAndActivityId(String executionId, String activityId) {
         return dataManager.findActivityInstancesByExecutionIdAndActivityId(executionId, activityId);
     }
     
+    // 根据流程实例查找活动实例
     @Override
     public List<ActivityInstanceEntity> findActivityInstancesByProcessInstanceId(String processInstanceId, boolean includeDeleted) {
         return dataManager.findActivityInstancesByProcessInstanceId(processInstanceId, includeDeleted);
     }
 
+    // 根据任务查找活动实例
     @Override
     public ActivityInstanceEntity findActivityInstanceByTaskId(String taskId) {
         return dataManager.findActivityInstanceByTaskId(taskId);
@@ -80,26 +84,31 @@ public class ActivityInstanceEntityManagerImpl
         dataManager.deleteActivityInstancesByProcessInstanceId(processInstanceId);
     }
 
+    // 根据条件统计活动实例数量
     @Override
     public long findActivityInstanceCountByQueryCriteria(ActivityInstanceQueryImpl historicActivityInstanceQuery) {
         return dataManager.findActivityInstanceCountByQueryCriteria(historicActivityInstanceQuery);
     }
 
+    // 根据条件查找活动实例
     @Override
     public List<ActivityInstance> findActivityInstancesByQueryCriteria(ActivityInstanceQueryImpl historicActivityInstanceQuery) {
         return dataManager.findActivityInstancesByQueryCriteria(historicActivityInstanceQuery);
     }
 
+    // 根据原生查找活动实例
     @Override
     public List<ActivityInstance> findActivityInstancesByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findActivityInstancesByNativeQuery(parameterMap);
     }
 
+    // 根据原生统计活动实例数量
     @Override
     public long findActivityInstanceCountByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findActivityInstanceCountByNativeQuery(parameterMap);
     }
 
+    // 记录活动开始的历史
     @Override
     public void recordActivityStart(ExecutionEntity executionEntity) {
         ActivityInstance activityInstance = recordRuntimeActivityStart(executionEntity);
@@ -108,6 +117,7 @@ public class ActivityInstanceEntityManagerImpl
         }
     }
 
+    // 记录活动结束的历史
     @Override
     public void recordActivityEnd(ExecutionEntity executionEntity, String deleteReason) {
         ActivityInstance activityInstance = recordActivityInstanceEnd(executionEntity, deleteReason);
@@ -143,6 +153,7 @@ public class ActivityInstanceEntityManagerImpl
         getHistoryManager().recordProcessInstanceStart(subProcessInstance);
     }
 
+    // 记录任务创建的历史
     @Override
     public void recordTaskCreated(TaskEntity task, ExecutionEntity execution) {
         recordActivityTaskCreated(task, execution);
@@ -189,6 +200,7 @@ public class ActivityInstanceEntityManagerImpl
         getHistoryManager().updateActivity(executionEntity, oldActivityId, newFlowElement, task, getClock().getCurrentTime());
     }
 
+    // 更新流程定义
     @Override
     public void updateActivityInstancesProcessDefinitionId(String newProcessDefinitionId, String processInstanceId) {
         ActivityInstanceQueryImpl activityQuery = new ActivityInstanceQueryImpl();
@@ -241,6 +253,7 @@ public class ActivityInstanceEntityManagerImpl
         return activityInstance;
     }
 
+    // 获取受理人
     @SuppressWarnings("unchecked")
     protected Object getOriginalAssignee(TaskEntity taskEntity) {
         if (taskEntity.getOriginalPersistentState() != null) {
@@ -262,6 +275,7 @@ public class ActivityInstanceEntityManagerImpl
         return null;
     }
 
+    // 创建活动实例
     protected ActivityInstance createActivityInstance(ExecutionEntity executionEntity) {
         ActivityInstance activityInstance = null;
         if (executionEntity.getActivityId() != null && executionEntity.getCurrentFlowElement() != null) {
@@ -311,6 +325,7 @@ public class ActivityInstanceEntityManagerImpl
         return activityInstance;
     }
 
+    // 查找活动实例
     @Override
     public ActivityInstanceEntity findUnfinishedActivityInstance(ExecutionEntity execution) {
         return findUnfinishedActivityInstance(execution, false);
@@ -352,6 +367,7 @@ public class ActivityInstanceEntityManagerImpl
         return null;
     }
 
+    // 创建活动实例
     protected ActivityInstanceEntity createActivityInstanceEntity(ExecutionEntity execution) {
         IdGenerator idGenerator = engineConfiguration.getIdGenerator();
 

@@ -94,8 +94,10 @@ public interface VariableInstanceQuery extends Query<VariableInstanceQuery, Vari
      */
     VariableInstanceQuery excludeLocalVariables();
 
+    // 排序数据
     VariableInstanceQuery orderByProcessInstanceId();
 
+    // 排序数据
     VariableInstanceQuery orderByVariableName();
 
 }

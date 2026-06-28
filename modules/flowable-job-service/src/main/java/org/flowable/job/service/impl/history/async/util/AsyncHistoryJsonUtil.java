@@ -112,6 +112,7 @@ public class AsyncHistoryJsonUtil {
         }
     }
 
+    // 转换为基础64
     public static String convertToBase64(VariableInstanceEntity variable) {
         byte[] bytes = variable.getBytes();
         if (bytes != null) {
@@ -121,6 +122,7 @@ public class AsyncHistoryJsonUtil {
         }
     }
     
+    // 获取字符串FromJSON
     public static String getStringFromJson(ObjectNode objectNode, String fieldName) {
         if (objectNode.has(fieldName)) {
             return objectNode.get(fieldName).asString();
@@ -128,11 +130,13 @@ public class AsyncHistoryJsonUtil {
         return null;
     }
 
+    // 获取日期FromJSON
     public static Date getDateFromJson(ObjectNode objectNode, String fieldName) {
         String s = getStringFromJson(objectNode, fieldName);
         return AsyncHistoryDateUtil.parseDate(s);
     }
 
+    // 获取整数FromJSON
     public static Integer getIntegerFromJson(ObjectNode objectNode, String fieldName) {
         String s = getStringFromJson(objectNode, fieldName);
         if (StringUtils.isNotEmpty(s)) {
@@ -141,6 +145,7 @@ public class AsyncHistoryJsonUtil {
         return null;
     }
     
+    // 获取双精度FromJSON
     public static Double getDoubleFromJson(ObjectNode objectNode, String fieldName) {
         String s = getStringFromJson(objectNode, fieldName);
         if (StringUtils.isNotEmpty(s)) {
@@ -149,6 +154,7 @@ public class AsyncHistoryJsonUtil {
         return null;
     }
     
+    // 获取长整数FromJSON
     public static Long getLongFromJson(ObjectNode objectNode, String fieldName) {
         String s = getStringFromJson(objectNode, fieldName);
         if (StringUtils.isNotEmpty(s)) {
@@ -157,11 +163,13 @@ public class AsyncHistoryJsonUtil {
         return null;
     }
     
+    // 获取布尔FromJSON
     public static Boolean getBooleanFromJson(ObjectNode objectNode, String fieldName, Boolean defaultValue) {
         Boolean value = getBooleanFromJson(objectNode, fieldName);
         return value != null ? value : defaultValue;
     }
     
+    // 获取布尔FromJSON
     public static Boolean getBooleanFromJson(ObjectNode objectNode, String fieldName) {
         String s = getStringFromJson(objectNode, fieldName);
         if (StringUtils.isNotEmpty(s)) {

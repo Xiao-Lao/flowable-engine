@@ -32,26 +32,31 @@ public class BatchEntityManagerImpl
         super(batchServiceConfiguration, batchServiceConfiguration.getEngineName(), batchDataManager);
     }
     
+    // 按搜索关键字查找批处理记录
     @Override
     public List<Batch> findBatchesBySearchKey(String searchKey) {
         return dataManager.findBatchesBySearchKey(searchKey);
     }
     
+    // 查找所有批处理记录
     @Override
     public List<Batch> findAllBatches() {
         return dataManager.findAllBatches();
     }
     
+    // 查找符合查询条件的批处理列表
     @Override
     public List<Batch> findBatchesByQueryCriteria(BatchQueryImpl batchQuery) {
         return dataManager.findBatchesByQueryCriteria(batchQuery);
     }
 
+    // 查找符合查询条件的批处理数量
     @Override
     public long findBatchCountByQueryCriteria(BatchQueryImpl batchQuery) {
         return dataManager.findBatchCountByQueryCriteria(batchQuery);
     }
 
+    // 创建批处理实例
     @Override
     public BatchEntity createBatch(BatchBuilder batchBuilder) {
         BatchEntity batchEntity = dataManager.create();
@@ -78,11 +83,13 @@ public class BatchEntityManagerImpl
         return batchEntity;
     }
 
+    // 批量删除批处理记录
     @Override
     public void deleteBatches(BatchQueryImpl batchQuery) {
         dataManager.deleteBatches(batchQuery);
     }
 
+    // 执行删除操作
     @Override
     public void delete(String batchId) {
         BatchEntity batch = dataManager.findById(batchId);

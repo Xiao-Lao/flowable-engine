@@ -61,6 +61,7 @@ public class CreateAttachmentCmd implements Command<Attachment> {
         this.url = url;
     }
 
+    // 执行创建附件 - 查找目标实体、持久化新实体、发布引擎事件
     @Override
     public Attachment execute(CommandContext commandContext) {
 
@@ -135,6 +136,7 @@ public class CreateAttachmentCmd implements Command<Attachment> {
         return attachment;
     }
 
+    // 任务
     protected TaskEntity verifyTaskParameters(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         TaskEntity task = processEngineConfiguration.getTaskServiceConfiguration().getTaskService().getTask(taskId);
@@ -150,6 +152,7 @@ public class CreateAttachmentCmd implements Command<Attachment> {
         return task;
     }
 
+    // 执行实例
     protected ExecutionEntity verifyExecutionParameters(CommandContext commandContext) {
         ExecutionEntity execution = CommandContextUtil.getExecutionEntityManager(commandContext).findById(processInstanceId);
 

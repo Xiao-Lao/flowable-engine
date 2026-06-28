@@ -57,6 +57,7 @@ public class EscalationPropagation {
         propagateEscalation(escalation.getEscalationCode(), escalation.getName(), execution);
     }
 
+    // 传播升级事件 - 向上查找匹配的升级捕获边界事件
     public static void propagateEscalation(String escalationCode, String escalationName, DelegateExecution execution) {
         Map<String, List<Event>> eventMap = new HashMap<>();
         Set<String> rootProcessDefinitionIds = new HashSet<>();
@@ -84,6 +85,7 @@ public class EscalationPropagation {
         }
     }
 
+    // 执行Catch
     protected static void executeCatch(Map<String, List<Event>> eventMap, DelegateExecution delegateExecution, String escalationCode, String escalationName) {
         Set<String> toDeleteProcessInstanceIds = new HashSet<>();
         
@@ -181,6 +183,7 @@ public class EscalationPropagation {
         }
     }
 
+    // 执行事件处理器 - 激活捕获到的事件节点并继续流程执行
     protected static void executeEventHandler(Event event, ExecutionEntity parentExecution, ExecutionEntity currentExecution, String escalationCode, String escalationName) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
         FlowableEventDispatcher eventDispatcher = null;
@@ -223,6 +226,7 @@ public class EscalationPropagation {
         }
     }
 
+    // 查找能捕获该事件的边界事件或事件子流程定义
     protected static Map<String, List<Event>> findCatchingEventsForProcess(String processDefinitionId, String escalationCode) {
         Map<String, List<Event>> eventMap = new HashMap<>();
         Process process = ProcessDefinitionUtil.getProcess(processDefinitionId);
@@ -278,6 +282,7 @@ public class EscalationPropagation {
         return eventMap;
     }
     
+    // 获取事件 - 包含查找或计算逻辑
     protected static Event getCatchEventFromList(List<Event> events, ExecutionEntity parentExecution) {
         Event selectedEvent = null;
         String selectedEventEscalationCode = null;
@@ -303,6 +308,7 @@ public class EscalationPropagation {
         return selectedEvent;
     }
         
+    // 获取事件 - 包含查找或计算逻辑
     protected static EscalationEventDefinition getEscalationEventDefinition(Event event) {
         for (EventDefinition eventDefinition : event.getEventDefinitions()) {
             if (eventDefinition instanceof EscalationEventDefinition) {

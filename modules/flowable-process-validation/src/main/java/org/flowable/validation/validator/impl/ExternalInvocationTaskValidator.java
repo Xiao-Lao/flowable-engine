@@ -27,6 +27,7 @@ import org.flowable.validation.validator.ProcessLevelValidator;
 
 public abstract class ExternalInvocationTaskValidator extends ProcessLevelValidator {
 
+    // 校验邮件任务字段声明的合法性
     protected void validateFieldDeclarationsForEmail(org.flowable.bpmn.model.Process process, TaskWithFieldExtensions task, List<FieldExtension> fieldExtensions, ProcessValidationContext validationContext) {
         boolean recipientDefined = false;
         boolean textOrHtmlDefined = false;
@@ -63,6 +64,7 @@ public abstract class ExternalInvocationTaskValidator extends ProcessLevelValida
         }
     }
 
+    // 校验Shell任务字段声明的合法性
     protected void validateFieldDeclarationsForShell(org.flowable.bpmn.model.Process process, TaskWithFieldExtensions task, List<FieldExtension> fieldExtensions, ProcessValidationContext validationContext) {
         boolean shellCommandDefined = false;
 
@@ -85,6 +87,7 @@ public abstract class ExternalInvocationTaskValidator extends ProcessLevelValida
         }
     }
 
+    // 校验DMN任务字段声明的合法性
     protected void validateFieldDeclarationsForDmn(org.flowable.bpmn.model.Process process, TaskWithFieldExtensions task, List<FieldExtension> fieldExtensions, ProcessValidationContext validationContext) {
         boolean keyDefined = false;
 
@@ -107,6 +110,7 @@ public abstract class ExternalInvocationTaskValidator extends ProcessLevelValida
         }
     }
 
+    // 校验HTTP任务字段声明的合法性
     protected void validateFieldDeclarationsForHttp(org.flowable.bpmn.model.Process process, TaskWithFieldExtensions task, List<FieldExtension> fieldExtensions, ProcessValidationContext validationContext) {
         boolean requestMethodDefined = false;
         boolean requestUrlDefined = false;
@@ -136,12 +140,14 @@ public abstract class ExternalInvocationTaskValidator extends ProcessLevelValida
 
     }
     
+    // 校验Case任务字段声明的合法性
     protected void validateFieldDeclarationsForCase(org.flowable.bpmn.model.Process process, CaseServiceTask caseServiceTask, ProcessValidationContext validationContext) {
         if (StringUtils.isEmpty(caseServiceTask.getCaseDefinitionKey())) {
             validationContext.addError(Problems.CASE_TASK_NO_CASE_DEFINITION_KEY, process, caseServiceTask, "No case definition key is defined on the case task");
         }
     }
     
+    // 校验发送事件任务字段声明的合法性
     protected void validateFieldDeclarationsForSendEventTask(org.flowable.bpmn.model.Process process, SendEventServiceTask sendEventServiceTask, ProcessValidationContext validationContext) {
         if (StringUtils.isEmpty(sendEventServiceTask.getEventType())) {
             validationContext.addError(Problems.SEND_EVENT_TASK_NO_EVENT_TYPE, process, sendEventServiceTask, "No event type is defined on the send event task");
@@ -155,6 +161,7 @@ public abstract class ExternalInvocationTaskValidator extends ProcessLevelValida
         }
     }
 
+    // 校验外部工作任务配置的合法性
     protected void validateExternalWorkerTask(org.flowable.bpmn.model.Process process, ExternalWorkerServiceTask externalWorkerServiceTask, ProcessValidationContext validationContext) {
         if (StringUtils.isEmpty(externalWorkerServiceTask.getTopic())) {
             validationContext.addError(Problems.EXTERNAL_WORKER_TASK_NO_TOPIC, process, externalWorkerServiceTask, "No topic is defined on the external worker task");

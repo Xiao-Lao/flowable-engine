@@ -16,6 +16,7 @@ import org.flowable.engine.impl.persistence.entity.ExecutionEntity;
 
 public interface EndProcessInstanceInterceptor {
 
+    // 在流程实例结束之前的拦截处理
     void beforeEndProcessInstance(ExecutionEntity processInstance, String state);
 
     void afterEndProcessInstance(String processInstanceId, String state);

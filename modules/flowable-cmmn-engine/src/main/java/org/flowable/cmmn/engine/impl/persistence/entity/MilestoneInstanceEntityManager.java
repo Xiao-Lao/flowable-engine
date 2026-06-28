@@ -23,16 +23,22 @@ import org.flowable.common.engine.impl.persistence.entity.EntityManager;
  */
 public interface MilestoneInstanceEntityManager extends EntityManager<MilestoneInstanceEntity> {
     
+    // 创建里程碑实例查询
     MilestoneInstanceQuery createMilestoneInstanceQuery();
 
+    // 查找里程碑实例查询条件
     List<MilestoneInstance> findMilestoneInstancesByQueryCriteria(MilestoneInstanceQuery query);
 
+    // 查找里程碑实例数量查询条件
     long findMilestoneInstanceCountByQueryCriteria(MilestoneInstanceQuery query);
     
+    // 更新里程碑实例案例定义ID
     void updateMilestoneInstancesCaseDefinitionId(String caseInstanceId, String caseDefinitionId);
     
+    // 删除案例定义ID
     void deleteByCaseDefinitionId(String caseDefinitionId);
     
+    // 删除案例实例ID
     void deleteByCaseInstanceId(String caseInstanceId);
 
 }

@@ -40,6 +40,7 @@ public class BoundaryEscalationEventActivityBehavior extends BoundaryEventActivi
         this.escalation = escalation;
     }
 
+    // 执行边界升级的运行时行为 - 发布引擎事件
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = Context.getCommandContext();

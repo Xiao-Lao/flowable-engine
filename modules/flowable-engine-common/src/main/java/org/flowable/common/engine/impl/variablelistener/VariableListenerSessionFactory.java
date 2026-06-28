@@ -18,11 +18,13 @@ import org.flowable.common.engine.impl.interceptor.SessionFactory;
 
 public class VariableListenerSessionFactory implements SessionFactory {
     
+    // 返回变量监听器会话类型
     @Override
     public Class<?> getSessionType() {
         return VariableListenerSession.class;
     }
 
+    // 创建变量监听器会话实例
     @Override
     public Session openSession(CommandContext commandContext) {
         return new VariableListenerSession();

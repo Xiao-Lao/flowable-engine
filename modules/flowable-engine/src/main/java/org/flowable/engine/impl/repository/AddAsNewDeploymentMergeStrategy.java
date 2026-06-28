@@ -30,6 +30,7 @@ import org.flowable.engine.repository.ProcessDefinition;
  */
 public class AddAsNewDeploymentMergeStrategy implements DeploymentMergeStrategy {
 
+    // 准备Merge
     @Override
     public void prepareMerge(CommandContext commandContext, String deploymentId, String newTenantId) {
         List<ProcessDefinition> processDefinitions = new ProcessDefinitionQueryImpl().deploymentId(deploymentId).list();

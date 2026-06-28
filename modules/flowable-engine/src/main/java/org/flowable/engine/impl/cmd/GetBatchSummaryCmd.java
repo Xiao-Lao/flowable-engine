@@ -25,6 +25,7 @@ public class GetBatchSummaryCmd implements Command<BatchSummary> {
         this.batchId = batchId;
     }
 
+    // 执行获取操作
     @Override
     public BatchSummary execute(CommandContext commandContext) {
         return CommandContextUtil.getBatchService(commandContext).calculateBatchSummary(batchId);

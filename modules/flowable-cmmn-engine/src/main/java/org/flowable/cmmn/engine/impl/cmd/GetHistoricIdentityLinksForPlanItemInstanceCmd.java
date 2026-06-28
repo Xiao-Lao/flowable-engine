@@ -32,6 +32,7 @@ public class GetHistoricIdentityLinksForPlanItemInstanceCmd implements Command<L
     
     protected String planItemInstanceId;
 
+    // 构造函数，初始化相关组件和配置
     public GetHistoricIdentityLinksForPlanItemInstanceCmd(String planItemInstanceId) {
         if (planItemInstanceId == null) {
             throw new FlowableIllegalArgumentException("planItemInstanceId is required");
@@ -39,6 +40,7 @@ public class GetHistoricIdentityLinksForPlanItemInstanceCmd implements Command<L
         this.planItemInstanceId = planItemInstanceId;
     }
 
+    // 执行核心操作逻辑
     @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public List<HistoricIdentityLink> execute(CommandContext commandContext) {

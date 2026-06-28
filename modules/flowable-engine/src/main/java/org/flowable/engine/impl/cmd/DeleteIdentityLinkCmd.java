@@ -50,6 +50,7 @@ public class DeleteIdentityLinkCmd extends NeedsActiveTaskCmd<Void> {
         this.type = type;
     }
 
+    // 校验 - 确保操作前置条件满足
     protected void validateParams(String userId, String groupId, String type, String taskId) {
         if (taskId == null) {
             throw new FlowableIllegalArgumentException("taskId is null");
@@ -71,6 +72,7 @@ public class DeleteIdentityLinkCmd extends NeedsActiveTaskCmd<Void> {
         }
     }
 
+    // 执行删除身份关联 - 委托TaskHelper处理任务完成、记录历史、兼容Flowable5旧版本
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
         if (task.getProcessDefinitionId() != null && Flowable5Util.isFlowable5ProcessDefinitionId(commandContext, task.getProcessDefinitionId())) {

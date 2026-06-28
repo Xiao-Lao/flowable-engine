@@ -31,6 +31,7 @@ public class DeleteModelCmd implements Command<Void>, Serializable {
         this.modelId = modelId;
     }
 
+    // 执行删除流程模型 - 校验参数、执行删除操作
     @Override
     public Void execute(CommandContext commandContext) {
         if (modelId == null) {

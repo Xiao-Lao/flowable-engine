@@ -37,6 +37,7 @@ public class ProcessDefinitionEntityManagerImpl
         super(processEngineConfiguration, processDefinitionDataManager);
     }
 
+    // 删除实体
     @Override
     public void delete(ProcessDefinitionEntity entity, boolean fireDeleteEvent) {
         // There is no delete statement for deleting a single ProcessDefinition
@@ -44,21 +45,25 @@ public class ProcessDefinitionEntityManagerImpl
         throw new FlowableException("Deleting a single process definition is not supported");
     }
 
+    // 查找流程定义
     @Override
     public ProcessDefinitionEntity findLatestProcessDefinitionByKey(String processDefinitionKey) {
         return dataManager.findLatestProcessDefinitionByKey(processDefinitionKey);
     }
 
+    // 根据租户查找流程定义
     @Override
     public ProcessDefinitionEntity findLatestProcessDefinitionByKeyAndTenantId(String processDefinitionKey, String tenantId) {
         return dataManager.findLatestProcessDefinitionByKeyAndTenantId(processDefinitionKey, tenantId);
     }
     
+    // 查找流程定义
     @Override
     public ProcessDefinitionEntity findLatestDerivedProcessDefinitionByKey(String processDefinitionKey) {
         return dataManager.findLatestDerivedProcessDefinitionByKey(processDefinitionKey);
     }
 
+    // 根据租户查找流程定义
     @Override
     public ProcessDefinitionEntity findLatestDerivedProcessDefinitionByKeyAndTenantId(String processDefinitionKey, String tenantId) {
         return dataManager.findLatestDerivedProcessDefinitionByKeyAndTenantId(processDefinitionKey, tenantId);
@@ -69,36 +74,43 @@ public class ProcessDefinitionEntityManagerImpl
         dataManager.deleteProcessDefinitionsByDeploymentId(deploymentId);
     }
 
+    // 根据条件查找流程定义
     @Override
     public List<ProcessDefinition> findProcessDefinitionsByQueryCriteria(ProcessDefinitionQueryImpl processDefinitionQuery) {
         return dataManager.findProcessDefinitionsByQueryCriteria(processDefinitionQuery);
     }
 
+    // 根据条件统计流程定义数量
     @Override
     public long findProcessDefinitionCountByQueryCriteria(ProcessDefinitionQueryImpl processDefinitionQuery) {
         return dataManager.findProcessDefinitionCountByQueryCriteria(processDefinitionQuery);
     }
 
+    // 根据部署查找流程定义
     @Override
     public ProcessDefinitionEntity findProcessDefinitionByDeploymentAndKey(String deploymentId, String processDefinitionKey) {
         return dataManager.findProcessDefinitionByDeploymentAndKey(deploymentId, processDefinitionKey);
     }
 
+    // 根据部署查找流程定义
     @Override
     public ProcessDefinitionEntity findProcessDefinitionByDeploymentAndKeyAndTenantId(String deploymentId, String processDefinitionKey, String tenantId) {
         return dataManager.findProcessDefinitionByDeploymentAndKeyAndTenantId(deploymentId, processDefinitionKey, tenantId);
     }
 
+    // 根据部署查找流程定义
     @Override
     public ProcessDefinitionEntity findProcessDefinitionByParentDeploymentAndKey(String parentDeploymentId, String processDefinitionKey) {
         return dataManager.findProcessDefinitionByParentDeploymentAndKey(parentDeploymentId, processDefinitionKey);
     }
 
+    // 根据部署查找流程定义
     @Override
     public ProcessDefinitionEntity findProcessDefinitionByParentDeploymentAndKeyAndTenantId(String parentDeploymentId, String processDefinitionKey, String tenantId) {
         return dataManager.findProcessDefinitionByParentDeploymentAndKeyAndTenantId(parentDeploymentId, processDefinitionKey, tenantId);
     }
 
+    // 查找流程定义
     @Override
     public ProcessDefinition findProcessDefinitionByKeyAndVersionAndTenantId(String processDefinitionKey, Integer processDefinitionVersion, String tenantId) {
         if (tenantId == null || ProcessEngineConfiguration.NO_TENANT_ID.equals(tenantId)) {
@@ -108,11 +120,13 @@ public class ProcessDefinitionEntityManagerImpl
         }
     }
 
+    // 根据原生查找流程定义
     @Override
     public List<ProcessDefinition> findProcessDefinitionsByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findProcessDefinitionsByNativeQuery(parameterMap);
     }
 
+    // 根据原生统计流程定义数量
     @Override
     public long findProcessDefinitionCountByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findProcessDefinitionCountByNativeQuery(parameterMap);

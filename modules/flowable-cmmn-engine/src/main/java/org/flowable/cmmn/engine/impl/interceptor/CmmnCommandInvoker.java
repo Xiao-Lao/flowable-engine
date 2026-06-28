@@ -52,6 +52,7 @@ public class CmmnCommandInvoker extends AbstractCommandInterceptor {
         this.agendaOperationExecutionListeners = agendaOperationExecutionListeners;
     }
 
+    // 执行核心操作逻辑
     @SuppressWarnings("unchecked")
     @Override
     public <T> T execute(final CommandConfig config, final Command<T> command, final CommandExecutor commandExecutor) {
@@ -80,6 +81,7 @@ public class CmmnCommandInvoker extends AbstractCommandInterceptor {
         return (T) commandContext.getResult();
     }
 
+    // 执行操作
     protected void executeOperations(CommandContext commandContext, boolean isStoreCaseInstanceIdOfNoOperation) {
         CmmnEngineAgenda agenda = CommandContextUtil.getAgenda(commandContext);
         while (!agenda.isEmpty()) {
@@ -135,6 +137,7 @@ public class CmmnCommandInvoker extends AbstractCommandInterceptor {
         }
     }
 
+    // 执行操作
     protected void executeOperation(CommandContext commandContext, boolean isStoreCaseInstanceIdOfNoOperation, Runnable runnable) {
 
         if (runnable instanceof CmmnOperation operation) {
@@ -203,6 +206,7 @@ public class CmmnCommandInvoker extends AbstractCommandInterceptor {
         }
     }
 
+    // 设置下一个
     @Override
     public void setNext(CommandInterceptor next) {
         throw new UnsupportedOperationException("CommandInvoker must be the last interceptor in the chain");

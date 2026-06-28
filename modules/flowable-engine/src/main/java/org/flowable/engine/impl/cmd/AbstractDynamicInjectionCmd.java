@@ -43,6 +43,7 @@ import org.flowable.task.service.impl.persistence.entity.TaskEntity;
 
 public abstract class AbstractDynamicInjectionCmd {
 
+    // 创建流程定义实例
     protected void createDerivedProcessDefinitionForTask(CommandContext commandContext, String taskId) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         TaskEntity taskEntity = processEngineConfiguration.getTaskServiceConfiguration().getTaskService().getTask(taskId);
@@ -50,11 +51,13 @@ public abstract class AbstractDynamicInjectionCmd {
         createDerivedProcessDefinition(commandContext, processInstance);
     }
 
+    // 创建流程实例实例
     protected void createDerivedProcessDefinitionForProcessInstance(CommandContext commandContext, String processInstanceId) {
         ProcessInstance processInstance = CommandContextUtil.getExecutionEntityManager(commandContext).findById(processInstanceId);
         createDerivedProcessDefinition(commandContext, processInstance);
     }
 
+    // 创建流程定义实例
     protected void createDerivedProcessDefinition(CommandContext commandContext, ProcessInstance processInstance) {
         ProcessDefinitionEntity originalProcessDefinitionEntity = CommandContextUtil.getProcessDefinitionEntityManager(commandContext).findById(processInstance.getProcessDefinitionId());
         DeploymentEntity deploymentEntity = createDerivedDeployment(commandContext, originalProcessDefinitionEntity);
@@ -64,6 +67,7 @@ public abstract class AbstractDynamicInjectionCmd {
         updateExecutions(commandContext, derivedProcessDefinitionEntity, (ExecutionEntity) processInstance, bpmnModel);
     }
 
+    // 创建部署实例
     protected DeploymentEntity createDerivedDeployment(CommandContext commandContext, ProcessDefinitionEntity processDefinitionEntity) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         DeploymentEntityManager deploymentEntityManager = processEngineConfiguration.getDeploymentEntityManager();
@@ -87,12 +91,14 @@ public abstract class AbstractDynamicInjectionCmd {
         return newDeploymentEntity;
     }
 
+    // 模型
     protected void storeBpmnModelAsByteArray(CommandContext commandContext, BpmnModel bpmnModel, DeploymentEntity deploymentEntity, String resourceName) {
         BpmnXMLConverter bpmnXMLConverter = new BpmnXMLConverter();
         byte[] bytes = bpmnXMLConverter.convertToXML(bpmnModel);
         BaseDynamicSubProcessInjectUtil.addResource(commandContext, deploymentEntity, resourceName, bytes);
     }
 
+    // 部署部署
     protected ProcessDefinitionEntity deployDerivedDeploymentEntity(CommandContext commandContext, 
             DeploymentEntity deploymentEntity, ProcessDefinitionEntity originalProcessDefinitionEntity) {
 
@@ -114,6 +120,7 @@ public abstract class AbstractDynamicInjectionCmd {
         return deploymentEntity.getDeployedArtifacts(ProcessDefinitionEntity.class).get(0);
     }
 
+    // 创建模型实例
     protected BpmnModel createBpmnModel(CommandContext commandContext, ProcessDefinitionEntity originalProcessDefinitionEntity, DeploymentEntity newDeploymentEntity) {
         ResourceEntity originalBpmnResource = CommandContextUtil.getResourceEntityManager(commandContext)
                 .findResourceByDeploymentIdAndResourceName(originalProcessDefinitionEntity.getDeploymentId(), originalProcessDefinitionEntity.getResourceName());
@@ -124,9 +131,11 @@ public abstract class AbstractDynamicInjectionCmd {
         return bpmnModel;
     }
 
+    // 更新
     protected abstract void updateBpmnProcess(CommandContext commandContext, org.flowable.bpmn.model.Process process, 
             BpmnModel bpmnModel, ProcessDefinitionEntity originalProcessDefinitionEntity, DeploymentEntity newDeploymentEntity);
 
+    // 更新执行实例
     protected void updateExecutions(CommandContext commandContext, ProcessDefinitionEntity processDefinitionEntity, ExecutionEntity processInstance, BpmnModel bpmnModel) {
         String previousProcessDefinitionId = processInstance.getProcessDefinitionId();
         processInstance.setProcessDefinitionId(processDefinitionEntity.getId());
@@ -182,9 +191,11 @@ public abstract class AbstractDynamicInjectionCmd {
         updateExecutions(commandContext, processDefinitionEntity, processInstance, childExecutions);
     }
 
+    // 更新执行实例
     protected abstract void updateExecutions(CommandContext commandContext, 
             ProcessDefinitionEntity processDefinitionEntity, ExecutionEntity processInstance, List<ExecutionEntity> childExecutions);
     
+    // 创建WayPoints
     protected List<GraphicInfo> createWayPoints(double x1, double y1, double x2, double y2) {
         List<GraphicInfo> wayPoints = new ArrayList<>();
         wayPoints.add(new GraphicInfo(x1, y1));
@@ -193,6 +204,7 @@ public abstract class AbstractDynamicInjectionCmd {
         return wayPoints;
     }
     
+    // 创建WayPoints
     protected List<GraphicInfo> createWayPoints(double x1, double y1, double x2, double y2, double x3, double y3) {
         List<GraphicInfo> wayPoints = createWayPoints(x1, y1, x2, y2);
         wayPoints.add(new GraphicInfo(x3, y3));

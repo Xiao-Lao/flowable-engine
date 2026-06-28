@@ -26,6 +26,7 @@ public class LoggingExtension implements BeforeTestExecutionCallback, AfterTestE
     private static final Logger LOGGER = LoggerFactory.getLogger(LoggingExtension.class);
     private static final String EMPTY_LINE = "\n";
 
+    // 测试执行前记录测试名称
     @Override
     public void beforeTestExecution(ExtensionContext context) throws Exception {
         LOGGER.debug(EMPTY_LINE);
@@ -33,6 +34,7 @@ public class LoggingExtension implements BeforeTestExecutionCallback, AfterTestE
             context.getRequiredTestMethod().getName());
     }
 
+    // 测试执行后记录完成状态
     @Override
     public void afterTestExecution(ExtensionContext context) throws Exception {
         context.getExecutionException().ifPresent(LoggingExtension::logExecutionException);
@@ -42,6 +44,7 @@ public class LoggingExtension implements BeforeTestExecutionCallback, AfterTestE
         LOGGER.debug(EMPTY_LINE);
     }
 
+    // 记录测试执行中的异常信息
     protected static void logExecutionException(Throwable ex) {
         if (ex instanceof AssertionError) {
             LOGGER.error(EMPTY_LINE);

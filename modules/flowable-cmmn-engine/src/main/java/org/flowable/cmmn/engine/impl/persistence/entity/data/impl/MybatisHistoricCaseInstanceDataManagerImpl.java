@@ -51,17 +51,20 @@ public class MybatisHistoricCaseInstanceDataManagerImpl extends AbstractCmmnData
         return new HistoricCaseInstanceEntityImpl(caseInstance);
     }
 
+    // 查找历史案例实例案例定义ID
     @Override
     public List<HistoricCaseInstanceEntity> findHistoricCaseInstancesByCaseDefinitionId(String caseDefinitionId) {
         return getList("selectHistoricCaseInstancesByCaseDefinitionId", caseDefinitionId, historicCaseInstanceByCaseDefinitionIdMatcher, true);
     }
 
+    // 查找历史案例实例ID列表父级ID列表
     @Override
     @SuppressWarnings("unchecked")
     public List<String> findHistoricCaseInstanceIdsByParentIds(Collection<String> caseInstanceIds) {
         return getDbSqlSession().selectList("selectHistoricCaseInstanceIdsByParentIds", createSafeInValuesList(caseInstanceIds));
     }
 
+    // 查找条件
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricCaseInstance> findByCriteria(HistoricCaseInstanceQueryImpl query) {
@@ -69,12 +72,14 @@ public class MybatisHistoricCaseInstanceDataManagerImpl extends AbstractCmmnData
         return getDbSqlSession().selectList("selectHistoricCaseInstancesByQueryCriteria", query, getManagedEntityClass());
     }
 
+    // 统计条件数量
     @Override
     public long countByCriteria(HistoricCaseInstanceQueryImpl query) {
         setSafeInValueLists(query);
         return (Long) getDbSqlSession().selectOne("selectHistoricCaseInstanceCountByQueryCriteria", query);
     }
 
+    // 查找变量查询条件
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricCaseInstance> findWithVariablesByQueryCriteria(HistoricCaseInstanceQueryImpl historicCaseInstanceQuery) {
@@ -82,6 +87,7 @@ public class MybatisHistoricCaseInstanceDataManagerImpl extends AbstractCmmnData
         return getDbSqlSession().selectList("selectHistoricCaseInstancesWithVariablesByQueryCriteria", historicCaseInstanceQuery, getManagedEntityClass());
     }
 
+    // 查找ID列表条件
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricCaseInstance> findIdsByCriteria(HistoricCaseInstanceQueryImpl query) {
@@ -89,16 +95,19 @@ public class MybatisHistoricCaseInstanceDataManagerImpl extends AbstractCmmnData
         return getDbSqlSession().selectList("selectHistoricCaseInstanceIdsByQueryCriteria", query, getManagedEntityClass());
     }
 
+    // 删除案例定义ID
     @Override
     public void deleteByCaseDefinitionId(String caseDefinitionId) {
         getDbSqlSession().delete("deleteHistoricCaseInstanceByCaseDefinitionId", caseDefinitionId, getManagedEntityClass());
     }
 
+    // 删除历史案例实例
     @Override
     public void deleteHistoricCaseInstances(HistoricCaseInstanceQueryImpl historicCaseInstanceQuery) {
         getDbSqlSession().delete("bulkDeleteHistoricCaseInstances", historicCaseInstanceQuery, getManagedEntityClass());
     }
     
+    // 批量删除历史案例实例
     @Override
     public void bulkDeleteHistoricCaseInstances(Collection<String> caseInstanceIds) {
         getDbSqlSession().delete("bulkDeleteHistoricCaseInstancesByIds", createSafeInValuesList(caseInstanceIds), getManagedEntityClass());

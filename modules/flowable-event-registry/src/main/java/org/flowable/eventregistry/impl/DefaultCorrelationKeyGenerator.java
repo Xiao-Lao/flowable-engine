@@ -34,6 +34,7 @@ import org.flowable.eventregistry.api.CorrelationKeyGenerator;
  */
 public class DefaultCorrelationKeyGenerator implements CorrelationKeyGenerator<Map<String, Object>> {
 
+    // 将所有关联参数按键排序拼接后计算MD5哈希，生成唯一关联键
     @Override
     public String generateKey(Map<String, Object> source) {
         StringBuilder sb = new StringBuilder();

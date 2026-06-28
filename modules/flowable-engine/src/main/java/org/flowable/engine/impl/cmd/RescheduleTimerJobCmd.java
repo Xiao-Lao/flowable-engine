@@ -59,6 +59,7 @@ public class RescheduleTimerJobCmd implements Command<TimerJobEntity>, Serializa
         this.calendarName = calendarName;
     }
 
+    // 执行命令的核心逻辑
     @Override
     public TimerJobEntity execute(CommandContext commandContext) {
         TimerEventDefinition ted = new TimerEventDefinition();

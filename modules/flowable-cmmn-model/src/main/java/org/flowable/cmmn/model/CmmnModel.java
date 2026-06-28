@@ -57,6 +57,7 @@ public class CmmnModel {
 
     protected Map<String, String> namespaceMap = new LinkedHashMap<>();
 
+    // 添加案例定义到模型中
     public void addCase(Case caze) {
         cases.add(caze);
     }
@@ -65,6 +66,7 @@ public class CmmnModel {
         return cases.get(0);
     }
 
+    // 根据ID获取案例定义
     public Case getCaseById(String id) {
         for (Case caze : cases) {
             if (id.equals(caze.getId())) {
@@ -74,10 +76,12 @@ public class CmmnModel {
         return null;
     }
 
+    // 添加流程定义到模型中
     public void addProcess(Process process) {
         processes.add(process);
     }
 
+    // 根据ID获取流程定义
     public Process getProcessById(String id) {
         for (Process process : processes) {
             if (id.equals(process.getId())) {
@@ -87,10 +91,12 @@ public class CmmnModel {
         return null;
     }
 
+    // 添加决策定义到模型中
     public void addDecision(Decision decision) {
         decisions.add(decision);
     }
 
+    // 根据ID获取决策定义
     public Decision getDecisionById(String id) {
         for (Decision decision : decisions) {
             if (id.equals(decision.getId())) {
@@ -104,6 +110,7 @@ public class CmmnModel {
         return decisions;
     }
 
+    // 在所有案例中按ID查找计划项定义
     public PlanItemDefinition findPlanItemDefinition(String id) {
         PlanItemDefinition foundPlanItemDefinition = null;
         for (Case caseModel : cases) {
@@ -130,6 +137,7 @@ public class CmmnModel {
         return foundPlanItemDefinition;
     }
 
+    // 在所有案例中按ID查找计划项
     public PlanItem findPlanItem(String id) {
         PlanItem foundPlanItem = null;
         for (Case caseModel : cases) {
@@ -156,6 +164,7 @@ public class CmmnModel {
         return foundPlanItem;
     }
     
+    // 根据计划项定义ID在所有案例中查找对应的计划项
     public PlanItem findPlanItemByPlanItemDefinitionId(String id) {
         PlanItem foundPlanItem = null;
         for (Case caseModel : cases) {
@@ -182,10 +191,12 @@ public class CmmnModel {
         return foundPlanItem;
     }
 
+    // 添加关联关系
     public void addAssociation(Association association) {
         associations.add(association);
     }
 
+    // 根据ID查找文本注解
     public TextAnnotation findTextAnnotation(String id) {
         for (TextAnnotation textAnnotation : textAnnotations) {
             if (id.equals(textAnnotation.getId())) {
@@ -195,42 +206,52 @@ public class CmmnModel {
         return null;
     }
 
+    // 添加文本注解
     public void addTextAnnotation(TextAnnotation textAnnotation) {
         textAnnotations.add(textAnnotation);
     }
 
+    // 添加准则
     public void addCriterion(String key, Criterion criterion) {
         criterionMap.put(key, criterion);
     }
 
+    // 根据ID获取准则
     public Criterion getCriterion(String key) {
         return criterionMap.get(key);
     }
 
+    // 添加准则
     public void addCriterionTechnicalId(String technicalId, String id) {
         criterionTechnicalIdMap.put(technicalId, id);
     }
 
+    // 根据技术ID获取准则ID
     public String getCriterionId(String technicalId) {
         return criterionTechnicalIdMap.get(technicalId);
     }
 
+    // 添加图形信息
     public void addGraphicInfo(String key, GraphicInfo graphicInfo) {
         locationMap.put(key, graphicInfo);
     }
 
+    // 获取图形信息
     public GraphicInfo getGraphicInfo(String key) {
         return locationMap.get(key);
     }
 
+    // 移除指定的图形信息
     public void removeGraphicInfo(String key) {
         locationMap.remove(key);
     }
 
+    // 获取流转路径的图形信息
     public List<GraphicInfo> getFlowLocationGraphicInfo(String key) {
         return flowLocationMap.get(key);
     }
 
+    // 移除指定的图形信息
     public void removeFlowGraphicInfoList(String key) {
         flowLocationMap.remove(key);
     }
@@ -243,10 +264,12 @@ public class CmmnModel {
         return flowLocationMap;
     }
     
+    // 获取边的图形信息
     public CmmnDiEdge getEdgeInfo(String key) {
         return edgeMap.get(key);
     }
     
+    // 添加边的图形信息
     public void addEdgeInfo(String key, CmmnDiEdge edgeInfo) {
         edgeMap.put(key, edgeInfo);
     }
@@ -255,14 +278,17 @@ public class CmmnModel {
         return edgeMap;
     }
 
+    // 获取标签图形信息
     public GraphicInfo getLabelGraphicInfo(String key) {
         return labelLocationMap.get(key);
     }
 
+    // 添加图形信息
     public void addLabelGraphicInfo(String key, GraphicInfo graphicInfo) {
         labelLocationMap.put(key, graphicInfo);
     }
 
+    // 移除指定的图形信息
     public void removeLabelGraphicInfo(String key) {
         labelLocationMap.remove(key);
     }
@@ -271,6 +297,7 @@ public class CmmnModel {
         return labelLocationMap;
     }
 
+    // 添加图形信息
     public void addFlowGraphicInfoList(String key, List<GraphicInfo> graphicInfoList) {
         flowLocationMap.put(key, graphicInfoList);
     }
@@ -347,12 +374,15 @@ public class CmmnModel {
     public void setTextAnnotations(List<TextAnnotation> textAnnotations) {
         this.textAnnotations = textAnnotations;
     }
+    // 添加命名空间映射
     public void addNamespace(String prefix, String uri) {
         namespaceMap.put(prefix, uri);
     }
+    // 判断是否包含指定的命名空间前缀
     public boolean containsNamespacePrefix(String prefix) {
         return namespaceMap.containsKey(prefix);
     }
+    // 根据前缀获取命名空间URI
     public String getNamespace(String prefix) {
         return namespaceMap.get(prefix);
     }
@@ -364,6 +394,7 @@ public class CmmnModel {
         return definitionsAttributes;
     }
 
+    // 根据命名空间和名称获取定义属性值
     public String getDefinitionsAttributeValue(String namespace, String name) {
         List<ExtensionAttribute> attributes = getDefinitionsAttributes().get(name);
         if (attributes != null && !attributes.isEmpty()) {
@@ -376,6 +407,7 @@ public class CmmnModel {
         return null;
     }
 
+    // 添加定义层级的扩展属性
     public void addDefinitionsAttribute(ExtensionAttribute attribute) {
         if (attribute != null && StringUtils.isNotEmpty(attribute.getName())) {
             List<ExtensionAttribute> attributeList = null;
@@ -387,6 +419,7 @@ public class CmmnModel {
         }
     }
 
+    // 设置定义层级的所有扩展属性
     public void setDefinitionsAttributes(Map<String, List<ExtensionAttribute>> attributes) {
         this.definitionsAttributes = attributes;
     }

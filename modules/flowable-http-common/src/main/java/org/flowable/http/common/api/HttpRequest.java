@@ -113,6 +113,7 @@ public class HttpRequest {
         return multiValueParts;
     }
 
+    // 添加多值表单部分
     public void addMultiValuePart(MultiValuePart part) {
         if (body != null) {
             throw new FlowableIllegalStateException("Cannot set both body and multi value parts");
@@ -129,6 +130,7 @@ public class HttpRequest {
         return formParameters;
     }
 
+    // 添加表单参数
     public void addFormParameter(String key, String value) {
         if (body != null) {
             throw new FlowableIllegalStateException("Cannot set both body and form parameters");

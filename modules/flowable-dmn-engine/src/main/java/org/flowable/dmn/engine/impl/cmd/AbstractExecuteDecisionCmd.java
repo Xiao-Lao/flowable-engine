@@ -65,6 +65,7 @@ public abstract class AbstractExecuteDecisionCmd implements Serializable {
         executeDecisionContext.setVariables(variables);
     }
 
+    // 根据决策key、父部署ID、租户ID等条件解析决策定义，支持多租户回退查找
     protected DmnDefinition resolveDefinition() {
         DmnDecision decision = null;
         DmnEngineConfiguration dmnEngineConfiguration = CommandContextUtil.getDmnEngineConfiguration();
@@ -184,6 +185,7 @@ public abstract class AbstractExecuteDecisionCmd implements Serializable {
         return dmnDefinition;
     }
 
+    // 从定义中查找决策并调度执行操作
     protected void execute(CommandContext commandContext, DmnDefinition definition) {
         Decision decision = definition.getDecisionById(executeDecisionContext.getDecisionKey());
 

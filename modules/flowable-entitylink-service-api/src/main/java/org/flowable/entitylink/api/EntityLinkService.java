@@ -21,6 +21,7 @@ import java.util.List;
  */
 public interface EntityLinkService {
     
+    // 按作用域ID和类型查询实体关联
     default List<EntityLink> findEntityLinksByScopeIdAndType(String scopeId, String scopeType, String linkType) {
         return createInternalEntityLinkQuery()
                 .scopeId(scopeId)
@@ -29,6 +30,7 @@ public interface EntityLinkService {
                 .list();
     }
 
+    // 查询实体关联
     default List<EntityLink> findEntityLinksByRootScopeIdAndRootType(String scopeId, String scopeType) {
         return createInternalEntityLinkQuery()
                 .rootScopeId(scopeId)
@@ -36,8 +38,10 @@ public interface EntityLinkService {
                 .list();
     }
 
+    // 查询与指定实体共享相同根作用域的实体关联
     List<EntityLink> findEntityLinksWithSameRootScopeForScopeIdAndScopeType(String scopeId, String scopeType, String linkType);
     
+    // 按引用作用域ID和类型查询实体关联
     default List<EntityLink> findEntityLinksByReferenceScopeIdAndType(String referenceScopeId, String scopeType, String linkType) {
         return createInternalEntityLinkQuery()
                 .referenceScopeId(referenceScopeId)
@@ -46,14 +50,18 @@ public interface EntityLinkService {
                 .list();
     }
 
+    // 创建实体关联实例
     InternalEntityLinkQuery<EntityLink> createInternalEntityLinkQuery();
     
+    // 创建实体关联实例
     EntityLink createEntityLink();
     
     void insertEntityLink(EntityLink entityLink);
     
+    // 按作用域ID和类型删除实体关联
     void deleteEntityLinksByScopeIdAndType(String scopeId, String scopeType);
 
+    // 按根作用域ID和类型删除实体关联
     void deleteEntityLinksByRootScopeIdAndType(String scopeId, String scopeType);
     
 }

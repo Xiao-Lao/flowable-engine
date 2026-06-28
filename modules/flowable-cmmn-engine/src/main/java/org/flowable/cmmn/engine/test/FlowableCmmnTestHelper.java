@@ -44,6 +44,7 @@ public class FlowableCmmnTestHelper {
         this.deploymentIdFromDeploymentAnnotation = deploymentIdFromDeploymentAnnotation;
     }
 
+    // 设置当前时间
     public void setCurrentTime(Date date) {
         cmmnEngine.getCmmnEngineConfiguration().getClock().setCurrentTime(date);
     }

@@ -38,6 +38,7 @@ public class GetEntityLinkChildrenForProcessInstanceCmd implements Command<List<
         this.processInstanceId = processInstanceId;
     }
 
+    // 执行获取实体关联的子级 - 查找目标实体
     @Override
     public List<EntityLink> execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

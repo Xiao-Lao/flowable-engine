@@ -20,6 +20,7 @@ public class ProcessInstanceMigrationValidationResult {
 
     protected List<String> validationMessages = new ArrayList<>();
 
+    // 添加迁移校验消息
     public ProcessInstanceMigrationValidationResult addValidationMessage(String message) {
         validationMessages.add(message);
         return this;
@@ -32,6 +33,7 @@ public class ProcessInstanceMigrationValidationResult {
         return this;
     }
 
+    // 检查是否存在校验错误
     public boolean hasErrors() {
         return !validationMessages.isEmpty();
     }

@@ -72,6 +72,7 @@ public class CmmnParseResult {
         return definitions;
     }
     
+    // 添加案例定义
     public void addCaseDefinition(CaseDefinitionEntity caseDefinitionEntity, EngineResource resourceEntity, CmmnModel cmmnModel) {
         definitions.add(caseDefinitionEntity);
         mapDefinitionsToResources.put(caseDefinitionEntity, resourceEntity);
@@ -86,6 +87,7 @@ public class CmmnParseResult {
         return mapDefinitionsToCmmnModel.get(caseDefinition);
     }
 
+    // 获取CMMN案例案例定义
     public Case getCmmnCaseForCaseDefinition(CaseDefinitionEntity caseDefinition) {
         CmmnModel model = getCmmnModelForCaseDefinition(caseDefinition);
         return (model == null ? null : model.getCaseById(caseDefinition.getKey()));

@@ -28,6 +28,7 @@ public interface SentryPartInstanceDataManager extends DataManager<SentryPartIns
     
     List<SentryPartInstanceEntity> findSentryPartInstancesByPlanItemInstanceId(String planItemId);
     
+    // 删除案例实例ID
     void deleteByCaseInstanceId(String caseInstanceId);
     
 }

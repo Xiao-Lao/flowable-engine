@@ -31,6 +31,7 @@ import org.springframework.core.io.Resource;
  */
 public class BeansConfigurationHelper {
 
+    // 从Spring XML配置文件中加载引擎配置bean
     public static AbstractEngineConfiguration parseEngineConfiguration(Resource springResource, String beanName) {
         DefaultListableBeanFactory beanFactory = new DefaultListableBeanFactory();
         XmlBeanDefinitionReader xmlBeanDefinitionReader = new XmlBeanDefinitionReader(beanFactory);
@@ -52,11 +53,13 @@ public class BeansConfigurationHelper {
         return engineConfiguration;
     }
 
+    // 从输入流解析Spring XML配置并获取引擎配置bean
     public static AbstractEngineConfiguration parseEngineConfigurationFromInputStream(InputStream inputStream, String beanName) {
         Resource springResource = new InputStreamResource(inputStream);
         return parseEngineConfiguration(springResource, beanName);
     }
 
+    // 从类路径资源加载Spring XML配置并获取引擎配置bean
     public static AbstractEngineConfiguration parseEngineConfigurationFromResource(String resource, String beanName) {
         Resource springResource = new ClassPathResource(resource);
         return parseEngineConfiguration(springResource, beanName);

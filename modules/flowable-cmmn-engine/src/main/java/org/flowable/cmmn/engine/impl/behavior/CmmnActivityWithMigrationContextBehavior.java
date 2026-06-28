@@ -18,6 +18,7 @@ import org.flowable.common.engine.impl.interceptor.CommandContext;
 
 public interface CmmnActivityWithMigrationContextBehavior {
     
+    // 执行核心操作逻辑
     void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstance, MigrationContext migrationContext);
     
 }

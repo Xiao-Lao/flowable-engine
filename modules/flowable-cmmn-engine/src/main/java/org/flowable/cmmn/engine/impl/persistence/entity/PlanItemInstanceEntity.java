@@ -25,16 +25,23 @@ import org.flowable.variable.service.impl.persistence.entity.VariableInstanceEnt
  */
 public interface PlanItemInstanceEntity extends Entity, HasRevision, DelegatePlanItemInstance, EntityWithSentryPartInstances, PlanItemInstanceContainer {
     
+    // 获取阶段计划项实例实体
     PlanItemInstanceEntity getStagePlanItemInstanceEntity();
 
+    // 获取父级变量作用域
     VariableScope getParentVariableScope();
     
+    // 判断是否为已规划激活迁移
     boolean isPlannedForActivationInMigration();
+    // 设置已规划激活迁移
     void setPlannedForActivationInMigration(boolean plannedForActivationInMigration);
 
+    // 判断是否为状态变更未处理
     boolean isStateChangeUnprocessed();
+    // 设置状态变更未处理
     void setStateChangeUnprocessed(boolean stateChangeUnprocessed);
 
 
+    // 获取查询变量
     List<VariableInstanceEntity> getQueryVariables();
 }

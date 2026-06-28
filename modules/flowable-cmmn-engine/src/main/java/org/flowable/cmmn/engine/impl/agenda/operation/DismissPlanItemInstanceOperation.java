@@ -29,6 +29,7 @@ public class DismissPlanItemInstanceOperation extends AbstractChangePlanItemInst
         super(commandContext, planItemInstanceEntity);
     }
 
+    // 内部执行
     @Override
     protected void internalExecute() {
         planItemInstanceEntity.setLastUnavailableTime(getCurrentTime(commandContext));

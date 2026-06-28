@@ -33,6 +33,7 @@ public class SchemaOperationsEngineDropDbCmd implements Command<Void> {
         this.engineScopeType = engineScopeType;
     }
 
+    // 执行数据库表删除操作
     @Override
     public Void execute(CommandContext commandContext) {
 

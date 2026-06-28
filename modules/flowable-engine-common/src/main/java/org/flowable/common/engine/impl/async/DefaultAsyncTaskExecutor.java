@@ -74,16 +74,19 @@ public class DefaultAsyncTaskExecutor implements AsyncTaskExecutor {
         }
     }
 
+    // 提交Runnable到线程池执行
     @Override
     public void execute(Runnable task) {
         executorService.execute(task);
     }
 
+    // 提交异步任务到线程池执行
     @Override
     public CompletableFuture<?> submit(Runnable task) {
         return CompletableFuture.runAsync(task, executorService);
     }
 
+    // 提交异步任务到线程池执行
     @Override
     public <T> CompletableFuture<T> submit(Callable<T> task) {
         return CompletableFuture.supplyAsync(() -> {
@@ -96,6 +99,7 @@ public class DefaultAsyncTaskExecutor implements AsyncTaskExecutor {
         }, executorService);
     }
 
+    // 创建并启动线程池执行器
     public void start() {
         if (executorService == null) {
             this.executorService = initializeExecutor();
@@ -103,6 +107,7 @@ public class DefaultAsyncTaskExecutor implements AsyncTaskExecutor {
         }
     }
 
+    // 关闭线程池，等待任务完成后强制终止
     @Override
     public void shutdown() {
         if (executorService != null && executorNeedsShutdown) {

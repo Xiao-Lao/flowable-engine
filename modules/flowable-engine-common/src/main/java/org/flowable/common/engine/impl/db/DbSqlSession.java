@@ -134,6 +134,7 @@ public class DbSqlSession implements Session {
         bulkDeleteOperations.get(entityClass).add(new BulkDeleteOperation(dbSqlSessionFactory.mapStatement(statement), parameter));
     }
 
+    // 将实体标记为待删除，在flush时按引擎定义的删除顺序执行
     public void delete(Entity entity) {
         Class<? extends Entity> clazz = entity.getClass();
         if (!deletedObjects.containsKey(clazz)) {
@@ -151,11 +152,13 @@ public class DbSqlSession implements Session {
         return selectList(statement, null, -1, -1);
     }
 
+    // 执行MyBatis查询返回列表结果
     @SuppressWarnings("rawtypes")
     public List selectList(String statement, Object parameter) {
         return selectList(statement, parameter, -1, -1);
     }
 
+    // 执行MyBatis查询返回列表结果
     @SuppressWarnings("rawtypes")
     public List selectList(String statement, Object parameter, Page page) {
         if (page != null) {
@@ -165,12 +168,14 @@ public class DbSqlSession implements Session {
         }
     }
 
+    // 执行MyBatis查询返回列表结果
     @SuppressWarnings("rawtypes")
     public List selectList(String statement, ListQueryParameterObject parameter) {
         parameter.setDatabaseType(dbSqlSessionFactory.getDatabaseType());
         return selectListWithRawParameter(statement, parameter);
     }
     
+    // 执行MyBatis查询返回列表结果
     @SuppressWarnings("rawtypes")
     public List selectList(String statement, ListQueryParameterObject parameter, Class entityClass) {
         parameter.setDatabaseType(dbSqlSessionFactory.getDatabaseType());
@@ -181,21 +186,25 @@ public class DbSqlSession implements Session {
         }
     }
 
+    // 执行MyBatis查询返回列表结果
     @SuppressWarnings("rawtypes")
     public List selectList(String statement, Object parameter, int firstResult, int maxResults) {
         return selectList(statement, new ListQueryParameterObject(parameter, firstResult, maxResults));
     }
 
+    // 执行列表查询，跳过实体缓存
     @SuppressWarnings("rawtypes")
     public List selectListNoCacheLoadAndStore(String statement, Object parameter) {
         return selectListWithRawParameter(statement, new ListQueryParameterObject(parameter, -1, -1), false);
     }
 
+    // 执行查询但不经过一级缓存
     @SuppressWarnings({ "rawtypes" })
     public List selectListWithRawParameterNoCacheLoadAndStore(String statement, Object parameter) {
         return selectListWithRawParameter(statement, parameter, false);
     }
 
+    // 执行查询但不经过一级缓存
     @SuppressWarnings({ "rawtypes" })
     public List selectListWithRawParameterNoCacheLoadAndStore(String statement, ListQueryParameterObject parameter, Class entityClass) {
         parameter.setDatabaseType(dbSqlSessionFactory.getDatabaseType());
@@ -207,12 +216,14 @@ public class DbSqlSession implements Session {
         }
     }
     
+    // 执行查询但不经过一级缓存
     @SuppressWarnings({ "rawtypes" })
     public List selectListWithRawParameterNoCacheLoadAndStore(String statement, ListQueryParameterObject parameter) {
         parameter.setDatabaseType(dbSqlSessionFactory.getDatabaseType());
         return selectListWithRawParameter(statement, parameter, false);
     }
 
+    // 执行列表查询，跳过实体缓存
     @SuppressWarnings("rawtypes")
     public List selectListNoCacheLoadAndStore(String statement, ListQueryParameterObject parameter, Class entityClass) {
         ListQueryParameterObject parameterToUse = parameter;
@@ -228,6 +239,7 @@ public class DbSqlSession implements Session {
         }
     }
     
+    // 执行列表查询，跳过实体缓存
     @SuppressWarnings("rawtypes")
     public List selectListNoCacheLoadAndStore(String statement, ListQueryParameterObject parameter) {
         ListQueryParameterObject parameterToUse = parameter;
@@ -239,6 +251,7 @@ public class DbSqlSession implements Session {
         return selectListWithRawParameter(statement, parameterToUse, false);
     }
 
+    // 执行MyBatis查询返回列表，不做额外参数处理
     @SuppressWarnings("rawtypes")
     public List selectListWithRawParameter(String statement, Object parameter) {
         // All other selectList methods eventually end up here, passing it into the method
@@ -278,6 +291,7 @@ public class DbSqlSession implements Session {
         return sqlSession.selectList(statement, parameter);
     }
         
+    // 执行MyBatis查询返回列表，不做额外参数处理
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public List selectListWithRawParameter(String statement, Object parameter, boolean useCache) {
         statement = dbSqlSessionFactory.mapStatement(statement);
@@ -289,6 +303,7 @@ public class DbSqlSession implements Session {
         }
     }
     
+    // 执行MyBatis查询返回单条结果
     public Object selectOne(String statement, Object parameter) {
         statement = dbSqlSessionFactory.mapStatement(statement);
         Object result = sqlSession.selectOne(statement, parameter);
@@ -298,10 +313,12 @@ public class DbSqlSession implements Session {
         return result;
     }
 
+    // 根据ID查询实体，优先从一级缓存获取
     public <T extends Entity> T selectById(Class<T> entityClass, String id) {
         return selectById(entityClass, id, true);
     }
 
+    // 根据ID查询实体，优先从一级缓存获取
     @SuppressWarnings("unchecked")
     public <T extends Entity> T selectById(Class<T> entityClass, String id, boolean useCache) {
         T entity = null;
@@ -363,6 +380,7 @@ public class DbSqlSession implements Session {
     // flush
     // ////////////////////////////////////////////////////////////////////
 
+    // 将内存中的实体变更同步到数据库：先检测变更、清理冗余操作，再按顺序执行插入/更新/删除
     @Override
     public void flush() {
         determineUpdatedObjects(); // Needs to be done before the removeUnnecessaryOperations, as removeUnnecessaryOperations will remove stuff from the cache
@@ -377,11 +395,7 @@ public class DbSqlSession implements Session {
         flushDeletes();
     }
 
-    /**
-     * Clears all deleted and inserted objects from the cache, and removes inserts and deletes that cancel each other.
-     *
-     * Also removes deletes with duplicate ids.
-     */
+    // 清理互相抵消的插入+删除操作和重复删除，避免无效的数据库操作
     protected void removeUnnecessaryOperations() {
 
         for (Class<? extends Entity> entityClass : deletedObjects.keySet()) {
@@ -409,6 +423,7 @@ public class DbSqlSession implements Session {
         }
     }
 
+    // 遍历实体缓存，通过比对原始持久化状态找出被修改的实体
     public void determineUpdatedObjects() {
         updatedObjects = new ArrayList<>();
         Map<Class<?>, Map<String, CachedEntity>> cachedObjects = entityCache.getAllCachedEntities();
@@ -492,6 +507,7 @@ public class DbSqlSession implements Session {
                 && deletedObjects.get(entity.getClass()).containsKey(entity.getId())) || entity.isDeleted();
     }
 
+    // 按实体插入顺序将待插入对象批量写入数据库
     protected void flushInserts() {
 
         if (insertedObjects.size() == 0) {
@@ -587,6 +603,7 @@ public class DbSqlSession implements Session {
         }
     }
 
+    // 逐个将被修改的实体更新到数据库，检测乐观锁冲突
     protected void flushUpdates() {
         if (updatedObjects.isEmpty() && bulkUpdateOperations.isEmpty()) {
             return;
@@ -633,6 +650,7 @@ public class DbSqlSession implements Session {
         bulkUpdateOperation.execute(sqlSession);
     }
 
+    // 按实体删除顺序先执行批量删除再执行单条删除
     protected void flushDeletes() {
 
         if (deletedObjects.size() == 0 && bulkDeleteOperations.size() == 0) {
@@ -665,6 +683,7 @@ public class DbSqlSession implements Session {
         bulkDeleteOperations.clear();
     }
 
+    // 执行批量删除操作（按条件删除而非按单个实体）
     protected void flushBulkDeletes(Class<? extends Entity> entityClass, List<BulkDeleteOperation> deleteOperations) {
         // Bulk deletes
         if (deleteOperations != null) {
@@ -674,6 +693,7 @@ public class DbSqlSession implements Session {
         }
     }
 
+    // 按删除顺序逐个删除实体并检查乐观锁
     protected void flushDeleteEntities(Class<? extends Entity> entityClass, Collection<Entity> entitiesToDelete) {
         for (Entity entity : entitiesToDelete) {
             String deleteStatement = dbSqlSessionFactory.getDeleteStatement(entity.getClass());
@@ -695,6 +715,7 @@ public class DbSqlSession implements Session {
         }
     }
 
+    // 关闭底层MyBatis SqlSession
     @Override
     public void close() {
         sqlSession.close();

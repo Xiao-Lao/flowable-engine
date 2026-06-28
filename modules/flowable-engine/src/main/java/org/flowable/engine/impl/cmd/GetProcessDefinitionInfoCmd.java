@@ -39,6 +39,7 @@ public class GetProcessDefinitionInfoCmd implements Command<ObjectNode>, Seriali
         this.processDefinitionId = processDefinitionId;
     }
 
+    // 执行获取流程定义信息 - 校验参数、兼容Flowable5旧版本
     @Override
     public ObjectNode execute(CommandContext commandContext) {
         if (processDefinitionId == null) {

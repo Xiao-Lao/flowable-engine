@@ -113,6 +113,7 @@ public class ClassDelegate extends AbstractClassDelegate implements TaskListener
         transactionDependentExecutionListenerInstance.notify(processInstanceId, executionId, flowElement, executionVariables, customPropertiesMap);
     }
 
+    // 获取CustomPropertiesMap
     @Override
     public Map<String, Object> getCustomPropertiesMap(DelegateExecution execution) {
         if (customPropertiesResolverInstance == null) {
@@ -139,6 +140,7 @@ public class ClassDelegate extends AbstractClassDelegate implements TaskListener
         return new DelegateExecutionListener(instantiateDelegate(className, fieldDeclarations));
     }
 
+    // 获取执行实例 - 包含查找或计算逻辑
     protected TransactionDependentExecutionListener getTransactionDependentExecutionListenerInstance() {
         Object delegateInstance = instantiateDelegate(className, fieldDeclarations);
         if (delegateInstance instanceof TransactionDependentExecutionListener) {
@@ -148,6 +150,7 @@ public class ClassDelegate extends AbstractClassDelegate implements TaskListener
         }
     }
 
+    // 获取实例 - 包含查找或计算逻辑
     protected CustomPropertiesResolver getCustomPropertiesResolverInstance() {
         Object delegateInstance = instantiateDelegate(className, fieldDeclarations);
         if (delegateInstance instanceof CustomPropertiesResolver) {
@@ -157,6 +160,7 @@ public class ClassDelegate extends AbstractClassDelegate implements TaskListener
         }
     }
 
+    // 获取任务 - 包含查找或计算逻辑
     protected TaskListener getTaskListenerInstance() {
         Object delegateInstance = instantiateDelegate(className, fieldDeclarations);
         if (delegateInstance instanceof TaskListener) {
@@ -166,6 +170,7 @@ public class ClassDelegate extends AbstractClassDelegate implements TaskListener
         }
     }
 
+    // 获取任务 - 包含查找或计算逻辑
     protected TransactionDependentTaskListener getTransactionDependentTaskListenerInstance() {
         Object delegateInstance = instantiateDelegate(className, fieldDeclarations);
         if (delegateInstance instanceof TransactionDependentTaskListener) {
@@ -257,6 +262,7 @@ public class ClassDelegate extends AbstractClassDelegate implements TaskListener
         }
     }
 
+    // 完成
     @Override
     public void completed(DelegateExecution execution) throws Exception {
         if (activityBehaviorInstance == null) {
@@ -270,6 +276,7 @@ public class ClassDelegate extends AbstractClassDelegate implements TaskListener
         }
     }
 
+    // 获取活动 - 包含查找或计算逻辑
     protected ActivityBehavior getActivityBehaviorInstance() {
         Object delegateInstance = instantiateDelegate(className, fieldDeclarations);
 

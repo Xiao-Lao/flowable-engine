@@ -28,6 +28,7 @@ import org.flowable.validation.validator.ValidatorImpl;
  */
 public class AssociationValidator extends ValidatorImpl {
 
+    // 校验关联元素的定义是否符合规范
     @Override
     public void validate(BpmnModel bpmnModel, ProcessValidationContext validationContext) {
 
@@ -53,6 +54,7 @@ public class AssociationValidator extends ValidatorImpl {
 
     }
 
+    // 校验关联元素的定义是否符合规范
     protected void validate(Process process, Association association, ProcessValidationContext validationContext) {
         if (StringUtils.isEmpty(association.getSourceRef())) {
             validationContext.addError(Problems.ASSOCIATION_INVALID_SOURCE_REFERENCE, process, association, "association element missing attribute 'sourceRef'");

@@ -24,6 +24,7 @@ public class DbSqlSessionSchemaManagerConfiguration implements SchemaManagerData
 
     protected final DbSqlSession dbSqlSession;
 
+    // 从DbSqlSession中提取数据库连接和配置信息构建Schema管理配置
     public DbSqlSessionSchemaManagerConfiguration(DbSqlSession dbSqlSession) {
         this.dbSqlSession = dbSqlSession;
     }

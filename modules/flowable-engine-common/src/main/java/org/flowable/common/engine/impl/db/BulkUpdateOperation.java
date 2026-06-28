@@ -29,6 +29,7 @@ public class BulkUpdateOperation {
         this.parameter = parameter;
     }
 
+    // 执行MyBatis批量更新操作
     public void execute(SqlSession sqlSession) {
         sqlSession.update(statement, parameter);
     }

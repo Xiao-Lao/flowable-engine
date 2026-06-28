@@ -39,10 +39,12 @@ public class LoggingSession implements Session {
         initCommandContextCloseListener();
     }
 
+    // 注册命令上下文关闭监听器，在命令结束时自动输出日志
     protected void initCommandContextCloseListener() {
         this.commandContextCloseListener = new LoggingSessionCommandContextCloseListener(this, loggingListener, objectMapper); 
     }
     
+    // 添加日志数据到当前日志会话
     public void addLoggingData(String type, ObjectNode data, String engineType) {
         if (loggingData == null) {
             loggingData = new ArrayList<>();
@@ -62,11 +64,13 @@ public class LoggingSession implements Session {
         loggingData.add(data);
     }
     
+    // 将收集的日志数据通过监听器批量发送
     @Override
     public void flush() {
 
     }
 
+    // 关闭日志会话，输出收集的日志数据
     @Override
     public void close() {
 

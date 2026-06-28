@@ -28,32 +28,44 @@ import org.flowable.common.engine.impl.persistence.entity.Entity;
  */
 public interface CmmnDeploymentEntity extends CmmnDeployment, Entity {
 
+    // 添加资源
     void addResource(CmmnResourceEntity resource);
 
     void addDeployedArtifact(Object deployedArtifact);
 
     <T> List<T> getDeployedArtifacts(Class<T> clazz);
     
+    // 添加案例定义缓存进入
     void addCaseDefinitionCacheEntry(String caseDefinitionId, CaseDefinitionCacheEntry caseDefinitionCacheEntry);
 
+    // 获取案例定义缓存进入
     CaseDefinitionCacheEntry getCaseDefinitionCacheEntry(String caseDefinitionId);
 
+    // 设置名称
     void setName(String name);
 
+    // 设置分类
     void setCategory(String category);
     
+    // 设置键
     void setKey(String key);
 
+    // 设置租户ID
     void setTenantId(String tenantId);
 
+    // 设置父级部署ID
     void setParentDeploymentId(String parentDeploymentId);
 
+    // 设置资源
     void setResources(Map<String, EngineResource> resources);
 
+    // 设置部署时间
     void setDeploymentTime(Date deploymentTime);
 
+    // 判断是否为新
     @Override
     boolean isNew();
 
+    // 设置新
     void setNew(boolean isNew);
 }

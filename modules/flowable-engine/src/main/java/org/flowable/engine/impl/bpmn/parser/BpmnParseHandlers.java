@@ -40,12 +40,14 @@ public class BpmnParseHandlers {
         return parseHandlers.get(clazz);
     }
 
+    // 添加Handlers
     public void addHandlers(List<BpmnParseHandler> bpmnParseHandlers) {
         for (BpmnParseHandler bpmnParseHandler : bpmnParseHandlers) {
             addHandler(bpmnParseHandler);
         }
     }
 
+    // 添加Handler - 遍历收集符合条件的数据
     public void addHandler(BpmnParseHandler bpmnParseHandler) {
         for (Class<? extends BaseElement> type : bpmnParseHandler.getHandledTypes()) {
             List<BpmnParseHandler> handlers = parseHandlers.get(type);
@@ -57,6 +59,7 @@ public class BpmnParseHandlers {
         }
     }
 
+    // 解析Element配置
     public void parseElement(BpmnParse bpmnParse, BaseElement element) {
 
         if (element instanceof DataObject) {

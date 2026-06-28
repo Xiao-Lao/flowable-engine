@@ -42,6 +42,7 @@ public class ExecuteDecisionServiceOperation extends DmnOperation {
         this.decisionService = decisionService;
     }
 
+    // 初始化决策服务审计容器并规划子决策执行操作
     @Override
     public void run() {
         DecisionServiceExecutionAuditContainer auditContainer = DecisionExecutionAuditUtil.initializeDecisionServiceExecutionAudit(decisionService, executeDecisionContext);
@@ -50,6 +51,7 @@ public class ExecuteDecisionServiceOperation extends DmnOperation {
         planExecuteDecisionOperationsForDecisionService();
     }
 
+    // 解析决策服务中的封装决策和输出决策，按依赖顺序规划执行
     protected void planExecuteDecisionOperationsForDecisionService() {
         List<Decision> encapsulatedDecisions = decisionService.getEncapsulatedDecisions()
             .stream()
@@ -66,6 +68,7 @@ public class ExecuteDecisionServiceOperation extends DmnOperation {
         orderedOutputDecisions.forEach(decision -> CommandContextUtil.getAgenda(commandContext).planExecuteDecisionOperation(executeDecisionContext, decision));
     }
 
+    // 合并封装决策和输出决策并确定执行顺序
     protected List<Decision> determineDecisionExecutionOrder(List<Decision> encapsulatedDecisions, List<Decision> outputDecisions) {
         List<Decision> combinedDecisions = Stream.of(encapsulatedDecisions, outputDecisions)
             .flatMap(Collection::stream)
@@ -74,6 +77,7 @@ public class ExecuteDecisionServiceOperation extends DmnOperation {
         return determineDecisionExecutionOrder(combinedDecisions);
     }
 
+    // 对决策列表进行拓扑排序，保证依赖的决策先执行
     protected List<Decision> determineDecisionExecutionOrder(List<Decision> allDecisions) {
         List<Decision> order = new ArrayList<>();
         LinkedList<Decision> sortDecisions = new LinkedList<>();
@@ -100,6 +104,7 @@ public class ExecuteDecisionServiceOperation extends DmnOperation {
         return order;
     }
 
+    // 拓扑排序的递归实现，深度优先遍历依赖图
     private void executeSort(Map<String, Decision> decisions, String decisionId, Map<String, Boolean> visited, List<Decision> order) {
         if (!decisions.containsKey(decisionId)) {
             throw new FlowableObjectNotFoundException("Required decision " + decisionId + " is not available");

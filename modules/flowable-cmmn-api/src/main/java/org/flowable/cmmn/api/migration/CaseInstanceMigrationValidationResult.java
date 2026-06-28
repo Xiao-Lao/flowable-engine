@@ -23,11 +23,13 @@ public class CaseInstanceMigrationValidationResult {
 
     protected List<String> validationMessages = new ArrayList<>();
 
+    // 添加验证消息
     public CaseInstanceMigrationValidationResult addValidationMessage(String message) {
         validationMessages.add(message);
         return this;
     }
 
+    // 合并另一个验证结果
     public CaseInstanceMigrationValidationResult addValidationResult(CaseInstanceMigrationValidationResult result) {
         if (result != null) {
             validationMessages.addAll(result.validationMessages);
@@ -35,6 +37,7 @@ public class CaseInstanceMigrationValidationResult {
         return this;
     }
 
+    // 判断验证结果中是否包含错误
     public boolean hasErrors() {
         return !validationMessages.isEmpty();
     }

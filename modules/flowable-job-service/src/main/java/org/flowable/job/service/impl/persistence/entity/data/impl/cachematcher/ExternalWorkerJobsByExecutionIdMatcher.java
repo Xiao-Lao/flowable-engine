@@ -20,6 +20,7 @@ import org.flowable.job.service.impl.persistence.entity.ExternalWorkerJobEntity;
  */
 public class ExternalWorkerJobsByExecutionIdMatcher extends CachedEntityMatcherAdapter<ExternalWorkerJobEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(ExternalWorkerJobEntity jobEntity, Object parameter) {
         return jobEntity.getExecutionId() != null && jobEntity.getExecutionId().equals(parameter);

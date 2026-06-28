@@ -29,6 +29,7 @@ public class TriggerAsyncHistoryExecutorTransactionListener implements Transacti
     
     protected JobServiceConfiguration jobServiceConfiguration;
     
+    // 触发异步历史执行器事务监听器
     public TriggerAsyncHistoryExecutorTransactionListener(JobServiceConfiguration jobServiceConfiguration, HistoryJobEntity historyJobEntity) {
         // The execution of this listener will reference components that might 
         // not be available when the command context is closing (when typically 
@@ -37,6 +38,7 @@ public class TriggerAsyncHistoryExecutorTransactionListener implements Transacti
         this.historyJobEntity = historyJobEntity;
     }
     
+    // 执行操作
     @Override
     public void execute(CommandContext commandContext) {
         jobServiceConfiguration.getAsyncHistoryExecutor().executeAsyncJob(historyJobEntity);

@@ -19,10 +19,13 @@ import org.flowable.idm.api.PrivilegeMapping;
 
 public interface PrivilegeMappingEntityManager extends EntityManager<PrivilegeMappingEntity> {
 
+    // 按权限ID删除所有权限映射
     void deleteByPrivilegeId(String privilegeId);
 
+    // 按权限ID和用户ID删除权限映射
     void deleteByPrivilegeIdAndUserId(String privilegeId, String userId);
 
+    // 按权限ID和组ID删除权限映射
     void deleteByPrivilegeIdAndGroupId(String privilegeId, String groupId);
     
     List<PrivilegeMapping> getPrivilegeMappingsByPrivilegeId(String privilegeId);

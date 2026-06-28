@@ -63,6 +63,7 @@ public abstract class BaseMailActivityDelegate<V extends VariableContainer> {
     protected Expression exceptionVariableName;
     protected Expression attachments;
 
+    // 准备邮件请求并发送，处理发送失败的异常
     protected void prepareAndExecuteRequest(V variableContainer) {
         try {
             ExecutableSendMailRequest executableSendMailRequest = prepareRequest(variableContainer);
@@ -89,6 +90,7 @@ public abstract class BaseMailActivityDelegate<V extends VariableContainer> {
 
     protected abstract ContentService getContentService();
 
+    // 从表达式中解析收件人、主题、正文、附件等构建邮件消息
     protected MailMessage createMessage(V variableContainer) {
 
         String headersStr = getStringFromField(headers, variableContainer);
@@ -146,6 +148,7 @@ public abstract class BaseMailActivityDelegate<V extends VariableContainer> {
         }
     }
 
+    // 解析附件表达式并添加到邮件，支持File/DataSource/ContentItem等类型
     protected void addAttachments(MailMessage message, V variableContainer) {
         if (attachments == null) {
             return;
@@ -167,6 +170,7 @@ public abstract class BaseMailActivityDelegate<V extends VariableContainer> {
 
     }
 
+    // 根据值类型添加邮件附件，支持文件、数据源、内容项等多种类型
     protected void addExpressionValueAttachment(MailMessage message, Object value, V variableContainer) {
         if (value instanceof File file) {
             if (fileExists(file)) {
@@ -221,6 +225,7 @@ public abstract class BaseMailActivityDelegate<V extends VariableContainer> {
         return null;
     }
 
+    // 解析收件人表达式为收件人列表
     protected Collection<String> parseRecipients(Expression expression, V variableContainer) {
         if (expression == null) {
             return Collections.emptyList();
@@ -238,6 +243,7 @@ public abstract class BaseMailActivityDelegate<V extends VariableContainer> {
         return createExpression(variable);
     }
 
+    // 处理邮件发送异常，支持忽略异常并将错误信息存入变量
     protected void handleException(V variableContainer, String msg, FlowableException e) {
         boolean doIgnoreException = Boolean.parseBoolean(getStringFromField(ignoreException, variableContainer));
         if (doIgnoreException) {

@@ -71,6 +71,7 @@ public class DefaultEventRegistry implements EventRegistry {
         this.systemOutboundEventProcessor = systemOutboundEventProcessor;
     }
 
+    // 接收原始字符串事件，包装后交给入站事件处理器处理
     @Override
     public void eventReceived(InboundChannelModel channelModel, String event) {
         inboundEventProcessor.eventReceived(channelModel, new DefaultInboundEvent(event));
@@ -81,6 +82,7 @@ public class DefaultEventRegistry implements EventRegistry {
         inboundEventProcessor.eventReceived(channelModel, event);
     }
 
+    // 将事件分发给所有已注册的消费者，若无消费者处理则交给未匹配事件处理器
     @Override
     public void sendEventToConsumers(EventRegistryEvent eventRegistryEvent) {
         Collection<EventRegistryEventConsumer> engineEventRegistryEventConsumers = engineConfiguration.getEventRegistryEventConsumers().values();
@@ -118,26 +120,31 @@ public class DefaultEventRegistry implements EventRegistry {
         }
     }
 
+    // 通过系统出站处理器发送内部系统事件
     @Override
     public void sendSystemEventOutbound(EventInstance eventInstance) {
         systemOutboundEventProcessor.sendEvent(eventInstance, Collections.emptyList());
     }
 
+    // 通过指定的通道模型列表发送出站事件
     @Override
     public void sendEventOutbound(EventInstance eventInstance, Collection<ChannelModel> channelModels) {
         outboundEventProcessor.sendEvent(eventInstance, channelModels);
     }
 
+    // 注册事件消费者，以consumerKey为键存储
     @Override
     public void registerEventRegistryEventConsumer(EventRegistryEventConsumer eventRegistryEventBusConsumer) {
         engineConfiguration.getEventRegistryEventConsumers().put(eventRegistryEventBusConsumer.getConsumerKey(), eventRegistryEventBusConsumer);
     }
     
+    // 移除已注册的事件消费者
     @Override
     public void removeFlowableEventRegistryEventConsumer(EventRegistryEventConsumer eventRegistryEventBusConsumer) {
         engineConfiguration.getEventRegistryEventConsumers().remove(eventRegistryEventBusConsumer.getConsumerKey());
     }
 
+    // 基于关联参数数据生成关联键，用于事件与流程实例的匹配
     @Override
     public String generateKey(Map<String, Object> data) {
         return correlationKeyGenerator.generateKey(data);

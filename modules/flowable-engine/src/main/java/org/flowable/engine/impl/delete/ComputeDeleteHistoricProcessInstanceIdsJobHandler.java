@@ -42,6 +42,7 @@ public class ComputeDeleteHistoricProcessInstanceIdsJobHandler implements JobHan
         return TYPE;
     }
 
+    // 执行核心处理逻辑
     @Override
     public void execute(JobEntity job, String configuration, VariableScope variableScope, CommandContext commandContext) {
         ProcessEngineConfigurationImpl engineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -133,6 +134,7 @@ public class ComputeDeleteHistoricProcessInstanceIdsJobHandler implements JobHan
         }
     }
 
+    // 完成批次
     protected void completeBatch(Batch batch, String status, ProcessEngineConfigurationImpl engineConfiguration) {
         engineConfiguration.getBatchServiceConfiguration()
                 .getBatchService()

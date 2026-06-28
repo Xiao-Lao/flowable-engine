@@ -60,6 +60,7 @@ public class HistoricTaskInstanceVariableDataResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 获取历史任务实例变量的二进制数据内容
     @ApiOperation(value = "Get the binary data for a historic task instance variable", tags = {"History" }, nickname = "getHistoricTaskInstanceVariableData",
             notes = "The response body contains the binary value of the variable. When the variable is of type binary, the content-type of the response is set to application/octet-stream, regardless of the content of the variable or the request accept-type header. In case of serializable, application/x-java-serialized-object is used as content-type.")
     @ApiResponses(value = {
@@ -96,6 +97,7 @@ public class HistoricTaskInstanceVariableDataResource {
         }
     }
 
+    // 从请求路径中获取变量，不存在则抛出404异常
     public RestVariable getVariableFromRequest(boolean includeBinary, String taskId, String variableName, String scope) {
         RestVariableScope variableScope = RestVariable.getScopeFromString(scope);
         HistoricTaskInstanceQuery taskQuery = historyService.createHistoricTaskInstanceQuery().taskId(taskId);

@@ -27,6 +27,7 @@ public class IntegerDataObject extends ValuedDataObject {
     		this.value = (Integer) value;
     	}
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public IntegerDataObject clone() {

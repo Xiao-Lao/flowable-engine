@@ -30,16 +30,19 @@ public class ProcessDefinitionInfoEntityManagerImpl
         super(processEngineConfiguration, processDefinitionInfoDataManager);
     }
 
+    // 插入流程定义信息
     @Override
     public void insertProcessDefinitionInfo(ProcessDefinitionInfoEntity processDefinitionInfo) {
         insert(processDefinitionInfo);
     }
 
+    // 更新流程定义信息
     @Override
     public void updateProcessDefinitionInfo(ProcessDefinitionInfoEntity updatedProcessDefinitionInfo) {
         update(updatedProcessDefinitionInfo, true);
     }
 
+    // 删除流程定义信息
     @Override
     public void deleteProcessDefinitionInfo(String processDefinitionId) {
         ProcessDefinitionInfoEntity processDefinitionInfo = findProcessDefinitionInfoByProcessDefinitionId(processDefinitionId);
@@ -49,6 +52,7 @@ public class ProcessDefinitionInfoEntityManagerImpl
         }
     }
 
+    // 更新InfoJson
     @Override
     public void updateInfoJson(String id, byte[] json) {
         ProcessDefinitionInfoEntity processDefinitionInfo = findById(id);
@@ -64,6 +68,7 @@ public class ProcessDefinitionInfoEntityManagerImpl
         }
     }
 
+    // 删除InfoJson
     @Override
     public void deleteInfoJson(ProcessDefinitionInfoEntity processDefinitionInfo) {
         if (processDefinitionInfo.getInfoJsonId() != null) {
@@ -72,11 +77,13 @@ public class ProcessDefinitionInfoEntityManagerImpl
         }
     }
 
+    // 根据流程定义查找流程定义信息
     @Override
     public ProcessDefinitionInfoEntity findProcessDefinitionInfoByProcessDefinitionId(String processDefinitionId) {
         return dataManager.findProcessDefinitionInfoByProcessDefinitionId(processDefinitionId);
     }
 
+    // 查找InfoJsonById
     @Override
     public byte[] findInfoJsonById(String infoJsonId) {
         ByteArrayRef ref = new ByteArrayRef(infoJsonId, null);

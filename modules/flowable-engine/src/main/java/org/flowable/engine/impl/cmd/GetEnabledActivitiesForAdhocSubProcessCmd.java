@@ -39,6 +39,7 @@ public class GetEnabledActivitiesForAdhocSubProcessCmd implements Command<List<F
         this.executionId = executionId;
     }
 
+    // 执行获取活动 - 查找目标实体
     @Override
     public List<FlowNode> execute(CommandContext commandContext) {
         ExecutionEntity execution = CommandContextUtil.getExecutionEntityManager(commandContext).findById(executionId);

@@ -47,6 +47,7 @@ public class Sentry extends CaseElement {
     public void setOnParts(List<SentryOnPart> onParts) {
         this.onParts = onParts;
     }
+    // 添加哨兵
     public void addSentryOnPart(SentryOnPart sentryOnPart) {
         onParts.add(sentryOnPart);
     }

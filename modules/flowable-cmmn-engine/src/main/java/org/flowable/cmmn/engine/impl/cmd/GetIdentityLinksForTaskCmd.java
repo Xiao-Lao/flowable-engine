@@ -37,6 +37,7 @@ public class GetIdentityLinksForTaskCmd implements Command<List<IdentityLink>>, 
         this.taskId = taskId;
     }
 
+    // 执行核心操作逻辑
     @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public List<IdentityLink> execute(CommandContext commandContext) {

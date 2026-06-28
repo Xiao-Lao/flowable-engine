@@ -34,6 +34,7 @@ public class MessageEventHandler extends AbstractEventHandler {
         return EVENT_HANDLER_TYPE;
     }
 
+    // 处理事件
     @Override
     public void handleEvent(EventSubscriptionEntity eventSubscription, Object payload, CommandContext commandContext) {
         // As stated in the FlowableEventType java-doc, the message-event is

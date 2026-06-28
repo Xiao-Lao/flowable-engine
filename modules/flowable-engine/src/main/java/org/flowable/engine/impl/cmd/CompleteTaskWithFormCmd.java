@@ -104,6 +104,7 @@ public class CompleteTaskWithFormCmd extends NeedsActiveTaskCmd<Void> {
         this.userId = userId;
     }
 
+    // 执行完成用户任务 - 校验参数、委托TaskHelper处理任务完成
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
         if (StringUtils.isNotEmpty(task.getScopeId()) && ScopeTypes.CMMN.equals(task.getScopeType())) {
@@ -168,6 +169,7 @@ public class CompleteTaskWithFormCmd extends NeedsActiveTaskCmd<Void> {
         return null;
     }
 
+    // 判断表单
     protected boolean isFormFieldValidationEnabled(TaskEntity task, ProcessEngineConfigurationImpl processEngineConfiguration, String processDefinitionId,
         String taskDefinitionKey) {
         if (processEngineConfiguration.isFormFieldValidationEnabled()) {

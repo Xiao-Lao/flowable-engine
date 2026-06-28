@@ -52,6 +52,7 @@ public class TriggerCmd extends NeedsActiveExecutionCmd<Object> {
         this.transientVariables = transientVariables;
     }
 
+    // 执行触发等待中的执行继续 - 发布引擎事件、兼容Flowable5旧版本、设置流程变量
     @Override
     protected Object execute(CommandContext commandContext, ExecutionEntity execution) {
         if (Flowable5Util.isFlowable5ProcessDefinitionId(commandContext, execution.getProcessDefinitionId())) {

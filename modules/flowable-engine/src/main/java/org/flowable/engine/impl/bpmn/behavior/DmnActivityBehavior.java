@@ -55,6 +55,7 @@ public class DmnActivityBehavior extends TaskActivityBehavior {
         this.task = task;
     }
 
+    // 执行DMN决策的运行时行为
     @Override
     public void execute(DelegateExecution execution) {
         FieldExtension fieldExtension = DelegateHelper.getFlowElementField(execution, EXPRESSION_DECISION_TABLE_REFERENCE_KEY);
@@ -164,6 +165,7 @@ public class DmnActivityBehavior extends TaskActivityBehavior {
         leave(execution);
     }
 
+    // 租户
     protected void applyFallbackToDefaultTenant(DelegateExecution execution, ExecuteDecisionBuilder executeDecisionBuilder) {
         FieldExtension fallbackfieldExtension = DelegateHelper.getFlowElementField(execution, EXPRESSION_DECISION_TABLE_FALLBACK_TO_DEFAULT_TENANT);
         if (fallbackfieldExtension != null && ((fallbackfieldExtension.getStringValue() != null && fallbackfieldExtension.getStringValue().length() != 0))) {
@@ -174,6 +176,7 @@ public class DmnActivityBehavior extends TaskActivityBehavior {
         }
     }
 
+    // 部署
     protected void applyParentDeployment(DelegateExecution execution, ExecuteDecisionBuilder executeDecisionBuilder,
             ProcessEngineConfigurationImpl processEngineConfiguration) {
 
@@ -194,6 +197,7 @@ public class DmnActivityBehavior extends TaskActivityBehavior {
         executeDecisionBuilder.parentDeploymentId(parentDeploymentId);
     }
 
+    // 设置执行实例
     protected void setDecisionServiceVariablesOnExecution(Map<String, List<Map<String, Object>>> executionResult, String decisionServiceKey, DelegateExecution execution, ObjectMapper objectMapper, boolean multipleResults) {
         if (executionResult == null || (executionResult.isEmpty() && !multipleResults)) {
             return;
@@ -233,6 +237,7 @@ public class DmnActivityBehavior extends TaskActivityBehavior {
         }
     }
 
+    // 设置执行实例
     protected void setVariablesOnExecution(List<Map<String, Object>> executionResult, String decisionKey, DelegateExecution execution, ObjectMapper objectMapper, boolean multipleResults) {
         if (executionResult == null || (executionResult.isEmpty() && !multipleResults)) {
             return;
@@ -266,6 +271,7 @@ public class DmnActivityBehavior extends TaskActivityBehavior {
         }
     }
 
+    // 判断是否存在
     protected boolean hasMultipleResults(Map<String, List<Map<String, Object>>> executionResult) {
         boolean hasMultipleResults = false;
 

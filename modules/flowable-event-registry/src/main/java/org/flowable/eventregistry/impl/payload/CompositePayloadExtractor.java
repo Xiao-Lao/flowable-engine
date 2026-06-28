@@ -32,6 +32,7 @@ public class CompositePayloadExtractor<T> implements InboundEventInfoAwarePayloa
         this.payloadExtractors = payloadExtractors;
     }
 
+    // 依次调用所有载荷提取器并合并结果，单个提取器时直接返回避免额外开销
     @Override
     public Collection<EventPayloadInstance> extractPayload(EventModel eventModel, FlowableEventInfo<T> event, String parentDeploymentId, String tenantId) {
         if (payloadExtractors.size() == 1) {

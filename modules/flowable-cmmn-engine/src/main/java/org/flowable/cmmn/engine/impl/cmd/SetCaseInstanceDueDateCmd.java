@@ -31,6 +31,7 @@ public class SetCaseInstanceDueDateCmd implements Command<Void>, Serializable {
     private final String caseInstanceId;
     private final Date dueDate;
 
+    // 构造函数，初始化相关组件和配置
     public SetCaseInstanceDueDateCmd(String caseInstanceId, Date dueDate) {
         if (caseInstanceId == null || caseInstanceId.length() < 1) {
             throw new FlowableIllegalArgumentException("The case instance id is mandatory, but '" + caseInstanceId + "' has not been provided.");
@@ -40,6 +41,7 @@ public class SetCaseInstanceDueDateCmd implements Command<Void>, Serializable {
         this.dueDate = dueDate;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         CaseInstanceEntityManager caseInstanceEntityManager = CommandContextUtil.getCaseInstanceEntityManager(commandContext);

@@ -17,8 +17,10 @@ import org.flowable.variable.api.types.VariableType;
 
 public interface VariableValueProvider {
 
+    // 查找变量类型
     VariableType findVariableType(Object value);
 
+    // 创建值字段s实例
     ValueFields createValueFields(String name, VariableType type, Object value);
 
 }

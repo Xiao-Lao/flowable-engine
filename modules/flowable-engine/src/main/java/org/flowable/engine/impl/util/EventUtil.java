@@ -23,6 +23,7 @@ import org.flowable.variable.service.impl.persistence.entity.VariableInstanceEnt
  */
 public class EventUtil {
     
+    // 创建变量
     public static FlowableVariableEvent createVariableDeleteEvent(VariableInstanceEntity variableInstance) {
 
         String processDefinitionId = null;

@@ -142,6 +142,7 @@ public abstract class CmmnTestHelper {
         return type.getName().replace('.', '/') + "." + name + CmmnDeployer.CMMN_RESOURCE_SUFFIXES[1];
     }
 
+    // 删除部署
     public static void deleteDeployment(CmmnEngineConfiguration cmmnEngineConfiguration, String deploymentId) {
         if (deploymentId != null) {
             deleteWithoutGeneratingHistoryJobs(cmmnEngineConfiguration,

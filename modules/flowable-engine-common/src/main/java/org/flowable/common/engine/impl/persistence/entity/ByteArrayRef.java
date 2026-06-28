@@ -94,6 +94,7 @@ public class ByteArrayRef implements Serializable {
         }
     }
 
+    // 设置字节数据：新建则插入ByteArrayEntity，已存在则更新或删除
     protected void setBytes(byte[] bytes, String engineType) {
         if (id == null) {
             if (bytes != null) {
@@ -137,6 +138,7 @@ public class ByteArrayRef implements Serializable {
         }
     }
 
+    // 延迟加载：根据ID从数据库加载ByteArrayEntity
     protected void ensureInitialized(String engineType) {
         if (id != null && entity == null) {
             CommandContext commandContext = Context.getCommandContext();

@@ -24,12 +24,16 @@ import org.flowable.job.service.impl.persistence.entity.JobEntity;
  */
 public interface JobDataManager extends DataManager<JobEntity>, JobInfoDataManager<JobEntity> {
 
+    // 根据关联ID查找作业
     JobEntity findJobByCorrelationId(String correlationId);
 
+    // 根据查询条件查找记录
     List<Job> findJobsByQueryCriteria(JobQueryImpl jobQuery);
 
+    // 根据查询条件查找记录
     long findJobCountByQueryCriteria(JobQueryImpl jobQuery);
 
+    // 根据执行实例ID删除关联记录
     void deleteJobsByExecutionId(String executionId);
     
 }

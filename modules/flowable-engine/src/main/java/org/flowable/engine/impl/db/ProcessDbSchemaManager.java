@@ -70,6 +70,7 @@ public class ProcessDbSchemaManager extends AbstractSqlScriptBasedDbSchemaManage
         logger.debug("flowable db schema check successful");
     }
 
+    // 添加MissingComponent
     protected String addMissingComponent(String missingComponents, String component) {
         if (missingComponents == null) {
             return "Tables missing for component(s) " + component;
@@ -77,6 +78,7 @@ public class ProcessDbSchemaManager extends AbstractSqlScriptBasedDbSchemaManage
         return missingComponents + ", " + component;
     }
 
+    // 获取DbVersion
     protected String getDbVersion() {
         DbSqlSession dbSqlSession = CommandContextUtil.getDbSqlSession();
         String selectSchemaVersionStatement = dbSqlSession.getDbSqlSessionFactory().mapStatement("org.flowable.common.engine.impl.persistence.entity.PropertyEntityImpl.selectPropertyValue");
@@ -238,14 +240,17 @@ public class ProcessDbSchemaManager extends AbstractSqlScriptBasedDbSchemaManage
 
     }
 
+    // 判断是否流程引擎
     public boolean isEngineTablePresent() {
         return isTablePresent("ACT_RU_EXECUTION");
     }
 
+    // 判断是否HistoryTablePresent
     public boolean isHistoryTablePresent() {
         return isTablePresent("ACT_HI_PROCINST");
     }
 
+    // 获取CleanVersion
     protected String getCleanVersion(String versionString) {
         Matcher matcher = CLEAN_VERSION_REGEX.matcher(versionString);
         if (!matcher.find()) {
@@ -266,11 +271,13 @@ public class ProcessDbSchemaManager extends AbstractSqlScriptBasedDbSchemaManage
         return CommandContextUtil.getProcessEngineConfiguration();
     }
 
+    // 获取资源
     @Override
     protected String getResourcesRootDirectory() {
         return "org/flowable/db/";
     }
     
+    // 获取Context
     @Override
     public String getContext() {
         return "bpmn";

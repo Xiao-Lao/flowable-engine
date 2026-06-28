@@ -66,6 +66,7 @@ public class ProcessTaskActivityBehavior extends ChildTaskActivityBehavior imple
         this.processTask = processTask;
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity, ChildTaskActivityBehavior.VariableInfo variableInfo) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
@@ -157,6 +158,7 @@ public class ProcessTaskActivityBehavior extends ChildTaskActivityBehavior imple
         }
     }
 
+    // 触发后续操作
     @Override
     public void trigger(CommandContext commandContext, PlanItemInstanceEntity planItemInstance) {
         if (!PlanItemInstanceState.ACTIVE.equals(planItemInstance.getState())) {
@@ -180,6 +182,7 @@ public class ProcessTaskActivityBehavior extends ChildTaskActivityBehavior imple
         deleteProcessInstance(commandContext, planItemInstance);
     }
 
+    // 当状态转换时的回调处理
     @Override
     public void onStateTransition(CommandContext commandContext, DelegatePlanItemInstance planItemInstance, String transition) {
         if (PlanItemInstanceState.ACTIVE.equals(planItemInstance.getState())) {
@@ -191,11 +194,13 @@ public class ProcessTaskActivityBehavior extends ChildTaskActivityBehavior imple
         }
     }
 
+    // 删除处理实例
     protected void deleteProcessInstance(CommandContext commandContext, DelegatePlanItemInstance planItemInstance) {
         ProcessInstanceService processInstanceService = CommandContextUtil.getCmmnEngineConfiguration(commandContext).getProcessInstanceService();
         processInstanceService.deleteProcessInstance(planItemInstance.getReferenceId());
     }
 
+    // 删除子级实体
     @Override
     public void deleteChildEntity(CommandContext commandContext, DelegatePlanItemInstance delegatePlanItemInstance, boolean cascade) {
         if (ReferenceTypes.PLAN_ITEM_CHILD_PROCESS.equals(delegatePlanItemInstance.getReferenceType())) {

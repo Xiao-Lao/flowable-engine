@@ -35,6 +35,7 @@ public class ResourceNameUtil {
         return dmnFileResource;
     }
 
+    // 根据DMN资源名和决策key生成对应的需求图资源名
     public static String getDecisionRequirementsDiagramResourceName(String dmnFileResource, String decisionKey, String diagramSuffix) {
         String dmnFileResourceBase = stripDmnFileSuffix(dmnFileResource);
         return dmnFileResourceBase + decisionKey + "." + diagramSuffix;

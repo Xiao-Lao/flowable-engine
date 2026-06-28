@@ -24,6 +24,7 @@ public class HitPolicyFirst extends AbstractHitPolicy implements ContinueEvaluat
         return HitPolicy.FIRST.getValue();
     }
 
+    // FIRST策略：找到第一个有效规则后停止评估
     @Override
     public boolean shouldContinueEvaluating(boolean ruleResult) {
         boolean shouldContinue = true;

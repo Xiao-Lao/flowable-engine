@@ -31,6 +31,7 @@ public class TimerEventListenerParseHandler extends AbstractPlanItemParseHandler
         return Collections.singletonList(TimerEventListener.class);
     }
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, TimerEventListener timerEventListener) {
         planItem.setBehavior(cmmnParser.getActivityBehaviorFactory().createTimerEventListenerActivityBehavior(planItem, timerEventListener));

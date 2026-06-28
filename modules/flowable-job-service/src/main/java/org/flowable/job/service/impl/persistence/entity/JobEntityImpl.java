@@ -28,6 +28,7 @@ public class JobEntityImpl extends AbstractJobEntityImpl implements JobEntity {
     protected String lockOwner;
     protected Date lockExpirationTime;
 
+    // 获取持久化状态
     @Override
     @SuppressWarnings("unchecked")
     public Object getPersistentState() {

@@ -34,6 +34,7 @@ public class GetTableMetaDataCmd implements Command<TableMetaData>, Serializable
         this.engineType = engineType;
     }
 
+    // 查询数据库表的元数据信息
     @Override
     public TableMetaData execute(CommandContext commandContext) {
         if (tableName == null) {

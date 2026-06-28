@@ -42,6 +42,7 @@ public interface ProcessEngine extends Engine {
     /**
      * Starts the executors (async and async history), if they are configured to be auto-activated.
      */
+    // 启动异步执行器和异步历史执行器（如果配置为自动激活）
     void startExecutors();
 
     RepositoryService getRepositoryService();

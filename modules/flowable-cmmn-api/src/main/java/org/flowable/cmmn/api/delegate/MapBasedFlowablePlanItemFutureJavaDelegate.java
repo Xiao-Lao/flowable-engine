@@ -23,11 +23,13 @@ import java.util.Map;
  */
 public interface MapBasedFlowablePlanItemFutureJavaDelegate extends FlowablePlanItemFutureJavaDelegate<ReadOnlyDelegatePlanItemInstance, Map<String, Object>> {
 
+    // 准备执行数据，在异步执行前将所需数据提取到Map中
     @Override
     default ReadOnlyDelegatePlanItemInstance prepareExecutionData(DelegatePlanItemInstance planItemInstance) {
         return planItemInstance.snapshotReadOnly();
     }
 
+    // 异步执行完成后的回调，用于将执行结果设置到计划项实例的变量中
     @Override
     default void afterExecution(DelegatePlanItemInstance planItemInstance, Map<String, Object> executionData) {
         if (executionData != null) {

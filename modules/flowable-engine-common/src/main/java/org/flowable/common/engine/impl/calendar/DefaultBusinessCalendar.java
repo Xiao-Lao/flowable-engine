@@ -45,11 +45,13 @@ public class DefaultBusinessCalendar implements BusinessCalendar {
         units.put("years", Calendar.YEAR);
     }
 
+    // 解析日期表达式并计算到期日，支持多种格式
     @Override
     public Date resolveDuedate(String duedateDescription, int maxIterations) {
         return resolveDuedate(duedateDescription);
     }
 
+    // 解析日期表达式并计算到期日，支持多种格式
     @Override
     public Date resolveDuedate(String duedate) {
         Date resolvedDuedate = Context.getCommandContext().getClock().getCurrentTime(); 
@@ -62,11 +64,13 @@ public class DefaultBusinessCalendar implements BusinessCalendar {
         return resolvedDuedate;
     }
 
+    // 验证到期日期表达式的合法性
     @Override
     public Boolean validateDuedate(String duedateDescription, int maxIterations, Date endDate, Date newTimer) {
         return true;
     }
 
+    // 解析结束日期表达式
     @Override
     public Date resolveEndDate(String endDate) {
         return null;

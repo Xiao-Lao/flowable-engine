@@ -59,6 +59,7 @@ public class ProcessInstanceMigrationBatchCmd implements Command<Batch> {
         this.processInstanceMigrationDocument = processInstanceMigrationDocument;
     }
 
+    // 执行处理实例
     @Override
     public Batch execute(CommandContext commandContext) {
         ProcessInstanceMigrationManager migrationManager = CommandContextUtil.getProcessEngineConfiguration(commandContext).getProcessInstanceMigrationManager();

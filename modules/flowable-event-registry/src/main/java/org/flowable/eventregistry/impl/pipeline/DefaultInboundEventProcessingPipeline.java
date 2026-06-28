@@ -79,6 +79,7 @@ public class DefaultInboundEventProcessingPipeline<T> implements InboundEventPro
         this.eventRegistryConfiguration = eventRegistryConfiguration;
     }
 
+    // 执行完整入站管道：反序列化→事件key检测→过滤→租户检测→查找事件定义→提取载荷→转换为注册中心事件
     @Override
     public Collection<EventRegistryEvent> run(InboundChannelModel inboundChannel, InboundEvent inboundEvent) {
 

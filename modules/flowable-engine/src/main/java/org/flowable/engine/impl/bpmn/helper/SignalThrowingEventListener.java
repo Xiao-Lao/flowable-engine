@@ -38,6 +38,7 @@ public class SignalThrowingEventListener extends BaseDelegateEventListener {
     protected String signalName;
     protected boolean processInstanceScope = true;
 
+    // 监听引擎事件并抛出BPMN信号
     @Override
     public void onEvent(FlowableEvent event) {
         if (isValidEvent(event) && event instanceof FlowableEngineEvent engineEvent) {

@@ -46,6 +46,7 @@ public class EndEventXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_EVENT_END;
     }
+    // 解析结束事件的XML属性和子元素，构建对应的模型对象
 
     @Override
     @SuppressWarnings("unchecked")
@@ -58,10 +59,12 @@ public class EndEventXMLConverter extends BaseBpmnXMLConverter {
         parseChildElements(getXMLElementName(), endEvent, childParserMap, model, xtr);
         return endEvent;
     }
+    // 输出结束事件特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
     }
+    // 将扩展子元素写入XML
 
     @Override
     protected boolean writeExtensionChildElements(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
@@ -69,6 +72,7 @@ public class EndEventXMLConverter extends BaseBpmnXMLConverter {
         didWriteExtensionStartElement = BpmnXMLUtil.writeIOParameters(ELEMENT_OUT_PARAMETERS, endEvent.getOutParameters(), didWriteExtensionStartElement, xtw);
         return didWriteExtensionStartElement;
     }
+    // 输出结束事件特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {

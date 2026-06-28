@@ -56,6 +56,7 @@ public class HistoricTaskLogEntryQueryProperty implements QueryProperty {
         return name;
     }
 
+    // 根据名称查找记录
     public static HistoricTaskLogEntryQueryProperty findByName(String propertyName) {
         return properties.get(propertyName);
     }

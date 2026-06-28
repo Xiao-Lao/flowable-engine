@@ -45,14 +45,17 @@ public class RuleExecutionAuditContainer {
         this.startTime = new Date();
     }
 
+    // 添加输入条件表达式的执行结果
     public void addConditionResult(ExpressionExecution expressionExecution) {
         conditionResults.add(expressionExecution);
     }
 
+    // 添加输出结论表达式的执行结果
     public void addConclusionResult(ExpressionExecution executionResult) {
         conclusionResults.add(executionResult);
     }
 
+    // 标记规则执行结束，记录结束时间
     public void markRuleEnd() {
         endTime = new Date();
     }

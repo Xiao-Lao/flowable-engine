@@ -31,11 +31,13 @@ public class DelegateExpressionFlowableEventListener extends BaseDelegateEventLi
     protected Expression expression;
     protected boolean failOnException;
 
+    // 事件
     public DelegateExpressionFlowableEventListener(Expression expression, Class<?> entityClass) {
         this.expression = expression;
         setEntityClass(entityClass);
     }
 
+    // 事件
     @Override
     public void onEvent(FlowableEvent event) {
         if (isValidEvent(event)) {

@@ -43,6 +43,7 @@ public abstract class EngineSqlScriptBasedDbSchemaManager extends AbstractSqlScr
 
     protected abstract String getDbVersionForChangelogVersion(String changeLogVersion);
 
+    // 对比数据库中记录的版本与当前代码版本
     @Override
     public void schemaCheckVersion() {
         try {
@@ -78,6 +79,7 @@ public abstract class EngineSqlScriptBasedDbSchemaManager extends AbstractSqlScr
         logger.debug("flowable {} db schema check successful", context);
     }
 
+    // 创建引擎数据库表，如已存在则检查版本一致性
     @Override
     public void schemaCreate() {
 
@@ -120,6 +122,7 @@ public abstract class EngineSqlScriptBasedDbSchemaManager extends AbstractSqlScr
 
     }
 
+    // 检查数据库版本，按需执行升级脚本或创建表
     @Override
     public String schemaUpdate() {
         if (lockConfiguration.isUseLockForDatabaseSchemaUpdate()) {
@@ -186,6 +189,7 @@ public abstract class EngineSqlScriptBasedDbSchemaManager extends AbstractSqlScr
         return Integer.parseInt(changeLogVersion);
     }
 
+    // 从变更日志表中获取最新的数据库版本信息
     protected ChangeLogVersion getChangeLogVersion() {
         String changeLogTableName = getChangeLogTableName();
         if (changeLogTableName != null && isTablePresent(changeLogTableName)) {

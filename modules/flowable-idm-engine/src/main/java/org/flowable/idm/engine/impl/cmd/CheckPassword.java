@@ -35,6 +35,7 @@ public class CheckPassword implements Command<Boolean>, Serializable {
         this.password = password;
     }
 
+    // 执行密码校验，验证用户密码是否匹配
     @Override
     public Boolean execute(CommandContext commandContext) {
         PasswordEncoder passwordEncoder = CommandContextUtil.getIdmEngineConfiguration().getPasswordEncoder();

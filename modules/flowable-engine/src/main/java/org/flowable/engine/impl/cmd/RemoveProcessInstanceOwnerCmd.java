@@ -32,6 +32,7 @@ public class RemoveProcessInstanceOwnerCmd extends AbstractProcessInstanceIdenti
         this.processInstanceId = processInstanceId;
     }
 
+    // 执行移除流程实例
     @Override
     public Void execute(CommandContext commandContext) {
         // remove ALL owner identity links (there should only be one of course)

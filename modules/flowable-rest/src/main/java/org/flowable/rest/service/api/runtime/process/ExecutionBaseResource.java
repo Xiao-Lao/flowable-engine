@@ -57,6 +57,7 @@ public class ExecutionBaseResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 根据查询请求参数构建执行实例查询，设置过滤条件并返回分页结果
     protected DataResponse<ExecutionResponse> getQueryResponse(ExecutionQueryRequest queryRequest, Map<String, String> requestParams) {
 
         ExecutionQuery query = runtimeService.createExecutionQuery();
@@ -122,6 +123,7 @@ public class ExecutionBaseResource {
         return paginateList(requestParams, queryRequest, query, "processInstanceId", allowedSortProperties, restResponseFactory::createExecutionResponseList);
     }
 
+    // 添加变量相关的查询条件
     protected void addVariables(ExecutionQuery processInstanceQuery, List<QueryVariable> variables, boolean process) {
         for (QueryVariable variable : variables) {
             if (variable.getVariableOperation() == null) {
@@ -195,6 +197,7 @@ public class ExecutionBaseResource {
         }
     }
 
+    // 从请求路径中获取执行实例，不存在则抛出404异常
     protected Execution getExecutionFromRequest(String executionId) {
         Execution execution = runtimeService.createExecutionQuery().executionId(executionId).singleResult();
         if (execution == null) {

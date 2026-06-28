@@ -23,23 +23,33 @@ import org.flowable.task.api.Task;
  */
 public interface InternalTaskAssignmentManager {
     
+    // 变更任务的办理人
     void changeAssignee(Task task, String assignee);
     
+    // 变更任务的负责人
     void changeOwner(Task task, String owner);
     
+    // 添加候选人用户
     void addCandidateUser(Task task, IdentityLink identityLink);
 
+    // 添加候选人用户s
     void addCandidateUsers(Task task, List<IdentityLink> candidateUsers);
     
+    // 添加候选人组
     void addCandidateGroup(Task task, IdentityLink identityLink);
 
+    // 添加候选人组s
     void addCandidateGroups(Task task, List<IdentityLink> candidateGroups);
     
+    // 添加用户身份关联
     void addUserIdentityLink(Task task, IdentityLink identityLink);
 
+    // 添加组身份关联
     void addGroupIdentityLink(Task task, IdentityLink identityLink);
 
+    // 删除用户身份关联
     void deleteUserIdentityLink(Task task, IdentityLink identityLink);
     
+    // 删除组身份关联
     void deleteGroupIdentityLink(Task task, IdentityLink identityLink);
 }

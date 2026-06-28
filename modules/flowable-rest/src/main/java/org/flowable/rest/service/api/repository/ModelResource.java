@@ -37,6 +37,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Models" }, authorizations = { @Authorization(value = "basicAuth") })
 public class ModelResource extends BaseModelResource {
 
+    // 根据ID获取模型详情
     @ApiOperation(value = "Get a model", tags = { "Models" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the model was found and returned."),
@@ -49,6 +50,7 @@ public class ModelResource extends BaseModelResource {
         return restResponseFactory.createModelResponse(model);
     }
 
+    // 更新模型信息
     @ApiOperation(value = "Update a model", tags = { "Models" }, notes = "All request values are optional. "
             + "For example, you can only include the name attribute in the request body JSON-object, only updating the name of the model, leaving all other fields unaffected. "
             + "When an attribute is explicitly included and is set to null, the model-value will be updated to null. ")
@@ -86,6 +88,7 @@ public class ModelResource extends BaseModelResource {
         return restResponseFactory.createModelResponse(model);
     }
 
+    // 删除指定的模型
     @ApiOperation(value = "Delete a model", tags = { "Models" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the model was found and has been deleted. Response-body is intentionally empty."),

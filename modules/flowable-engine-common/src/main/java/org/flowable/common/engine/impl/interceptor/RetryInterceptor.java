@@ -30,6 +30,7 @@ public class RetryInterceptor extends AbstractCommandInterceptor {
     protected int waitTimeInMs = 50;
     protected int waitIncreaseFactor = 5;
 
+    // 捕获乐观锁异常后按指数退避策略重试命令，超过最大重试次数后抛出异常
     @Override
     public <T> T execute(CommandConfig config, Command<T> command, CommandExecutor commandExecutor) {
         long waitTime = waitTimeInMs;

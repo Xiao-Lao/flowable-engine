@@ -48,6 +48,7 @@ public class MybatisHistoricActivityInstanceDataManager extends AbstractProcessD
         super(processEngineConfiguration);
     }
 
+    // 获取实体
     @Override
     public Class<? extends HistoricActivityInstanceEntity> getManagedEntityClass() {
         return HistoricActivityInstanceEntityImpl.class;
@@ -63,6 +64,7 @@ public class MybatisHistoricActivityInstanceDataManager extends AbstractProcessD
         return new HistoricActivityInstanceEntityImpl(activityInstance);
     }
 
+    // 查找历史活动实例
     @Override
     public List<HistoricActivityInstanceEntity> findUnfinishedHistoricActivityInstancesByExecutionAndActivityId(final String executionId, final String activityId) {
         Map<String, Object> params = new HashMap<>();
@@ -71,6 +73,7 @@ public class MybatisHistoricActivityInstanceDataManager extends AbstractProcessD
         return getList("selectUnfinishedHistoricActivityInstanceExecutionIdAndActivityId", params, unfinishedHistoricActivityInstanceMatcher, true);
     }
 
+    // 查找历史活动实例
     @Override
     public List<HistoricActivityInstanceEntity> findHistoricActivityInstancesByExecutionIdAndActivityId(final String executionId, final String activityId) {
         Map<String, Object> params = new HashMap<>();
@@ -79,6 +82,7 @@ public class MybatisHistoricActivityInstanceDataManager extends AbstractProcessD
         return getList("selectHistoricActivityInstanceExecutionIdAndActivityId", params, historicActivityInstanceMatcher, true);
     }
 
+    // 查找历史活动实例
     @Override
     public List<HistoricActivityInstanceEntity> findUnfinishedHistoricActivityInstancesByProcessInstanceId(final String processInstanceId) {
         Map<String, Object> params = new HashMap<>();
@@ -86,17 +90,20 @@ public class MybatisHistoricActivityInstanceDataManager extends AbstractProcessD
         return getList("selectUnfinishedHistoricActivityInstanceByProcessInstanceId", params, unfinishedHistoricActivityInstanceByProcessInstanceIdMatcher, true);
     }
 
+    // 删除历史活动实例
     @Override
     public void deleteHistoricActivityInstancesByProcessInstanceId(String historicProcessInstanceId) {
         getDbSqlSession().delete("deleteHistoricActivityInstancesByProcessInstanceId", historicProcessInstanceId, HistoricActivityInstanceEntityImpl.class);
     }
 
+    // 查找历史活动实例
     @Override
     public long findHistoricActivityInstanceCountByQueryCriteria(HistoricActivityInstanceQueryImpl historicActivityInstanceQuery) {
         setSafeInValueLists(historicActivityInstanceQuery);
         return (Long) getDbSqlSession().selectOne("selectHistoricActivityInstanceCountByQueryCriteria", historicActivityInstanceQuery);
     }
 
+    // 查找历史活动实例
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricActivityInstance> findHistoricActivityInstancesByQueryCriteria(HistoricActivityInstanceQueryImpl historicActivityInstanceQuery) {
@@ -104,17 +111,20 @@ public class MybatisHistoricActivityInstanceDataManager extends AbstractProcessD
         return getDbSqlSession().selectList("selectHistoricActivityInstancesByQueryCriteria", historicActivityInstanceQuery);
     }
 
+    // 查找历史活动实例
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricActivityInstance> findHistoricActivityInstancesByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectHistoricActivityInstanceByNativeQuery", parameterMap);
     }
 
+    // 查找历史活动实例
     @Override
     public long findHistoricActivityInstanceCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectHistoricActivityInstanceCountByNativeQuery", parameterMap);
     }
 
+    // 删除历史活动实例
     @Override
     public void deleteHistoricActivityInstances(HistoricActivityInstanceQueryImpl historicActivityInstanceQuery) {
         setSafeInValueLists(historicActivityInstanceQuery);
@@ -126,11 +136,13 @@ public class MybatisHistoricActivityInstanceDataManager extends AbstractProcessD
         getDbSqlSession().delete("bulkDeleteHistoricActivityInstancesForProcessInstanceIds", createSafeInValuesList(historicProcessInstanceIds), HistoricActivityInstanceEntityImpl.class);
     }
 
+    // 删除历史活动实例
     @Override
     public void deleteHistoricActivityInstancesForNonExistingProcessInstances() {
         getDbSqlSession().delete("bulkDeleteHistoricActivityInstancesForNonExistingProcessInstances", null, HistoricActivityInstanceEntityImpl.class);
     }
 
+    // 设置SafeInValueLists
     protected void setSafeInValueLists(HistoricActivityInstanceQueryImpl activityInstanceQuery) {
         if (activityInstanceQuery.getProcessInstanceIds() != null) {
             activityInstanceQuery.setSafeProcessInstanceIds(createSafeInValuesList(activityInstanceQuery.getProcessInstanceIds()));

@@ -48,6 +48,7 @@ public class EventModel {
         this.name = name;
     }
 
+    // 从所有载荷中筛选出标记为header的条目
     @JsonIgnore
     public Collection<EventPayload> getHeaders() {
         return payload.values()
@@ -56,6 +57,7 @@ public class EventModel {
                 .collect(Collectors.toList());
     }
     
+    // 从所有载荷中筛选出关联参数，用于事件与流程实例的匹配
     @JsonIgnore
     public Collection<EventPayload> getCorrelationParameters() {
         return payload.values()
@@ -64,6 +66,7 @@ public class EventModel {
                 .collect(Collectors.toList());
     }
 
+    // 根据名称获取指定的载荷定义
     public EventPayload getPayload(String name) {
         return payload.get(name);
     }
@@ -73,6 +76,7 @@ public class EventModel {
         return payload.values();
     }
 
+    // 反序列化时将载荷集合按名称索引存入map，便于按名称快速查找
     @JsonSetter
     public void setPayload(Collection<EventPayload> payload) {
         for (EventPayload eventPayload : payload) {
@@ -80,6 +84,7 @@ public class EventModel {
         }
     }
     
+    // 添加或标记一个载荷为header；若已存在则只设置header标志
     public void addHeader(String name, String type) {
         EventPayload eventPayload = payload.get(name);
         if (eventPayload != null) {
@@ -89,6 +94,7 @@ public class EventModel {
         }
     }
 
+    // 添加或更新一个载荷条目；若已存在则更新其类型
     public void addPayload(String name, String type) {
         EventPayload eventPayload = payload.get(name);
         if (eventPayload != null) {
@@ -102,6 +108,7 @@ public class EventModel {
         this.payload.put(payload.getName(), payload);
     }
 
+    // 添加或标记一个载荷为关联参数，用于事件与流程实例的匹配
     public EventPayload addCorrelation(String name, String type) {
         EventPayload eventPayload = payload.get(name);
         if (eventPayload != null) {
@@ -114,6 +121,7 @@ public class EventModel {
         return eventPayload;
     }
     
+    // 将指定载荷标记为全量载荷，同时清除其关联参数和header标志
     public void addFullPayload(String name) {
         EventPayload eventPayload = payload.get(name);
         if (eventPayload != null) {

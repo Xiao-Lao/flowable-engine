@@ -37,28 +37,33 @@ public class MybatisGroupDataManager extends AbstractIdmDataManager<GroupEntity>
         return GroupEntityImpl.class;
     }
 
+    // 创建新的组实例
     @Override
     public GroupEntity create() {
         return new GroupEntityImpl();
     }
 
     @SuppressWarnings("unchecked")
+    // 查询组
     @Override
     public List<Group> findGroupByQueryCriteria(GroupQueryImpl query) {
         return getDbSqlSession().selectList("selectGroupByQueryCriteria", query, getManagedEntityClass());
     }
 
+    // 查询组
     @Override
     public long findGroupCountByQueryCriteria(GroupQueryImpl query) {
         return (Long) getDbSqlSession().selectOne("selectGroupCountByQueryCriteria", query);
     }
 
     @SuppressWarnings("unchecked")
+    // 查询组
     @Override
     public List<Group> findGroupsByUser(String userId) {
         return getDbSqlSession().selectList("selectGroupsByUserId", userId);
     }
 
+    // 按权限ID查询组
     @Override
     @SuppressWarnings("unchecked")
     public List<Group> findGroupsByPrivilegeId(String privilegeId) {
@@ -66,11 +71,13 @@ public class MybatisGroupDataManager extends AbstractIdmDataManager<GroupEntity>
     }
 
     @SuppressWarnings("unchecked")
+    // 查询组
     @Override
     public List<Group> findGroupsByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectGroupByNativeQuery", parameterMap);
     }
 
+    // 查询组
     @Override
     public long findGroupCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectGroupCountByNativeQuery", parameterMap);

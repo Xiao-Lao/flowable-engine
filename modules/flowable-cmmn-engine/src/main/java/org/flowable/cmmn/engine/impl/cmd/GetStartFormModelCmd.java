@@ -47,6 +47,7 @@ public class GetStartFormModelCmd implements Command<FormInfo>, Serializable {
         this.caseInstanceId = caseInstanceId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public FormInfo execute(CommandContext commandContext) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);

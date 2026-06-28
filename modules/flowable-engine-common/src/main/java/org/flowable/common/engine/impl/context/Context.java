@@ -40,6 +40,7 @@ public class Context {
         getStack(commandContextThreadLocal).push(commandContext);
     }
 
+    // 从当前线程栈中弹出命令上下文
     public static void removeCommandContext() {
         getStack(commandContextThreadLocal).pop();
     }
@@ -52,6 +53,7 @@ public class Context {
         TransactionContextHolder.setTransactionContext(transactionContext);
     }
 
+    // 移除当前线程的事务上下文
     public static void removeTransactionContext() {
         TransactionContextHolder.removeTransactionContext();
     }

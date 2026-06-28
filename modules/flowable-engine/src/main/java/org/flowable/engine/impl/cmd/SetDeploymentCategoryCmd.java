@@ -38,6 +38,7 @@ public class SetDeploymentCategoryCmd implements Command<Void> {
         this.category = category;
     }
 
+    // 执行设置部署 - 校验参数、查找目标实体、发布引擎事件
     @Override
     public Void execute(CommandContext commandContext) {
 

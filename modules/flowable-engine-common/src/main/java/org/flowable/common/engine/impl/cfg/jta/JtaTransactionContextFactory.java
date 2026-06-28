@@ -30,6 +30,7 @@ public class JtaTransactionContextFactory implements TransactionContextFactory {
         this.transactionManager = transactionManager;
     }
 
+    // 创建JTA事务上下文
     @Override
     public TransactionContext openTransactionContext(CommandContext commandContext) {
         return new JtaTransactionContext(transactionManager);

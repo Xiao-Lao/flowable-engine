@@ -26,6 +26,7 @@ public class AddEventConsumerCommand implements Command<Void> {
         this.eventConsumer = eventConsumer;
     }
 
+    // 执行添加事件 - 校验参数
     @Override
     public Void execute(CommandContext commandContext) {
         if (eventConsumer == null) {
