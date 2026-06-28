@@ -32,6 +32,7 @@ public class ExecuteFutureActionOperation<T> implements Runnable {
         this.action = action;
     }
 
+    // 获取Future执行结果并传递给回调动作，处理中断和取消异常
     @Override
     public void run() {
         try {

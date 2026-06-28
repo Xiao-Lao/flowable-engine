@@ -70,6 +70,7 @@ public class DurationHelper {
 
     protected ClockReader clockReader;
 
+    // 解析ISO 8601重复间隔表达式（如R3/PT10S）
     public DurationHelper(String expressionS, int maxIterations, ClockReader clockReader) throws Exception {
         this.clockReader = clockReader;
         this.maxIterations = maxIterations;
@@ -116,6 +117,7 @@ public class DurationHelper {
         return getCalendarAfter(clockReader.getCurrentCalendar());
     }
 
+    // 计算指定时间之后的下一个触发时间
     public Calendar getCalendarAfter(Calendar time) {
         if (isRepeat) {
             return getDateAfterRepeat(time);
@@ -137,6 +139,7 @@ public class DurationHelper {
         return date == null ? null : date.getTime();
     }
 
+    // 对重复定时表达式，从起始时间按间隔递推计算下一个触发时间
     private Calendar getDateAfterRepeat(Calendar date) {
         Calendar current = TimeZoneUtil.convertToTimeZone(start, date.getTimeZone());
 

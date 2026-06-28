@@ -43,6 +43,7 @@ public class WaitForAnyFutureToFinishOperation implements Runnable {
         }
     }
 
+    // 阻塞等待任意一个Future完成，完成的操作加入议程执行，未完成的重新计划
     @Override
     public void run() {
         CompletableFuture[] anyOfFutures = new CompletableFuture[futureOperations.size()];
