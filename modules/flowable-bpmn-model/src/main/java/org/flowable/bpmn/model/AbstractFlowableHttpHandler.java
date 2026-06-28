@@ -74,6 +74,7 @@ public abstract class AbstractFlowableHttpHandler extends BaseElement implements
 
     @Override
     public abstract AbstractFlowableHttpHandler clone();
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(AbstractFlowableHttpHandler otherHandler) {
         super.setValues(otherHandler);

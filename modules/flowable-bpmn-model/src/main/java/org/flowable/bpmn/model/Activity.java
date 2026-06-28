@@ -105,6 +105,7 @@ public abstract class Activity extends FlowNode {
     public void setMapExceptions(List<MapExceptionEntry> mapExceptions) {
         this.mapExceptions = mapExceptions;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(Activity otherActivity) {
         super.setValues(otherActivity);

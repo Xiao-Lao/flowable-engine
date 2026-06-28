@@ -109,6 +109,7 @@ public class MultiInstanceLoopCharacteristics extends BaseElement {
     public void setAggregations(VariableAggregationDefinitions aggregations) {
         this.aggregations = aggregations;
     }
+    // 添加元素并注册
 
     public void addAggregation(VariableAggregationDefinition aggregation) {
         if (this.aggregations == null) {
@@ -117,6 +118,7 @@ public class MultiInstanceLoopCharacteristics extends BaseElement {
 
         this.aggregations.getAggregations().add(aggregation);
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public MultiInstanceLoopCharacteristics clone() {
@@ -124,6 +126,7 @@ public class MultiInstanceLoopCharacteristics extends BaseElement {
         clone.setValues(this);
         return clone;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(MultiInstanceLoopCharacteristics otherLoopCharacteristics) {
         super.setValues(otherLoopCharacteristics);

@@ -65,6 +65,7 @@ public abstract class Event extends FlowNode implements HasOutParameters, HasInP
     public void setOutParameters(List<IOParameter> outParameters) {
         this.outParameters = outParameters;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(Event otherEvent) {
         super.setValues(otherEvent);

@@ -74,6 +74,7 @@ public class StartEvent extends Event {
     public void setValidateFormFields(String validateFormFields) {
         this.validateFormFields = validateFormFields;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public StartEvent clone() {
@@ -81,6 +82,7 @@ public class StartEvent extends Event {
         clone.setValues(this);
         return clone;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(StartEvent otherEvent) {
         super.setValues(otherEvent);

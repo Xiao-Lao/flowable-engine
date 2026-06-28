@@ -65,6 +65,7 @@ public class ScriptInfo extends BaseElement {
     public void setScript(String script) {
         this.script = script;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public ScriptInfo clone() {

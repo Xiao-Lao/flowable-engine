@@ -27,6 +27,7 @@ public class LongDataObject extends ValuedDataObject {
     		this.value = (Long) value;
     	}
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public LongDataObject clone() {

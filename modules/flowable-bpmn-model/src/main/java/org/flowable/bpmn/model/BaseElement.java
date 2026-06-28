@@ -58,6 +58,7 @@ public abstract class BaseElement implements HasExtensionAttributes {
     public Map<String, List<ExtensionElement>> getExtensionElements() {
         return extensionElements;
     }
+    // 添加扩展元素并注册到映射表
 
     public void addExtensionElement(ExtensionElement extensionElement) {
         if (extensionElement != null && StringUtils.isNotEmpty(extensionElement.getName())) {
@@ -78,6 +79,7 @@ public abstract class BaseElement implements HasExtensionAttributes {
     public Map<String, List<ExtensionAttribute>> getAttributes() {
         return attributes;
     }
+    // 按条件查找匹配的元素
 
     @Override
     public String getAttributeValue(String namespace, String name) {
@@ -91,6 +93,7 @@ public abstract class BaseElement implements HasExtensionAttributes {
         }
         return null;
     }
+    // 添加属性并注册到映射表
 
     @Override
     public void addAttribute(ExtensionAttribute attribute) {
@@ -108,6 +111,7 @@ public abstract class BaseElement implements HasExtensionAttributes {
     public void setAttributes(Map<String, List<ExtensionAttribute>> attributes) {
         this.attributes = attributes;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(BaseElement otherElement) {
         setId(otherElement.getId());

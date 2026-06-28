@@ -45,6 +45,7 @@ public class EventRegistryEventDefinition extends EventDefinition implements Cus
     public void setEventDefinitionKey(String eventDefinitionKey) {
         this.eventDefinitionKey = eventDefinitionKey;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public EventRegistryEventDefinition clone() {
@@ -52,6 +53,7 @@ public class EventRegistryEventDefinition extends EventDefinition implements Cus
         clone.setValues(this);
         return clone;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(EventRegistryEventDefinition otherDefinition) {
         super.setValues(otherDefinition);

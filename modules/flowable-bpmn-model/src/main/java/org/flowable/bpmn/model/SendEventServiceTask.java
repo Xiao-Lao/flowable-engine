@@ -65,6 +65,7 @@ public class SendEventServiceTask extends ServiceTask {
     public void setEventOutParameters(List<IOParameter> eventOutParameters) {
         this.eventOutParameters = eventOutParameters;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public SendEventServiceTask clone() {
@@ -72,6 +73,7 @@ public class SendEventServiceTask extends ServiceTask {
         clone.setValues(this);
         return clone;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(SendEventServiceTask otherElement) {
         super.setValues(otherElement);
