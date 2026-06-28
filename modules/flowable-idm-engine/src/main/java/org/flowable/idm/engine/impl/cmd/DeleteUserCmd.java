@@ -31,6 +31,7 @@ public class DeleteUserCmd implements Command<Void>, Serializable {
         this.userId = userId;
     }
 
+    // 执行删除用户命令
     @Override
     public Void execute(CommandContext commandContext) {
         if (userId == null) {

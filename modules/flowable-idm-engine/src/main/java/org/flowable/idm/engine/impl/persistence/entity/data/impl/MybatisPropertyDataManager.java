@@ -34,11 +34,13 @@ public class MybatisPropertyDataManager extends AbstractIdmDataManager<IdmProper
         return IdmPropertyEntityImpl.class;
     }
 
+    // 创建新的属性实例
     @Override
     public IdmPropertyEntity create() {
         return new IdmPropertyEntityImpl();
     }
 
+    // 查询所有记录
     @Override
     @SuppressWarnings("unchecked")
     public List<IdmPropertyEntity> findAll() {

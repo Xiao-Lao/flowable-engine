@@ -26,22 +26,30 @@ import org.flowable.idm.engine.impl.GroupQueryImpl;
  */
 public interface GroupEntityManager extends EntityManager<GroupEntity> {
 
+    // 创建组实例
     Group createNewGroup(String groupId);
 
+    // 创建组实例
     GroupQuery createNewGroupQuery();
 
+    // 查询组
     List<Group> findGroupByQueryCriteria(GroupQueryImpl query);
 
+    // 查询组
     long findGroupCountByQueryCriteria(GroupQueryImpl query);
 
+    // 查询组
     List<Group> findGroupsByUser(String userId);
 
+    // 查询组
     List<Group> findGroupsByNativeQuery(Map<String, Object> parameterMap);
 
+    // 查询组
     long findGroupCountByNativeQuery(Map<String, Object> parameterMap);
 
     boolean isNewGroup(Group group);
 
+    // 按权限ID查询组
     List<Group> findGroupsByPrivilegeId(String privilegeId);
 
 }

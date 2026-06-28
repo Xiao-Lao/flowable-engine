@@ -27,6 +27,7 @@ public class CreateUserQueryCmd implements Command<UserQuery>, Serializable {
 
     private static final long serialVersionUID = 1L;
 
+    // 执行创建用户查询对象命令
     @Override
     public UserQuery execute(CommandContext commandContext) {
         return CommandContextUtil.getUserEntityManager(commandContext).createNewUserQuery();

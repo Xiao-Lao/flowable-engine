@@ -39,6 +39,7 @@ public class SaveGroupCmd implements Command<Void>, Serializable {
         this.idmEngineConfiguration = idmEngineConfiguration;
     }
 
+    // 执行保存组命令，持久化组信息
     @Override
     public Void execute(CommandContext commandContext) {
         if (group == null) {

@@ -34,6 +34,7 @@ public class GetUserInfoKeysCmd implements Command<List<String>>, Serializable {
         this.userInfoType = userInfoType;
     }
 
+    // 执行获取用户信息键列表命令
     @Override
     public List<String> execute(CommandContext commandContext) {
         return CommandContextUtil.getIdentityInfoEntityManager(commandContext).findUserInfoKeysByUserIdAndType(userId, userInfoType);

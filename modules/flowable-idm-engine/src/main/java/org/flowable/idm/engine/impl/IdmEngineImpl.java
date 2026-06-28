@@ -35,6 +35,7 @@ public class IdmEngineImpl implements IdmEngine {
     protected IdmEngineConfiguration engineConfiguration;
     protected CommandExecutor commandExecutor;
 
+    // 构造并初始化IdmEngineImpl
     public IdmEngineImpl(IdmEngineConfiguration engineConfiguration) {
         this.engineConfiguration = engineConfiguration;
         this.name = engineConfiguration.getEngineName();
@@ -61,6 +62,7 @@ public class IdmEngineImpl implements IdmEngine {
         }
     }
 
+    // 关闭IDM引擎，释放资源
     @Override
     public void close() {
         IdmEngines.unregister(this);

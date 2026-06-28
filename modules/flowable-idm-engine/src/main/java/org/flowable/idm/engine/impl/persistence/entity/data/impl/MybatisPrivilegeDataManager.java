@@ -32,6 +32,7 @@ public class MybatisPrivilegeDataManager extends AbstractIdmDataManager<Privileg
         super(idmEngineConfiguration);
     }
 
+    // 创建新的权限实例
     @Override
     public PrivilegeEntity create() {
         return new PrivilegeEntityImpl();
@@ -42,23 +43,27 @@ public class MybatisPrivilegeDataManager extends AbstractIdmDataManager<Privileg
         return PrivilegeEntityImpl.class;
     }
 
+    // 查询权限
     @Override
     @SuppressWarnings("unchecked")
     public List<Privilege> findPrivilegeByQueryCriteria(PrivilegeQueryImpl query) {
         return getDbSqlSession().selectList("selectPrivilegeByQueryCriteria", query, getManagedEntityClass());
     }
 
+    // 查询权限
     @Override
     public long findPrivilegeCountByQueryCriteria(PrivilegeQueryImpl query) {
         return (Long) getDbSqlSession().selectOne("selectPrivilegeCountByQueryCriteria", query);
     }
 
+    // 查询权限
     @Override
     @SuppressWarnings("unchecked")
     public List<Privilege> findPrivilegeByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectPrivilegeByNativeQuery", parameterMap);
     }
 
+    // 查询权限
     @Override
     public long findPrivilegeCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectPrivilegeCountByNativeQuery", parameterMap);

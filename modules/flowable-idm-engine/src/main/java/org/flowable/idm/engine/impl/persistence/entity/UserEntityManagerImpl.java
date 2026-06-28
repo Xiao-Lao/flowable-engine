@@ -37,11 +37,13 @@ public class UserEntityManagerImpl
         super(idmEngineConfiguration, userDataManager);
     }
 
+    // 查询用户
     @Override
     public UserEntity findById(String entityId) {
         return dataManager.findById(entityId);
     }
 
+    // 创建用户实例
     @Override
     public User createNewUser(String userId) {
         UserEntity userEntity = create();
@@ -55,12 +57,14 @@ public class UserEntityManagerImpl
         super.update((UserEntity) updatedUser);
     }
 
+    // 删除实体并触发事件通知
     @Override
     public void delete(UserEntity userEntity) {
         super.delete(userEntity);
         deletePicture(userEntity);
     }
 
+    // 删除用户
     @Override
     public void deletePicture(User user) {
         UserEntity userEntity = (UserEntity) user;
@@ -69,6 +73,7 @@ public class UserEntityManagerImpl
         }
     }
 
+    // 删除实体并触发事件通知
     @Override
     public void delete(String userId) {
         UserEntity user = findById(userId);
@@ -82,21 +87,25 @@ public class UserEntityManagerImpl
         }
     }
 
+    // 查询用户
     @Override
     public List<User> findUserByQueryCriteria(UserQueryImpl query) {
         return dataManager.findUserByQueryCriteria(query);
     }
 
+    // 查询用户
     @Override
     public long findUserCountByQueryCriteria(UserQueryImpl query) {
         return dataManager.findUserCountByQueryCriteria(query);
     }
 
+    // 创建用户实例
     @Override
     public UserQuery createNewUserQuery() {
         return new UserQueryImpl(getCommandExecutor());
     }
 
+    // 验证用户密码是否正确
     @Override
     public Boolean checkPassword(String userId, String password, PasswordEncoder passwordEncoder, PasswordSalt salt) {
         User user = null;
@@ -108,11 +117,13 @@ public class UserEntityManagerImpl
         return (user != null) && (password != null) && passwordEncoder.isMatches(password, user.getPassword(), salt);
     }
 
+    // 查询用户
     @Override
     public List<User> findUsersByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findUsersByNativeQuery(parameterMap);
     }
 
+    // 查询用户
     @Override
     public long findUserCountByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findUserCountByNativeQuery(parameterMap);
@@ -136,6 +147,7 @@ public class UserEntityManagerImpl
         dataManager.update(userEntity);
     }
 
+    // 按权限ID查询用户
     @Override
     public List<User> findUsersByPrivilegeId(String name) {
         return dataManager.findUsersByPrivilegeId(name);

@@ -23,6 +23,7 @@ public class IdmDbSchemaManager extends ServiceSqlScriptBasedDbSchemaManager {
     private static final String VERSION_PROPERTY = "schema.version";
     private static final String SCHEMA_COMPONENT = "identity";
     
+   // 构造并初始化IdmDbSchemaManager
    public IdmDbSchemaManager() {
        // note; no schema property set, managed by this class itself as it has (for historical reasons) it's own property table
        super(IDM_PROPERTY_TABLE, SCHEMA_COMPONENT, VERSION_PROPERTY); 
@@ -67,6 +68,7 @@ public class IdmDbSchemaManager extends ServiceSqlScriptBasedDbSchemaManager {
        return isTablePresent("ACT_ID_GROUP");
    }
    
+   // 检查数据库Schema版本
    @Override
    public void schemaCheckVersion() {
        try {
@@ -101,6 +103,7 @@ public class IdmDbSchemaManager extends ServiceSqlScriptBasedDbSchemaManager {
        logger.debug("flowable idm db schema check successful");
    }
    
+   // 添加缺失的数据库组件
    protected String addMissingComponent(String missingComponents, String component) {
        if (missingComponents == null) {
            return "Tables missing for component(s) " + component;

@@ -84,6 +84,7 @@ public class EntityLinkServiceConfiguration extends AbstractServiceConfiguration
         }
     }
 
+    // 初始化实体管理器
     public void initEntityManagers() {
         if (entityLinkEntityManager == null) {
             entityLinkEntityManager = new EntityLinkEntityManagerImpl(this, entityLinkDataManager);

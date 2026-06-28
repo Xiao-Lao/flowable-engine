@@ -30,6 +30,7 @@ public class PropertyEntityManagerImpl
         super(idmEngineConfiguration, propertyDataManager);
     }
 
+    // 查询所有记录
     @Override
     public List<IdmPropertyEntity> findAll() {
         return dataManager.findAll();

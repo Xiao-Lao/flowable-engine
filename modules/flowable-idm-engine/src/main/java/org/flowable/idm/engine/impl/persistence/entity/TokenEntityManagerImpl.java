@@ -33,6 +33,7 @@ public class TokenEntityManagerImpl
         super(idmEngineConfiguration, tokenDataManager);
     }
 
+    // 创建令牌实例
     @Override
     public Token createNewToken(String tokenId) {
         TokenEntity tokenEntity = create();
@@ -51,26 +52,31 @@ public class TokenEntityManagerImpl
         return ((TokenEntity) token).getRevision() == 0;
     }
 
+    // 查询令牌
     @Override
     public List<Token> findTokenByQueryCriteria(TokenQueryImpl query) {
         return dataManager.findTokenByQueryCriteria(query);
     }
 
+    // 查询令牌
     @Override
     public long findTokenCountByQueryCriteria(TokenQueryImpl query) {
         return dataManager.findTokenCountByQueryCriteria(query);
     }
 
+    // 创建令牌实例
     @Override
     public TokenQuery createNewTokenQuery() {
         return new TokenQueryImpl(getCommandExecutor());
     }
 
+    // 查询令牌
     @Override
     public List<Token> findTokensByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findTokensByNativeQuery(parameterMap);
     }
 
+    // 查询令牌
     @Override
     public long findTokenCountByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findTokenCountByNativeQuery(parameterMap);

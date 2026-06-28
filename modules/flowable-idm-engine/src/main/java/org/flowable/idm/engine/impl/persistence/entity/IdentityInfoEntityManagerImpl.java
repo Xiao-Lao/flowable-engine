@@ -34,6 +34,7 @@ public class IdentityInfoEntityManagerImpl
         super(idmEngineConfiguration, identityInfoDataManager);
     }
 
+    // 删除身份信息
     @Override
     public void deleteUserInfoByUserIdAndKey(String userId, String key) {
         IdentityInfoEntity identityInfoEntity = findUserInfoByUserIdAndKey(userId, key);
@@ -109,16 +110,19 @@ public class IdentityInfoEntityManagerImpl
         return new String(storedPassword);
     }
 
+    // 查询身份信息
     @Override
     public IdentityInfoEntity findUserInfoByUserIdAndKey(String userId, String key) {
         return dataManager.findUserInfoByUserIdAndKey(userId, key);
     }
 
+    // 查询身份信息
     @Override
     public List<IdentityInfoEntity> findIdentityInfoByUserId(String userId) {
         return dataManager.findIdentityInfoByUserId(userId);
     }
 
+    // 查询身份信息
     @Override
     public List<String> findUserInfoKeysByUserIdAndType(String userId, String type) {
         return dataManager.findUserInfoKeysByUserIdAndType(userId, type);

@@ -30,6 +30,7 @@ public class CreateGroupCmd implements Command<Group>, Serializable {
 
     protected String groupId;
 
+    // 构造并初始化CreateGroupCmd
     public CreateGroupCmd(String groupId) {
         if (groupId == null) {
             throw new FlowableIllegalArgumentException("groupId is null");
@@ -37,6 +38,7 @@ public class CreateGroupCmd implements Command<Group>, Serializable {
         this.groupId = groupId;
     }
 
+    // 执行创建组命令，返回新组实例
     @Override
     public Group execute(CommandContext commandContext) {
         return CommandContextUtil.getGroupEntityManager(commandContext).createNewGroup(groupId);

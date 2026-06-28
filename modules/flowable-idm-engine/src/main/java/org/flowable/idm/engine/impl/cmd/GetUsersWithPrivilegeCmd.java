@@ -31,6 +31,7 @@ public class GetUsersWithPrivilegeCmd implements Command<List<User>>, Serializab
 
     protected String name;
 
+    // 构造并初始化GetUsersWithPrivilegeCmd
     public GetUsersWithPrivilegeCmd(String name) {
         if (name == null) {
             throw new FlowableIllegalArgumentException("name is null");
@@ -38,6 +39,7 @@ public class GetUsersWithPrivilegeCmd implements Command<List<User>>, Serializab
         this.name = name;
     }
 
+    // 执行查询拥有指定权限的用户命令
     @Override
     public List<User> execute(CommandContext commandContext) {
         return CommandContextUtil.getUserEntityManager(commandContext).findUsersByPrivilegeId(name);

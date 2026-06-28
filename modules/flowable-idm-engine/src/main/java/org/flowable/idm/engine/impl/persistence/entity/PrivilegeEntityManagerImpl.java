@@ -32,26 +32,31 @@ public class PrivilegeEntityManagerImpl
         super(idmEngineConfiguration, privilegeDataManager);
     }
 
+    // 创建权限实例
     @Override
     public PrivilegeQuery createNewPrivilegeQuery() {
         return new PrivilegeQueryImpl(getCommandExecutor());
     }
 
+    // 查询权限
     @Override
     public List<Privilege> findPrivilegeByQueryCriteria(PrivilegeQueryImpl query) {
         return dataManager.findPrivilegeByQueryCriteria(query);
     }
 
+    // 查询权限
     @Override
     public long findPrivilegeCountByQueryCriteria(PrivilegeQueryImpl query) {
         return dataManager.findPrivilegeCountByQueryCriteria(query);
     }
 
+    // 查询权限
     @Override
     public List<Privilege> findPrivilegeByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findPrivilegeByNativeQuery(parameterMap);
     }
 
+    // 查询权限
     @Override
     public long findPrivilegeCountByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findPrivilegeCountByNativeQuery(parameterMap);

@@ -48,22 +48,26 @@ public class MybatisHistoricIdentityLinkDataManager extends AbstractDataManager<
         return HistoricIdentityLinkEntityImpl.class;
     }
 
+    // 创建新的身份关联实例
     @Override
     public HistoricIdentityLinkEntity create() {
         return new HistoricIdentityLinkEntityImpl();
     }
 
+    // 按任务ID查询历史身份关联
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricIdentityLinkEntity> findHistoricIdentityLinksByTaskId(String taskId) {
         return getDbSqlSession().selectList("selectHistoricIdentityLinksByTask", taskId);
     }
 
+    // 按流程实例ID查询历史身份关联
     @Override
     public List<HistoricIdentityLinkEntity> findHistoricIdentityLinksByProcessInstanceId(final String processInstanceId) {
         return getList("selectHistoricIdentityLinksByProcessInstance", processInstanceId, historicIdentityLinksByProcInstMatcher, true);
     }
 
+    // 按作用域ID和类型查询历史身份关联
     @Override
     public List<HistoricIdentityLinkEntity> findHistoricIdentityLinksByScopeIdAndScopeType(String scopeId, String scopeType) {
         Map<String, String> parameters = new HashMap<>();
@@ -72,6 +76,7 @@ public class MybatisHistoricIdentityLinkDataManager extends AbstractDataManager<
         return getList("selectHistoricIdentityLinksByScopeIdAndType", parameters, historicIdentityLinksByScopeIdAndTypeMatcher, true);
     }
     
+    // 按子作用域ID和类型查询历史身份关联
     @Override
     public List<HistoricIdentityLinkEntity> findHistoricIdentityLinksBySubScopeIdAndScopeType(String subScopeId, String scopeType) {
         Map<String, String> parameters = new HashMap<>();
@@ -80,6 +85,7 @@ public class MybatisHistoricIdentityLinkDataManager extends AbstractDataManager<
         return getList("selectHistoricIdentityLinksBySubScopeIdAndType", parameters, historicIdentityLinksBySubScopeIdAndTypeMatcher, true);
     }
     
+    // 删除身份关联
     @Override
     public void deleteHistoricIdentityLinksByScopeIdAndType(String scopeId, String scopeType) {
         Map<String, String> parameters = new HashMap<>();
@@ -88,6 +94,7 @@ public class MybatisHistoricIdentityLinkDataManager extends AbstractDataManager<
         getDbSqlSession().delete("deleteHistoricIdentityLinksByScopeIdAndScopeType", parameters, HistoricIdentityLinkEntityImpl.class);
     }
     
+    // 删除身份关联
     @Override
     public void deleteHistoricIdentityLinksByScopeDefinitionIdAndType(String scopeDefinitionId, String scopeType) {
         Map<String, String> parameters = new HashMap<>();
@@ -96,16 +103,19 @@ public class MybatisHistoricIdentityLinkDataManager extends AbstractDataManager<
         getDbSqlSession().delete("deleteHistoricIdentityLinksByScopeDefinitionIdAndScopeType", parameters, HistoricIdentityLinkEntityImpl.class);
     }
     
+    // 批量删除指定流程实例对应的历史身份关联
     @Override
     public void bulkDeleteHistoricIdentityLinksForProcessInstanceIds(Collection<String> processInstanceIds) {
         getDbSqlSession().delete("bulkDeleteHistoricIdentityLinksForProcessInstanceIds", createSafeInValuesList(processInstanceIds), HistoricIdentityLinkEntityImpl.class);
     }
     
+    // 批量删除指定任务对应的历史身份关联
     @Override
     public void bulkDeleteHistoricIdentityLinksForTaskIds(Collection<String> taskIds) {
         getDbSqlSession().delete("bulkDeleteHistoricIdentityLinksForTaskIds", createSafeInValuesList(taskIds), HistoricIdentityLinkEntityImpl.class);
     }
 
+    // 批量删除身份关联
     @Override
     public void bulkDeleteHistoricIdentityLinksForScopeIdsAndScopeType(Collection<String> scopeIds, String scopeType) {
         Map<String, Object> parameters = new HashMap<>();
@@ -115,16 +125,19 @@ public class MybatisHistoricIdentityLinkDataManager extends AbstractDataManager<
         getDbSqlSession().delete("bulkDeleteHistoricIdentityLinksForScopeIdsAndScopeType", parameters, HistoricIdentityLinkEntityImpl.class);
     }
 
+    // 清理不存在的流程实例对应的历史身份关联
     @Override
     public void deleteHistoricProcessIdentityLinksForNonExistingInstances() {
         getDbSqlSession().delete("bulkDeleteHistoricProcessIdentityLinks", null, HistoricIdentityLinkEntityImpl.class);
     }
     
+    // 清理不存在的案例实例对应的历史身份关联
     @Override
     public void deleteHistoricCaseIdentityLinksForNonExistingInstances() {
         getDbSqlSession().delete("bulkDeleteHistoricCaseIdentityLinks", null, HistoricIdentityLinkEntityImpl.class);
     }
     
+    // 清理不存在的任务对应的历史身份关联
     @Override
     public void deleteHistoricTaskIdentityLinksForNonExistingInstances() {
         getDbSqlSession().delete("bulkDeleteHistoricTaskIdentityLinks", null, HistoricIdentityLinkEntityImpl.class);

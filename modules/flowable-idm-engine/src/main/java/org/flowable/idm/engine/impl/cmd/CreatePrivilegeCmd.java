@@ -34,6 +34,7 @@ public class CreatePrivilegeCmd implements Command<Privilege>, Serializable {
 
     protected String name;
 
+    // 构造并初始化CreatePrivilegeCmd
     public CreatePrivilegeCmd(String name, IdmEngineConfiguration idmEngineConfiguration) {
         if (name == null) {
             throw new FlowableIllegalArgumentException("Privilege name is null");
@@ -42,6 +43,7 @@ public class CreatePrivilegeCmd implements Command<Privilege>, Serializable {
         this.idmEngineConfiguration = idmEngineConfiguration;
     }
 
+    // 执行创建权限命令，持久化新权限
     @Override
     public Privilege execute(CommandContext commandContext) {
         long count = idmEngineConfiguration.getPrivilegeEntityManager().createNewPrivilegeQuery().privilegeName(name).count();

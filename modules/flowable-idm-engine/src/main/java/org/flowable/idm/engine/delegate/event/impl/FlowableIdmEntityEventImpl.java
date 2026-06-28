@@ -25,6 +25,7 @@ public class FlowableIdmEntityEventImpl extends FlowableIdmEventImpl implements 
 
     protected Object entity;
 
+    // 构造并初始化FlowableIdmEntityEventImpl
     public FlowableIdmEntityEventImpl(Object entity, FlowableIdmEventType type) {
         super(type);
         if (entity == null) {

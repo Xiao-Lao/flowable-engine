@@ -48,11 +48,13 @@ public class MybatisEntityLinkDataManager extends AbstractDataManager<EntityLink
         return EntityLinkEntityImpl.class;
     }
 
+    // 创建新的实体关联实例
     @Override
     public EntityLinkEntity create() {
         return new EntityLinkEntityImpl();
     }
 
+    // 查询与指定实体共享相同根作用域的实体关联
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public List<EntityLink> findEntityLinksWithSameRootScopeForScopeIdAndScopeType(String scopeId, String scopeType, String linkType) {
@@ -63,18 +65,21 @@ public class MybatisEntityLinkDataManager extends AbstractDataManager<EntityLink
         return (List) getList("selectEntityLinksWithSameRootScopeByScopeIdAndType", parameters);
     }
 
+    // 查询实体关联
     @Override
     @SuppressWarnings("unchecked")
     public List<EntityLinkEntity> findEntityLinksByQuery(InternalEntityLinkQuery<EntityLinkEntity> query) {
         return getList("selectEntityLinksByQuery", query, (CachedEntityMatcher<EntityLinkEntity>) query, true);
     }
 
+    // 查询实体关联
     @Override
     @SuppressWarnings("unchecked")
     public EntityLinkEntity findEntityLinkByQuery(InternalEntityLinkQuery<EntityLinkEntity> query) {
         return getEntity("selectEntityLinksByQuery", query, (SingleCachedEntityMatcher<EntityLinkEntity>) query, true);
     }
 
+    // 删除实体关联
     @Override
     public void deleteEntityLinksByScopeIdAndScopeType(String scopeId, String scopeType) {
         Map<String, String> parameters = new HashMap<>();
@@ -83,6 +88,7 @@ public class MybatisEntityLinkDataManager extends AbstractDataManager<EntityLink
         bulkDelete("deleteEntityLinksByScopeIdAndScopeType", entityLinksByScopeIdAndTypeMatcher, parameters);
     }
 
+    // 按根作用域ID和类型删除实体关联
     @Override
     public void deleteEntityLinksByRootScopeIdAndType(String scopeId, String scopeType) {
         Map<String, String> parameters = new HashMap<>();

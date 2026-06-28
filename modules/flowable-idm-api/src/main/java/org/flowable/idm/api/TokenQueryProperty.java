@@ -34,6 +34,7 @@ public class TokenQueryProperty implements QueryProperty {
 
     private String name;
 
+    // 构造并初始化TokenQueryProperty
     public TokenQueryProperty(String name) {
         this.name = name;
         properties.put(name, this);

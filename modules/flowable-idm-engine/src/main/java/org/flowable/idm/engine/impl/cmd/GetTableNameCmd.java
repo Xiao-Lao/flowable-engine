@@ -31,6 +31,7 @@ public class GetTableNameCmd implements Command<String>, Serializable {
         this.entityClass = entityClass;
     }
 
+    // 执行获取实体对应数据库表名命令
     @Override
     public String execute(CommandContext commandContext) {
         if (entityClass == null) {

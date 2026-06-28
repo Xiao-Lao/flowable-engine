@@ -47,6 +47,7 @@ public class FlowableIdmEventBuilder {
         return newEvent;
     }
 
+    // 创建成员关系变更事件
     public static FlowableIdmMembershipEvent createMembershipEvent(FlowableIdmEventType type, String groupId, String userId) {
         FlowableIdmMembershipEventImpl newEvent = new FlowableIdmMembershipEventImpl(type);
         newEvent.setUserId(userId);

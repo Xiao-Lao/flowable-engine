@@ -36,22 +36,26 @@ public class MybatisIdentityInfoDataManager extends AbstractIdmDataManager<Ident
         return IdentityInfoEntityImpl.class;
     }
 
+    // 创建新的身份信息实例
     @Override
     public IdentityInfoEntity create() {
         return new IdentityInfoEntityImpl();
     }
 
+    // 查询身份信息详情
     @Override
     public List<IdentityInfoEntity> findIdentityInfoDetails(String identityInfoId) {
         return getDbSqlSession().getSqlSession().selectList("selectIdentityInfoDetails", identityInfoId);
     }
 
+    // 查询身份信息
     @Override
     @SuppressWarnings("unchecked")
     public List<IdentityInfoEntity> findIdentityInfoByUserId(String userId) {
         return getDbSqlSession().selectList("selectIdentityInfoByUserId", userId);
     }
 
+    // 查询身份信息
     @Override
     public IdentityInfoEntity findUserInfoByUserIdAndKey(String userId, String key) {
         Map<String, String> parameters = new HashMap<>();
@@ -60,6 +64,7 @@ public class MybatisIdentityInfoDataManager extends AbstractIdmDataManager<Ident
         return (IdentityInfoEntity) getDbSqlSession().selectOne("selectIdentityInfoByUserIdAndKey", parameters);
     }
 
+    // 查询身份信息
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public List<String> findUserInfoKeysByUserIdAndType(String userId, String type) {

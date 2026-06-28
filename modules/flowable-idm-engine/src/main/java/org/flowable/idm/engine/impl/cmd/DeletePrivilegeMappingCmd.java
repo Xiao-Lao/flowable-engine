@@ -34,6 +34,7 @@ public class DeletePrivilegeMappingCmd implements Command<Void>, Serializable {
         this.groupId = groupId;
     }
 
+    // 执行删除权限映射命令
     @Override
     public Void execute(CommandContext commandContext) {
         PrivilegeMappingEntityManager privilegeMappingEntityManager = CommandContextUtil.getPrivilegeMappingEntityManager(commandContext);

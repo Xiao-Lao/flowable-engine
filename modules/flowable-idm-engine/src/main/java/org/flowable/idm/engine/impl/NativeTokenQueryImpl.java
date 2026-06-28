@@ -41,6 +41,7 @@ public class NativeTokenQueryImpl extends AbstractNativeQuery<NativeTokenQuery, 
         return CommandContextUtil.getTokenEntityManager(commandContext).findTokensByNativeQuery(parameterMap);
     }
 
+    // 执行计数查询
     @Override
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getTokenEntityManager(commandContext).findTokenCountByNativeQuery(parameterMap);

@@ -35,6 +35,7 @@ public class GetUserPictureCmd implements Command<Picture>, Serializable {
         this.userId = userId;
     }
 
+    // 执行获取用户头像命令
     @Override
     public Picture execute(CommandContext commandContext) {
         if (userId == null) {

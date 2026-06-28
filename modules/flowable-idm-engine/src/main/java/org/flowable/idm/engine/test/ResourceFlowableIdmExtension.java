@@ -34,6 +34,7 @@ public class ResourceFlowableIdmExtension extends InternalFlowableIdmExtension {
     protected final String idmEngineName;
     protected final Consumer<IdmEngineConfiguration> configurationConsumer;
 
+    // 构造并初始化ResourceFlowableIdmExtension
     public ResourceFlowableIdmExtension(String configurationResource, Consumer<IdmEngineConfiguration> configurationConsumer) {
         this(configurationResource, null, configurationConsumer);
     }

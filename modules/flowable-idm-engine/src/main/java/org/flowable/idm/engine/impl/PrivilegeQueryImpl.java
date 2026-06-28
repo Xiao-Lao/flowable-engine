@@ -134,11 +134,13 @@ public class PrivilegeQueryImpl extends AbstractQuery<PrivilegeQuery, Privilege>
         this.groupIds = groupIds;
     }
 
+    // 执行计数查询
     @Override
     public long executeCount(CommandContext commandContext) {
         return CommandContextUtil.getPrivilegeEntityManager(commandContext).findPrivilegeCountByQueryCriteria(this);
     }
 
+    // 执行列表查询
     @Override
     public List<Privilege> executeList(CommandContext commandContext) {
         return CommandContextUtil.getPrivilegeEntityManager(commandContext).findPrivilegeByQueryCriteria(this);

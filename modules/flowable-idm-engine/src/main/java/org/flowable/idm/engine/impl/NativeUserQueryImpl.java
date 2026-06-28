@@ -41,6 +41,7 @@ public class NativeUserQueryImpl extends AbstractNativeQuery<NativeUserQuery, Us
         return CommandContextUtil.getUserEntityManager(commandContext).findUsersByNativeQuery(parameterMap);
     }
 
+    // 执行计数查询
     @Override
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getUserEntityManager(commandContext).findUserCountByNativeQuery(parameterMap);

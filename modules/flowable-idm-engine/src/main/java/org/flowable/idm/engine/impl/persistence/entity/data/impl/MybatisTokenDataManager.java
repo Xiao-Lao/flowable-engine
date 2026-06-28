@@ -37,28 +37,33 @@ public class MybatisTokenDataManager extends AbstractIdmDataManager<TokenEntity>
         return TokenEntityImpl.class;
     }
 
+    // 创建新的令牌实例
     @Override
     public TokenEntity create() {
         return new TokenEntityImpl();
     }
 
     @SuppressWarnings("unchecked")
+    // 查询令牌
     @Override
     public List<Token> findTokenByQueryCriteria(TokenQueryImpl query) {
         return getDbSqlSession().selectList("selectTokenByQueryCriteria", query, getManagedEntityClass());
     }
 
+    // 查询令牌
     @Override
     public long findTokenCountByQueryCriteria(TokenQueryImpl query) {
         return (Long) getDbSqlSession().selectOne("selectTokenCountByQueryCriteria", query);
     }
 
     @SuppressWarnings("unchecked")
+    // 查询令牌
     @Override
     public List<Token> findTokensByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectTokenByNativeQuery", parameterMap);
     }
 
+    // 查询令牌
     @Override
     public long findTokenCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectTokenCountByNativeQuery", parameterMap);

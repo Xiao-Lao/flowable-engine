@@ -23,6 +23,7 @@ import org.flowable.idm.engine.IdmEngineConfiguration;
  */
 public class IdmEnginePostEngineBuildConsumer implements Consumer<IdmEngine> {
 
+    // 引擎构建完成后执行后置处理
     @Override
     public void accept(IdmEngine idmEngine) {
         IdmEngineConfiguration engineConfiguration = idmEngine.getIdmEngineConfiguration();

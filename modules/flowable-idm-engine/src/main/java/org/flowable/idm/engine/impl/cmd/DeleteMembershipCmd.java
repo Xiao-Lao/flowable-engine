@@ -33,6 +33,7 @@ public class DeleteMembershipCmd implements Command<Void>, Serializable {
         this.groupId = groupId;
     }
 
+    // 执行删除成员关系命令
     @Override
     public Void execute(CommandContext commandContext) {
         if (userId == null) {

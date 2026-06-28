@@ -30,6 +30,7 @@ public abstract class ResourceFlowableIdmTestCase extends AbstractFlowableIdmTes
     @RegisterExtension
     protected final ResourceFlowableIdmExtension extension;
 
+    // 构造并初始化ResourceFlowableIdmTestCase
     public ResourceFlowableIdmTestCase(String idmConfigurationResource) {
         this(idmConfigurationResource, null);
     }
