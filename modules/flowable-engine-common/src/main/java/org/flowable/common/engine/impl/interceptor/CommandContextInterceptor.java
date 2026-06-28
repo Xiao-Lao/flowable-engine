@@ -55,6 +55,8 @@ public class CommandContextInterceptor extends AbstractCommandInterceptor {
         this.objectMapper = objectMapper;
     }
 
+    // 命令上下文拦截器：为每个命令创建或复用CommandContext
+    // 支持嵌套调用时复用上下文，维护引擎配置栈和结果栈的平衡
     @Override
     public <T> T execute(CommandConfig config, Command<T> command, CommandExecutor commandExecutor) {
         CommandContext commandContext = Context.getCommandContext();

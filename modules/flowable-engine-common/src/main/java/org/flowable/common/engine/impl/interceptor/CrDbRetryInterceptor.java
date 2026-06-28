@@ -32,6 +32,7 @@ public class CrDbRetryInterceptor extends AbstractCommandInterceptor {
     protected int waitTime = 50;
     protected int waitTimeIncrease = 5;
 
+    // 专为CockroachDB设计的重试拦截器，捕获事务重试异常(error 40001)后指数退避重试
     @Override
     public <T> T execute(CommandConfig config, Command<T> command, CommandExecutor commandExecutor) {
         long waitTime = this.waitTime;
@@ -77,6 +78,7 @@ public class CrDbRetryInterceptor extends AbstractCommandInterceptor {
         }
     }
 
+    // 递归检查异常链中是否包含CockroachDB的事务重试错误码(40001)  
     protected boolean isTransactionRetryException(Throwable exception) {
         if (exception instanceof SQLException sqlException) {
             if (sqlException.getErrorCode() == 40001 || (sqlException.getMessage() != null && sqlException.getMessage().contains("retry txn"))) {

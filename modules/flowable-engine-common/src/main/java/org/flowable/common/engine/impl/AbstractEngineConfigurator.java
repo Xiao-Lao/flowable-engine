@@ -47,6 +47,7 @@ public abstract class AbstractEngineConfigurator<E extends Engine> implements En
     protected boolean enableMybatisXmlMappingValidation;
     protected E buildEngine;
 
+    // 在主引擎初始化之前，将本引擎的部署器、MyBatis映射、类型别名和处理器注册到主引擎中
     @Override
     public void beforeInit(AbstractEngineConfiguration engineConfiguration) {
         registerCustomDeployers(engineConfiguration);
@@ -91,6 +92,7 @@ public abstract class AbstractEngineConfigurator<E extends Engine> implements En
      */
     protected abstract String getMybatisCfgPath();
 
+    // 解析本引擎的MyBatis配置XML，提取mapper资源、类型别名和类型处理器并注册到主引擎
     protected void registerCustomMybatisMappings(AbstractEngineConfiguration engineConfiguration) {
         String cfgPath = getMybatisCfgPath();
         if (cfgPath != null) {
@@ -181,6 +183,7 @@ public abstract class AbstractEngineConfigurator<E extends Engine> implements En
         }
     }
 
+    // 创建XML解析工厂，默认关闭DTD验证和外部实体加载以提高安全性和性能
     protected DocumentBuilderFactory createDocumentBuilderFactory() throws ParserConfigurationException {
         DocumentBuilderFactory docBuilderFactory = DocumentBuilderFactory.newInstance();
         if (!enableMybatisXmlMappingValidation) {
@@ -214,6 +217,7 @@ public abstract class AbstractEngineConfigurator<E extends Engine> implements En
 
     protected abstract E buildEngine();
 
+    // 将主引擎的公共属性同步到目标引擎，并注册生命周期监听器在主引擎构建后执行目标引擎的后置处理
     protected void initialiseCommonProperties(AbstractEngineConfiguration engineConfiguration, AbstractBuildableEngineConfiguration<E> targetEngineConfiguration) {
         initialiseCommonProperties(engineConfiguration, (AbstractEngineConfiguration) targetEngineConfiguration);
         targetEngineConfiguration.setRunPostEngineBuildConsumer(false);
@@ -231,6 +235,7 @@ public abstract class AbstractEngineConfigurator<E extends Engine> implements En
         });
     }
 
+    // 将主引擎的数据源、会话工厂、事件分发器、时钟等公共资源共享给目标引擎
     protected void initialiseCommonProperties(AbstractEngineConfiguration engineConfiguration, AbstractEngineConfiguration targetEngineConfiguration) {
         initEngineConfigurations(engineConfiguration, targetEngineConfiguration);
         initEventRegistryEventConsumers(engineConfiguration, targetEngineConfiguration);
@@ -334,6 +339,7 @@ public abstract class AbstractEngineConfigurator<E extends Engine> implements En
         }
     }
 
+    // 禁用目标引擎的Schema管理，改由主引擎统一管理所有引擎的数据库Schema
     protected void initSchemaManager(AbstractEngineConfiguration engineConfiguration, AbstractEngineConfiguration targetEngineConfiguration) {
         // We are going to disable the Schema management in the target engine as the lead engine is the one that is going to handle the schema generation
         targetEngineConfiguration.setDatabaseSchemaUpdate(null);

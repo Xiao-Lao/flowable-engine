@@ -35,6 +35,7 @@ public class JtaRetryInterceptor extends RetryInterceptor {
         this.transactionManager = transactionManager;
     }
 
+    // 在JTA环境下仅当没有外部事务时才执行重试，因为已有事务会被标记为rollback-only
     @Override
     public <T> T execute(CommandConfig config, Command<T> command, CommandExecutor commandExecutor) {
         if (calledInsideTransaction()) {

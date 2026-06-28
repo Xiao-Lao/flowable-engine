@@ -32,6 +32,7 @@ public class TransactionContextInterceptor extends AbstractCommandInterceptor {
         this.transactionContextFactory = transactionContextFactory;
     }
 
+    // 为非复用的命令上下文创建事务上下文，并注册关闭监听器在命令结束时提交/回滚事务
     @Override
     public <T> T execute(CommandConfig config, Command<T> command, CommandExecutor commandExecutor) {
 

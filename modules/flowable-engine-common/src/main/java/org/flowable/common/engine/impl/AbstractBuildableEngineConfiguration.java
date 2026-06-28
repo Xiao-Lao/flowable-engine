@@ -24,6 +24,7 @@ public abstract class AbstractBuildableEngineConfiguration<E extends Engine> ext
     protected boolean runPostEngineBuildConsumer = true;
     protected Consumer<E> postEngineBuildConsumer;
 
+    // 构建引擎的模板方法：初始化配置 -> 创建引擎实例 -> 执行构建后回调
     public E buildEngine() {
         init();
         initPostEngineBuildConsumer();

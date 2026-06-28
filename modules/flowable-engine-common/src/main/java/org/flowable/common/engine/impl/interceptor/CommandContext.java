@@ -63,6 +63,8 @@ public class CommandContext {
         this.startTime = System.currentTimeMillis();
     }
 
+    // 关闭命令上下文：按顺序执行关闭监听器回调、刷新会话、处理异常、最终关闭所有会话
+    // 采用多层try-catch确保即使某一步抛异常，后续清理步骤仍然执行
     public void close() {
 
         // The intention of this method is that all resources are closed properly, even if exceptions occur
@@ -114,6 +116,7 @@ public class CommandContext {
         }
     }
 
+    // 根据异常类型选择不同日志级别：乐观锁用debug，可降级异常用info，其余用error
     protected void logException() {
         if (exception instanceof FlowableException && !((FlowableException) exception).isLogged()) {
             return;
@@ -133,6 +136,7 @@ public class CommandContext {
         }
     }
 
+    // 将捕获的异常重新抛出，保持原有异常类型（Error/RuntimeException/FlowableException）
     protected void rethrowExceptionIfNeeded() throws Error {
         if (exception instanceof Error) {
             throw (Error) exception;
@@ -143,6 +147,7 @@ public class CommandContext {
         }
     }
 
+    // 添加关闭监听器，若不允许多个同类型监听器则去重，按order排序
     public void addCloseListener(CommandContextCloseListener commandContextCloseListener) {
         if (closeListeners == null) {
             closeListeners = new ArrayList<>();
@@ -272,6 +277,7 @@ public class CommandContext {
     }
     
     @SuppressWarnings({ "unchecked" })
+    // 按类型获取会话，首次获取时通过对应的SessionFactory懒创建并缓存
     public <T> T getSession(Class<T> sessionClass) {
         Session session = sessions.get(sessionClass);
         if (session == null) {

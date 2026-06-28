@@ -16,6 +16,7 @@ import org.flowable.common.engine.impl.context.Context;
 
 public class DefaultCommandInvoker extends AbstractCommandInterceptor {
 
+    // 拦截器链的终端节点：直接执行命令的业务逻辑，不再传递给下一个拦截器
     @Override
     public <T> T execute(final CommandConfig config, final Command<T> command, CommandExecutor commandExecutor) {
         final CommandContext commandContext = Context.getCommandContext();
