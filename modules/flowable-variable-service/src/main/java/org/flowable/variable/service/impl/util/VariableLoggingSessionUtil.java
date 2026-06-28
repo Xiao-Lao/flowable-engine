@@ -44,6 +44,7 @@ import tools.jackson.databind.node.ObjectNode;
 
 public class VariableLoggingSessionUtil {
     
+    // 添加日志ging数据
     public static ObjectNode addLoggingData(String message, VariableInstanceEntity variableInstance, ObjectMapper objectMapper) {
         ObjectNode loggingNode = null;
         if (variableInstance.getScopeId() != null && ScopeTypes.CMMN.equals(variableInstance.getScopeType())) {
@@ -80,6 +81,7 @@ public class VariableLoggingSessionUtil {
         return loggingNode;
     }
     
+    // 添加变量值
     public static void addVariableValue(Object variableValue, String variableTypeName, String variableRawValueName, String variableValueName,
             ObjectNode loggingNode, ObjectMapper objectMapper) {
         if (LongType.TYPE_NAME.equals(variableTypeName)) {

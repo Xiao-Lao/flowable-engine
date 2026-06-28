@@ -58,11 +58,13 @@ public class TransientVariableInstance implements VariableInstance {
         return null;
     }
 
+    // 设置ID
     @Override
     public void setId(String id) {
 
     }
 
+    // 设置名称
     @Override
     public void setName(String name) {
 
@@ -98,6 +100,7 @@ public class TransientVariableInstance implements VariableInstance {
         return TYPE_TRANSIENT;
     }
 
+    // 设置类型名称
     @Override
     public void setTypeName(String typeName) {
         // Not relevant
@@ -185,6 +188,7 @@ public class TransientVariableInstance implements VariableInstance {
         return null;
     }
 
+    // 设置Text值
     @Override
     public void setTextValue(String textValue) {
     }
@@ -194,6 +198,7 @@ public class TransientVariableInstance implements VariableInstance {
         return null;
     }
 
+    // 设置TextValue2
     @Override
     public void setTextValue2(String textValue2) {
 
@@ -204,6 +209,7 @@ public class TransientVariableInstance implements VariableInstance {
         return null;
     }
 
+    // 设置长整数值
     @Override
     public void setLongValue(Long longValue) {
 
@@ -214,6 +220,7 @@ public class TransientVariableInstance implements VariableInstance {
         return null;
     }
 
+    // 设置双精度值
     @Override
     public void setDoubleValue(Double doubleValue) {
 
@@ -224,6 +231,7 @@ public class TransientVariableInstance implements VariableInstance {
         return null;
     }
 
+    // 设置字节数据
     @Override
     public void setBytes(byte[] bytes) {
 
@@ -234,6 +242,7 @@ public class TransientVariableInstance implements VariableInstance {
         return null;
     }
 
+    // 设置Cached值
     @Override
     public void setCachedValue(Object cachedValue) {
 

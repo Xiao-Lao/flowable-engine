@@ -17,6 +17,7 @@ import org.flowable.job.service.JobServiceConfiguration;
 
 public interface AsyncRunnableExecutionExceptionHandler {
   
+  // 处理异常，执行异常恢复或重试
   boolean handleException(JobServiceConfiguration jobServiceConfiguration, JobInfo job, Throwable exception);
 
 }

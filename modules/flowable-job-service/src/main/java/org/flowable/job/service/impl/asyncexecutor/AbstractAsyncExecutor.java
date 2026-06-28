@@ -63,6 +63,7 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         this.configuration = configuration;
     }
 
+    // 执行操作
     @Override
     public boolean executeAsyncJob(final JobInfo job) {
         Runnable runnable = null;
@@ -76,12 +77,15 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         return true;
     }
 
+    // 执行操作
     protected abstract boolean executeAsyncJob(final JobInfo job, Runnable runnable);
 
+    // 解锁以释放占用
     protected void unlockOwnedJobs() {
         jobServiceConfiguration.getCommandExecutor().execute(new UnacquireOwnedJobsCmd(configuration.getLockOwner(), configuration.getTenantId(), jobServiceConfiguration));
     }
 
+    // 创建可执行任务For作业
     protected Runnable createRunnableForJob(final JobInfo job) {
         if (executeAsyncRunnableFactory == null) {
             return new ExecuteAsyncRunnable(job, jobServiceConfiguration, jobEntityManager, asyncRunnableExecutionExceptionHandler, jobExecutionObservationProvider);
@@ -107,15 +111,18 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         executeTemporaryJobs();
     }
     
+    // 初始化作业实体管理器
     protected void initializeJobEntityManager() {
         if (jobEntityManager == null) {
             jobEntityManager = jobServiceConfiguration.getJobEntityManager();
         }
     }
 
+    // 初始化可执行任务s
     protected void initializeRunnables() {
         if (configuration.isTimerRunnableNeeded() && timerJobRunnable == null) {
             timerJobRunnable = new AcquireTimerJobsRunnable(this, jobServiceConfiguration.getJobManager(),
+                // 获取并锁定待处理的定时器可执行任务配置
                 timerLifecycleListener, new AcquireTimerRunnableConfiguration(), configuration.getMoveTimerExecutorPoolSize());
         }
 
@@ -134,15 +141,19 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
             String acquireJobsRunnableName = acquireRunnableThreadName != null ?
                     acquireRunnableThreadName : "flowable-" + getJobServiceConfiguration().getEngineName() + "-acquire-async-jobs";
             asyncJobsDueRunnable = new AcquireAsyncJobsDueRunnable(acquireJobsRunnableName, this, jobEntityManagerToUse,
+                // 获取并锁定待处理的异步作业sDue可执行任务配置
                 asyncJobsDueLifecycleListener, new AcquireAsyncJobsDueRunnableConfiguration());
 
         }
     }
 
+    // 创建Reset已过期作业可执行任务实例
     protected abstract ResetExpiredJobsRunnable createResetExpiredJobsRunnable(String resetRunnableName);
 
+    // 启动AdditionalComponents
     protected abstract void startAdditionalComponents();
 
+    // 执行操作
     protected void executeTemporaryJobs() {
         while (!temporaryJobQueue.isEmpty()) {
             JobInfo job = temporaryJobQueue.pop();
@@ -164,6 +175,7 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         isActive = false;
     }
 
+    // 停止并清理资源
     protected void stopRunnables() {
         if (timerJobRunnable != null) {
             timerJobRunnable.stop();
@@ -180,6 +192,7 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         resetExpiredJobsRunnable = null;
     }
 
+    // 停止并清理资源
     protected abstract void shutdownAdditionalComponents();
 
     /* getters and setters */
@@ -214,25 +227,30 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         return configuration.getLockOwner();
     }
 
+    // 设置锁持有者
     public void setLockOwner(String lockOwner) {
         configuration.setLockOwner(lockOwner);
     }
 
+    // 获取定时器锁定时间条件Millis
     @Override
     public int getTimerLockTimeInMillis() {
         return (int) configuration.getTimerLockTime().toMillis();
     }
 
+    // 设置定时器锁定时间条件Millis
     @Override
     public void setTimerLockTimeInMillis(int timerLockTimeInMillis) {
         configuration.setTimerLockTime(Duration.ofMillis(timerLockTimeInMillis));
     }
 
+    // 获取异步作业锁定时间条件Millis
     @Override
     public int getAsyncJobLockTimeInMillis() {
         return (int) configuration.getAsyncJobLockTime().toMillis();
     }
 
+    // 设置异步作业锁定时间条件Millis
     @Override
     public void setAsyncJobLockTimeInMillis(int asyncJobLockTimeInMillis) {
         configuration.setAsyncJobLockTime(Duration.ofMillis(asyncJobLockTimeInMillis));
@@ -242,6 +260,7 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         return configuration.getMoveTimerExecutorPoolSize();
     }
 
+    // 设置Move定时器执行器PoolSize
     public void setMoveTimerExecutorPoolSize(int moveTimerExecutorPoolSize) {
         configuration.setMoveTimerExecutorPoolSize(moveTimerExecutorPoolSize);
     }
@@ -251,6 +270,7 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         return configuration.getMaxTimerJobsPerAcquisition();
     }
 
+    // 设置Max定时器作业PerAcquisition
     @Override
     public void setMaxTimerJobsPerAcquisition(int maxTimerJobsPerAcquisition) {
         configuration.setMaxTimerJobsPerAcquisition(maxTimerJobsPerAcquisition);
@@ -261,26 +281,31 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         return configuration.getMaxAsyncJobsDuePerAcquisition();
     }
 
+    // 设置Max异步作业DuePerAcquisition
     @Override
     public void setMaxAsyncJobsDuePerAcquisition(int maxAsyncJobsDuePerAcquisition) {
         this.configuration.setMaxAsyncJobsDuePerAcquisition(maxAsyncJobsDuePerAcquisition);
     }
 
+    // 获取默认定时作业AcquireWait时间条件Millis
     @Override
     public int getDefaultTimerJobAcquireWaitTimeInMillis() {
         return (int) configuration.getDefaultTimerJobAcquireWaitTime().toMillis();
     }
 
+    // 设置默认定时作业AcquireWait时间条件Millis
     @Override
     public void setDefaultTimerJobAcquireWaitTimeInMillis(int defaultTimerJobAcquireWaitTimeInMillis) {
         configuration.setDefaultTimerJobAcquireWaitTime(Duration.ofMillis(defaultTimerJobAcquireWaitTimeInMillis));
     }
 
+    // 获取默认异步作业AcquireWait时间条件Millis
     @Override
     public int getDefaultAsyncJobAcquireWaitTimeInMillis() {
         return (int) configuration.getDefaultAsyncJobAcquireWaitTime().toMillis();
     }
 
+    // 设置默认异步作业AcquireWait时间条件Millis
     @Override
     public void setDefaultAsyncJobAcquireWaitTimeInMillis(int defaultAsyncJobAcquireWaitTimeInMillis) {
         configuration.setDefaultAsyncJobAcquireWaitTime(Duration.ofMillis(defaultAsyncJobAcquireWaitTimeInMillis));
@@ -290,11 +315,13 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         this.timerJobRunnable = timerJobRunnable;
     }
 
+    // 获取默认QueueSizeFullWait时间条件Millis
     @Override
     public int getDefaultQueueSizeFullWaitTimeInMillis() {
         return (int) configuration.getDefaultQueueSizeFullWaitTime().toMillis();
     }
 
+    // 设置默认QueueSizeFullWait时间条件Millis
     @Override
     public void setDefaultQueueSizeFullWaitTimeInMillis(int defaultQueueSizeFullWaitTime) {
         configuration.setDefaultQueueSizeFullWaitTime(Duration.ofMillis(defaultQueueSizeFullWaitTime));
@@ -316,6 +343,7 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         return configuration.isTimerRunnableNeeded();
     }
 
+    // 设置定时器可执行任务Needed
     public void setTimerRunnableNeeded(boolean timerRunnableNeeded) {
         configuration.setTimerRunnableNeeded(timerRunnableNeeded);
     }
@@ -332,6 +360,7 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         return configuration.isGlobalAcquireLockEnabled();
     }
 
+    // 设置GlobalAcquire锁已启用
     public void setGlobalAcquireLockEnabled(boolean globalAcquireLockEnabled) {
         configuration.setGlobalAcquireLockEnabled(globalAcquireLockEnabled);
     }
@@ -340,6 +369,7 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         return configuration.getGlobalAcquireLockPrefix();
     }
 
+    // 设置GlobalAcquire锁前缀
     public void setGlobalAcquireLockPrefix(String globalAcquireLockPrefix) {
         configuration.setGlobalAcquireLockPrefix(globalAcquireLockPrefix);
     }
@@ -348,6 +378,7 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         return configuration.getAsyncJobsGlobalLockWaitTime();
     }
 
+    // 设置异步作业sGlobal锁Wait时间
     public void setAsyncJobsGlobalLockWaitTime(Duration asyncJobsGlobalLockWaitTime) {
         configuration.setAsyncJobsGlobalLockWaitTime(asyncJobsGlobalLockWaitTime);
     }
@@ -356,6 +387,7 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         return configuration.getAsyncJobsGlobalLockPollRate();
     }
 
+    // 设置异步作业sGlobal锁PollRate
     public void setAsyncJobsGlobalLockPollRate(Duration asyncJobsGlobalLockPollRate) {
         configuration.setAsyncJobsGlobalLockPollRate(asyncJobsGlobalLockPollRate);
     }
@@ -364,6 +396,7 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         return configuration.getTimerLockWaitTime();
     }
 
+    // 设置定时器锁Wait时间
     public void setTimerLockWaitTime(Duration timerLockWaitTime) {
         configuration.setTimerLockWaitTime(timerLockWaitTime);
     }
@@ -372,10 +405,12 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         return configuration.getTimerLockPollRate();
     }
 
+    // 设置定时器锁PollRate
     public void setTimerLockPollRate(Duration timerLockPollRate) {
         configuration.setTimerLockPollRate(timerLockPollRate);
     }
 
+    // 设置Acquire可执行任务线程名称
     public void setAcquireRunnableThreadName(String acquireRunnableThreadName) {
         configuration.setAcquireRunnableThreadName(acquireRunnableThreadName);
     }
@@ -384,6 +419,7 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         this.jobEntityManager = jobEntityManager;
     }
     
+    // 重置已过期的作业锁，使其可被重新获取
     public void setResetExpiredRunnableName(String resetExpiredRunnableName) {
         configuration.setResetExpiredRunnableName(resetExpiredRunnableName);
     }
@@ -392,11 +428,13 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         this.resetExpiredJobsRunnable = resetExpiredJobsRunnable;
     }
 
+    // 重置已过期的作业锁，使其可被重新获取
     @Override
     public int getResetExpiredJobsInterval() {
         return (int) configuration.getResetExpiredJobsInterval().toMillis();
     }
 
+    // 重置已过期的作业锁，使其可被重新获取
     @Override
     public void setResetExpiredJobsInterval(int resetExpiredJobsInterval) {
         configuration.setResetExpiredJobsInterval(Duration.ofMillis(resetExpiredJobsInterval));
@@ -407,6 +445,7 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         return configuration.getResetExpiredJobsPageSize();
     }
 
+    // 重置已过期的作业锁，使其可被重新获取
     @Override
     public void setResetExpiredJobsPageSize(int resetExpiredJobsPageSize) {
         configuration.setResetExpiredJobsPageSize(resetExpiredJobsPageSize);
@@ -452,6 +491,7 @@ public abstract class AbstractAsyncExecutor implements AsyncExecutor {
         return configuration.getTenantId();
     }
 
+    // 设置租户ID
     public void setTenantId(String tenantId) {
         configuration.setTenantId(tenantId);
     }

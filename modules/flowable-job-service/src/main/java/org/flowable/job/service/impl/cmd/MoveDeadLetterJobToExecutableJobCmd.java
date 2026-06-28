@@ -38,12 +38,14 @@ public class MoveDeadLetterJobToExecutableJobCmd implements Command<Job>, Serial
     protected String jobId;
     protected int retries;
 
+    // 将作业移入死信队列，标记为无法正常处理
     public MoveDeadLetterJobToExecutableJobCmd(String jobId, int retries, JobServiceConfiguration jobServiceConfiguration) {
         this.jobId = jobId;
         this.retries = retries;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Job execute(CommandContext commandContext) {
 

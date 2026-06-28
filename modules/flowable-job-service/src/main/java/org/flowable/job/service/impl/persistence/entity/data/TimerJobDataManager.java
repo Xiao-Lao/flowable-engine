@@ -24,20 +24,28 @@ import org.flowable.job.service.impl.persistence.entity.TimerJobEntity;
  */
 public interface TimerJobDataManager extends JobInfoDataManager<TimerJobEntity> {
 
+    // 根据关联ID查找作业
     TimerJobEntity findJobByCorrelationId(String correlationId);
 
+    // 根据类型和流程定义ID查找记录
     List<TimerJobEntity> findJobsByTypeAndProcessDefinitionId(String jobHandlerType, String processDefinitionId);
 
+    // 根据组合条件查找作业
     List<TimerJobEntity> findJobsByTypeAndProcessDefinitionKeyNoTenantId(String jobHandlerType, String processDefinitionKey);
 
+    // 根据组合条件查找作业
     List<TimerJobEntity> findJobsByTypeAndProcessDefinitionKeyAndTenantId(String jobHandlerType, String processDefinitionKey, String tenantId);
 
+    // 根据作用域ID和作用域类型查找记录
     List<TimerJobEntity> findJobsByScopeIdAndSubScopeId(String scopeId, String subScopeId);
 
+    // 根据查询条件查找记录
     List<Job> findJobsByQueryCriteria(TimerJobQueryImpl jobQuery);
 
+    // 根据查询条件查找记录
     long findJobCountByQueryCriteria(TimerJobQueryImpl jobQuery);
 
+    // 批量删除记录
     void bulkDeleteWithoutRevision(List<TimerJobEntity> timerJobEntities);
 
 }

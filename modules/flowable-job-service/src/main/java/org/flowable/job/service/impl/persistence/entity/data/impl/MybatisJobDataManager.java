@@ -48,16 +48,19 @@ public class MybatisJobDataManager extends AbstractDataManager<JobEntity> implem
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 获取托管实体类
     @Override
     public Class<? extends JobEntity> getManagedEntityClass() {
         return JobEntityImpl.class;
     }
 
+    // 创建新的实体实例
     @Override
     public JobEntity create() {
         return new JobEntityImpl();
     }
 
+    // 查找作业Execute
     @Override
     @SuppressWarnings("unchecked")
     public List<JobEntity> findJobsToExecute(List<String> enabledCategories, Page page) {
@@ -73,6 +76,7 @@ public class MybatisJobDataManager extends AbstractDataManager<JobEntity> implem
         return getDbSqlSession().selectList("selectJobsToExecute", listQueryParameterObject);
     }
 
+    // 根据执行实例ID查找关联记录
     @Override
     public List<JobEntity> findJobsByExecutionId(final String executionId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -85,17 +89,20 @@ public class MybatisJobDataManager extends AbstractDataManager<JobEntity> implem
         return getList(dbSqlSession, "selectJobsByExecutionId", executionId, jobsByExecutionIdMatcher, true);
     }
 
+    // 根据流程实例ID查找关联记录
     @Override
     @SuppressWarnings("unchecked")
     public List<JobEntity> findJobsByProcessInstanceId(final String processInstanceId) {
         return getDbSqlSession().selectList("selectJobsByProcessInstanceId", processInstanceId);
     }
 
+    // 根据关联ID查找作业
     @Override
     public JobEntity findJobByCorrelationId(String correlationId) {
         return getEntity("selectJobByCorrelationId", correlationId, jobByCorrelationIdMatcher, true);
     }
 
+    // 查找已过期的作业
     @Override
     @SuppressWarnings("unchecked")
     public List<JobEntity> findExpiredJobs(List<String> enabledCategories, Page page) {
@@ -113,6 +120,7 @@ public class MybatisJobDataManager extends AbstractDataManager<JobEntity> implem
         return getDbSqlSession().selectList("selectExpiredJobs", listQueryParameterObject);
     }
 
+    // 根据查询条件查找记录
     @Override
     @SuppressWarnings("unchecked")
     public List<Job> findJobsByQueryCriteria(JobQueryImpl jobQuery) {
@@ -120,11 +128,13 @@ public class MybatisJobDataManager extends AbstractDataManager<JobEntity> implem
         return getDbSqlSession().selectList(query, jobQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findJobCountByQueryCriteria(JobQueryImpl jobQuery) {
         return (Long) getDbSqlSession().selectOne("selectJobCountByQueryCriteria", jobQuery);
     }
 
+    // 更新指定部署下所有记录的租户ID
     @Override
     public void updateJobTenantIdForDeployment(String deploymentId, String newTenantId) {
         HashMap<String, Object> params = new HashMap<>();
@@ -133,6 +143,7 @@ public class MybatisJobDataManager extends AbstractDataManager<JobEntity> implem
         getDbSqlSession().directUpdate("updateJobTenantIdForDeployment", params);
     }
 
+    // 批量更新记录
     @Override
     public void bulkUpdateJobLockWithoutRevisionCheck(List<JobEntity> jobEntities, String lockOwner, Date lockExpirationTime) {
         Map<String, Object> params = new HashMap<>(3);
@@ -142,6 +153,7 @@ public class MybatisJobDataManager extends AbstractDataManager<JobEntity> implem
         bulkUpdateEntities("updateJobLocks", params, "jobs", jobEntities);
     }
 
+    // 重置已过期的作业锁，使其可被重新获取
     @Override
     public void resetExpiredJob(String jobId) {
         Map<String, Object> params = new HashMap<>(2);
@@ -150,6 +162,7 @@ public class MybatisJobDataManager extends AbstractDataManager<JobEntity> implem
         getDbSqlSession().directUpdate("resetExpiredJob", params);
     }
     
+    // 根据执行实例ID删除关联记录
     @Override
     public void deleteJobsByExecutionId(String executionId) {
         DbSqlSession dbSqlSession = getDbSqlSession();

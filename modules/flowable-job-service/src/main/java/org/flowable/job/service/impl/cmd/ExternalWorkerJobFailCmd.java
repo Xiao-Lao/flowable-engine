@@ -40,6 +40,7 @@ public class ExternalWorkerJobFailCmd extends AbstractExternalWorkerJobCmd {
         this.errorDetails = errorDetails;
     }
 
+    // 运行作业日志ic
     @Override
     protected void runJobLogic(ExternalWorkerJobEntity externalWorkerJob, CommandContext commandContext) {
 

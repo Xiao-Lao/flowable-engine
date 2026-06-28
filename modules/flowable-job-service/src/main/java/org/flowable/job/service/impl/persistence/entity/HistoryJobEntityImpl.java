@@ -50,6 +50,7 @@ public class HistoryJobEntityImpl extends AbstractJobServiceEntity implements Hi
     
     protected String tenantId = JobServiceConfiguration.NO_TENANT_ID;
 
+    // 获取持久化状态
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -108,11 +109,13 @@ public class HistoryJobEntityImpl extends AbstractJobServiceEntity implements Hi
         this.jobHandlerConfiguration = jobHandlerConfiguration;
     }
 
+    // 获取自定义值
     @Override
     public String getCustomValues() {
         return getJobByteArrayRefAsString(customValuesByteArrayRef);
     }
 
+    // 设置自定义值
     @Override
     public void setCustomValues(String customValues) {
         if (customValuesByteArrayRef == null) {
@@ -136,6 +139,7 @@ public class HistoryJobEntityImpl extends AbstractJobServiceEntity implements Hi
         return advancedJobHandlerConfigurationByteArrayRef;
     }
 
+    // 获取Advanced作业处理器配置
     @Override
     public String getAdvancedJobHandlerConfiguration() {
         return getJobByteArrayRefAsString(advancedJobHandlerConfigurationByteArrayRef);
@@ -146,6 +150,7 @@ public class HistoryJobEntityImpl extends AbstractJobServiceEntity implements Hi
          this.advancedJobHandlerConfigurationByteArrayRef = configurationByteArrayRef;
     }
 
+    // 设置Advanced作业处理器配置
     @Override
     public void setAdvancedJobHandlerConfiguration(String jobHandlerConfiguration) {
         if (advancedJobHandlerConfigurationByteArrayRef == null) {
@@ -154,6 +159,7 @@ public class HistoryJobEntityImpl extends AbstractJobServiceEntity implements Hi
         advancedJobHandlerConfigurationByteArrayRef.setValue("cfg", jobHandlerConfiguration, getEngineType());
     }
 
+    // 设置Advanced作业处理器配置字节数据
     @Override
     public void setAdvancedJobHandlerConfigurationBytes(byte[] bytes) {
         if (advancedJobHandlerConfigurationByteArrayRef == null) {
@@ -172,11 +178,13 @@ public class HistoryJobEntityImpl extends AbstractJobServiceEntity implements Hi
         return exceptionByteArrayRef;
     }
 
+    // 获取异常堆栈
     @Override
     public String getExceptionStacktrace() {
         return getJobByteArrayRefAsString(exceptionByteArrayRef);
     }
 
+    // 设置异常堆栈
     @Override
     public void setExceptionStacktrace(String exception) {
         if (exceptionByteArrayRef == null) {
@@ -190,6 +198,7 @@ public class HistoryJobEntityImpl extends AbstractJobServiceEntity implements Hi
         return exceptionMessage;
     }
 
+    // 设置异常消息
     @Override
     public void setExceptionMessage(String exceptionMessage) {
         this.exceptionMessage = StringUtils.abbreviate(exceptionMessage, JobInfo.MAX_EXCEPTION_MESSAGE_LENGTH);
@@ -245,6 +254,7 @@ public class HistoryJobEntityImpl extends AbstractJobServiceEntity implements Hi
         this.scopeType = scopeType;
     }
 
+    // 获取作业字节数组引用As字符串
     protected String getJobByteArrayRefAsString(ByteArrayRef jobByteArrayRef) {
         if (jobByteArrayRef == null) {
             return null;
@@ -252,6 +262,7 @@ public class HistoryJobEntityImpl extends AbstractJobServiceEntity implements Hi
         return jobByteArrayRef.asString(getEngineType());
     }
     
+    // 获取Engine类型
     protected String getEngineType() {
         if (StringUtils.isNotEmpty(scopeType)) {
             return scopeType;

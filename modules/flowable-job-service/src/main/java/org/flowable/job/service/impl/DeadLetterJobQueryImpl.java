@@ -117,6 +117,7 @@ public class DeadLetterJobQueryImpl extends AbstractQuery<DeadLetterJobQuery, Jo
         return this;
     }
 
+    // 处理实例ID
     @Override
     public DeadLetterJobQueryImpl processInstanceId(String processInstanceId) {
         if (processInstanceId == null) {
@@ -140,6 +141,7 @@ public class DeadLetterJobQueryImpl extends AbstractQuery<DeadLetterJobQuery, Jo
         return this;
     }
 
+    // 处理定义ID
     @Override
     public DeadLetterJobQueryImpl processDefinitionId(String processDefinitionId) {
         if (processDefinitionId == null) {
@@ -153,6 +155,7 @@ public class DeadLetterJobQueryImpl extends AbstractQuery<DeadLetterJobQuery, Jo
         return this;
     }
 
+    // 处理定义键
     @Override
     public DeadLetterJobQueryImpl processDefinitionKey(String processDefinitionKey) {
         if (processDefinitionKey == null) {
@@ -359,6 +362,7 @@ public class DeadLetterJobQueryImpl extends AbstractQuery<DeadLetterJobQuery, Jo
         return this;
     }
 
+    // 处理r类型
     @Override
     public DeadLetterJobQueryImpl handlerType(String handlerType) {
         if (handlerType == null) {
@@ -372,6 +376,7 @@ public class DeadLetterJobQueryImpl extends AbstractQuery<DeadLetterJobQuery, Jo
         return this;
     }
 
+    // 处理r类型
     @Override
     public DeadLetterJobQuery handlerTypes(Collection<String> handlerTypes) {
         if (handlerTypes == null) {
@@ -566,31 +571,37 @@ public class DeadLetterJobQueryImpl extends AbstractQuery<DeadLetterJobQuery, Jo
         return orderBy(JobQueryProperty.DUEDATE);
     }
 
+    // 排序数据
     @Override
     public DeadLetterJobQuery orderByJobCreateTime() {
         return orderBy(JobQueryProperty.CREATE_TIME);
     }
 
+    // 排序数据
     @Override
     public DeadLetterJobQuery orderByExecutionId() {
         return orderBy(JobQueryProperty.EXECUTION_ID);
     }
 
+    // 排序数据
     @Override
     public DeadLetterJobQuery orderByJobId() {
         return orderBy(JobQueryProperty.JOB_ID);
     }
 
+    // 排序数据
     @Override
     public DeadLetterJobQuery orderByProcessInstanceId() {
         return orderBy(JobQueryProperty.PROCESS_INSTANCE_ID);
     }
 
+    // 排序数据
     @Override
     public DeadLetterJobQuery orderByJobRetries() {
         return orderBy(JobQueryProperty.RETRIES);
     }
 
+    // 排序数据
     @Override
     public DeadLetterJobQuery orderByTenantId() {
         return orderBy(JobQueryProperty.TENANT_ID);
@@ -603,6 +614,7 @@ public class DeadLetterJobQueryImpl extends AbstractQuery<DeadLetterJobQuery, Jo
         return jobServiceConfiguration.getDeadLetterJobEntityManager().findJobCountByQueryCriteria(this);
     }
 
+    // 执行操作
     @Override
     public List<Job> executeList(CommandContext commandContext) {
         return jobServiceConfiguration.getDeadLetterJobEntityManager().findJobsByQueryCriteria(this);
@@ -634,6 +646,7 @@ public class DeadLetterJobQueryImpl extends AbstractQuery<DeadLetterJobQuery, Jo
         return executable;
     }
 
+    // 获取Now
     public Date getNow() {
         return jobServiceConfiguration.getClock().getCurrentTime();
     }

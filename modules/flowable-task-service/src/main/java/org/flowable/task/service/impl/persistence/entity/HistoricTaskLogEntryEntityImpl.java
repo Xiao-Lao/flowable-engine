@@ -39,6 +39,7 @@ public class HistoricTaskLogEntryEntityImpl extends AbstractEntityNoRevision imp
     public HistoricTaskLogEntryEntityImpl() {
     }
 
+    // 获取持久化状态
     @Override
     public Object getPersistentState() {
         return null; // Not updatable
@@ -109,6 +110,7 @@ public class HistoricTaskLogEntryEntityImpl extends AbstractEntityNoRevision imp
         this.tenantId = tenantId;
     }
 
+    // 获取ID前缀
     @Override
     public String getIdPrefix() {
         // id prefix is empty because sequence is used instead of id prefix

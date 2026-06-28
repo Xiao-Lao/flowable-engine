@@ -50,21 +50,25 @@ public class AcquireTimerJobsRunnable implements Runnable {
 
     private static final AcquireTimerLifecycleListener NOOP_LIFECYCLE_LISTENER = new AcquireTimerLifecycleListener() {
 
+        // 启动Acquiring
         @Override
         public void startAcquiring(String engineName, int maxTimerJobsPerAcquisition) {
 
         }
 
+        // 停止并清理资源
         @Override
         public void stopAcquiring(String engineName) {
 
         }
 
+        // 获取并锁定待处理的d作业
         @Override
         public void acquiredJobs(String engineName, int jobsAcquired, int maxTimerJobsPerAcquisition) {
 
         }
 
+        // 启动Waiting
         @Override
         public void startWaiting(String engineName, long millisToWait) {
 
@@ -87,10 +91,12 @@ public class AcquireTimerJobsRunnable implements Runnable {
 
     protected CommandExecutor commandExecutor;
 
+    // 获取并锁定待处理的定时作业可执行任务
     public AcquireTimerJobsRunnable(AsyncExecutor asyncExecutor, JobManager jobManager, int moveExecutorPoolSize) {
         this(asyncExecutor, jobManager, null, AcquireJobsRunnableConfiguration.DEFAULT, moveExecutorPoolSize);
     }
 
+    // 获取并锁定待处理的定时作业可执行任务
     public AcquireTimerJobsRunnable(AsyncExecutor asyncExecutor, JobManager jobManager,
             AcquireTimerLifecycleListener lifecycleListener, AcquireJobsRunnableConfiguration configuration, int moveExecutorPoolSize) {
         this.asyncExecutor = asyncExecutor;
@@ -100,6 +106,7 @@ public class AcquireTimerJobsRunnable implements Runnable {
         this.moveExecutorPoolSize = moveExecutorPoolSize;
     }
 
+    // 执行运行逻辑
     @Override
     public synchronized void run() {
 
@@ -131,10 +138,12 @@ public class AcquireTimerJobsRunnable implements Runnable {
         LOGGER.info("stopped async job due acquisition for engine {}", getEngineName());
     }
 
+    // 创建锁管理器实例
     protected LockManager createLockManager(CommandExecutor commandExecutor) {
         return new LockManagerImpl(commandExecutor, configuration.getGlobalAcquireLockPrefix() + ACQUIRE_TIMER_JOBS_GLOBAL_LOCK, configuration.getLockPollRate(), configuration.getLockForceAcquireAfter(), getEngineName());
     }
 
+    // 创建定时器Move执行器服务实例
     protected void createTimerMoveExecutorService(String threadName) {
         BasicThreadFactory threadFactory = new BasicThreadFactory.Builder()
             .namingPattern(threadName + "-move")
@@ -148,6 +157,7 @@ public class AcquireTimerJobsRunnable implements Runnable {
         this.moveTimerJobsExecutorService = executor;
     }
 
+    // 执行操作
     protected long executeAcquireAndMoveCycle() {
         lifecycleListener.startAcquiring(getEngineName(), asyncExecutor.getMaxTimerJobsPerAcquisition());
 
@@ -220,6 +230,7 @@ public class AcquireTimerJobsRunnable implements Runnable {
         return millisToWait;
     }
 
+    // 执行操作
     protected void executeMoveTimerJobsToExecutableJobs(List<TimerJobEntity> timerJobs) {
         try {
             if (configuration.isGlobalAcquireLockEnabled()) {
@@ -239,6 +250,7 @@ public class AcquireTimerJobsRunnable implements Runnable {
         }
     }
 
+    // 记录日志
     protected void logOptimisticLockingException(FlowableOptimisticLockingException optimisticLockingException) {
         if (configuration.isGlobalAcquireLockEnabled()) {
             LOGGER.warn("Optimistic locking exception (using global acquire lock) for engine {}", getEngineName(), optimisticLockingException);
@@ -282,10 +294,12 @@ public class AcquireTimerJobsRunnable implements Runnable {
         }
     }
 
+    // 获取Engine名称
     protected String getEngineName() {
         return asyncExecutor.getJobServiceConfiguration().getEngineName();
     }
 
+    // 解锁以释放占用
     protected void unlockTimerJobs(Collection<TimerJobEntity> timerJobs) {
         try {
             if (!timerJobs.isEmpty()) {
@@ -298,6 +312,7 @@ public class AcquireTimerJobsRunnable implements Runnable {
         }
     }
 
+    // 停止并清理资源
     public void stop() {
         synchronized (MONITOR) {
             isInterrupted = true;

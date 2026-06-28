@@ -25,19 +25,27 @@ import org.flowable.job.service.impl.persistence.entity.ExternalWorkerJobEntity;
  */
 public interface ExternalWorkerJobDataManager extends DataManager<ExternalWorkerJobEntity>, JobInfoDataManager<ExternalWorkerJobEntity> {
 
+    // 根据关联ID查找作业
     ExternalWorkerJobEntity findJobByCorrelationId(String correlationId);
 
+    // 根据查询条件查找记录
     List<ExternalWorkerJob> findJobsByQueryCriteria(ExternalWorkerJobQueryImpl jobQuery);
 
+    // 根据查询条件查找记录
     long findJobCountByQueryCriteria(ExternalWorkerJobQueryImpl jobQuery);
 
+    // 根据执行实例ID删除关联记录
     void deleteJobsByExecutionId(String executionId);
 
+    // 查找外部作业Execute
     List<ExternalWorkerJobEntity> findExternalJobsToExecute(ExternalWorkerJobAcquireBuilderImpl builder, int numberOfJobs);
 
+    // 根据作用域ID和作用域类型查找记录
     List<ExternalWorkerJobEntity> findJobsByScopeIdAndSubScopeId(String scopeId, String subScopeId);
     
+    // 根据工作者ID查找作业
     List<ExternalWorkerJobEntity> findJobsByWorkerId(String workerId);
     
+    // 根据组合条件查找作业
     List<ExternalWorkerJobEntity> findJobsByWorkerIdAndTenantId(String workerId, String tenantId);
 }

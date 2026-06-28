@@ -36,11 +36,13 @@ public class MoveJobToDeadLetterJobCmd implements Command<DeadLetterJobEntity>, 
     protected String jobId;
     protected JobServiceConfiguration jobServiceConfiguration;
 
+    // 将作业移入死信队列，标记为无法正常处理
     public MoveJobToDeadLetterJobCmd(String jobId, JobServiceConfiguration jobServiceConfiguration) {
         this.jobId = jobId;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public DeadLetterJobEntity execute(CommandContext commandContext) {
 

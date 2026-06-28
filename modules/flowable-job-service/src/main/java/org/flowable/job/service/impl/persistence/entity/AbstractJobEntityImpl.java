@@ -68,6 +68,7 @@ public abstract class AbstractJobEntityImpl extends AbstractJobServiceEntity imp
 
     protected String tenantId = JobServiceConfiguration.NO_TENANT_ID;
 
+    // 获取持久化状态
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -316,11 +317,13 @@ public abstract class AbstractJobEntityImpl extends AbstractJobServiceEntity imp
         this.customValuesByteArrayRef = customValuesByteArrayRef;
     }
 
+    // 获取自定义值
     @Override
     public String getCustomValues() {
         return getJobByteArrayRefAsString(customValuesByteArrayRef);
     }
 
+    // 设置自定义值
     @Override
     public void setCustomValues(String customValues) {
         if (customValuesByteArrayRef == null) {
@@ -339,11 +342,13 @@ public abstract class AbstractJobEntityImpl extends AbstractJobServiceEntity imp
         this.tenantId = tenantId;
     }
 
+    // 获取异常堆栈
     @Override
     public String getExceptionStacktrace() {
         return getJobByteArrayRefAsString(exceptionByteArrayRef);
     }
 
+    // 设置异常堆栈
     @Override
     public void setExceptionStacktrace(String exception) {
         if (exceptionByteArrayRef == null) {
@@ -358,6 +363,7 @@ public abstract class AbstractJobEntityImpl extends AbstractJobServiceEntity imp
         return exceptionMessage;
     }
 
+    // 设置异常消息
     @Override
     public void setExceptionMessage(String exceptionMessage) {
         this.exceptionMessage = StringUtils.abbreviate(exceptionMessage, JobInfo.MAX_EXCEPTION_MESSAGE_LENGTH);
@@ -373,6 +379,7 @@ public abstract class AbstractJobEntityImpl extends AbstractJobServiceEntity imp
         this.exceptionByteArrayRef = exceptionByteArrayRef;
     }
 
+    // 获取作业字节数组引用As字符串
     private String getJobByteArrayRefAsString(ByteArrayRef jobByteArrayRef) {
         if (jobByteArrayRef == null) {
             return null;
@@ -380,6 +387,7 @@ public abstract class AbstractJobEntityImpl extends AbstractJobServiceEntity imp
         return jobByteArrayRef.asString(getEngineType());
     }
 
+    // 获取Engine类型
     protected String getEngineType() {
         if (StringUtils.isNotEmpty(scopeType)) {
             return scopeType;

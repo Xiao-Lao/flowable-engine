@@ -55,6 +55,7 @@ public class SharedExecutorServiceAsyncExecutor extends DefaultAsyncJobExecutor 
 
         setExecuteAsyncRunnableFactory(new ExecuteAsyncRunnableFactory() {
 
+            // 创建异步作业
             @Override
             public Runnable createExecuteAsyncRunnable(JobInfo job, JobServiceConfiguration jobServiceConfiguration) {
 
@@ -76,15 +77,18 @@ public class SharedExecutorServiceAsyncExecutor extends DefaultAsyncJobExecutor 
         return timerJobAcquisitionRunnables.keySet();
     }
 
+    // 添加租户异步执行器
     @Override
     public void addTenantAsyncExecutor(String tenantId, boolean startExecutor) {
 
         TenantAwareAcquireTimerJobsRunnable timerRunnable = new TenantAwareAcquireTimerJobsRunnable(this, tenantInfoHolder, tenantId,
+            // 获取并锁定待处理的定时器可执行任务配置
             timerLifecycleListener, new AcquireTimerRunnableConfiguration(), configuration.getMoveTimerExecutorPoolSize());
         timerJobAcquisitionRunnables.put(tenantId, timerRunnable);
         timerJobAcquisitionThreads.put(tenantId, new Thread(timerRunnable));
 
         TenantAwareAcquireAsyncJobsDueRunnable asyncJobsRunnable = new TenantAwareAcquireAsyncJobsDueRunnable(this, tenantInfoHolder, tenantId,
+            // 获取并锁定待处理的异步作业sDue可执行任务配置
             asyncJobsDueLifecycleListener, new AcquireAsyncJobsDueRunnableConfiguration());
         asyncJobAcquisitionRunnables.put(tenantId, asyncJobsRunnable);
         asyncJobAcquisitionThreads.put(tenantId, new Thread(asyncJobsRunnable));
@@ -105,11 +109,13 @@ public class SharedExecutorServiceAsyncExecutor extends DefaultAsyncJobExecutor 
         return this;
     }
 
+    // 移除租户异步执行器
     @Override
     public void removeTenantAsyncExecutor(String tenantId) {
         stopThreadsForTenant(tenantId);
     }
 
+    // 解锁以释放占用
     @Override
     protected void unlockOwnedJobs() {
         for (String tenantId : timerJobAcquisitionThreads.keySet()) {
@@ -119,6 +125,7 @@ public class SharedExecutorServiceAsyncExecutor extends DefaultAsyncJobExecutor 
         }
     }
 
+    // 启动
     @Override
     public void start() {
         if (isActive) {
@@ -137,18 +144,22 @@ public class SharedExecutorServiceAsyncExecutor extends DefaultAsyncJobExecutor 
         }
     }
 
+    // 启动定时作业AcquisitionFor租户
     protected void startTimerJobAcquisitionForTenant(String tenantId) {
         timerJobAcquisitionThreads.get(tenantId).start();
     }
 
+    // 启动异步作业AcquisitionFor租户
     protected void startAsyncJobAcquisitionForTenant(String tenantId) {
         asyncJobAcquisitionThreads.get(tenantId).start();
     }
 
+    // 重置已过期的作业锁，使其可被重新获取
     protected void startResetExpiredJobsForTenant(String tenantId) {
         resetExpiredJobsThreads.get(tenantId).start();
     }
 
+    // 停止并清理资源
     @Override
     protected void stopJobAcquisitionThread() {
         for (String tenantId : timerJobAcquisitionRunnables.keySet()) {
@@ -156,6 +167,7 @@ public class SharedExecutorServiceAsyncExecutor extends DefaultAsyncJobExecutor 
         }
     }
 
+    // 停止并清理资源
     protected void stopThreadsForTenant(String tenantId) {
         timerJobAcquisitionRunnables.get(tenantId).stop();
         asyncJobAcquisitionRunnables.get(tenantId).stop();

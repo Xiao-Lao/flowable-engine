@@ -42,21 +42,25 @@ public class AcquireAsyncJobsDueRunnable implements Runnable {
 
     private static final AcquireAsyncJobsDueLifecycleListener NOOP_LIFECYCLE_LISTENER = new AcquireAsyncJobsDueLifecycleListener() {
 
+        // 启动Acquiring
         @Override
         public void startAcquiring(String engineName, int remainingCapacity, int maxAsyncJobsDuePerAcquisition) {
 
         }
 
+        // 停止并清理资源
         @Override
         public void stopAcquiring(String engineName) {
 
         }
 
+        // 获取并锁定待处理的d作业
         @Override
         public void acquiredJobs(String engineName, int jobsAcquired, int maxAsyncJobsDuePerAcquisition) {
 
         }
 
+        // 拒绝请求
         @Override
         public void rejectedJobs(String engineName, int jobsRejected, int jobsAcquired, int maxAsyncJobsDuePerAcquisition) {
 
@@ -67,6 +71,7 @@ public class AcquireAsyncJobsDueRunnable implements Runnable {
 
         }
 
+        // 启动Waiting
         @Override
         public void startWaiting(String engineName, long millisToWait) {
 
@@ -88,6 +93,7 @@ public class AcquireAsyncJobsDueRunnable implements Runnable {
     protected final Object MONITOR = new Object();
     protected final AtomicBoolean isWaiting = new AtomicBoolean(false);
 
+    // 获取并锁定待处理的异步作业sDue可执行任务
     public AcquireAsyncJobsDueRunnable(String name, AsyncExecutor asyncExecutor, JobInfoEntityManager<? extends JobInfoEntity> jobEntityManager,
             AcquireAsyncJobsDueLifecycleListener lifecycleListener, AcquireJobsRunnableConfiguration configuration) {
         this.name = name;
@@ -97,6 +103,7 @@ public class AcquireAsyncJobsDueRunnable implements Runnable {
         this.configuration = configuration;
     }
 
+    // 执行运行逻辑
     @Override
     public synchronized void run() {
 
@@ -143,10 +150,12 @@ public class AcquireAsyncJobsDueRunnable implements Runnable {
         LOGGER.info("stopped async job due acquisition for engine {}", getEngineName());
     }
 
+    // 创建锁管理器实例
     protected LockManager createLockManager(CommandExecutor commandExecutor) {
         return new LockManagerImpl(commandExecutor, configuration.getGlobalAcquireLockPrefix() + ACQUIRE_ASYNC_JOBS_GLOBAL_LOCK, configuration.getLockPollRate(), configuration.getLockForceAcquireAfter(), getEngineName());
     }
 
+    // 执行操作
     protected long executeAcquireCycle(CommandExecutor commandExecutor) {
         int remainingCapacity = asyncExecutor.getTaskExecutor().getRemainingCapacity();
         lifecycleListener.startAcquiring(getEngineName(), remainingCapacity, asyncExecutor.getMaxAsyncJobsDuePerAcquisition());
@@ -171,6 +180,7 @@ public class AcquireAsyncJobsDueRunnable implements Runnable {
         return millisToWait;
     }
 
+    // 获取并锁定待处理的并Execute作业
     protected long acquireAndExecuteJobs(CommandExecutor commandExecutor, int remainingCapacity) {
         boolean globalAcquireLockEnabled = configuration.isGlobalAcquireLockEnabled();
         try {
@@ -234,6 +244,7 @@ public class AcquireAsyncJobsDueRunnable implements Runnable {
         return rejected;
     }
 
+    // 停止并清理资源
     public void stop() {
         synchronized (MONITOR) {
             isInterrupted = true;
@@ -271,6 +282,7 @@ public class AcquireAsyncJobsDueRunnable implements Runnable {
         }
     }
 
+    // 获取Engine名称
     protected String getEngineName() {
         return asyncExecutor.getJobServiceConfiguration().getEngineName();
     }

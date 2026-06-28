@@ -53,6 +53,7 @@ public class FailedJobListener implements CommandContextCloseListener {
     public void afterSessionsFlush(CommandContext commandContext) {
     }
 
+    // 关闭并释放资源
     @Override
     public void closed(CommandContext context) {
         FlowableEventDispatcher eventDispatcher = jobServiceConfiguration.getEventDispatcher();
@@ -62,6 +63,7 @@ public class FailedJobListener implements CommandContextCloseListener {
         }
     }
 
+    // 关闭并释放资源
     @Override
     public void closeFailure(CommandContext commandContext) {
         FlowableEventDispatcher eventDispatcher = jobServiceConfiguration.getEventDispatcher();
@@ -78,6 +80,7 @@ public class FailedJobListener implements CommandContextCloseListener {
         commandExecutor.execute(commandConfig, cmd);
     }
 
+    // 排序数据
     @Override
     public Integer order() {
         return 20;

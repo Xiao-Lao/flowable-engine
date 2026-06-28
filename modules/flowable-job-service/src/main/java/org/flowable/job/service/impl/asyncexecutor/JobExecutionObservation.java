@@ -19,12 +19,16 @@ public interface JobExecutionObservation {
 
     JobExecutionObservation NOOP = new NoopJobExecutionObservationProvider.NoopJobExecutionObservation();
 
+    // 启动
     void start();
 
+    // 停止并清理资源
     void stop();
 
+    // 加锁以防止并发访问
     Scope lockScope();
 
+    // 加锁以防止并发访问
     void lockError(Throwable lockException);
 
     Scope executionScope();
@@ -33,6 +37,7 @@ public interface JobExecutionObservation {
 
     interface Scope extends AutoCloseable {
 
+        // 关闭并释放资源
         @Override
         void close();
     }

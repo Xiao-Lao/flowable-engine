@@ -32,11 +32,13 @@ public class DefaultVariableTypes implements VariableTypes, Serializable {
     private final List<VariableType> typesList = new ArrayList<>();
     private final Map<String, VariableType> typesMap = new HashMap<>();
 
+    // 添加类型
     @Override
     public DefaultVariableTypes addType(VariableType type) {
         return addType(type, typesList.size());
     }
 
+    // 添加类型
     @Override
     public DefaultVariableTypes addType(VariableType type, int index) {
         typesList.add(index, type);
@@ -44,6 +46,7 @@ public class DefaultVariableTypes implements VariableTypes, Serializable {
         return this;
     }
 
+    // 设置类型列表
     public void setTypesList(List<VariableType> typesList) {
         this.typesList.clear();
         this.typesList.addAll(typesList);
@@ -58,6 +61,7 @@ public class DefaultVariableTypes implements VariableTypes, Serializable {
         return typesMap.get(typeName);
     }
 
+    // 查找变量类型
     @Override
     public VariableType findVariableType(Object value) {
         for (VariableType type : typesList) {
@@ -73,6 +77,7 @@ public class DefaultVariableTypes implements VariableTypes, Serializable {
         return typesList.indexOf(type);
     }
 
+    // 获取类型条件dex
     @Override
     public int getTypeIndex(String typeName) {
         VariableType type = typesMap.get(typeName);
@@ -83,6 +88,7 @@ public class DefaultVariableTypes implements VariableTypes, Serializable {
         }
     }
 
+    // 移除类型
     @Override
     public VariableTypes removeType(VariableType type) {
         typesList.remove(type);

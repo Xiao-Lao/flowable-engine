@@ -36,11 +36,13 @@ public class UnlockExclusiveJobCmd implements Command<Object>, Serializable {
     protected Job job;
     protected JobServiceConfiguration jobServiceConfiguration;
 
+    // 解锁以释放占用
     public UnlockExclusiveJobCmd(Job job, JobServiceConfiguration jobServiceConfiguration) {
         this.job = job;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Object execute(CommandContext commandContext) {
 

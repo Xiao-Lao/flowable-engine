@@ -21,18 +21,25 @@ import org.flowable.job.service.impl.persistence.entity.JobInfoEntity;
 
 public interface JobInfoDataManager<T extends JobInfoEntity> extends DataManager<T> {
 
+    // 查找作业Execute
     List<T> findJobsToExecute(List<String> enabledCategories, Page page);
 
+    // 根据执行实例ID查找关联记录
     List<T> findJobsByExecutionId(final String executionId);
 
+    // 根据流程实例ID查找关联记录
     List<T> findJobsByProcessInstanceId(final String processInstanceId);
 
+    // 查找已过期的作业
     List<T> findExpiredJobs(List<String> enabledCategories, Page page);
 
+    // 更新指定部署下所有记录的租户ID
     void updateJobTenantIdForDeployment(String deploymentId, String newTenantId);
 
+    // 批量更新记录
     void bulkUpdateJobLockWithoutRevisionCheck(List<T> jobEntities, String lockOwner, Date lockExpirationTime);
 
+    // 重置已过期的作业锁，使其可被重新获取
     void resetExpiredJob(String jobId);
 
 }

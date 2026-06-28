@@ -127,6 +127,7 @@ public interface JobManager {
      */
     HistoryJobEntity moveDeadLetterJobToHistoryJob(DeadLetterJobEntity deadLetterJobEntity, int retries);
     
+    // 删除Executable作业
     void deleteExecutableJob(JobInfo job);
     
     /**

@@ -36,12 +36,14 @@ public class GetJobExceptionStacktraceCmd implements Command<String>, Serializab
     protected String jobId;
     protected JobType jobType;
 
+    // 获取作业异常堆栈Cmd
     public GetJobExceptionStacktraceCmd(String jobId, JobType jobType, JobServiceConfiguration jobServiceConfiguration) {
         this.jobId = jobId;
         this.jobType = jobType;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public String execute(CommandContext commandContext) {
         if (jobId == null) {

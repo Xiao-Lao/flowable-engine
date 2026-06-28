@@ -31,6 +31,7 @@ public class BigIntegerType implements VariableType {
         return true;
     }
 
+    // 获取值
     @Override
     public Object getValue(ValueFields valueFields) {
         BigInteger bigInteger = null;
@@ -42,6 +43,7 @@ public class BigIntegerType implements VariableType {
         return bigInteger;
     }
 
+    // 设置值
     @Override
     public void setValue(Object value, ValueFields valueFields) {
         if (value != null) {
@@ -51,6 +53,7 @@ public class BigIntegerType implements VariableType {
         }
     }
 
+    // 判断是否可存储
     @Override
     public boolean isAbleToStore(Object value) {
         if (value == null) {

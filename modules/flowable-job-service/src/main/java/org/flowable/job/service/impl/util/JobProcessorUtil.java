@@ -27,6 +27,7 @@ import org.flowable.job.service.impl.persistence.entity.HistoryJobEntity;
  */
 public class JobProcessorUtil {
 
+    // 调用作业处理器s
     public static void callJobProcessors(JobServiceConfiguration jobServiceConfiguration, JobProcessorContext.Phase processorType,
             AbstractJobEntity abstractJobEntity) {
         if (jobServiceConfiguration.getJobProcessors() != null) {
@@ -37,6 +38,7 @@ public class JobProcessorUtil {
         }
     }
 
+    // 调用历史作业处理器s
     public static void callHistoryJobProcessors(JobServiceConfiguration jobServiceConfiguration, HistoryJobProcessorContext.Phase processorType,
             HistoryJobEntity historyJobEntity) {
         if (jobServiceConfiguration.getHistoryJobProcessors() != null) {

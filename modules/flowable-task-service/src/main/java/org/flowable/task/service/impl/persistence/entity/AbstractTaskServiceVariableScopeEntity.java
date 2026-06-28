@@ -16,6 +16,7 @@ import org.flowable.variable.service.impl.persistence.entity.VariableScopeImpl;
 
 public abstract class AbstractTaskServiceVariableScopeEntity extends VariableScopeImpl {
 
+    // 获取ID前缀
     @Override
     public String getIdPrefix() {
         return TaskServiceEntityConstants.TASK_SERVICE_ID_PREFIX;

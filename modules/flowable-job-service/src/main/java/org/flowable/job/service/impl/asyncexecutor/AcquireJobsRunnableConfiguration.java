@@ -30,6 +30,7 @@ public interface AcquireJobsRunnableConfiguration {
             return false;
         }
 
+        // 获取GlobalAcquire锁前缀
         @Override
         public String getGlobalAcquireLockPrefix() {
             return "";

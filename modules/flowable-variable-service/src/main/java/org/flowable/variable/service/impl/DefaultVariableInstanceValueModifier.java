@@ -31,6 +31,7 @@ public class DefaultVariableInstanceValueModifier implements VariableInstanceVal
         this.serviceConfiguration = serviceConfiguration;
     }
 
+    // 设置变量值
     @Override
     public void setVariableValue(VariableInstance variableInstance, Object value, String tenantId) {
         if (JsonUtil.isJsonNode(value)) {
@@ -44,6 +45,7 @@ public class DefaultVariableInstanceValueModifier implements VariableInstanceVal
         variableInstance.setValue(value);
     }
 
+    // 更新变量值
     @Override
     public void updateVariableValue(VariableInstance variableInstance, Object value, String tenantId) {
         /* Always check if the type should be altered. It's possible that the previous type is lower in the type
@@ -58,6 +60,7 @@ public class DefaultVariableInstanceValueModifier implements VariableInstanceVal
         variableInstance.setValue(value);
     }
 
+    // 更新变量类型
     protected void updateVariableType(VariableInstanceEntity variableInstance, VariableType variableType) {
         // variable type has changed
         variableInstance.setValue(null);

@@ -47,6 +47,7 @@ public class TraceableObject<O, C> {
         this.variableInstanceEntity = variableInstanceEntity;
     }
 
+    // 更新如果值已变更
     public void updateIfValueChanged() {
         if (tracedObject == variableInstanceEntity.getCachedValue()) {
             if (type.updateValueIfChanged(tracedObject, tracedObjectOriginalValue, variableInstanceEntity)) {
@@ -57,6 +58,7 @@ public class TraceableObject<O, C> {
         }
     }
     
+    // 获取变量服务配置
     protected VariableServiceConfiguration getVariableServiceConfiguration() {
         String engineType = getEngineType(variableInstanceEntity.getScopeType());
         Map<String, AbstractEngineConfiguration> engineConfigurationMap = Context.getCommandContext().getEngineConfigurations();
@@ -80,6 +82,7 @@ public class TraceableObject<O, C> {
         return (VariableServiceConfiguration) engineConfiguration.getServiceConfigurations().get(EngineConfigurationConstants.KEY_VARIABLE_SERVICE_CONFIG);
     }
     
+    // 获取Engine类型
     protected String getEngineType(String scopeType) {
         if (StringUtils.isNotEmpty(scopeType)) {
             return scopeType;

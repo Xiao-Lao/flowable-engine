@@ -40,11 +40,13 @@ public class HistoricTaskLogEntryBuilderImpl extends BaseHistoricTaskLogEntryBui
         this.taskServiceConfiguration = taskServiceConfiguration;
     }
 
+    // 创建新的实体实例
     @Override
     public void create() {
         this.commandExecutor.execute(this);
     }
 
+    // 执行操作
     @Override
     public Void execute(CommandContext commandContext) {
         if (StringUtils.isEmpty(getTaskId())) {

@@ -21,6 +21,7 @@ import org.flowable.job.service.JobServiceConfiguration;
  */
 public interface ExecuteAsyncRunnableFactory {
 
+    // 创建异步作业
     Runnable createExecuteAsyncRunnable(JobInfo job, JobServiceConfiguration jobServiceConfiguration);
 
 }

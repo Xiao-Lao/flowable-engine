@@ -29,6 +29,7 @@ public abstract class ScopeAwareInternalJobManager implements InternalJobManager
 
     protected Map<String, InternalJobManager> internalJobManagerByScopeType;
 
+    // 注册作用域d内部作业管理器
     @Override
     public void registerScopedInternalJobManager(String scopeType, InternalJobManager internalJobManager) {
         if (internalJobManagerByScopeType == null) {
@@ -38,6 +39,7 @@ public abstract class ScopeAwareInternalJobManager implements InternalJobManager
         internalJobManagerByScopeType.put(scopeType, internalJobManager);
     }
 
+    // 解析变量作用域
     @Override
     public final VariableScope resolveVariableScope(Job job) {
         InternalJobManager internalJobManager = findInternalJobManager(job);
@@ -48,8 +50,10 @@ public abstract class ScopeAwareInternalJobManager implements InternalJobManager
         return internalJobManager.resolveVariableScope(job);
     }
 
+    // 解析变量作用域内部
     protected abstract VariableScope resolveVariableScopeInternal(Job job);
 
+    // 解析变量For外部工作者作业
     @Override
     public Map<String, Object> resolveVariablesForExternalWorkerJob(ExternalWorkerJob job) {
         InternalJobManager internalJobManager = findInternalJobManager(job);
@@ -60,8 +64,10 @@ public abstract class ScopeAwareInternalJobManager implements InternalJobManager
         return internalJobManager.resolveVariablesForExternalWorkerJob(job);
     }
 
+    // 解析变量For外部工作者作业内部
     protected abstract Map<String, Object> resolveVariablesForExternalWorkerJobInternal(ExternalWorkerJob job);
 
+    // 处理作业条件sert
     @Override
     public final boolean handleJobInsert(Job job) {
         InternalJobManager internalJobManager = findInternalJobManager(job);
@@ -71,8 +77,10 @@ public abstract class ScopeAwareInternalJobManager implements InternalJobManager
         return internalJobManager.handleJobInsert(job);
     }
 
+    // 处理作业条件sert内部
     protected abstract boolean handleJobInsertInternal(Job job);
 
+    // 处理作业Delete
     @Override
     public final void handleJobDelete(Job job) {
         InternalJobManager internalJobManager = findInternalJobManager(job);
@@ -83,8 +91,10 @@ public abstract class ScopeAwareInternalJobManager implements InternalJobManager
         }
     }
 
+    // 处理作业Delete内部
     protected abstract void handleJobDeleteInternal(Job job);
 
+    // 加锁以防止并发访问
     @Override
     public final void lockJobScope(Job job) {
         InternalJobManager internalJobManager = findInternalJobManager(job);
@@ -95,8 +105,10 @@ public abstract class ScopeAwareInternalJobManager implements InternalJobManager
         }
     }
 
+    // 加锁以防止并发访问
     protected abstract void lockJobScopeInternal(Job job);
 
+    // 清空数据
     @Override
     public final void clearJobScopeLock(Job job) {
         InternalJobManager internalJobManager = findInternalJobManager(job);
@@ -107,6 +119,7 @@ public abstract class ScopeAwareInternalJobManager implements InternalJobManager
         }
     }
 
+    // 清空数据
     protected abstract void clearJobScopeLockInternal(Job job);
 
     @Override
@@ -133,6 +146,7 @@ public abstract class ScopeAwareInternalJobManager implements InternalJobManager
 
     protected abstract void preRepeatedTimerScheduleInternal(TimerJobEntity timerJobEntity, VariableScope variableScope);
 
+    // 查找内部作业管理器
     protected InternalJobManager findInternalJobManager(Job job) {
         if (internalJobManagerByScopeType == null || internalJobManagerByScopeType.isEmpty()) {
             return null;

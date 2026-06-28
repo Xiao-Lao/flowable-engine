@@ -120,6 +120,7 @@ public class JobQueryImpl extends AbstractQuery<JobQuery, Job> implements JobQue
         return this;
     }
 
+    // 处理实例ID
     @Override
     public JobQueryImpl processInstanceId(String processInstanceId) {
         if (processInstanceId == null) {
@@ -143,6 +144,7 @@ public class JobQueryImpl extends AbstractQuery<JobQuery, Job> implements JobQue
         return this;
     }
 
+    // 处理定义ID
     @Override
     public JobQueryImpl processDefinitionId(String processDefinitionId) {
         if (processDefinitionId == null) {
@@ -156,6 +158,7 @@ public class JobQueryImpl extends AbstractQuery<JobQuery, Job> implements JobQue
         return this;
     }
 
+    // 处理定义键
     @Override
     public JobQueryImpl processDefinitionKey(String processDefinitionKey) {
         if (processDefinitionKey == null) {
@@ -352,6 +355,7 @@ public class JobQueryImpl extends AbstractQuery<JobQuery, Job> implements JobQue
         return this;
     }
 
+    // 处理r类型
     @Override
     public JobQueryImpl handlerType(String handlerType) {
         if (handlerType == null) {
@@ -365,6 +369,7 @@ public class JobQueryImpl extends AbstractQuery<JobQuery, Job> implements JobQue
         return this;
     }
 
+    // 处理r类型
     @Override
     public JobQuery handlerTypes(Collection<String> handlerTypes) {
         if (handlerTypes == null) {
@@ -489,6 +494,7 @@ public class JobQueryImpl extends AbstractQuery<JobQuery, Job> implements JobQue
         return this;
     }
 
+    // 加锁以防止并发访问
     @Override
     public JobQuery lockOwner(String lockOwner) {
         if (inOrStatement) {
@@ -499,6 +505,7 @@ public class JobQueryImpl extends AbstractQuery<JobQuery, Job> implements JobQue
         return this;
     }
 
+    // 加锁以防止并发访问
     @Override
     public JobQuery locked() {
         if (inOrStatement) {
@@ -509,6 +516,7 @@ public class JobQueryImpl extends AbstractQuery<JobQuery, Job> implements JobQue
         return this;
     }
 
+    // 解锁以释放占用
     @Override
     public JobQuery unlocked() {
         if (inOrStatement) {
@@ -561,31 +569,37 @@ public class JobQueryImpl extends AbstractQuery<JobQuery, Job> implements JobQue
         return orderBy(JobQueryProperty.DUEDATE);
     }
 
+    // 排序数据
     @Override
     public JobQuery orderByJobCreateTime() {
         return orderBy(JobQueryProperty.CREATE_TIME);
     }
 
+    // 排序数据
     @Override
     public JobQuery orderByExecutionId() {
         return orderBy(JobQueryProperty.EXECUTION_ID);
     }
 
+    // 排序数据
     @Override
     public JobQuery orderByJobId() {
         return orderBy(JobQueryProperty.JOB_ID);
     }
 
+    // 排序数据
     @Override
     public JobQuery orderByProcessInstanceId() {
         return orderBy(JobQueryProperty.PROCESS_INSTANCE_ID);
     }
 
+    // 排序数据
     @Override
     public JobQuery orderByJobRetries() {
         return orderBy(JobQueryProperty.RETRIES);
     }
 
+    // 排序数据
     @Override
     public JobQuery orderByTenantId() {
         return orderBy(JobQueryProperty.TENANT_ID);
@@ -598,6 +612,7 @@ public class JobQueryImpl extends AbstractQuery<JobQuery, Job> implements JobQue
         return jobServiceConfiguration.getJobEntityManager().findJobCountByQueryCriteria(this);
     }
 
+    // 执行操作
     @Override
     public List<Job> executeList(CommandContext commandContext) {
         return jobServiceConfiguration.getJobEntityManager().findJobsByQueryCriteria(this);
@@ -625,6 +640,7 @@ public class JobQueryImpl extends AbstractQuery<JobQuery, Job> implements JobQue
 	return this.handlerTypes;
     }
 
+    // 获取Now
     public Date getNow() {
         return jobServiceConfiguration.getClock().getCurrentTime();
     }

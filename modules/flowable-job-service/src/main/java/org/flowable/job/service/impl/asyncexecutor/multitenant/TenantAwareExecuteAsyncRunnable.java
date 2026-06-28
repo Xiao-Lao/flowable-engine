@@ -36,6 +36,7 @@ public class TenantAwareExecuteAsyncRunnable extends ExecuteAsyncRunnable {
         this.tenantId = tenantId;
     }
 
+    // 执行运行逻辑
     @Override
     public void run() {
         tenantInfoHolder.setCurrentTenantId(tenantId);

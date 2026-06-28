@@ -22,6 +22,7 @@ import org.flowable.variable.service.impl.persistence.entity.HistoricVariableIns
  */
 public class HistoricVariableInstanceBySubScopeIdAndScopeTypeMatcher extends CachedEntityMatcherAdapter<HistoricVariableInstanceEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(HistoricVariableInstanceEntity historicVariableInstanceEntity, Object parameter) {
         Map<String, String> map = (Map<String, String>) parameter;

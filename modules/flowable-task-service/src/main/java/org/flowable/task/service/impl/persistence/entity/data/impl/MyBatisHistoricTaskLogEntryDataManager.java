@@ -37,36 +37,43 @@ public class MyBatisHistoricTaskLogEntryDataManager extends AbstractDataManager<
         this.taskServiceConfiguration = taskServiceConfiguration;
     }
     
+    // 获取托管实体类
     @Override
     public Class<? extends HistoricTaskLogEntryEntity> getManagedEntityClass() {
         return HistoricTaskLogEntryEntityImpl.class;
     }
 
+    // 创建新的实体实例
     @Override
     public HistoricTaskLogEntryEntity create() {
         return new HistoricTaskLogEntryEntityImpl();
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findHistoricTaskLogEntriesCountByQueryCriteria(HistoricTaskLogEntryQueryImpl taskLogEntryQuery) {
         return (Long) getDbSqlSession().selectOne("selectHistoricTaskLogEntriesCountByQueryCriteria", taskLogEntryQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     public List<HistoricTaskLogEntry> findHistoricTaskLogEntriesByQueryCriteria(HistoricTaskLogEntryQueryImpl taskLogEntryQuery) {
         return getDbSqlSession().selectList("selectHistoricTaskLogEntriesByQueryCriteria", taskLogEntryQuery);
     }
 
+    // 删除历史任务日志
     @Override
     public void deleteHistoricTaskLogEntry(long logEntryNumber) {
         getDbSqlSession().delete("deleteHistoricTaskLogEntryByLogNumber", logEntryNumber, HistoricTaskLogEntryEntityImpl.class);
     }
 
+    // 根据流程定义ID删除关联记录
     @Override
     public void deleteHistoricTaskLogEntriesByProcessDefinitionId(String processDefinitionId) {
         getDbSqlSession().delete("deleteHistoricTaskLogEntriesByProcessDefinitionId", processDefinitionId, HistoricTaskLogEntryEntityImpl.class);
     }
 
+    // 根据条件删除历史任务日志
     @Override
     public void deleteHistoricTaskLogEntriesByScopeDefinitionId(String scopeType, String scopeDefinitionId) {
         Map<String, String> params = new HashMap<>(2);
@@ -75,31 +82,37 @@ public class MyBatisHistoricTaskLogEntryDataManager extends AbstractDataManager<
         getDbSqlSession().delete("deleteHistoricTaskLogEntriesByScopeDefinitionId", params, HistoricTaskLogEntryEntityImpl.class);
     }
 
+    // 根据任务ID删除关联记录
     @Override
     public void deleteHistoricTaskLogEntriesByTaskId(String taskId) {
         getDbSqlSession().delete("deleteHistoricTaskLogEntriesByTaskId", taskId, HistoricTaskLogEntryEntityImpl.class);
     }
     
+    // 批量删除记录
     @Override
     public void bulkDeleteHistoricTaskLogEntriesForTaskIds(Collection<String> taskIds) {
         getDbSqlSession().delete("bulkDeleteHistoricTaskLogEntriesForTaskIds", createSafeInValuesList(taskIds), HistoricTaskLogEntryEntityImpl.class);
     }
 
+    // 删除历史任务日志中关联不存在的流程实例的记录
     @Override
     public void deleteHistoricTaskLogEntriesForNonExistingProcessInstances() {
         getDbSqlSession().delete("bulkDeleteHistoricTaskLogEntriesForNonExistingProcessInstances", null, HistoricTaskLogEntryEntityImpl.class);
     }
     
+    // 删除历史任务日志中关联不存在的案例实例的记录
     @Override
     public void deleteHistoricTaskLogEntriesForNonExistingCaseInstances() {
         getDbSqlSession().delete("bulkDeleteHistoricTaskLogEntriesForNonExistingCaseInstances", null, HistoricTaskLogEntryEntityImpl.class);
     }
     
+    // 通过原生SQL查询记录
     @Override
     public long findHistoricTaskLogEntriesCountByNativeQueryCriteria(Map<String, Object> nativeHistoricTaskLogEntryQuery) {
         return (Long) getDbSqlSession().selectOne("selectHistoricTaskLogEntriesCountByNativeQueryCriteria", nativeHistoricTaskLogEntryQuery);
     }
     
+    // 通过原生SQL查询记录
     @Override
     public List<HistoricTaskLogEntry> findHistoricTaskLogEntriesByNativeQueryCriteria(Map<String, Object> nativeHistoricTaskLogEntryQuery) {
         return getDbSqlSession().selectListWithRawParameter("selectHistoricTaskLogEntriesByNativeQueryCriteria", nativeHistoricTaskLogEntryQuery);

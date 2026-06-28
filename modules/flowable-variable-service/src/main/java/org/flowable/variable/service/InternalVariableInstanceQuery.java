@@ -106,6 +106,7 @@ public interface InternalVariableInstanceQuery {
      */
     InternalVariableInstanceQuery names(Collection<String> names);
 
+    // 列出符合条件的记录
     List<VariableInstanceEntity> list();
 
     VariableInstanceEntity singleResult();

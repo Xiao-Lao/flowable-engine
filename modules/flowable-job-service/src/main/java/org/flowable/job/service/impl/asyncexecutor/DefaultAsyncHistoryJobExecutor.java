@@ -34,6 +34,7 @@ public class DefaultAsyncHistoryJobExecutor extends DefaultAsyncJobExecutor {
         setAsyncRunnableExecutionExceptionHandler(new UnacquireAsyncHistoryJobExceptionHandler());
     }
     
+    // 初始化作业实体管理器
     @Override
     protected void initializeJobEntityManager() {
         if (jobEntityManager == null) {
@@ -41,6 +42,7 @@ public class DefaultAsyncHistoryJobExecutor extends DefaultAsyncJobExecutor {
         }
     }
 
+    // 创建Reset已过期作业可执行任务实例
     @Override
     protected ResetExpiredJobsRunnable createResetExpiredJobsRunnable(String resetRunnableName) {
         return new ResetExpiredJobsRunnable(resetRunnableName, this, jobServiceConfiguration.getHistoryJobEntityManager());

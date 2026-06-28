@@ -26,10 +26,12 @@ public interface TenantAwareAsyncExecutor extends AsyncExecutor {
 
     Set<String> getTenantIds();
 
+    // 添加租户异步执行器
     void addTenantAsyncExecutor(String tenantId, boolean startExecutor);
 
     AsyncExecutor getTenantAsyncExecutor(String tenantId);
     
+    // 移除租户异步执行器
     void removeTenantAsyncExecutor(String tenantId);
 
 }

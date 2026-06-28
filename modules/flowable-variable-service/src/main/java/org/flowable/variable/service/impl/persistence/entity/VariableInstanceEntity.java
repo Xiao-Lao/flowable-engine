@@ -33,6 +33,7 @@ public interface VariableInstanceEntity extends VariableInstance, Entity, HasRev
 
     void setType(VariableType type);
 
+    // 判断是否ReadOnly
     @Override
     default boolean isReadOnly() {
         VariableType type = getType();

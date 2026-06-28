@@ -60,6 +60,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         return tenantExecutors.keySet();
     }
 
+    // 添加租户异步执行器
     @Override
     public void addTenantAsyncExecutor(String tenantId, boolean startExecutor) {
         AsyncExecutor tenantExecutor = null;
@@ -92,6 +93,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         }
     }
     
+    // 获取租户异步执行器
     @Override
     public AsyncExecutor getTenantAsyncExecutor(String tenantId) {
         if (tenantId != null) {
@@ -100,6 +102,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         return nullTenantIdAsyncExecutor;
     }
 
+    // 移除租户异步执行器
     @Override
     public void removeTenantAsyncExecutor(String tenantId) {
         shutdownTenantExecutor(tenantId);
@@ -119,11 +122,13 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         return nullTenantIdAsyncExecutor;
     }
 
+    // 执行操作
     @Override
     public boolean executeAsyncJob(JobInfo job) {
         return determineAsyncExecutor().executeAsyncJob(job);
     }
 
+    // 设置作业服务配置
     @Override
     public void setJobServiceConfiguration(JobServiceConfiguration jobServiceConfiguration) {
         this.jobServiceConfiguration = jobServiceConfiguration;
@@ -135,6 +140,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         }
     }
 
+    // 不支持此操作，抛出异常
     @Override
     public JobServiceConfiguration getJobServiceConfiguration() {
         throw new UnsupportedOperationException();
@@ -155,6 +161,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         return active;
     }
 
+    // 启动
     @Override
     public void start() {
         for (String tenantId : tenantExecutors.keySet()) {
@@ -166,6 +173,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         active = true;
     }
 
+    // 启动租户执行器
     protected void startTenantExecutor(String tenantId) {
         tenantInfoHolder.setCurrentTenantId(tenantId);
         if (tenantId != null) {
@@ -176,6 +184,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         tenantInfoHolder.clearCurrentTenantId();
     }
 
+    // 停止并清理资源
     @Override
     public synchronized void shutdown() {
         for (String tenantId : tenantExecutors.keySet()) {
@@ -187,6 +196,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         active = false;
     }
 
+    // 停止并清理资源
     protected void shutdownTenantExecutor(String tenantId) {
         LOGGER.info("Shutting down async executor for tenant {}", tenantId);
         tenantInfoHolder.setCurrentTenantId(tenantId);
@@ -208,6 +218,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         return determineAsyncExecutor().getTimerLockTimeInMillis();
     }
 
+    // 设置定时器锁定时间条件Millis
     @Override
     public void setTimerLockTimeInMillis(int lockTimeInMillis) {
         for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
@@ -223,6 +234,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         return determineAsyncExecutor().getAsyncJobLockTimeInMillis();
     }
 
+    // 设置异步作业锁定时间条件Millis
     @Override
     public void setAsyncJobLockTimeInMillis(int lockTimeInMillis) {
         for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
@@ -238,6 +250,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         return determineAsyncExecutor().getDefaultTimerJobAcquireWaitTimeInMillis();
     }
 
+    // 设置默认定时作业AcquireWait时间条件Millis
     @Override
     public void setDefaultTimerJobAcquireWaitTimeInMillis(int waitTimeInMillis) {
         for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
@@ -253,6 +266,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         return determineAsyncExecutor().getDefaultAsyncJobAcquireWaitTimeInMillis();
     }
 
+    // 设置默认异步作业AcquireWait时间条件Millis
     @Override
     public void setDefaultAsyncJobAcquireWaitTimeInMillis(int waitTimeInMillis) {
         for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
@@ -268,6 +282,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         return determineAsyncExecutor().getDefaultQueueSizeFullWaitTimeInMillis();
     }
 
+    // 设置默认QueueSizeFullWait时间条件Millis
     @Override
     public void setDefaultQueueSizeFullWaitTimeInMillis(int defaultQueueSizeFullWaitTimeInMillis) {
         for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
@@ -283,6 +298,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         return determineAsyncExecutor().getMaxAsyncJobsDuePerAcquisition();
     }
 
+    // 设置Max异步作业DuePerAcquisition
     @Override
     public void setMaxAsyncJobsDuePerAcquisition(int maxJobs) {
         for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
@@ -298,6 +314,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         return determineAsyncExecutor().getMaxTimerJobsPerAcquisition();
     }
 
+    // 设置Max定时器作业PerAcquisition
     @Override
     public void setMaxTimerJobsPerAcquisition(int maxJobs) {
         for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
@@ -313,6 +330,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         return determineAsyncExecutor().getResetExpiredJobsInterval();
     }
 
+    // 重置已过期的作业锁，使其可被重新获取
     @Override
     public void setResetExpiredJobsInterval(int resetExpiredJobsInterval) {
         for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
@@ -328,6 +346,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         return determineAsyncExecutor().getResetExpiredJobsPageSize();
     }
 
+    // 重置已过期的作业锁，使其可被重新获取
     @Override
     public void setResetExpiredJobsPageSize(int resetExpiredJobsPageSize) {
         for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
@@ -338,6 +357,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         }
     }
 
+    // 获取任务执行器
     @Override
     public AsyncTaskExecutor getTaskExecutor() {
         AsyncExecutor asyncExecutor = determineAsyncExecutor();
@@ -347,6 +367,7 @@ public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor 
         return asyncExecutor.getTaskExecutor();
     }
 
+    // 设置任务执行器
     @Override
     public void setTaskExecutor(AsyncTaskExecutor taskExecutor) {
         for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {

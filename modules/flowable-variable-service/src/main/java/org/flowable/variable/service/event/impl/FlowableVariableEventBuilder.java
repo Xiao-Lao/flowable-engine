@@ -41,6 +41,7 @@ public class FlowableVariableEventBuilder {
         return newEvent;
     }
 
+    // 创建变量事件实例
     public static FlowableVariableEvent createVariableEvent(FlowableEngineEventType type, VariableInstance variableInstance, Object variableValue,
             VariableType variableType) {
 

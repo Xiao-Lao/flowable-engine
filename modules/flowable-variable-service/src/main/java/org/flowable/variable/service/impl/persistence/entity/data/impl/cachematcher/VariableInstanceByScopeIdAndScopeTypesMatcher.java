@@ -23,6 +23,7 @@ import org.flowable.variable.service.impl.persistence.entity.VariableInstanceEnt
  */
 public class VariableInstanceByScopeIdAndScopeTypesMatcher extends CachedEntityMatcherAdapter<VariableInstanceEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(VariableInstanceEntity variableInstanceEntity, Object parameter) {
         Map<String, Object> map = (Map<String, Object>) parameter;

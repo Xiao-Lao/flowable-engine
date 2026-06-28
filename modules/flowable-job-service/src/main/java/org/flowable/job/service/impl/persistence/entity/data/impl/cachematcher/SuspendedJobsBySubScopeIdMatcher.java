@@ -17,6 +17,7 @@ import org.flowable.job.service.impl.persistence.entity.SuspendedJobEntity;
 
 public class SuspendedJobsBySubScopeIdMatcher extends CachedEntityMatcherAdapter<SuspendedJobEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(SuspendedJobEntity jobEntity, Object param) {
         return jobEntity.getSubScopeId() != null && jobEntity.getSubScopeId().equals(param);

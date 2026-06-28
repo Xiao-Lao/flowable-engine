@@ -33,11 +33,13 @@ public class AsyncJobAddedNotification implements CommandContextCloseListener {
         this.asyncExecutor = asyncExecutor;
     }
 
+    // 关闭并释放资源
     @Override
     public void closed(CommandContext commandContext) {
         execute(commandContext);
     }
 
+    // 执行操作
     public void execute(CommandContext commandContext) {
         asyncExecutor.executeAsyncJob(job);
     }
@@ -50,10 +52,12 @@ public class AsyncJobAddedNotification implements CommandContextCloseListener {
     public void afterSessionsFlush(CommandContext commandContext) {
     }
 
+    // 关闭并释放资源
     @Override
     public void closeFailure(CommandContext commandContext) {
     }
     
+    // 排序数据
     @Override
     public Integer order() {
         return 10;

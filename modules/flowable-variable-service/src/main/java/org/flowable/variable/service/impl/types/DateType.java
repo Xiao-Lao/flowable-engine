@@ -34,6 +34,7 @@ public class DateType implements VariableType {
         return true;
     }
 
+    // 判断是否可存储
     @Override
     public boolean isAbleToStore(Object value) {
         if (value == null) {
@@ -42,6 +43,7 @@ public class DateType implements VariableType {
         return Date.class.isAssignableFrom(value.getClass());
     }
 
+    // 获取值
     @Override
     public Object getValue(ValueFields valueFields) {
         Long longValue = valueFields.getLongValue();
@@ -51,6 +53,7 @@ public class DateType implements VariableType {
         return null;
     }
 
+    // 设置值
     @Override
     public void setValue(Object value, ValueFields valueFields) {
         if (value != null) {

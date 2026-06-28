@@ -29,6 +29,7 @@ public class ResetExpiredJobsCmd implements Command<Void> {
     protected JobInfoEntityManager<? extends JobInfoEntity> jobEntityManager;
     protected JobServiceConfiguration jobServiceConfiguration;
     
+    // 重置已过期的作业锁，使其可被重新获取
     public ResetExpiredJobsCmd(Collection<String> jobsIds, JobInfoEntityManager<? extends JobInfoEntity> jobEntityManager,
             JobServiceConfiguration jobServiceConfiguration) {
         
@@ -37,6 +38,7 @@ public class ResetExpiredJobsCmd implements Command<Void> {
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Void execute(CommandContext commandContext) {
         for (String jobId : jobIds) {

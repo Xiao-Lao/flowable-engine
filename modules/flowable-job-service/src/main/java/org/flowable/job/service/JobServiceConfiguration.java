@@ -150,6 +150,7 @@ public class JobServiceConfiguration extends AbstractServiceConfiguration<JobSer
         configuratorsAfterInit();
     }
 
+    // 初始化定时作业调度器，未自定义则使用默认实现
     protected void initTimerJobScheduler() {
         if (timerJobScheduler == null) {
             timerJobScheduler = new TimerJobSchedulerImpl(this);
@@ -190,6 +191,7 @@ public class JobServiceConfiguration extends AbstractServiceConfiguration<JobSer
         }
     }
 
+    // 初始化实体管理器，未自定义则使用默认实现
     public void initEntityManagers() {
         if (jobEntityManager == null) {
             jobEntityManager = new JobEntityManagerImpl(this, jobDataManager);
@@ -465,6 +467,7 @@ public class JobServiceConfiguration extends AbstractServiceConfiguration<JobSer
         return this;
     }
 
+    // 添加作业处理器
     public JobServiceConfiguration addJobHandler(String type, JobHandler jobHandler) {
         if (this.jobHandlers == null) {
             this.jobHandlers = new HashMap<>();
@@ -500,6 +503,7 @@ public class JobServiceConfiguration extends AbstractServiceConfiguration<JobSer
         return this;
     }
 
+    // 添加历史作业处理器
     public JobServiceConfiguration addHistoryJobHandler(String type, HistoryJobHandler historyJobHandler) {
         if (this.historyJobHandlers == null) {
             this.historyJobHandlers = new HashMap<>();
@@ -541,6 +545,7 @@ public class JobServiceConfiguration extends AbstractServiceConfiguration<JobSer
         return jobProcessors;
     }
 
+    // 设置作业处理器s
     public JobServiceConfiguration setJobProcessors(List<JobProcessor> jobProcessors) {
         this.jobProcessors = Collections.unmodifiableList(jobProcessors);
         return this;
@@ -550,6 +555,7 @@ public class JobServiceConfiguration extends AbstractServiceConfiguration<JobSer
         return historyJobProcessors;
     }
 
+    // 设置历史作业处理器s
     public JobServiceConfiguration setHistoryJobProcessors(List<HistoryJobProcessor> historyJobProcessors) {
         this.historyJobProcessors = Collections.unmodifiableList(historyJobProcessors);
         return this;
@@ -571,6 +577,7 @@ public class JobServiceConfiguration extends AbstractServiceConfiguration<JobSer
         this.enabledJobCategories = enabledJobCategories;
     }
 
+    // 添加已启用作业分类
     public void addEnabledJobCategory(String jobCategory) {
         if (enabledJobCategories == null) {
             enabledJobCategories = new ArrayList<>();

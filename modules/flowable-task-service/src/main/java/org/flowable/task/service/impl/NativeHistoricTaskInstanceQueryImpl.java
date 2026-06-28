@@ -45,6 +45,7 @@ public class NativeHistoricTaskInstanceQueryImpl extends AbstractNativeQuery<Nat
         return taskServiceConfiguration.getHistoricTaskInstanceEntityManager().findHistoricTaskInstancesByNativeQuery(parameterMap);
     }
 
+    // 执行计数查询并返回结果
     @Override
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
         return taskServiceConfiguration.getHistoricTaskInstanceEntityManager().findHistoricTaskInstanceCountByNativeQuery(parameterMap);

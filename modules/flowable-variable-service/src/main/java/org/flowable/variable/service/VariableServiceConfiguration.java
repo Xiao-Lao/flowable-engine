@@ -105,6 +105,7 @@ public class VariableServiceConfiguration extends AbstractServiceConfiguration<V
         }
     }
 
+    // 初始化实体管理器，未自定义则使用默认实现
     public void initEntityManagers() {
         if (variableInstanceEntityManager == null) {
             variableInstanceEntityManager = new VariableInstanceEntityManagerImpl(this, variableInstanceDataManager);
@@ -114,6 +115,7 @@ public class VariableServiceConfiguration extends AbstractServiceConfiguration<V
         }
     }
 
+    // 初始化变量实例值Modifier，未自定义则使用默认实现
     public void initVariableInstanceValueModifier() {
         if (variableInstanceValueModifier == null) {
             variableInstanceValueModifier = new DefaultVariableInstanceValueModifier(this);

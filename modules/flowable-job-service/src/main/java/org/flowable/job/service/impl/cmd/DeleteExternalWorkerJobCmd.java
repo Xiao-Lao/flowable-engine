@@ -32,11 +32,13 @@ public class DeleteExternalWorkerJobCmd implements Command<Object> {
     protected String jobId;
     protected JobServiceConfiguration jobServiceConfiguration;
 
+    // 删除外部工作者作业Cmd
     public DeleteExternalWorkerJobCmd(String jobId, JobServiceConfiguration jobServiceConfiguration) {
         this.jobId = jobId;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Void execute(CommandContext commandContext) {
         if (jobId == null) {

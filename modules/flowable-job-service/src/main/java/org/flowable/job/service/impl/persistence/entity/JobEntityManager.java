@@ -47,5 +47,6 @@ public interface JobEntityManager extends EntityManager<JobEntity>, JobInfoEntit
     long findJobCountByQueryCriteria(JobQueryImpl jobQuery);
     
 
+    // 根据执行实例ID删除关联记录
     void deleteJobsByExecutionId(String executionId);
 }

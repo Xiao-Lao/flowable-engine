@@ -60,11 +60,13 @@ public class MybatisVariableInstanceDataManager extends AbstractDataManager<Vari
         this.variableServiceConfiguration = variableServiceConfiguration;
     }
 
+    // 获取托管实体类
     @Override
     public Class<? extends VariableInstanceEntity> getManagedEntityClass() {
         return VariableInstanceEntityImpl.class;
     }
 
+    // 创建新的实体实例
     @Override
     public VariableInstanceEntity create() {
         VariableInstanceEntityImpl variableInstanceEntity = new VariableInstanceEntityImpl();
@@ -72,38 +74,45 @@ public class MybatisVariableInstanceDataManager extends AbstractDataManager<Vari
         return variableInstanceEntity;
     }
 
+    // 根据查询查找变量实例
     @Override
     public List<VariableInstanceEntity> findVariablesInstancesByQuery(InternalVariableInstanceQueryImpl internalVariableInstanceQuery) {
         return getList("selectVariablesByQuery", internalVariableInstanceQuery, internalVariableInstanceQuery, true);
     }
 
+    // 根据查询查找变量实例
     @Override
     public VariableInstanceEntity findVariablesInstanceByQuery(InternalVariableInstanceQueryImpl internalVariableInstanceQuery) {
         return getEntity("selectVariablesByQuery", internalVariableInstanceQuery, internalVariableInstanceQuery, true);
     }
     
+    // 根据查询条件查找记录
     @Override
     public long findVariableInstanceCountByQueryCriteria(VariableInstanceQueryImpl variableInstanceQuery) {
         return (Long) getDbSqlSession().selectOne("selectVariableInstanceCountByQueryCriteria", variableInstanceQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     @SuppressWarnings("unchecked")
     public List<VariableInstance> findVariableInstancesByQueryCriteria(VariableInstanceQueryImpl variableInstanceQuery) {
         return getDbSqlSession().selectList("selectVariableInstanceByQueryCriteria", variableInstanceQuery);
     }
     
+    // 通过原生SQL查询记录
     @Override
     @SuppressWarnings("unchecked")
     public List<VariableInstance> findVariableInstancesByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectVariableInstanceByNativeQuery", parameterMap);
     }
 
+    // 通过原生SQL查询记录
     @Override
     public long findVariableInstanceCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectVariableInstanceCountByNativeQuery", parameterMap);
     }
 
+    // 根据任务ID删除关联记录
     @Override
     public void deleteVariablesByTaskId(String taskId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -114,6 +123,7 @@ public class MybatisVariableInstanceDataManager extends AbstractDataManager<Vari
         }
     }
     
+    // 根据执行实例ID删除关联记录
     @Override
     public void deleteVariablesByExecutionId(String executionId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -124,6 +134,7 @@ public class MybatisVariableInstanceDataManager extends AbstractDataManager<Vari
         }
     }
     
+    // 根据作用域ID和类型删除关联记录
     @Override
     public void deleteByScopeIdAndScopeType(String scopeId, String scopeType) {
         Map<String, Object> params = new HashMap<>(3);
@@ -132,6 +143,7 @@ public class MybatisVariableInstanceDataManager extends AbstractDataManager<Vari
         bulkDelete("deleteVariablesByScopeIdAndScopeType", variableInstanceByScopeIdAndScopeTypeMatcher, params);
     }
 
+    // 根据作用域ID和类型删除关联记录
     @Override
     public void deleteByScopeIdAndScopeTypes(String scopeId, Collection<String> scopeTypes) {
         if (scopeTypes.size() == 1) {
@@ -146,6 +158,7 @@ public class MybatisVariableInstanceDataManager extends AbstractDataManager<Vari
 
     }
 
+    // 根据条件删除记录
     @Override
     public void deleteBySubScopeIdAndScopeTypes(String subScopeId, Collection<String> scopeTypes) {
         Map<String, Object> params = new HashMap<>(3);

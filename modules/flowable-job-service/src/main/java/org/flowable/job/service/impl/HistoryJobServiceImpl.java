@@ -29,21 +29,25 @@ public class HistoryJobServiceImpl extends ServiceImpl implements HistoryJobServ
         super(jobServiceConfiguration);
     }
 
+    // 根据查询条件查找记录
     @Override
     public List<HistoryJob> findHistoryJobsByQueryCriteria(HistoryJobQueryImpl query) {
         return getHistoryJobEntityManager().findHistoryJobsByQueryCriteria(query);
     }
     
+    // 创建历史作业
     @Override
     public HistoryJobEntity createHistoryJob() {
         return getHistoryJobEntityManager().create();
     }
 
+    // 调度历史作业
     @Override
     public void scheduleHistoryJob(HistoryJobEntity historyJob) {
         getJobManager().scheduleHistoryJob(historyJob, Context.getTransactionContext());
     }
 
+    // 删除历史作业
     @Override
     public void deleteHistoryJob(HistoryJobEntity historyJob) {
         getHistoryJobEntityManager().delete(historyJob);

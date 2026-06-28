@@ -83,6 +83,7 @@ public class HistoryJobQueryImpl extends AbstractQuery<HistoryJobQuery, HistoryJ
         return this;
     }
 
+    // 处理r类型
     @Override
     public HistoryJobQuery handlerType(String handlerType) {
         if (handlerType == null) {
@@ -96,6 +97,7 @@ public class HistoryJobQueryImpl extends AbstractQuery<HistoryJobQuery, HistoryJ
         return this;
     }
 
+    // 处理r类型
     @Override
     public HistoryJobQuery handlerTypes(Collection<String> handlerTypes) {
         if (handlerTypes == null) {
@@ -181,6 +183,7 @@ public class HistoryJobQueryImpl extends AbstractQuery<HistoryJobQuery, HistoryJ
         return this;
     }
 
+    // 加锁以防止并发访问
     @Override
     public HistoryJobQuery lockOwner(String lockOwner) {
         if (inOrStatement) {
@@ -191,6 +194,7 @@ public class HistoryJobQueryImpl extends AbstractQuery<HistoryJobQuery, HistoryJ
         return this;
     }
 
+    // 加锁以防止并发访问
     @Override
     public HistoryJobQuery locked() {
         if (inOrStatement) {
@@ -201,6 +205,7 @@ public class HistoryJobQueryImpl extends AbstractQuery<HistoryJobQuery, HistoryJ
         return this;
     }
 
+    // 解锁以释放占用
     @Override
     public HistoryJobQuery unlocked() {
         if (inOrStatement) {
@@ -253,11 +258,13 @@ public class HistoryJobQueryImpl extends AbstractQuery<HistoryJobQuery, HistoryJ
         return orderBy(JobQueryProperty.JOB_ID);
     }
 
+    // 排序数据
     @Override
     public HistoryJobQuery orderByJobRetries() {
         return orderBy(JobQueryProperty.RETRIES);
     }
 
+    // 排序数据
     @Override
     public HistoryJobQuery orderByTenantId() {
         return orderBy(JobQueryProperty.TENANT_ID);
@@ -270,6 +277,7 @@ public class HistoryJobQueryImpl extends AbstractQuery<HistoryJobQuery, HistoryJ
         return jobServiceConfiguration.getHistoryJobEntityManager().findHistoryJobCountByQueryCriteria(this);
     }
 
+    // 执行操作
     @Override
     public List<HistoryJob> executeList(CommandContext commandContext) {
         return jobServiceConfiguration.getHistoryJobEntityManager().findHistoryJobsByQueryCriteria(this);
@@ -285,6 +293,7 @@ public class HistoryJobQueryImpl extends AbstractQuery<HistoryJobQuery, HistoryJ
         return handlerTypes;
     }
 
+    // 获取Now
     public Date getNow() {
         return jobServiceConfiguration.getClock().getCurrentTime();
     }

@@ -17,16 +17,21 @@ package org.flowable.job.service.impl.asyncexecutor;
  */
 public interface AcquireAsyncJobsDueLifecycleListener {
 
+    // 启动Acquiring
     void startAcquiring(String engineName, int remainingCapacity, int maxAsyncJobsDuePerAcquisition);
 
+    // 停止并清理资源
     void stopAcquiring(String engineName);
 
+    // 获取并锁定待处理的d作业
     void acquiredJobs(String engineName, int jobsAcquired, int maxAsyncJobsDuePerAcquisition);
 
+    // 拒绝请求
     void rejectedJobs(String engineName, int jobsRejected, int jobsAcquired, int maxAsyncJobsDuePerAcquisition);
 
     void optimistLockingException(String engineName, int maxAsyncJobsDuePerAcquisition);
 
+    // 启动Waiting
     void startWaiting(String engineName, long millisToWait);
 
 }

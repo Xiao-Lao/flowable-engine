@@ -53,6 +53,7 @@ public class QueryVariableValue implements Serializable {
         this.scopeType = scopeType;
     }
 
+    // 执行初始化
     public void initialize(VariableValueProvider valueProvider) {
         if (valueField == null) {
             valueType = valueProvider.findVariableType(value);
@@ -69,6 +70,7 @@ public class QueryVariableValue implements Serializable {
         }
     }
 
+    // 执行初始化
     public void initialize(VariableServiceConfiguration variableServiceConfiguration) {
         initialize(new VariableServiceConfigurationVariableValueProvider(variableServiceConfiguration));
     }
@@ -77,6 +79,7 @@ public class QueryVariableValue implements Serializable {
         return name;
     }
 
+    // 获取Operator
     public String getOperator() {
         if (operator != null) {
             return operator.toString();
@@ -84,6 +87,7 @@ public class QueryVariableValue implements Serializable {
         return QueryOperator.EQUALS.toString();
     }
 
+    // 获取Text值
     public String getTextValue() {
         if (valueField != null) {
             return valueField.getTextValue();
@@ -91,6 +95,7 @@ public class QueryVariableValue implements Serializable {
         return null;
     }
 
+    // 获取长整数值
     public Long getLongValue() {
         if (valueField != null) {
             return valueField.getLongValue();
@@ -98,6 +103,7 @@ public class QueryVariableValue implements Serializable {
         return null;
     }
 
+    // 获取双精度值
     public Double getDoubleValue() {
         if (valueField != null) {
             return valueField.getDoubleValue();
@@ -105,6 +111,7 @@ public class QueryVariableValue implements Serializable {
         return null;
     }
 
+    // 获取TextValue2
     public String getTextValue2() {
         if (valueField != null) {
             return valueField.getTextValue2();
@@ -112,6 +119,7 @@ public class QueryVariableValue implements Serializable {
         return null;
     }
 
+    // 获取类型
     public String getType() {
         if (valueType != null) {
             return valueType.getTypeName();

@@ -24,16 +24,20 @@ import org.flowable.variable.service.impl.persistence.entity.VariableInstanceEnt
  */
 public interface VariableService {
 
+    // 创建内部变量实例查询对象
     InternalVariableInstanceQuery createInternalVariableInstanceQuery();
 
+    // 根据执行实例ID查找关联记录
     default List<VariableInstanceEntity> findVariableInstancesByExecutionId(String executionId) {
         return createInternalVariableInstanceQuery().executionId(executionId).withoutTaskId().list();
     }
 
+    // 根据作用域ID和作用域类型查找记录
     default List<VariableInstanceEntity> findVariableInstanceByScopeIdAndScopeType(String scopeId, String scopeType) {
         return createInternalVariableInstanceQuery().scopeId(scopeId).withoutSubScopeId().scopeType(scopeType).list();
     }
 
+    // 根据子作用域ID和作用域类型查找记录
     default List<VariableInstanceEntity> findVariableInstanceBySubScopeIdAndScopeType(String subScopeId, String scopeType) {
         return createInternalVariableInstanceQuery().subScopeId(subScopeId).scopeType(scopeType).list();
     }
@@ -46,6 +50,7 @@ public interface VariableService {
      */
     VariableInstanceEntity createVariableInstance(String name);
 
+    // 插入变量实例记录到数据库
     void insertVariableInstance(VariableInstanceEntity variable);
 
     /**
@@ -56,10 +61,13 @@ public interface VariableService {
      */
     void insertVariableInstanceWithValue(VariableInstanceEntity variable, Object value, String tenantId);
 
+    // 删除变量实例
     void deleteVariableInstance(VariableInstanceEntity variable);
 
+    // 根据执行实例ID删除关联记录
     void deleteVariablesByExecutionId(String executionId);
     
+    // 根据任务ID删除关联记录
     void deleteVariablesByTaskId(String taskId);
 
 }

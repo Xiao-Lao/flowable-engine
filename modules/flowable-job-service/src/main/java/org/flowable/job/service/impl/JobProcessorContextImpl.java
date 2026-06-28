@@ -42,6 +42,7 @@ public class JobProcessorContextImpl implements JobProcessorContext {
         return jobEntity;
     }
 
+    // 判断是否条件Phase
     @Override
     public boolean isInPhase(Phase phase) {
         return this.phase.equals(phase);

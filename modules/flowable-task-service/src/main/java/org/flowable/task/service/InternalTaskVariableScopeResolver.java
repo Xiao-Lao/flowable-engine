@@ -21,6 +21,7 @@ import org.flowable.variable.service.impl.persistence.entity.VariableScopeImpl;
  */
 public interface InternalTaskVariableScopeResolver {
 
+    // 解析父变量作用域
     VariableScopeImpl resolveParentVariableScope(TaskEntity task);
     
 }

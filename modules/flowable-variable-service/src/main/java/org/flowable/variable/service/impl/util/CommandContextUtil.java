@@ -18,10 +18,12 @@ import org.flowable.common.engine.impl.interceptor.CommandContext;
 
 public class CommandContextUtil {
 
+    // 获取数据库SQL会话
     public static DbSqlSession getDbSqlSession() {
         return getDbSqlSession(getCommandContext());
     }
     
+    // 获取数据库SQL会话
     public static DbSqlSession getDbSqlSession(CommandContext commandContext) {
         return commandContext.getSession(DbSqlSession.class);
     }
