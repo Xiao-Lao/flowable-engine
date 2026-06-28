@@ -54,6 +54,7 @@ public class ProcessDefinitionInfoCache implements DeploymentCache<ProcessDefini
     /** Cache which has a hard limit: no more elements will be cached than the limit. */
     public ProcessDefinitionInfoCache(CommandExecutor commandExecutor, final int limit) {
         this.commandExecutor = commandExecutor;
+        // 移除EldestEntry
         this.cache = Collections.synchronizedMap(new LinkedHashMap<>(limit + 1, 0.75f, true) {
 
             // +1 is needed, because the entry is inserted first, before it is removed
@@ -73,6 +74,7 @@ public class ProcessDefinitionInfoCache implements DeploymentCache<ProcessDefini
         });
     }
 
+    // 委托Command命令执行
     @Override
     public ProcessDefinitionInfoCacheObject get(final String processDefinitionId) {
         ProcessDefinitionInfoCacheObject infoCacheObject = null;

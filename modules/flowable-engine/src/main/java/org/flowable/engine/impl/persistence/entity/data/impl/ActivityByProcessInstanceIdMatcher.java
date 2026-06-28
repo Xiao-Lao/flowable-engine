@@ -24,6 +24,7 @@ import org.flowable.engine.impl.persistence.entity.ActivityInstanceEntity;
  */
 public class ActivityByProcessInstanceIdMatcher implements CachedEntityMatcher<ActivityInstanceEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(Collection<ActivityInstanceEntity> databaseEntities, Collection<CachedEntity> cachedEntities, 
                     ActivityInstanceEntity entity, Object param) {

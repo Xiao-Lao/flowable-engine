@@ -34,6 +34,7 @@ public class MybatisHistoricProcessInstanceDataManager extends AbstractProcessDa
         super(processEngineConfiguration);
     }
 
+    // 获取实体
     @Override
     public Class<? extends HistoricProcessInstanceEntity> getManagedEntityClass() {
         return HistoricProcessInstanceEntityImpl.class;
@@ -49,30 +50,35 @@ public class MybatisHistoricProcessInstanceDataManager extends AbstractProcessDa
         return new HistoricProcessInstanceEntityImpl(processInstanceExecutionEntity);
     }
 
+    // 查找历史流程实例
     @Override
     @SuppressWarnings("unchecked")
     public List<String> findHistoricProcessInstanceIdsByProcessDefinitionId(String processDefinitionId) {
         return getDbSqlSession().selectList("selectHistoricProcessInstanceIdsByProcessDefinitionId", processDefinitionId);
     }
 
+    // 查找历史流程实例
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricProcessInstance> findHistoricProcessInstancesBySuperProcessInstanceId(String superProcessInstanceId) {
         return getDbSqlSession().selectList("selectHistoricProcessInstanceIdsBySuperProcessInstanceId", superProcessInstanceId);
     }
 
+    // 查找历史流程实例
     @Override
     @SuppressWarnings("unchecked")
     public List<String> findHistoricProcessInstanceIdsBySuperProcessInstanceIds(Collection<String> superProcessInstanceIds) {
         return getDbSqlSession().selectList("selectHistoricProcessInstanceIdsBySuperProcessInstanceIds", createSafeInValuesList(superProcessInstanceIds));
     }
 
+    // 查找历史流程实例
     @Override
     public long findHistoricProcessInstanceCountByQueryCriteria(HistoricProcessInstanceQueryImpl historicProcessInstanceQuery) {
         setSafeInValueLists(historicProcessInstanceQuery);
         return (Long) getDbSqlSession().selectOne("selectHistoricProcessInstanceCountByQueryCriteria", historicProcessInstanceQuery);
     }
 
+    // 查找历史流程实例
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricProcessInstance> findHistoricProcessInstancesByQueryCriteria(HistoricProcessInstanceQueryImpl historicProcessInstanceQuery) {
@@ -80,6 +86,7 @@ public class MybatisHistoricProcessInstanceDataManager extends AbstractProcessDa
         return getDbSqlSession().selectList("selectHistoricProcessInstancesByQueryCriteria", historicProcessInstanceQuery, getManagedEntityClass());
     }
 
+    // 查找历史流程实例
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricProcessInstance> findHistoricProcessInstancesAndVariablesByQueryCriteria(HistoricProcessInstanceQueryImpl historicProcessInstanceQuery) {
@@ -87,6 +94,7 @@ public class MybatisHistoricProcessInstanceDataManager extends AbstractProcessDa
         return getDbSqlSession().selectList("selectHistoricProcessInstancesWithVariablesByQueryCriteria", historicProcessInstanceQuery, getManagedEntityClass());
     }
     
+    // 查找历史流程实例
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricProcessInstance> findHistoricProcessInstanceIdsByQueryCriteria(HistoricProcessInstanceQueryImpl historicProcessInstanceQuery) {
@@ -94,17 +102,20 @@ public class MybatisHistoricProcessInstanceDataManager extends AbstractProcessDa
         return getDbSqlSession().selectList("selectHistoricProcessInstanceIdsByQueryCriteria", historicProcessInstanceQuery, getManagedEntityClass());
     }
 
+    // 查找历史流程实例
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricProcessInstance> findHistoricProcessInstancesByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectHistoricProcessInstanceByNativeQuery", parameterMap);
     }
 
+    // 查找历史流程实例
     @Override
     public long findHistoricProcessInstanceCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectHistoricProcessInstanceCountByNativeQuery", parameterMap);
     }
 
+    // 删除历史流程实例
     @Override
     public void deleteHistoricProcessInstances(HistoricProcessInstanceQueryImpl historicProcessInstanceQuery) {
         getDbSqlSession().delete("bulkDeleteHistoricProcessInstances", historicProcessInstanceQuery, HistoricProcessInstanceEntityImpl.class);
@@ -115,6 +126,7 @@ public class MybatisHistoricProcessInstanceDataManager extends AbstractProcessDa
         getDbSqlSession().delete("bulkDeleteHistoricProcessInstancesByIds", createSafeInValuesList(processInstanceIds), HistoricProcessInstanceEntityImpl.class);
     }
 
+    // 设置SafeInValueLists
     protected void setSafeInValueLists(HistoricProcessInstanceQueryImpl processInstanceQuery) {
         if (processInstanceQuery.getProcessInstanceIds() != null) {
             processInstanceQuery.setSafeProcessInstanceIds(createSafeInValuesList(processInstanceQuery.getProcessInstanceIds()));

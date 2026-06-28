@@ -34,11 +34,13 @@ public class ModelEntityManagerImpl
         super(processEngineConfiguration, modelDataManager);
     }
 
+    // 查找
     @Override
     public ModelEntity findById(String entityId) {
         return dataManager.findById(entityId);
     }
 
+    // 插入实体
     @Override
     public void insert(ModelEntity model) {
         model.setCreateTime(getClock().getCurrentTime());
@@ -47,12 +49,14 @@ public class ModelEntityManagerImpl
         super.insert(model);
     }
 
+    // 更新模型
     @Override
     public void updateModel(ModelEntity updatedModel) {
         updatedModel.setLastUpdateTime(getClock().getCurrentTime());
         update(updatedModel);
     }
 
+    // 删除实体
     @Override
     public void delete(String modelId) {
         ModelEntity modelEntity = findById(modelId);
@@ -61,6 +65,7 @@ public class ModelEntityManagerImpl
         deleteEditorSourceExtra(modelEntity);
     }
 
+    // 插入模型
     @Override
     public void insertEditorSourceForModel(String modelId, byte[] modelSource) {
         ModelEntity model = findById(modelId);
@@ -75,6 +80,7 @@ public class ModelEntityManagerImpl
         }
     }
 
+    // 删除EditorSource
     @Override
     public void deleteEditorSource(ModelEntity model) {
         if (model.getEditorSourceValueId() != null) {
@@ -83,6 +89,7 @@ public class ModelEntityManagerImpl
         }
     }
 
+    // 删除EditorSourceExtra
     @Override
     public void deleteEditorSourceExtra(ModelEntity model) {
         if (model.getEditorSourceExtraValueId() != null) {
@@ -91,6 +98,7 @@ public class ModelEntityManagerImpl
         }
     }
 
+    // 插入模型
     @Override
     public void insertEditorSourceExtraForModel(String modelId, byte[] modelSource) {
         ModelEntity model = findById(modelId);
@@ -105,16 +113,19 @@ public class ModelEntityManagerImpl
         }
     }
 
+    // 根据条件查找模型
     @Override
     public List<Model> findModelsByQueryCriteria(ModelQueryImpl query) {
         return dataManager.findModelsByQueryCriteria(query);
     }
 
+    // 根据条件统计模型数量
     @Override
     public long findModelCountByQueryCriteria(ModelQueryImpl query) {
         return dataManager.findModelCountByQueryCriteria(query);
     }
 
+    // 查找模型
     @Override
     public byte[] findEditorSourceByModelId(String modelId) {
         ModelEntity model = findById(modelId);
@@ -126,6 +137,7 @@ public class ModelEntityManagerImpl
         return ref.getBytes(engineConfiguration.getEngineCfgKey());
     }
 
+    // 查找模型
     @Override
     public byte[] findEditorSourceExtraByModelId(String modelId) {
         ModelEntity model = findById(modelId);
@@ -137,11 +149,13 @@ public class ModelEntityManagerImpl
         return ref.getBytes(engineConfiguration.getEngineCfgKey());
     }
 
+    // 根据原生查找模型
     @Override
     public List<Model> findModelsByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findModelsByNativeQuery(parameterMap);
     }
 
+    // 根据原生统计模型数量
     @Override
     public long findModelCountByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findModelCountByNativeQuery(parameterMap);

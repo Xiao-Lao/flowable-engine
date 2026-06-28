@@ -32,6 +32,7 @@ public class MybatisModelDataManager extends AbstractProcessDataManager<ModelEnt
         super(processEngineConfiguration);
     }
 
+    // 获取实体
     @Override
     public Class<? extends ModelEntity> getManagedEntityClass() {
         return ModelEntityImpl.class;
@@ -42,23 +43,27 @@ public class MybatisModelDataManager extends AbstractProcessDataManager<ModelEnt
         return new ModelEntityImpl();
     }
 
+    // 查找条件
     @Override
     @SuppressWarnings("unchecked")
     public List<Model> findModelsByQueryCriteria(ModelQueryImpl query) {
         return getDbSqlSession().selectList("selectModelsByQueryCriteria", query);
     }
 
+    // 查找条件
     @Override
     public long findModelCountByQueryCriteria(ModelQueryImpl query) {
         return (Long) getDbSqlSession().selectOne("selectModelCountByQueryCriteria", query);
     }
 
+    // 查找原生
     @Override
     @SuppressWarnings("unchecked")
     public List<Model> findModelsByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectModelByNativeQuery", parameterMap);
     }
 
+    // 查找原生
     @Override
     public long findModelCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectModelCountByNativeQuery", parameterMap);

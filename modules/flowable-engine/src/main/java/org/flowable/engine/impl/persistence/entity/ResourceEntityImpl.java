@@ -62,6 +62,7 @@ public class ResourceEntityImpl extends AbstractBpmnEngineNoRevisionEntity imple
         this.deploymentId = deploymentId;
     }
 
+    // 获取PersistentState
     @Override
     public Object getPersistentState() {
         return ResourceEntityImpl.class;

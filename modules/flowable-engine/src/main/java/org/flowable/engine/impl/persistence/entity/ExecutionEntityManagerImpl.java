@@ -94,6 +94,7 @@ public class ExecutionEntityManagerImpl
 
     // Overriding the default delete methods to set the 'isDeleted' flag
 
+    // 删除实体
     @Override
     public void delete(ExecutionEntity entity) {
         delete(entity, true);
@@ -107,46 +108,55 @@ public class ExecutionEntityManagerImpl
 
     // FIND METHODS
 
+    // 根据父执行ID查找子流程实例
     @Override
     public ExecutionEntity findSubProcessInstanceBySuperExecutionId(String superExecutionId) {
         return dataManager.findSubProcessInstanceBySuperExecutionId(superExecutionId);
     }
 
+    // 根据父执行ID查找子执行实例
     @Override
     public List<ExecutionEntity> findChildExecutionsByParentExecutionId(String parentExecutionId) {
         return dataManager.findChildExecutionsByParentExecutionId(parentExecutionId);
     }
 
+    // 根据流程实例ID查找子执行实例
     @Override
     public List<ExecutionEntity> findChildExecutionsByProcessInstanceId(String processInstanceId) {
         return dataManager.findChildExecutionsByProcessInstanceId(processInstanceId);
     }
 
+    // 根据父执行ID和活动ID查找执行实例
     @Override
     public List<ExecutionEntity> findExecutionsByParentExecutionAndActivityIds(final String parentExecutionId, final Collection<String> activityIds) {
         return dataManager.findExecutionsByParentExecutionAndActivityIds(parentExecutionId, activityIds);
     }
 
+    // 根据查询条件统计执行实例数量
     @Override
     public long findExecutionCountByQueryCriteria(ExecutionQueryImpl executionQuery) {
         return dataManager.findExecutionCountByQueryCriteria(executionQuery);
     }
 
+    // 根据查询条件查找执行实例
     @Override
     public List<ExecutionEntity> findExecutionsByQueryCriteria(ExecutionQueryImpl executionQuery) {
         return dataManager.findExecutionsByQueryCriteria(executionQuery);
     }
 
+    // 根据查询条件统计流程实例数量
     @Override
     public long findProcessInstanceCountByQueryCriteria(ProcessInstanceQueryImpl executionQuery) {
         return dataManager.findProcessInstanceCountByQueryCriteria(executionQuery);
     }
 
+    // 根据查询条件查找流程实例
     @Override
     public List<ProcessInstance> findProcessInstanceByQueryCriteria(ProcessInstanceQueryImpl executionQuery) {
         return dataManager.findProcessInstanceByQueryCriteria(executionQuery);
     }
 
+    // 根据根流程实例ID查找执行实例
     @Override
     public ExecutionEntity findByRootProcessInstanceId(String rootProcessInstanceId) {
         List<ExecutionEntity> executions = dataManager.findExecutionsByRootProcessInstanceId(rootProcessInstanceId);
@@ -201,35 +211,42 @@ public class ExecutionEntityManagerImpl
         return rootExecution;
     }
 
+    // 根据查询条件查找流程实例及其变量
     @Override
     public List<ProcessInstance> findProcessInstanceAndVariablesByQueryCriteria(ProcessInstanceQueryImpl executionQuery) {
         return dataManager.findProcessInstanceAndVariablesByQueryCriteria(executionQuery);
     }
 
+    // 查找流程实例中的非活跃执行实例
     @Override
     public Collection<ExecutionEntity> findInactiveExecutionsByProcessInstanceId(final String processInstanceId) {
         return dataManager.findInactiveExecutionsByProcessInstanceId(processInstanceId);
     }
 
+    // 根据活动ID和流程实例ID查找非活跃执行实例
     @Override
     public Collection<ExecutionEntity> findInactiveExecutionsByActivityIdAndProcessInstanceId(final String activityId, final String processInstanceId) {
         return dataManager.findInactiveExecutionsByActivityIdAndProcessInstanceId(activityId, processInstanceId);
     }
 
+    // 通过原生SQL查询执行实例
     @Override
     public List<Execution> findExecutionsByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findExecutionsByNativeQuery(parameterMap);
     }
 
+    // 通过原生SQL查询流程实例
     @Override
     public List<ProcessInstance> findProcessInstanceByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findProcessInstanceByNativeQuery(parameterMap);
     }
 
+    // 通过原生SQL统计执行实例数量
     @Override
     public long findExecutionCountByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findExecutionCountByNativeQuery(parameterMap);
     }
+    // 统计执行实例数量
     @Override
     public long countActiveExecutionsByParentId(String parentId) {
         return dataManager.countActiveExecutionsByParentId(parentId);
@@ -237,6 +254,7 @@ public class ExecutionEntityManagerImpl
 
     // CREATE METHODS
 
+    // 创建流程实例
     @Override
     public ExecutionEntity createProcessInstanceExecution(ProcessDefinition processDefinition, String predefinedProcessInstanceId, String businessKey,
             String businessStatus, String processInstanceName, String callbackId, String callbackType, String referenceId, String referenceType,
@@ -350,6 +368,7 @@ public class ExecutionEntityManagerImpl
         return childExecution;
     }
 
+    // 创建SubprocessInstance
     @Override
     public ExecutionEntity createSubprocessInstance(ProcessDefinition processDefinition, ExecutionEntity superExecutionEntity,
                                                     String businessKey, String activityId) {
@@ -425,6 +444,7 @@ public class ExecutionEntityManagerImpl
 
     // DELETE METHODS
 
+    // 删除流程定义
     @Override
     public void deleteProcessInstancesByProcessDefinition(String processDefinitionId, String deleteReason, boolean cascade) {
         List<String> processInstanceIds = dataManager.findProcessInstanceIdsByProcessDefinitionId(processDefinitionId);
@@ -438,6 +458,7 @@ public class ExecutionEntityManagerImpl
         }
     }
     
+    // 删除流程实例
     @Override
     public void deleteProcessInstance(String processInstanceId, String deleteReason, boolean cascade) {
         deleteProcessInstance(processInstanceId, deleteReason, cascade, false);
@@ -481,6 +502,7 @@ public class ExecutionEntityManagerImpl
         }
     }
 
+    // 删除实体并触发相关事件
     protected void deleteProcessInstanceCascade(ExecutionEntity execution, String state, String deleteReason, boolean deleteHistory, boolean directDeleteInDatabase) {
 
         // fill default reason if none provided
@@ -557,6 +579,7 @@ public class ExecutionEntityManagerImpl
         processInstanceExecutionEntity.setDeleted(true);
     }
 
+    // 删除实体并触发相关事件
     @Override
     public void deleteExecutionAndRelatedData(ExecutionEntity executionEntity, String deleteReason, boolean deleteHistory, 
             boolean directDeleteInDatabase, boolean cancel, FlowElement cancelActivity) {
@@ -598,6 +621,7 @@ public class ExecutionEntityManagerImpl
         deleteExecutionAndRelatedData(executionEntity, deleteReason, deleteHistory, directDeleteInDatabase, false, null);
     }
 
+    // 删除实体并触发相关事件
     @Override
     public void deleteProcessInstanceExecutionEntity(String processInstanceId, String currentFlowElementId, String deleteReason,
             boolean cascade, boolean cancel, boolean fireEvents) {
@@ -656,6 +680,7 @@ public class ExecutionEntityManagerImpl
         processInstanceEntity.setDeleted(true);
     }
 
+    // 删除执行实例
     @Override
     public void deleteChildExecutions(ExecutionEntity executionEntity, String deleteReason, boolean cancel) {
         deleteChildExecutions(executionEntity, null, null, deleteReason, cancel, null);
@@ -693,6 +718,7 @@ public class ExecutionEntityManagerImpl
         }
     }
 
+    // 收集Children
     @Override
     public List<ExecutionEntity> collectChildren(ExecutionEntity executionEntity) {
         return collectChildren(executionEntity, null);
@@ -733,6 +759,7 @@ public class ExecutionEntityManagerImpl
         }
     }
 
+    // 分发执行实例
     protected void dispatchExecutionCancelled(ExecutionEntity execution, FlowElement cancelActivity) {
 
         ExecutionEntityManager executionEntityManager = engineConfiguration.getExecutionEntityManager();
@@ -761,6 +788,7 @@ public class ExecutionEntityManagerImpl
         }
     }
 
+    // 分发ActivityCancelled
     protected void dispatchActivityCancelled(ExecutionEntity execution, FlowElement cancelActivity) {
         FlowableEventDispatcher eventDispatcher = engineConfiguration.getEventDispatcher();
         if (eventDispatcher != null && eventDispatcher.isEnabled()) {
@@ -774,6 +802,7 @@ public class ExecutionEntityManagerImpl
 
     }
 
+    // 分发多实例
     protected void dispatchMultiInstanceActivityCancelled(ExecutionEntity execution, FlowElement cancelActivity) {
         FlowableEventDispatcher eventDispatcher = engineConfiguration.getEventDispatcher();
         if (eventDispatcher != null && eventDispatcher.isEnabled()) {
@@ -785,12 +814,14 @@ public class ExecutionEntityManagerImpl
         }
     }
 
+    // 获取ActivityType
     protected String getActivityType(FlowElement flowNode) {
         String elementType = flowNode.getClass().getSimpleName();
         elementType = elementType.substring(0, 1).toLowerCase() + elementType.substring(1);
         return elementType;
     }
 
+    // 查找作用域
     @Override
     public ExecutionEntity findFirstScope(ExecutionEntity executionEntity) {
         ExecutionEntity currentExecutionEntity = executionEntity;
@@ -808,6 +839,7 @@ public class ExecutionEntityManagerImpl
         return null;
     }
 
+    // 查找第一个多实例根执行实例
     @Override
     public ExecutionEntity findFirstMultiInstanceRoot(ExecutionEntity executionEntity) {
         ExecutionEntity currentExecutionEntity = executionEntity;
@@ -827,6 +859,7 @@ public class ExecutionEntityManagerImpl
     
     protected CachedEntityMatcher<IdentityLinkEntity> identityLinkByProcessInstanceMatcher = new IdentityLinksByProcessInstanceMatcher();
     
+    // 删除实体并触发相关事件
     @Override
     public void deleteRelatedDataForExecution(ExecutionEntity executionEntity, String deleteReason, boolean directDeleteInDatabase) {
         if (LOGGER.isDebugEnabled()) {
@@ -854,6 +887,7 @@ public class ExecutionEntityManagerImpl
         deleteSubCases(executionEntity, directDeleteInDatabase, commandContext);
     }
 
+    // 删除SubCases
     protected void deleteSubCases(ExecutionEntity executionEntity, boolean directDeleteInDatabase, CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         CaseInstanceService caseInstanceService = processEngineConfiguration.getCaseInstanceService();
@@ -873,12 +907,14 @@ public class ExecutionEntityManagerImpl
         }
     }
 
+    // 删除活动实例
     protected void deleteActivityInstances(ExecutionEntity executionEntity, CommandContext commandContext) {
         if (executionEntity.isProcessInstanceType()) {
             engineConfiguration.getActivityInstanceEntityManager().deleteActivityInstancesByProcessInstanceId(executionEntity.getId());
         }
     }
 
+    // 删除实体并触发相关事件
     protected void deleteIdentityLinks(ExecutionEntity executionEntity, CommandContext commandContext, boolean eventDispatcherEnabled) {
         if (executionEntity.isProcessInstanceType()) {
             IdentityLinkService identityLinkService = engineConfiguration.getIdentityLinkServiceConfiguration().getIdentityLinkService();
@@ -897,6 +933,7 @@ public class ExecutionEntityManagerImpl
         }
     }
     
+    // 删除实体并触发相关事件
     protected void deleteEntityLinks(ExecutionEntity executionEntity, CommandContext commandContext, boolean eventDispatcherEnabled) {
         // Entity links are deleted by a root instance only.
         // (A callback id is set for a child process instance of a case instance.
@@ -921,6 +958,7 @@ public class ExecutionEntityManagerImpl
 
     }
 
+    // 判断是否流程实例
     protected boolean isRootProcessInstance(ExecutionEntity executionEntity) {
         // An execution is a root process instance when it doesn't have a super execution and,
         // it has no callback or it is not a child of a case instance
@@ -928,6 +966,7 @@ public class ExecutionEntityManagerImpl
             && (executionEntity.getCallbackId() == null || !CallbackTypes.PLAN_ITEM_CHILD_PROCESS.equals(executionEntity.getCallbackType()));
     }
 
+    // 删除实体并触发相关事件
     protected void deleteVariables(ExecutionEntity executionEntity, CommandContext commandContext, boolean enableExecutionRelationshipCounts, boolean eventDispatcherEnabled) {
         if (!enableExecutionRelationshipCounts ||
                 (enableExecutionRelationshipCounts && ((CountingExecutionEntity) executionEntity).getVariableCount() > 0)) {
@@ -995,6 +1034,7 @@ public class ExecutionEntityManagerImpl
 
     }
 
+    // 删除用户任务
     protected void deleteUserTasks(ExecutionEntity executionEntity, String deleteReason, CommandContext commandContext, 
             boolean enableExecutionRelationshipCounts, boolean eventDispatcherEnabled) {
         if (!enableExecutionRelationshipCounts ||
@@ -1004,6 +1044,7 @@ public class ExecutionEntityManagerImpl
         }
     }
     
+    // 删除实体并触发相关事件
     protected void deleteJobs(ExecutionEntity executionEntity, CommandContext commandContext, boolean enableExecutionRelationshipCounts, boolean eventDispatcherEnabled) {
         
         // Jobs have byte array references that don't store the execution id. 
@@ -1047,6 +1088,7 @@ public class ExecutionEntityManagerImpl
         }
     }
 
+    // 删除实体并触发相关事件
     protected void deleteEventSubScriptions(ExecutionEntity executionEntity, boolean enableExecutionRelationshipCounts, boolean eventDispatcherEnabled) {
         if (!enableExecutionRelationshipCounts
                 || (enableExecutionRelationshipCounts && ((CountingExecutionEntity) executionEntity).getEventSubscriptionCount() > 0)) {
@@ -1095,6 +1137,7 @@ public class ExecutionEntityManagerImpl
         dataManager.clearAllProcessInstanceLockTimes(lockOwner);
     }
     
+    // 更新流程实例
     @Override
     public String updateProcessInstanceBusinessKey(ExecutionEntity executionEntity, String businessKey) {
         if (executionEntity.isProcessInstanceType() && businessKey != null) {
@@ -1111,6 +1154,7 @@ public class ExecutionEntityManagerImpl
         return null;
     }
     
+    // 更新流程实例
     @Override
     public String updateProcessInstanceBusinessStatus(ExecutionEntity executionEntity, String businessStatus) {
         if (executionEntity.isProcessInstanceType() && businessStatus != null) {
@@ -1127,12 +1171,14 @@ public class ExecutionEntityManagerImpl
         return null;
     }
 
+    // 更新流程实例
     @Override
     public void updateProcessInstanceDueDate(ExecutionEntity executionEntity, Date dueDate) {
         executionEntity.setDueDate(dueDate);
         getHistoryManager().updateProcessDueDateInHistory(executionEntity);
     }
 
+    // 更新流程实例
     @Override
     public void updateProcessInstanceClaimTime(ExecutionEntity executionEntity, Date claimTime, String claimedBy) {
         executionEntity.setClaimTime(claimTime);

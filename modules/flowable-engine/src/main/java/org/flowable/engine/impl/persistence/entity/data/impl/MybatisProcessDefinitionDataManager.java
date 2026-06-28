@@ -34,6 +34,7 @@ public class MybatisProcessDefinitionDataManager extends AbstractProcessDataMana
         super(processEngineConfiguration);
     }
 
+    // 获取实体
     @Override
     public Class<? extends ProcessDefinitionEntity> getManagedEntityClass() {
         return ProcessDefinitionEntityImpl.class;
@@ -44,11 +45,13 @@ public class MybatisProcessDefinitionDataManager extends AbstractProcessDataMana
         return new ProcessDefinitionEntityImpl();
     }
 
+    // 查找流程定义
     @Override
     public ProcessDefinitionEntity findLatestProcessDefinitionByKey(String processDefinitionKey) {
         return (ProcessDefinitionEntity) getDbSqlSession().selectOne("selectLatestProcessDefinitionByKey", processDefinitionKey);
     }
 
+    // 查找流程定义
     @Override
     public ProcessDefinitionEntity findLatestProcessDefinitionByKeyAndTenantId(String processDefinitionKey, String tenantId) {
         Map<String, Object> params = new HashMap<>(2);
@@ -57,11 +60,13 @@ public class MybatisProcessDefinitionDataManager extends AbstractProcessDataMana
         return (ProcessDefinitionEntity) getDbSqlSession().selectOne("selectLatestProcessDefinitionByKeyAndTenantId", params);
     }
     
+    // 查找流程定义
     @Override
     public ProcessDefinitionEntity findLatestDerivedProcessDefinitionByKey(String processDefinitionKey) {
         return (ProcessDefinitionEntity) getDbSqlSession().selectOne("selectLatestDerivedProcessDefinitionByKey", processDefinitionKey);
     }
 
+    // 查找流程定义
     @Override
     public ProcessDefinitionEntity findLatestDerivedProcessDefinitionByKeyAndTenantId(String processDefinitionKey, String tenantId) {
         Map<String, Object> params = new HashMap<>(2);
@@ -70,11 +75,13 @@ public class MybatisProcessDefinitionDataManager extends AbstractProcessDataMana
         return (ProcessDefinitionEntity) getDbSqlSession().selectOne("selectLatestDerivedProcessDefinitionByKeyAndTenantId", params);
     }
 
+    // 删除流程定义
     @Override
     public void deleteProcessDefinitionsByDeploymentId(String deploymentId) {
         getDbSqlSession().delete("deleteProcessDefinitionsByDeploymentId", deploymentId, ProcessDefinitionEntityImpl.class);
     }
 
+    // 查找流程定义
     @Override
     @SuppressWarnings("unchecked")
     public List<ProcessDefinition> findProcessDefinitionsByQueryCriteria(ProcessDefinitionQueryImpl processDefinitionQuery) {
@@ -82,12 +89,14 @@ public class MybatisProcessDefinitionDataManager extends AbstractProcessDataMana
         return getDbSqlSession().selectList("selectProcessDefinitionsByQueryCriteria", processDefinitionQuery);
     }
 
+    // 查找流程定义
     @Override
     public long findProcessDefinitionCountByQueryCriteria(ProcessDefinitionQueryImpl processDefinitionQuery) {
         setSafeInValueLists(processDefinitionQuery);
         return (Long) getDbSqlSession().selectOne("selectProcessDefinitionCountByQueryCriteria", processDefinitionQuery);
     }
 
+    // 查找流程定义
     @Override
     public ProcessDefinitionEntity findProcessDefinitionByDeploymentAndKey(String deploymentId, String processDefinitionKey) {
         Map<String, Object> parameters = new HashMap<>();
@@ -96,6 +105,7 @@ public class MybatisProcessDefinitionDataManager extends AbstractProcessDataMana
         return (ProcessDefinitionEntity) getDbSqlSession().selectOne("selectProcessDefinitionByDeploymentAndKey", parameters);
     }
 
+    // 查找流程定义
     @Override
     public ProcessDefinitionEntity findProcessDefinitionByDeploymentAndKeyAndTenantId(String deploymentId, String processDefinitionKey, String tenantId) {
         Map<String, Object> parameters = new HashMap<>();
@@ -105,6 +115,7 @@ public class MybatisProcessDefinitionDataManager extends AbstractProcessDataMana
         return (ProcessDefinitionEntity) getDbSqlSession().selectOne("selectProcessDefinitionByDeploymentAndKeyAndTenantId", parameters);
     }
 
+    // 查找流程定义
     @Override
     public ProcessDefinitionEntity findProcessDefinitionByParentDeploymentAndKey(String parentDeploymentId, String processDefinitionKey) {
         Map<String, Object> parameters = new HashMap<>();
@@ -113,6 +124,7 @@ public class MybatisProcessDefinitionDataManager extends AbstractProcessDataMana
         return (ProcessDefinitionEntity) getDbSqlSession().selectOne("selectProcessDefinitionByParentDeploymentAndKey", parameters);
     }
 
+    // 查找流程定义
     @Override
     public ProcessDefinitionEntity findProcessDefinitionByParentDeploymentAndKeyAndTenantId(String parentDeploymentId, String processDefinitionKey, String tenantId) {
         Map<String, Object> parameters = new HashMap<>();
@@ -122,6 +134,7 @@ public class MybatisProcessDefinitionDataManager extends AbstractProcessDataMana
         return (ProcessDefinitionEntity) getDbSqlSession().selectOne("selectProcessDefinitionByParentDeploymentAndKeyAndTenantId", parameters);
     }
 
+    // 查找流程定义
     @Override
     public ProcessDefinitionEntity findProcessDefinitionByKeyAndVersion(String processDefinitionKey, Integer processDefinitionVersion) {
         Map<String, Object> params = new HashMap<>();
@@ -136,6 +149,7 @@ public class MybatisProcessDefinitionDataManager extends AbstractProcessDataMana
         return null;
     }
 
+    // 查找流程定义
     @Override
     @SuppressWarnings("unchecked")
     public ProcessDefinitionEntity findProcessDefinitionByKeyAndVersionAndTenantId(String processDefinitionKey, Integer processDefinitionVersion, String tenantId) {
@@ -152,17 +166,20 @@ public class MybatisProcessDefinitionDataManager extends AbstractProcessDataMana
         return null;
     }
 
+    // 查找流程定义
     @Override
     @SuppressWarnings("unchecked")
     public List<ProcessDefinition> findProcessDefinitionsByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectProcessDefinitionByNativeQuery", parameterMap);
     }
 
+    // 查找流程定义
     @Override
     public long findProcessDefinitionCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectProcessDefinitionCountByNativeQuery", parameterMap);
     }
 
+    // 更新流程定义
     @Override
     public void updateProcessDefinitionTenantIdForDeployment(String deploymentId, String newTenantId) {
         HashMap<String, Object> params = new HashMap<>();
@@ -171,6 +188,7 @@ public class MybatisProcessDefinitionDataManager extends AbstractProcessDataMana
         getDbSqlSession().directUpdate("updateProcessDefinitionTenantIdForDeploymentId", params);
     }
 
+    // 更新流程定义
     @Override
     public void updateProcessDefinitionVersionForProcessDefinitionId(String processDefinitionId, int version) {
         HashMap<String, Object> params = new HashMap<>();
@@ -179,6 +197,7 @@ public class MybatisProcessDefinitionDataManager extends AbstractProcessDataMana
         getDbSqlSession().directUpdate("updateProcessDefinitionVersionForProcessDefinitionId", params);
     }
 
+    // 设置SafeInValueLists
     protected void setSafeInValueLists(ProcessDefinitionQueryImpl processDefinitionQuery) {
         if (processDefinitionQuery.getAuthorizationGroups() != null) {
             processDefinitionQuery.setSafeAuthorizationGroups(createSafeInValuesList(processDefinitionQuery.getAuthorizationGroups()));

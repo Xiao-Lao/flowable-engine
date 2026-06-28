@@ -39,6 +39,7 @@ public class HistoricDetailEntityManagerImpl
         super(processEngineConfiguration, historicDetailDataManager);
     }
 
+    // 插入表单属性
     @Override
     public HistoricFormPropertyEntity insertHistoricFormPropertyEntity(ExecutionEntity execution,
         String propertyId, String propertyValue, String taskId, Date createTime) {
@@ -64,6 +65,7 @@ public class HistoricDetailEntityManagerImpl
         return historicFormPropertyEntity;
     }
 
+    // 复制变量实例
     @Override
     public HistoricDetailVariableInstanceUpdateEntity copyAndInsertHistoricDetailVariableInstanceUpdateEntity(VariableInstanceEntity variableInstance,
         Date createTime) {
@@ -88,6 +90,7 @@ public class HistoricDetailEntityManagerImpl
         return historicVariableUpdate;
     }
 
+    // 删除实体并触发相关事件
     @Override
     public void delete(HistoricDetailEntity entity, boolean fireDeleteEvent) {
         super.delete(entity, fireDeleteEvent);
@@ -99,6 +102,7 @@ public class HistoricDetailEntityManagerImpl
         }
     }
 
+    // 删除流程实例
     @Override
     public void deleteHistoricDetailsByProcessInstanceId(String historicProcessInstanceId) {
         if (getHistoryManager().isHistoryLevelAtLeast(HistoryLevel.AUDIT)) {
@@ -110,16 +114,19 @@ public class HistoricDetailEntityManagerImpl
         }
     }
 
+    // 根据条件统计历史明细数量
     @Override
     public long findHistoricDetailCountByQueryCriteria(HistoricDetailQueryImpl historicVariableUpdateQuery) {
         return dataManager.findHistoricDetailCountByQueryCriteria(historicVariableUpdateQuery);
     }
 
+    // 根据条件查找历史明细
     @Override
     public List<HistoricDetail> findHistoricDetailsByQueryCriteria(HistoricDetailQueryImpl historicVariableUpdateQuery) {
         return dataManager.findHistoricDetailsByQueryCriteria(historicVariableUpdateQuery);
     }
 
+    // 删除历史明细
     @Override
     public void deleteHistoricDetailsByTaskId(String taskId) {
         if (getHistoryManager().isHistoryLevelAtLeast(HistoryLevel.FULL)) {
@@ -145,11 +152,13 @@ public class HistoricDetailEntityManagerImpl
         dataManager.deleteHistoricDetailForNonExistingProcessInstances();
     }
 
+    // 根据原生查找历史明细
     @Override
     public List<HistoricDetail> findHistoricDetailsByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findHistoricDetailsByNativeQuery(parameterMap);
     }
 
+    // 根据原生统计历史明细数量
     @Override
     public long findHistoricDetailCountByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findHistoricDetailCountByNativeQuery(parameterMap);

@@ -52,6 +52,7 @@ public class ActivityInstanceEntityImpl extends AbstractBpmnEngineEntity impleme
 
     }
 
+    // 获取PersistentState
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -242,6 +243,7 @@ public class ActivityInstanceEntityImpl extends AbstractBpmnEngineEntity impleme
         this.tenantId = tenantId;
     }
 
+    // 获取Time
     @Override
     public Date getTime() {
         return getStartTime();

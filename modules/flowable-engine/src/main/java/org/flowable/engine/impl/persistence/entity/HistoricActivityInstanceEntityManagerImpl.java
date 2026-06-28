@@ -42,16 +42,19 @@ public class HistoricActivityInstanceEntityManagerImpl
         return dataManager.create(activityInstance);
     }
 
+    // 根据活动ID查找历史活动实例
     @Override
     public List<HistoricActivityInstanceEntity> findUnfinishedHistoricActivityInstancesByExecutionAndActivityId(String executionId, String activityId) {
         return dataManager.findUnfinishedHistoricActivityInstancesByExecutionAndActivityId(executionId, activityId);
     }
     
+    // 根据活动ID查找历史活动实例
     @Override
     public List<HistoricActivityInstanceEntity> findHistoricActivityInstancesByExecutionAndActivityId(String executionId, String activityId) {
         return dataManager.findHistoricActivityInstancesByExecutionIdAndActivityId(executionId, activityId);
     }
 
+    // 根据流程实例查找历史活动实例
     @Override
     public List<HistoricActivityInstanceEntity> findUnfinishedHistoricActivityInstancesByProcessInstanceId(String processInstanceId) {
         return dataManager.findUnfinishedHistoricActivityInstancesByProcessInstanceId(processInstanceId);
@@ -64,21 +67,25 @@ public class HistoricActivityInstanceEntityManagerImpl
         }
     }
 
+    // 根据条件统计历史活动实例数量
     @Override
     public long findHistoricActivityInstanceCountByQueryCriteria(HistoricActivityInstanceQueryImpl historicActivityInstanceQuery) {
         return dataManager.findHistoricActivityInstanceCountByQueryCriteria(historicActivityInstanceQuery);
     }
 
+    // 根据条件查找历史活动实例
     @Override
     public List<HistoricActivityInstance> findHistoricActivityInstancesByQueryCriteria(HistoricActivityInstanceQueryImpl historicActivityInstanceQuery) {
         return dataManager.findHistoricActivityInstancesByQueryCriteria(historicActivityInstanceQuery);
     }
 
+    // 根据原生查找历史活动实例
     @Override
     public List<HistoricActivityInstance> findHistoricActivityInstancesByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findHistoricActivityInstancesByNativeQuery(parameterMap);
     }
 
+    // 根据原生统计历史活动实例数量
     @Override
     public long findHistoricActivityInstanceCountByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findHistoricActivityInstanceCountByNativeQuery(parameterMap);

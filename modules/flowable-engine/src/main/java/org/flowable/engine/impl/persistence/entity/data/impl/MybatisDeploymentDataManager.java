@@ -32,6 +32,7 @@ public class MybatisDeploymentDataManager extends AbstractProcessDataManager<Dep
         super(processEngineConfiguration);
     }
 
+    // 获取实体
     @Override
     public Class<? extends DeploymentEntity> getManagedEntityClass() {
         return DeploymentEntityImpl.class;
@@ -42,11 +43,13 @@ public class MybatisDeploymentDataManager extends AbstractProcessDataManager<Dep
         return new DeploymentEntityImpl();
     }
 
+    // 查找部署
     @Override
     public long findDeploymentCountByQueryCriteria(DeploymentQueryImpl deploymentQuery) {
         return (Long) getDbSqlSession().selectOne("selectDeploymentCountByQueryCriteria", deploymentQuery);
     }
 
+    // 查找部署
     @Override
     @SuppressWarnings("unchecked")
     public List<Deployment> findDeploymentsByQueryCriteria(DeploymentQueryImpl deploymentQuery) {
@@ -54,17 +57,20 @@ public class MybatisDeploymentDataManager extends AbstractProcessDataManager<Dep
         return getDbSqlSession().selectList(query, deploymentQuery);
     }
 
+    // 获取部署资源
     @Override
     public List<String> getDeploymentResourceNames(String deploymentId) {
         return getDbSqlSession().getSqlSession().selectList("selectResourceNamesByDeploymentId", deploymentId);
     }
 
+    // 查找部署
     @Override
     @SuppressWarnings("unchecked")
     public List<Deployment> findDeploymentsByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectDeploymentByNativeQuery", parameterMap);
     }
 
+    // 查找部署
     @Override
     public long findDeploymentCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectDeploymentCountByNativeQuery", parameterMap);

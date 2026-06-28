@@ -31,6 +31,7 @@ public class ProcessDefinitionInfoEntityImpl extends AbstractBpmnEngineEntity im
 
     }
 
+    // 获取PersistentState
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();

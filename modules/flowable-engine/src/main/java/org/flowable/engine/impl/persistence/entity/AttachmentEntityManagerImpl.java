@@ -39,18 +39,21 @@ public class AttachmentEntityManagerImpl
         super(processEngineConfiguration, attachmentDataManager);
     }
 
+    // 根据流程实例查找附件
     @Override
     public List<AttachmentEntity> findAttachmentsByProcessInstanceId(String processInstanceId) {
         checkHistoryEnabled();
         return dataManager.findAttachmentsByProcessInstanceId(processInstanceId);
     }
 
+    // 根据任务查找附件
     @Override
     public List<AttachmentEntity> findAttachmentsByTaskId(String taskId) {
         checkHistoryEnabled();
         return dataManager.findAttachmentsByTaskId(taskId);
     }
 
+    // 删除实体并触发相关事件
     @Override
     public void deleteAttachmentsByTaskId(String taskId) {
         checkHistoryEnabled();
@@ -94,6 +97,7 @@ public class AttachmentEntityManagerImpl
         dataManager.bulkDeleteAttachmentsByTaskId(taskIds);
     }
 
+    // 检查HistoryEnabled
     protected void checkHistoryEnabled() {
         if (!getHistoryManager().isHistoryEnabled()) {
             throw new FlowableException("In order to use attachments, history should be enabled");

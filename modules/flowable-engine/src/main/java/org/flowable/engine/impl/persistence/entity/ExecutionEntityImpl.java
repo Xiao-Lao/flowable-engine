@@ -271,6 +271,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
 
     // persistent state /////////////////////////////////////////////////////////
 
+    // 获取PersistentState
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -324,6 +325,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
 
     // The current flow element, will be filled during operation execution
 
+    // 获取流程元素
     @Override
     public FlowElement getCurrentFlowElement() {
         if (currentFlowElement == null) {
@@ -336,6 +338,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         return currentFlowElement;
     }
 
+    // 设置流程元素
     @Override
     public void setCurrentFlowElement(FlowElement currentFlowElement) {
         this.currentFlowElement = currentFlowElement;
@@ -377,6 +380,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         return executions;
     }
 
+    // 添加执行实例
     @Override
     public void addChildExecution(ExecutionEntity executionEntity) {
         ensureExecutionsInitialized();
@@ -384,6 +388,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         executions.add((ExecutionEntityImpl) executionEntity);
     }
 
+    // 确保执行实例
     @SuppressWarnings({ "unchecked", "rawtypes" })
     protected void ensureExecutionsInitialized() {
         if (executions == null) {
@@ -413,11 +418,13 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         this.businessStatus = businessStatus;
     }
 
+    // 获取流程实例
     @Override
     public String getProcessInstanceBusinessKey() {
         return getProcessInstance().getBusinessKey();
     }
     
+    // 获取流程实例
     @Override
     public String getProcessInstanceBusinessStatus() {
         return getProcessInstance().getBusinessStatus();
@@ -435,6 +442,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         return processDefinitionId;
     }
 
+    // 获取流程定义
     @Override
     public String getProcessDefinitionKey() {
         if (StringUtils.isEmpty(processDefinitionKey) && StringUtils.isNotEmpty(processDefinitionId)) {
@@ -448,6 +456,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         this.processDefinitionKey = processDefinitionKey;
     }
 
+    // 获取流程定义
     @Override
     public String getProcessDefinitionName() {
         // The process definition name can be null, therefore we can't use an is empty check on it
@@ -464,6 +473,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         this.processDefinitionName = processDefinitionName;
     }
 
+    // 获取流程定义
     @Override
     public Integer getProcessDefinitionVersion() {
         if (processDefinitionVersion == null && StringUtils.isNotEmpty(processDefinitionId)) {
@@ -477,6 +487,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         this.processDefinitionVersion = processDefinitionVersion;
     }
 
+    // 获取流程定义
     @Override
     public String getProcessDefinitionCategory() {
         if (StringUtils.isEmpty(processDefinitionCategory) && StringUtils.isNotEmpty(processDefinitionId)) {
@@ -490,6 +501,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         this.processDefinitionCategory = processDefinitionCategory;
     }
 
+    // 获取部署
     @Override
     public String getDeploymentId() {
         if (StringUtils.isEmpty(deploymentId) && StringUtils.isNotEmpty(processDefinitionId)) {
@@ -512,12 +524,14 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         return processInstance;
     }
 
+    // 确保流程实例
     protected void ensureProcessInstanceInitialized() {
         if ((processInstance == null) && (processInstanceId != null)) {
             processInstance = (ExecutionEntityImpl) CommandContextUtil.getExecutionEntityManager().findById(processInstanceId);
         }
     }
 
+    // 设置流程实例
     @Override
     public void setProcessInstance(ExecutionEntity processInstance) {
         this.processInstance = (ExecutionEntityImpl) processInstance;
@@ -526,6 +540,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         }
     }
 
+    // 判断是否流程实例
     @Override
     public boolean isProcessInstanceType() {
         return parentId == null;
@@ -540,12 +555,14 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         return parent;
     }
 
+    // 确保ParentInitialized
     protected void ensureParentInitialized() {
         if (parent == null && parentId != null) {
             parent = (ExecutionEntityImpl) CommandContextUtil.getExecutionEntityManager().findById(parentId);
         }
     }
 
+    // 设置Parent
     @Override
     public void setParent(ExecutionEntity parent) {
         this.parent = (ExecutionEntityImpl) parent;
@@ -568,12 +585,14 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         this.superExecutionId = superExecutionId;
     }
 
+    // 获取执行实例
     @Override
     public ExecutionEntityImpl getSuperExecution() {
         ensureSuperExecutionInitialized();
         return superExecution;
     }
 
+    // 设置执行实例
     @Override
     public void setSuperExecution(ExecutionEntity superExecution) {
         this.superExecution = (ExecutionEntityImpl) superExecution;
@@ -588,23 +607,27 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         }
     }
 
+    // 确保执行实例
     protected void ensureSuperExecutionInitialized() {
         if (superExecution == null && superExecutionId != null) {
             superExecution = (ExecutionEntityImpl) CommandContextUtil.getExecutionEntityManager().findById(superExecutionId);
         }
     }
 
+    // 获取流程实例
     @Override
     public ExecutionEntityImpl getSubProcessInstance() {
         ensureSubProcessInstanceInitialized();
         return subProcessInstance;
     }
 
+    // 设置流程实例
     @Override
     public void setSubProcessInstance(ExecutionEntity subProcessInstance) {
         this.subProcessInstance = (ExecutionEntityImpl) subProcessInstance;
     }
 
+    // 确保流程实例
     protected void ensureSubProcessInstanceInitialized() {
         if (!isSubProcessInstanceInitialized && activityId != null && subProcessInstance == null) {
             isSubProcessInstanceInitialized = true;
@@ -615,18 +638,21 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         }
     }
 
+    // 获取流程实例
     @Override
     public ExecutionEntity getRootProcessInstance() {
         ensureRootProcessInstanceInitialized();
         return rootProcessInstance;
     }
 
+    // 确保流程实例
     protected void ensureRootProcessInstanceInitialized() {
         if (rootProcessInstance == null && rootProcessInstanceId != null) {
             rootProcessInstance = (ExecutionEntityImpl) CommandContextUtil.getExecutionEntityManager().findById(rootProcessInstanceId);
         }
     }
 
+    // 设置流程实例
     @Override
     public void setRootProcessInstance(ExecutionEntity rootProcessInstance) {
         this.rootProcessInstance = (ExecutionEntityImpl) rootProcessInstance;
@@ -675,6 +701,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
 
     // VariableScopeImpl methods //////////////////////////////////////////////////////////////////
 
+    // 初始化变量实例
     @Override
     protected void initializeVariableInstanceBackPointer(VariableInstance variableInstance) {
         if (processInstanceId != null) {
@@ -713,22 +740,26 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         return false;
     }
 
+    // 添加LoggingSessionInfo
     @Override
     protected void addLoggingSessionInfo(ObjectNode loggingNode) {
         BpmnLoggingSessionUtil.fillLoggingData(loggingNode, this);
     }
 
+    // 加载变量实例
     @Override
     protected Collection<VariableInstanceEntity> loadVariableInstances() {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
         return processEngineConfiguration.getVariableServiceConfiguration().getVariableService().findVariableInstancesByExecutionId(id);
     }
 
+    // 获取变量
     @Override
     protected VariableScopeImpl getParentVariableScope() {
         return getParent();
     }
     
+    // 设置变量
     @Override
     public void setVariable(String variableName, Object value, boolean fetchAllVariables) {
         setVariable(variableName, value, this, fetchAllVariables);
@@ -813,6 +844,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
 
     }
     
+    // 设置变量
     @Override
     public Object setVariableLocal(String variableName, Object value, boolean fetchAllVariables) {
         return setVariableLocal(variableName, value, this, fetchAllVariables);
@@ -862,6 +894,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         return null;
     }
     
+    // 创建变量实例
     @Override
     protected VariableInstanceEntity createVariableInstance(String variableName, Object value) {
         return createVariableInstance(variableName, value, this);
@@ -887,6 +920,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         return variableInstance;
     }
     
+    // 创建变量
     protected void createVariableLocal(String variableName, Object value, ExecutionEntity sourceActivityExecution) {
         ensureVariableInstancesInitialized();
 
@@ -897,6 +931,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         createVariableInstance(variableName, value, sourceActivityExecution);
     }
     
+    // 更新变量实例
     @Override
     protected void updateVariableInstance(VariableInstanceEntity variableInstance, Object value) {
         updateVariableInstance(variableInstance, value, this);
@@ -917,6 +952,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         CommandContextUtil.getHistoryManager().recordVariableUpdate(variableInstance, clock.getCurrentTime());
     }
 
+    // 删除变量实例
     @Override
     protected void deleteVariableInstanceForExplicitUserCall(VariableInstanceEntity variableInstance) {
         super.deleteVariableInstanceForExplicitUserCall(variableInstance);
@@ -937,6 +973,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         return false;
     }
 
+    // 获取变量
     @Override
     protected VariableInstanceEntity getSpecificVariable(String variableName) {
 
@@ -954,6 +991,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
                 .singleResult();
     }
 
+    // 获取变量
     @Override
     protected List<VariableInstanceEntity> getSpecificVariables(Collection<String> variableNames) {
         CommandContext commandContext = Context.getCommandContext();
@@ -972,12 +1010,14 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
 
     // event subscription support //////////////////////////////////////////////
 
+    // 获取事件订阅
     @Override
     public List<EventSubscriptionEntity> getEventSubscriptions() {
         ensureEventSubscriptionsInitialized();
         return eventSubscriptions;
     }
 
+    // 确保事件订阅
     protected void ensureEventSubscriptionsInitialized() {
         if (eventSubscriptions == null) {
             ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
@@ -988,12 +1028,14 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
 
     // identity links ///////////////////////////////////////////////////////////
 
+    // 获取身份关联
     @Override
     public List<IdentityLinkEntity> getIdentityLinks() {
         ensureIdentityLinksInitialized();
         return identityLinks;
     }
 
+    // 确保身份关联
     protected void ensureIdentityLinksInitialized() {
         if (identityLinks == null) {
             ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
@@ -1122,6 +1164,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         this.suspensionState = suspensionState;
     }
 
+    // 判断是否Suspended
     @Override
     public boolean isSuspended() {
         return suspensionState == SuspensionState.SUSPENDED.getStateCode();
@@ -1186,6 +1229,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         return activityId;
     }
 
+    // 获取Name
     @Override
     public String getName() {
         if (localizedName != null && localizedName.length() > 0) {
@@ -1200,6 +1244,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         this.name = name;
     }
 
+    // 获取Description
     @Override
     public String getDescription() {
         if (localizedDescription != null && localizedDescription.length() > 0) {
@@ -1294,6 +1339,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         this.lockOwner = lockOwner;
     }
 
+    // 获取变量
     @Override
     public Map<String, Object> getProcessVariables() {
         Map<String, Object> variables = new HashMap<>();
@@ -1317,6 +1363,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         return variables;
     }
 
+    // 获取变量
     @Override
     public List<VariableInstanceEntity> getQueryVariables() {
         if (queryVariables == null && Context.getCommandContext() != null) {
@@ -1512,6 +1559,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         return propagatedStageInstanceId;
     }
 
+    // 获取活动实例
     protected String getRelatedActivityInstanceId(ExecutionEntity sourceExecution) {
         String activityInstanceId = null;
         if (CommandContextUtil.getHistoryManager().isHistoryLevelAtLeast(HistoryLevel.FULL)) {
@@ -1524,6 +1572,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
         return activityInstanceId;
     }
 
+    // 解析流程定义信息
     protected void resolveProcessDefinitionInfo() {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
         if (processEngineConfiguration == null) {
@@ -1576,6 +1625,7 @@ public class ExecutionEntityImpl extends AbstractBpmnEngineVariableScopeEntity i
     }
 
 
+    // 获取变量服务配置
     @Override
     protected VariableServiceConfiguration getVariableServiceConfiguration() {
         return CommandContextUtil.getProcessEngineConfiguration().getVariableServiceConfiguration();
