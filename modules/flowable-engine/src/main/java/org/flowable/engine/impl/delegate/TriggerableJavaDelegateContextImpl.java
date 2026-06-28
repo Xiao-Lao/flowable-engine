@@ -61,6 +61,7 @@ public class TriggerableJavaDelegateContextImpl implements TriggerableJavaDelega
         shouldLeave = false;
     }
 
+    // 判断是否应该Leave
     public boolean shouldLeave() {
         return shouldLeave;
     }

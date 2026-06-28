@@ -21,6 +21,7 @@ import org.flowable.engine.impl.interceptor.DelegateInterceptor;
  */
 public class DefaultDelegateInterceptor implements DelegateInterceptor {
 
+    // 处理Invocation
     @Override
     public void handleInvocation(DelegateInvocation invocation) {
         invocation.proceed();

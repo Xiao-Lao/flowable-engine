@@ -47,6 +47,7 @@ public class ReadOnlyDelegateExecutionImpl implements ReadOnlyDelegateExecution 
     protected final boolean multiInstanceRoot;
     protected final Map<String, Object> variables;
 
+    // 构造并初始化委托执行
     public ReadOnlyDelegateExecutionImpl(DelegateExecution execution) {
         this.id = execution.getId();
         this.processInstanceId = execution.getProcessInstanceId();
