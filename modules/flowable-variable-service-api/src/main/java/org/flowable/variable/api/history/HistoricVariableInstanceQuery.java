@@ -102,8 +102,10 @@ public interface HistoricVariableInstanceQuery extends Query<HistoricVariableIns
      */
     HistoricVariableInstanceQuery excludeLocalVariables();
 
+    // 排序数据
     HistoricVariableInstanceQuery orderByProcessInstanceId();
 
+    // 排序数据
     HistoricVariableInstanceQuery orderByVariableName();
 
 }

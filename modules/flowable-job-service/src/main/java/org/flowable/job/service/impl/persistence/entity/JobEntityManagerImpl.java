@@ -36,16 +36,19 @@ public class JobEntityManagerImpl
         super(jobServiceConfiguration, jobDataManager);
     }
 
+    // 插入作业实体记录到数据库
     @Override
     public boolean insertJobEntity(JobEntity timerJobEntity) {
         return doInsert(timerJobEntity, true);
     }
 
+    // 插入记录到数据库
     @Override
     public void insert(JobEntity jobEntity, boolean fireCreateEvent) {
         doInsert(jobEntity, fireCreateEvent);
     }
 
+    // 执行条件sert
     protected boolean doInsert(JobEntity jobEntity, boolean fireCreateEvent) {
         if (serviceConfiguration.getInternalJobManager() != null) {
             boolean handledJob = serviceConfiguration.getInternalJobManager().handleJobInsert(jobEntity);
@@ -62,21 +65,25 @@ public class JobEntityManagerImpl
         return true;
     }
 
+    // 根据关联ID查找作业
     @Override
     public JobEntity findJobByCorrelationId(String correlationId) {
         return dataManager.findJobByCorrelationId(correlationId);
     }
 
+    // 根据查询条件查找记录
     @Override
     public List<Job> findJobsByQueryCriteria(JobQueryImpl jobQuery) {
         return dataManager.findJobsByQueryCriteria(jobQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findJobCountByQueryCriteria(JobQueryImpl jobQuery) {
         return dataManager.findJobCountByQueryCriteria(jobQuery);
     }
 
+    // 执行删除操作
     @Override
     public void delete(JobEntity jobEntity) {
         delete(jobEntity, false);
@@ -92,6 +99,7 @@ public class JobEntityManagerImpl
         }
     }
 
+    // 执行删除操作
     @Override
     public void delete(JobEntity entity, boolean fireDeleteEvent) {
         if (serviceConfiguration.getInternalJobManager() != null) {
@@ -101,6 +109,7 @@ public class JobEntityManagerImpl
         super.delete(entity, fireDeleteEvent);
     }
 
+    // 根据执行实例ID删除关联记录
     @Override
     public void deleteJobsByExecutionId(String executionId) {
         dataManager.deleteJobsByExecutionId(executionId);

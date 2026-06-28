@@ -73,6 +73,7 @@ public class DefaultJobManager implements JobManager {
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 创建异步作业
     @Override
     public void createAsyncJob(JobEntity jobEntity, boolean exclusive) {
         // When the async executor is activated, the job is directly passed on to the async executor thread
@@ -84,6 +85,7 @@ public class DefaultJobManager implements JobManager {
         }
     }
 
+    // 调度异步作业
     @Override
     public void scheduleAsyncJob(JobEntity jobEntity) {
         callJobProcessors(JobProcessorContext.Phase.BEFORE_CREATE, jobEntity);
@@ -91,12 +93,14 @@ public class DefaultJobManager implements JobManager {
         triggerExecutorIfNeeded(jobEntity);
     }
 
+    // 触发执行器如果Needed
     protected void triggerExecutorIfNeeded(JobEntity jobEntity) {
         if (isJobApplicableForExecutorExecution(jobEntity)) {
             hintAsyncExecutor(jobEntity);
         }
     }
 
+    // 判断是否作业ApplicableFor执行器执行实例
     protected boolean isJobApplicableForExecutorExecution(JobEntity jobEntity) {
         if (!isAsyncExecutorActive()) {
             // If the async executor is not active then it should not be hinted
@@ -118,11 +122,13 @@ public class DefaultJobManager implements JobManager {
         return enabledJobCategories.contains(category);
     }
 
+    // 调度定时作业
     @Override
     public void scheduleTimerJob(TimerJobEntity timerJob) {
         jobServiceConfiguration.getTimerJobScheduler().scheduleTimerJob(timerJob);
     }
 
+    // 将作业移入定时作业队列
     @Override
     public JobEntity moveTimerJobToExecutableJob(TimerJobEntity timerJob) {
         if (timerJob == null) {
@@ -139,6 +145,7 @@ public class DefaultJobManager implements JobManager {
         return null;
     }
 
+    // 批量移动记录
     @Override
     public void bulkMoveTimerJobsToExecutableJobs(List<TimerJobEntity> timerJobEntities) {
 
@@ -161,6 +168,7 @@ public class DefaultJobManager implements JobManager {
         jobServiceConfiguration.getTimerJobEntityManager().bulkDeleteTimerJobsWithoutRevisionCheck(timerJobEntities);
     }
 
+    // 将作业移入可执行队列以便处理
     @Override
     public JobEntity moveExternalWorkerJobToExecutableJob(ExternalWorkerJobEntity externalWorkerJob) {
         if (externalWorkerJob == null) {
@@ -179,6 +187,7 @@ public class DefaultJobManager implements JobManager {
         return null;
     }
 
+    // 将作业移入定时作业队列
     @Override
     public TimerJobEntity moveJobToTimerJob(AbstractRuntimeJobEntity job) {
         TimerJobEntity timerJob = createTimerJobFromOtherJob(job);
@@ -195,6 +204,7 @@ public class DefaultJobManager implements JobManager {
         return null;
     }
 
+    // 将作业移入挂起队列
     @Override
     public SuspendedJobEntity moveJobToSuspendedJob(AbstractRuntimeJobEntity job) {
         SuspendedJobEntity suspendedJob = createSuspendedJobFromOtherJob(job);
@@ -211,6 +221,7 @@ public class DefaultJobManager implements JobManager {
         return suspendedJob;
     }
 
+    // 激活挂起的作业，使其恢复执行
     @Override
     public AbstractRuntimeJobEntity activateSuspendedJob(SuspendedJobEntity job) {
         AbstractRuntimeJobEntity activatedJob = null;
@@ -233,6 +244,7 @@ public class DefaultJobManager implements JobManager {
         return activatedJob;
     }
 
+    // 将作业移入死信队列，标记为无法正常处理
     @Override
     public DeadLetterJobEntity moveJobToDeadLetterJob(AbstractRuntimeJobEntity job) {
         DeadLetterJobEntity deadLetterJob = createDeadLetterJobFromOtherJob(job);
@@ -251,6 +263,7 @@ public class DefaultJobManager implements JobManager {
         return deadLetterJob;
     }
 
+    // 发送MoveDeadletter事件
     protected void sendMoveToDeadletterEvent(JobInfo job) {
         FlowableEventDispatcher eventDispatcher = jobServiceConfiguration.getEventDispatcher();
         if (eventDispatcher != null && eventDispatcher.isEnabled()) {
@@ -259,6 +272,7 @@ public class DefaultJobManager implements JobManager {
         }
     }
 
+    // 将作业移入死信队列，标记为无法正常处理
     @Override
     public Job moveDeadLetterJobToExecutableJob(DeadLetterJobEntity deadLetterJobEntity, int retries) {
         if (deadLetterJobEntity == null) {
@@ -291,6 +305,7 @@ public class DefaultJobManager implements JobManager {
         return null;
     }
 
+    // 将作业移入死信队列，标记为无法正常处理
     @Override
     public HistoryJobEntity moveDeadLetterJobToHistoryJob(DeadLetterJobEntity deadLetterJobEntity, int retries) {
         if (deadLetterJobEntity == null) {
@@ -320,6 +335,7 @@ public class DefaultJobManager implements JobManager {
         return historyJobEntity;
     }
 
+    // 执行操作
     @Override
     public void execute(JobInfo job) {
         if (job instanceof HistoryJobEntity) {
@@ -476,6 +492,7 @@ public class DefaultJobManager implements JobManager {
         }
     }
     
+    // 删除Executable作业
     @Override
     public void deleteExecutableJob(JobInfo job) {
         if (job instanceof JobEntity) {
@@ -483,12 +500,14 @@ public class DefaultJobManager implements JobManager {
         } 
     }
 
+    // 获取异常堆栈
     protected String getExceptionStacktrace(Throwable exception) {
         StringWriter stringWriter = new StringWriter();
         exception.printStackTrace(new PrintWriter(stringWriter));
         return stringWriter.toString();
     }
 
+    // 执行操作
     protected void executeMessageJob(JobEntity jobEntity) {
         executeJobHandler(jobEntity);
         if (jobEntity.getId() != null) {
@@ -496,6 +515,7 @@ public class DefaultJobManager implements JobManager {
         }
     }
 
+    // 执行操作
     protected void executeHistoryJob(HistoryJobEntity historyJobEntity) {
         executeHistoryJobHandler(historyJobEntity);
         if (historyJobEntity.getId() != null) {
@@ -503,6 +523,7 @@ public class DefaultJobManager implements JobManager {
         }
     }
 
+    // 执行操作
     protected void executeTimerJob(JobEntity timerEntity) {
         VariableScope variableScope = null;
         if (jobServiceConfiguration.getInternalJobManager() != null) {
@@ -535,6 +556,7 @@ public class DefaultJobManager implements JobManager {
         jobServiceConfiguration.getTimerJobScheduler().rescheduleTimerJobAfterExecution(timerEntity, variableScope);
     }
     
+    // 执行操作
     protected void executeJobHandler(JobEntity jobEntity) {
         VariableScope variableScope = null;
         if (jobServiceConfiguration.getInternalJobManager() != null) {
@@ -567,6 +589,7 @@ public class DefaultJobManager implements JobManager {
         }
     }
 
+    // 执行操作
     protected void executeHistoryJobHandler(HistoryJobEntity historyJobEntity) {
         Map<String, HistoryJobHandler> jobHandlers = jobServiceConfiguration.getHistoryJobHandlers();
         if (historyJobEntity.getJobHandlerType() != null) {
@@ -589,6 +612,7 @@ public class DefaultJobManager implements JobManager {
         }
     }
 
+    // 判断是否Valid时间
     protected boolean isValidTime(JobEntity timerEntity, Date newTimerDate, VariableScope variableScope) {
         BusinessCalendar businessCalendar = jobServiceConfiguration.getBusinessCalendarManager().getBusinessCalendar(
                 getBusinessCalendarName(timerEntity, variableScope));
@@ -603,6 +627,7 @@ public class DefaultJobManager implements JobManager {
         createHintListeners(getAsyncExecutor(), job);
     }
 
+    // 创建HintListeners实例
     protected void createHintListeners(AsyncExecutor asyncExecutor, JobInfoEntity job) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
         if (Context.getTransactionContext() != null) {
@@ -617,6 +642,7 @@ public class DefaultJobManager implements JobManager {
         }
     }
 
+    // 获取BusinessCalendar名称
     @Override
     public String getBusinessCalendarName(JobEntity timerEntity, VariableScope variableScope) {
         String calendarValue = null;
@@ -636,6 +662,7 @@ public class DefaultJobManager implements JobManager {
         return getBusinessCalendarName(calendarValue, variableScope);
     }
 
+    // 获取BusinessCalendar名称
     protected String getBusinessCalendarName(String calendarName, VariableScope variableScope) {
         String businessCalendarName = CYCLE_TYPE;
         if (StringUtils.isNotEmpty(calendarName)) {
@@ -645,6 +672,7 @@ public class DefaultJobManager implements JobManager {
         return businessCalendarName;
     }
 
+    // 调度历史作业
     @Override
     public HistoryJobEntity scheduleHistoryJob(HistoryJobEntity historyJobEntity, TransactionContext transactionContext) {
         callHistoryJobProcessors(HistoryJobProcessorContext.Phase.BEFORE_CREATE, historyJobEntity);
@@ -653,6 +681,7 @@ public class DefaultJobManager implements JobManager {
         return historyJobEntity;
     }
     
+    // 触发异步历史执行器如果Needed
     protected void triggerAsyncHistoryExecutorIfNeeded(HistoryJobEntity historyJobEntity, TransactionContext transactionContext) {
         if (isAsyncHistoryExecutorActive()) {
             hintAsyncHistoryExecutor(historyJobEntity, transactionContext);
@@ -666,6 +695,7 @@ public class DefaultJobManager implements JobManager {
         createAsyncHistoryHintListeners(historyJobEntity, transactionContext);
     }
 
+    // 创建异步作业
     protected void createAsyncHistoryHintListeners(HistoryJobEntity historyJobEntity, TransactionContext transactionContext) {
         if (transactionContext != null) {
             transactionContext.addTransactionListener(TransactionState.COMMITTED, new TriggerAsyncHistoryExecutorTransactionListener(
@@ -683,6 +713,7 @@ public class DefaultJobManager implements JobManager {
         setLockTimeAndOwner(getAsyncExecutor(), jobEntity);
     }
 
+    // 设置锁定时间并负责人
     protected void setLockTimeAndOwner(AsyncExecutor asyncExecutor , JobInfoEntity jobInfoEntity) {
         GregorianCalendar gregorianCalendar = new GregorianCalendar();
         gregorianCalendar.setTime(jobServiceConfiguration.getClock().getCurrentTime());
@@ -691,6 +722,7 @@ public class DefaultJobManager implements JobManager {
         jobInfoEntity.setLockOwner(asyncExecutor.getLockOwner());
     }
 
+    // 填充对象属性值
     protected void fillDefaultAsyncJobInfo(JobEntity jobEntity, boolean exclusive) {
         jobEntity.setJobType(JobEntity.JOB_TYPE_MESSAGE);
         jobEntity.setRevision(1);
@@ -698,11 +730,13 @@ public class DefaultJobManager implements JobManager {
         jobEntity.setExclusive(exclusive);
     }
 
+    // 创建Executable作业FromOther作业
     @Override
     public JobEntity createExecutableJobFromOtherJob(AbstractRuntimeJobEntity job) {
        return createExecutableJobFromOtherJob(job, isAsyncExecutorActive());
     }
 
+    // 创建Executable作业FromOther作业
     protected JobEntity createExecutableJobFromOtherJob(AbstractRuntimeJobEntity job, boolean lockJob) {
         JobEntity executableJob = jobServiceConfiguration.getJobEntityManager().create();
         copyJobInfo(executableJob, job);
@@ -718,6 +752,7 @@ public class DefaultJobManager implements JobManager {
         return executableJob;
     }
 
+    // 创建定时作业FromOther作业
     @Override
     public TimerJobEntity createTimerJobFromOtherJob(AbstractRuntimeJobEntity otherJob) {
         TimerJobEntity timerJob = jobServiceConfiguration.getTimerJobEntityManager().create();
@@ -725,6 +760,7 @@ public class DefaultJobManager implements JobManager {
         return timerJob;
     }
 
+    // 创建挂起作业FromOther作业
     @Override
     public SuspendedJobEntity createSuspendedJobFromOtherJob(AbstractRuntimeJobEntity otherJob) {
         SuspendedJobEntity suspendedJob = jobServiceConfiguration.getSuspendedJobEntityManager().create();
@@ -732,6 +768,7 @@ public class DefaultJobManager implements JobManager {
         return suspendedJob;
     }
 
+    // 创建死信作业FromOther作业
     @Override
     public DeadLetterJobEntity createDeadLetterJobFromOtherJob(AbstractRuntimeJobEntity otherJob) {
         DeadLetterJobEntity deadLetterJob = jobServiceConfiguration.getDeadLetterJobEntityManager().create();
@@ -740,6 +777,7 @@ public class DefaultJobManager implements JobManager {
         return deadLetterJob;
     }
 
+    // 创建死信作业From历史作业
     @Override
     public DeadLetterJobEntity createDeadLetterJobFromHistoryJob(HistoryJobEntity historyJobEntity) {
         DeadLetterJobEntity deadLetterJob = jobServiceConfiguration.getDeadLetterJobEntityManager().create();
@@ -758,6 +796,7 @@ public class DefaultJobManager implements JobManager {
         return deadLetterJob;
     }
 
+    // 创建外部工作者作业FromOther作业
     @Override
     public ExternalWorkerJobEntity createExternalWorkerJobFromOtherJob(AbstractRuntimeJobEntity otherJob) {
         ExternalWorkerJobEntity externalWorkerJob = jobServiceConfiguration.getExternalWorkerJobEntityManager().create();
@@ -765,6 +804,7 @@ public class DefaultJobManager implements JobManager {
         return externalWorkerJob;
     }
 
+    // 复制作业信息属性
     @Override
     public AbstractRuntimeJobEntity copyJobInfo(AbstractRuntimeJobEntity copyToJob, AbstractRuntimeJobEntity copyFromJob) {
         copyToJob.setDuedate(copyFromJob.getDuedate());
@@ -802,6 +842,7 @@ public class DefaultJobManager implements JobManager {
         return copyToJob;
     }
 
+    // 复制历史作业信息属性
     protected HistoryJobEntity copyHistoryJobInfo(HistoryJobEntity copyToJob, HistoryJobEntity copyFromJob) {
         copyHistoryJobProperties(copyToJob, copyFromJob);
         if (copyFromJob.getAdvancedJobHandlerConfigurationByteArrayRef() != null) {
@@ -811,6 +852,7 @@ public class DefaultJobManager implements JobManager {
         return copyToJob;
     }
 
+    // 复制历史作业属性属性
     protected AbstractJobEntity copyHistoryJobProperties(AbstractJobEntity copyToJob, AbstractJobEntity copyFromJob) {
         copyToJob.setId(copyFromJob.getId());
         copyToJob.setScopeType(copyFromJob.getScopeType());
@@ -844,18 +886,22 @@ public class DefaultJobManager implements JobManager {
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 判断是否异步执行器活跃
     protected boolean isAsyncExecutorActive() {
         return isExecutorActive(jobServiceConfiguration.getAsyncExecutor());
     }
 
+    // 判断是否异步执行器RemainingCapacitySufficient
     protected boolean isAsyncExecutorRemainingCapacitySufficient(int neededCapacity) {
         return getAsyncExecutor().isActive() && getAsyncExecutor().getTaskExecutor().getRemainingCapacity() >= neededCapacity;
     }
     
+    // 判断是否异步历史执行器活跃
     protected boolean isAsyncHistoryExecutorActive() {
         return isExecutorActive(jobServiceConfiguration.getAsyncHistoryExecutor());
     }
     
+    // 判断是否执行器活跃
     protected boolean isExecutorActive(AsyncExecutor asyncExecutor) {
         return asyncExecutor != null && asyncExecutor.isActive();
     }
@@ -872,10 +918,12 @@ public class DefaultJobManager implements JobManager {
         return jobServiceConfiguration.getAsyncHistoryExecutor();
     }
 
+    // 调用作业处理器s
     protected void callJobProcessors(JobProcessorContext.Phase processorType, AbstractJobEntity abstractJobEntity) {
         JobProcessorUtil.callJobProcessors(jobServiceConfiguration, processorType, abstractJobEntity);
     }
 
+    // 调用历史作业处理器s
     protected void callHistoryJobProcessors(HistoryJobProcessorContext.Phase processorType, HistoryJobEntity historyJobEntity) {
         JobProcessorUtil.callHistoryJobProcessors(jobServiceConfiguration, processorType, historyJobEntity);
     }

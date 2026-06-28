@@ -18,6 +18,7 @@ import java.util.Date;
 
 public class AsyncHistoryDateUtil {
 
+    // 格式化日期
     public static String formatDate(Date date) {
         if (date != null) {
             return date.toInstant().toString();
@@ -25,6 +26,7 @@ public class AsyncHistoryDateUtil {
         return null;
     }
 
+    // 解析日期
     public static Date parseDate(String s) {
         if (s != null) {
             try {

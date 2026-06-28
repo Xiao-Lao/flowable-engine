@@ -20,6 +20,7 @@ import org.flowable.job.service.impl.persistence.entity.DeadLetterJobEntity;
  */
 public class DeadLetterJobsByExecutionIdMatcher extends CachedEntityMatcherAdapter<DeadLetterJobEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(DeadLetterJobEntity jobEntity, Object param) {
         return jobEntity.getExecutionId() != null && jobEntity.getExecutionId().equals(param); // param = executionId

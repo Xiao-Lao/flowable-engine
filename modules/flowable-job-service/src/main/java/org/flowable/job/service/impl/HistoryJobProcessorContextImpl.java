@@ -42,6 +42,7 @@ public class HistoryJobProcessorContextImpl implements HistoryJobProcessorContex
         return historyJobEntity;
     }
 
+    // 判断是否条件Phase
     @Override
     public boolean isInPhase(Phase phase) {
         return this.phase.equals(phase);

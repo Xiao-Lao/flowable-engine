@@ -31,33 +31,48 @@ public interface TaskEntityManager extends EntityManager<TaskEntity> {
      */
     TaskEntity createTask(TaskBuilder taskBuilder);
 
+    // 变更任务的办理人
     void changeTaskAssignee(TaskEntity taskEntity, String assignee);
 
+    // 变更任务的负责人
     void changeTaskOwner(TaskEntity taskEntity, String owner);
 
+    // 根据执行实例ID查找关联记录
     List<TaskEntity> findTasksByExecutionId(String executionId);
 
+    // 根据流程实例ID查找关联记录
     List<TaskEntity> findTasksByProcessInstanceId(String processInstanceId);
     
+    // 根据作用域ID和作用域类型查找记录
     List<TaskEntity> findTasksByScopeIdAndScopeType(String scopeId, String scopeType);
     
+    // 根据子作用域ID和作用域类型查找记录
     List<TaskEntity> findTasksBySubScopeIdAndScopeType(String subScopeId, String scopeType);
 
+    // 根据查询条件查找记录
     List<Task> findTasksByQueryCriteria(TaskQueryImpl taskQuery);
 
+    // 根据查询条件查找记录
     List<Task> findTasksWithRelatedEntitiesByQueryCriteria(TaskQueryImpl taskQuery);
 
+    // 根据查询条件查找记录
     long findTaskCountByQueryCriteria(TaskQueryImpl taskQuery);
 
+    // 通过原生SQL查询记录
     List<Task> findTasksByNativeQuery(Map<String, Object> parameterMap);
 
+    // 通过原生SQL查询记录
     long findTaskCountByNativeQuery(Map<String, Object> parameterMap);
 
+    // 根据父任务ID查找子任务
     List<Task> findTasksByParentTaskId(String parentTaskId);
 
+    // 更新指定部署下所有记录的租户ID
     void updateTaskTenantIdForDeployment(String deploymentId, String newTenantId);
     
+    // 批量更新所有记录的关联实体计数标志
     void updateAllTaskRelatedEntityCountFlags(boolean configProperty);
     
+    // 根据执行实例ID删除关联记录
     void deleteTasksByExecutionId(String executionId);
 }

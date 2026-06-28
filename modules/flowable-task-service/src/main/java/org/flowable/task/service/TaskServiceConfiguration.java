@@ -113,6 +113,7 @@ public class TaskServiceConfiguration extends AbstractServiceConfiguration<TaskS
         }
     }
 
+    // 初始化实体管理器，未自定义则使用默认实现
     public void initEntityManagers() {
         if (taskEntityManager == null) {
             taskEntityManager = new TaskEntityManagerImpl(this, taskDataManager);
@@ -125,6 +126,7 @@ public class TaskServiceConfiguration extends AbstractServiceConfiguration<TaskS
         }
     }
 
+    // 初始化任务后处理器，未自定义则使用默认实现
     public void initTaskPostProcessor() {
         if (taskPostProcessor == null) {
             taskPostProcessor = taskBuilder -> taskBuilder;

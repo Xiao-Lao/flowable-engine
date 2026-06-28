@@ -30,6 +30,7 @@ public class DefaultDebuggerExecutionExceptionHandler implements AsyncRunnableEx
     private static final Logger LOGGER = LoggerFactory.getLogger(DefaultDebuggerExecutionExceptionHandler.class);
     private static final String HANDLER_TYPE_BREAK_POINT = "breakpoint";
 
+    // 处理异常，执行异常恢复或重试
     @Override
     public boolean handleException(final JobServiceConfiguration jobServiceConfiguration, final JobInfo job, final Throwable exception) {
         if (HANDLER_TYPE_BREAK_POINT.equals(job.getJobHandlerType())) {

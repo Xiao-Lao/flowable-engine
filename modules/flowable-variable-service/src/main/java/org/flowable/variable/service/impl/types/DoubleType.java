@@ -39,11 +39,13 @@ public class DoubleType implements VariableType {
         return valueFields.getDoubleValue();
     }
 
+    // 设置值
     @Override
     public void setValue(Object value, ValueFields valueFields) {
         valueFields.setDoubleValue((Double) value);
     }
 
+    // 判断是否可存储
     @Override
     public boolean isAbleToStore(Object value) {
         if (value == null) {

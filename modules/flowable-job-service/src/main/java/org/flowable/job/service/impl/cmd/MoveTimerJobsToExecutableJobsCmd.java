@@ -28,11 +28,13 @@ public class MoveTimerJobsToExecutableJobsCmd implements Command<Void> {
     protected JobManager jobManager;
     protected List<TimerJobEntity> timerJobs;
 
+    // 将作业移入定时作业队列
     public MoveTimerJobsToExecutableJobsCmd(JobManager jobManager, List<TimerJobEntity> timerJobs) {
         this.jobManager = jobManager;
         this.timerJobs = timerJobs;
     }
 
+    // 执行操作
     @Override
     public Void execute(CommandContext commandContext) {
         for (TimerJobEntity timerJob : timerJobs) {

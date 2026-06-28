@@ -32,10 +32,12 @@ public class DefaultAsyncRunnableExecutionExceptionHandler implements AsyncRunna
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DefaultAsyncRunnableExecutionExceptionHandler.class);
 
+    // 处理异常，执行异常恢复或重试
     @Override
     public boolean handleException(final JobServiceConfiguration jobServiceConfiguration, final JobInfo job, final Throwable exception) {
         jobServiceConfiguration.getCommandExecutor().execute(new Command<Void>() {
 
+            // 执行操作
             @Override
             public Void execute(CommandContext commandContext) {
 

@@ -41,6 +41,7 @@ public class TraceableVariablesCommandContextCloseListener implements CommandCon
         traceableObject.updateIfValueChanged();
     }
 
+    // 关闭并释放资源
     @Override
     public void closed(CommandContext commandContext) {
 
@@ -51,11 +52,13 @@ public class TraceableVariablesCommandContextCloseListener implements CommandCon
 
     }
 
+    // 关闭并释放资源
     @Override
     public void closeFailure(CommandContext commandContext) {
 
     }
 
+    // 排序数据
     @Override
     public Integer order() {
         return 1;

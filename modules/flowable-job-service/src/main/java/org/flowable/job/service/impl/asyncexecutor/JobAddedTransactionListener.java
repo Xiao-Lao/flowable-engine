@@ -38,6 +38,7 @@ public class JobAddedTransactionListener implements TransactionListener {
         this.commandExecutor = commandExecutor;
     }
 
+    // 执行操作
     @Override
     public void execute(CommandContext commandContext) {
         // No need to wrap this call in a new command context, as otherwise the

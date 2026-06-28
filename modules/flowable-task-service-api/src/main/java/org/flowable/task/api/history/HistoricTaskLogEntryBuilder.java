@@ -29,8 +29,10 @@ public interface HistoricTaskLogEntryBuilder {
 
     HistoricTaskLogEntryBuilder userId(String userId);
 
+    // 处理实例ID
     HistoricTaskLogEntryBuilder processInstanceId(String processInstanceId);
 
+    // 处理定义ID
     HistoricTaskLogEntryBuilder processDefinitionId(String processDefinitionId);
 
     HistoricTaskLogEntryBuilder executionId(String executionId);
@@ -73,6 +75,7 @@ public interface HistoricTaskLogEntryBuilder {
 
     String getTenantId();
 
+    // 创建新的实体实例
     void create();
 
 }

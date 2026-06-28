@@ -18,18 +18,22 @@ import org.flowable.variable.api.types.ValueFields;
 
 public class TaskVariableUtils {
 
+    // 判断是否与案例相关
     public static boolean isCaseRelated(ValueFields valueField) {
         return isCaseRelated(valueField.getScopeId(), valueField.getScopeType());
     }
 
+    // 判断是否与案例相关
     public static boolean isCaseRelated(TaskInfo task) {
         return isCaseRelated(task.getScopeId(), task.getScopeType());
     }
 
+    // 判断是否与案例相关
     private static boolean isCaseRelated(String scopeId, String scopeType) {
         return scopeId != null && ScopeTypes.CMMN.equals(scopeType);
     }
 
+    // 判断是否与流程相关
     public static boolean isProcessRelated(TaskInfo task) {
         return task.getProcessInstanceId() != null;
     }

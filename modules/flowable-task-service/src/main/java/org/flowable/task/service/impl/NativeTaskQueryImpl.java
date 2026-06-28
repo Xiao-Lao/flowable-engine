@@ -45,6 +45,7 @@ public class NativeTaskQueryImpl extends AbstractNativeQuery<NativeTaskQuery, Ta
         return taskServiceConfiguration.getTaskEntityManager().findTasksByNativeQuery(parameterMap);
     }
 
+    // 执行计数查询并返回结果
     @Override
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
         return taskServiceConfiguration.getTaskEntityManager().findTaskCountByNativeQuery(parameterMap);

@@ -38,6 +38,7 @@ public abstract class AbstractExternalWorkerJobCmd implements Command<Void> {
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Void execute(CommandContext commandContext) {
         ExternalWorkerJobEntity externalWorkerJob = resolveJob();
@@ -51,8 +52,10 @@ public abstract class AbstractExternalWorkerJobCmd implements Command<Void> {
         return null;
     }
 
+    // 运行作业日志ic
     protected abstract void runJobLogic(ExternalWorkerJobEntity externalWorkerJob, CommandContext commandContext);
 
+    // 解析作业
     protected ExternalWorkerJobEntity resolveJob() {
         if (StringUtils.isEmpty(externalJobId)) {
             throw new FlowableIllegalArgumentException("externalJobId must not be empty");

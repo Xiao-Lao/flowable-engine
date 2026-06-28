@@ -25,11 +25,15 @@ import org.flowable.job.service.impl.persistence.entity.HistoryJobEntity;
  */
 public interface HistoryJobService {
     
+    // 根据查询条件查找记录
     List<HistoryJob> findHistoryJobsByQueryCriteria(HistoryJobQueryImpl query);
     
+    // 创建历史作业
     HistoryJobEntity createHistoryJob();
     
+    // 调度历史作业
     void scheduleHistoryJob(HistoryJobEntity historyJob);
     
+    // 删除历史作业
     void deleteHistoryJob(HistoryJobEntity historyJob);
 }

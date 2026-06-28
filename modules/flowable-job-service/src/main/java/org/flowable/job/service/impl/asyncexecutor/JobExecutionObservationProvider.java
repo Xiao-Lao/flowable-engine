@@ -21,6 +21,7 @@ public interface JobExecutionObservationProvider {
 
     JobExecutionObservationProvider NOOP = new NoopJobExecutionObservationProvider();
 
+    // 创建新的实体实例
     JobExecutionObservation create(JobInfo job);
 
 }

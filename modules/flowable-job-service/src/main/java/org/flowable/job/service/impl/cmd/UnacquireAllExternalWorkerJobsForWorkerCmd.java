@@ -34,6 +34,7 @@ public class UnacquireAllExternalWorkerJobsForWorkerCmd implements Command<Void>
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Void execute(CommandContext commandContext) {
         if (StringUtils.isEmpty(workerId)) {

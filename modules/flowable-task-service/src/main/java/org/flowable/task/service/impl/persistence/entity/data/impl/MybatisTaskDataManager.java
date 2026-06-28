@@ -50,16 +50,19 @@ public class MybatisTaskDataManager extends AbstractDataManager<TaskEntity> impl
         this.taskServiceConfiguration = taskServiceConfiguration;
     }
 
+    // 获取托管实体类
     @Override
     public Class<? extends TaskEntity> getManagedEntityClass() {
         return TaskEntityImpl.class;
     }
 
+    // 创建新的实体实例
     @Override
     public TaskEntity create() {
         return new TaskEntityImpl();
     }
 
+    // 根据执行实例ID查找关联记录
     @Override
     public List<TaskEntity> findTasksByExecutionId(final String executionId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -72,6 +75,7 @@ public class MybatisTaskDataManager extends AbstractDataManager<TaskEntity> impl
         return getList(dbSqlSession, "selectTasksByExecutionId", executionId, tasksByExecutionIdMatcher, true);
     }
 
+    // 根据流程实例ID查找关联记录
     @Override
     @SuppressWarnings("unchecked")
     public List<TaskEntity> findTasksByProcessInstanceId(String processInstanceId) {
@@ -85,6 +89,7 @@ public class MybatisTaskDataManager extends AbstractDataManager<TaskEntity> impl
         return getList(dbSqlSession, "selectTasksByProcessInstanceId", processInstanceId, tasksByProcessInstanceIdMatcher, true);
     }
     
+    // 根据作用域ID和作用域类型查找记录
     @Override
     public List<TaskEntity> findTasksByScopeIdAndScopeType(String scopeId, String scopeType) {
         Map<String, String> params = new HashMap<>();
@@ -93,6 +98,7 @@ public class MybatisTaskDataManager extends AbstractDataManager<TaskEntity> impl
         return getList("selectTasksByScopeIdAndScopeType", params, tasksByScopeIdAndScopeTypeMatcher, true);
     }
     
+    // 根据子作用域ID和作用域类型查找记录
     @Override
     public List<TaskEntity> findTasksBySubScopeIdAndScopeType(String subScopeId, String scopeType) {
         Map<String, String> params = new HashMap<>();
@@ -101,6 +107,7 @@ public class MybatisTaskDataManager extends AbstractDataManager<TaskEntity> impl
         return getList("selectTasksBySubScopeIdAndScopeType", params, tasksBySubScopeIdAndScopeTypeMatcher, true);
     }
 
+    // 根据查询条件查找记录
     @Override
     @SuppressWarnings("unchecked")
     public List<Task> findTasksByQueryCriteria(TaskQueryImpl taskQuery) {
@@ -109,6 +116,7 @@ public class MybatisTaskDataManager extends AbstractDataManager<TaskEntity> impl
         return getDbSqlSession().selectList(query, taskQuery, getManagedEntityClass());
     }
 
+    // 根据查询条件查找记录
     @Override
     @SuppressWarnings("unchecked")
     public List<Task> findTasksWithRelatedEntitiesByQueryCriteria(TaskQueryImpl taskQuery) {
@@ -117,29 +125,34 @@ public class MybatisTaskDataManager extends AbstractDataManager<TaskEntity> impl
         return getDbSqlSession().selectList(query, taskQuery, getManagedEntityClass());
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findTaskCountByQueryCriteria(TaskQueryImpl taskQuery) {
         setSafeInValueLists(taskQuery);
         return (Long) getDbSqlSession().selectOne("selectTaskCountByQueryCriteria", taskQuery);
     }
 
+    // 通过原生SQL查询记录
     @Override
     @SuppressWarnings("unchecked")
     public List<Task> findTasksByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectTaskByNativeQuery", parameterMap);
     }
 
+    // 通过原生SQL查询记录
     @Override
     public long findTaskCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectTaskCountByNativeQuery", parameterMap);
     }
 
+    // 根据父任务ID查找子任务
     @Override
     @SuppressWarnings("unchecked")
     public List<Task> findTasksByParentTaskId(String parentTaskId) {
         return getDbSqlSession().selectList("selectTasksByParentTaskId", parentTaskId);
     }
 
+    // 更新指定部署下所有记录的租户ID
     @Override
     public void updateTaskTenantIdForDeployment(String deploymentId, String newTenantId) {
         HashMap<String, Object> params = new HashMap<>();
@@ -148,11 +161,13 @@ public class MybatisTaskDataManager extends AbstractDataManager<TaskEntity> impl
         getDbSqlSession().directUpdate("updateTaskTenantIdForDeployment", params);
     }
 
+    // 批量更新所有记录的关联实体计数标志
     @Override
     public void updateAllTaskRelatedEntityCountFlags(boolean newValue) {
         getDbSqlSession().directUpdate("updateTaskRelatedEntityCountEnabled", newValue);
     }
     
+    // 根据执行实例ID删除关联记录
     @Override
     public void deleteTasksByExecutionId(String executionId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -168,6 +183,7 @@ public class MybatisTaskDataManager extends AbstractDataManager<TaskEntity> impl
         return taskServiceConfiguration.getIdGenerator();
     }
     
+    // 设置安全IN条件值列表
     protected void setSafeInValueLists(TaskQueryImpl taskQuery) {
         if (taskQuery.getCandidateGroups() != null) {
             taskQuery.setSafeCandidateGroups(createSafeInValuesList(taskQuery.getCandidateGroups()));

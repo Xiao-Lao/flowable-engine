@@ -44,6 +44,7 @@ public class ExecuteAsyncRunnableJobCmd implements Command<Object>, Serializable
     protected JobServiceConfiguration jobServiceConfiguration;
     protected boolean unlock;
 
+    // 执行操作
     public ExecuteAsyncRunnableJobCmd(String jobId, JobInfoEntityManager<? extends JobInfoEntity> jobEntityManager,
             JobServiceConfiguration jobServiceConfiguration, boolean unlock) {
         
@@ -53,6 +54,7 @@ public class ExecuteAsyncRunnableJobCmd implements Command<Object>, Serializable
         this.unlock = unlock;
     }
 
+    // 执行操作
     @Override
     public Object execute(CommandContext commandContext) {
         

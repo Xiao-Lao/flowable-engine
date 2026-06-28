@@ -40,11 +40,13 @@ public class DeleteDeadLetterJobCmd implements Command<Object>, Serializable {
 
     protected String deadLetterJobId;
 
+    // 删除死信作业Cmd
     public DeleteDeadLetterJobCmd(String deadLetterJobId, JobServiceConfiguration jobServiceConfiguration) {
         this.deadLetterJobId = deadLetterJobId;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Object execute(CommandContext commandContext) {
         DeadLetterJobEntity jobToDelete = getJobToDelete(commandContext);
@@ -55,6 +57,7 @@ public class DeleteDeadLetterJobCmd implements Command<Object>, Serializable {
         return null;
     }
 
+    // 发送Cancel事件
     protected void sendCancelEvent(DeadLetterJobEntity jobToDelete) {
         FlowableEventDispatcher eventDispatcher = jobServiceConfiguration.getEventDispatcher();
         if (eventDispatcher != null && eventDispatcher.isEnabled()) {
@@ -63,6 +66,7 @@ public class DeleteDeadLetterJobCmd implements Command<Object>, Serializable {
         }
     }
 
+    // 获取作业Delete
     protected DeadLetterJobEntity getJobToDelete(CommandContext commandContext) {
         if (deadLetterJobId == null) {
             throw new FlowableIllegalArgumentException("jobId is null");

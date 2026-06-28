@@ -45,6 +45,7 @@ public class JPAEntityVariableType implements VariableType, CacheableVariable {
         return forceCacheable;
     }
 
+    // 判断是否可存储
     @Override
     public boolean isAbleToStore(Object value) {
         if (value == null) {
@@ -53,6 +54,7 @@ public class JPAEntityVariableType implements VariableType, CacheableVariable {
         return mappings.isJPAEntity(value);
     }
 
+    // 设置值
     @Override
     public void setValue(Object value, ValueFields valueFields) {
         EntityManagerSession entityManagerSession = Context.getCommandContext().getSession(EntityManagerSession.class);
@@ -78,6 +80,7 @@ public class JPAEntityVariableType implements VariableType, CacheableVariable {
         }
     }
 
+    // 获取值
     @Override
     public Object getValue(ValueFields valueFields) {
         if (valueFields.getTextValue() != null && valueFields.getTextValue2() != null) {

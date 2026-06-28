@@ -28,11 +28,13 @@ public class UnlockTimerJobsCmd implements Command<Void> {
     protected final Collection<TimerJobEntity> timerJobs;
     protected final JobServiceConfiguration jobServiceConfiguration;
 
+    // 解锁以释放占用
     public UnlockTimerJobsCmd(Collection<TimerJobEntity> timerJobs, JobServiceConfiguration jobServiceConfiguration) {
         this.timerJobs = timerJobs;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Void execute(CommandContext commandContext) {
         TimerJobEntityManager timerJobEntityManager = jobServiceConfiguration.getTimerJobEntityManager();

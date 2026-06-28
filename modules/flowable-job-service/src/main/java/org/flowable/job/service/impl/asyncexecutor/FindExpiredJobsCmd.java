@@ -30,6 +30,7 @@ public class FindExpiredJobsCmd implements Command<List<? extends JobInfoEntity>
     protected JobInfoEntityManager<? extends JobInfoEntity> jobEntityManager;
     protected JobServiceConfiguration jobServiceConfiguration;
 
+    // 查找已过期的作业
     public FindExpiredJobsCmd(int pageSize, JobInfoEntityManager<? extends JobInfoEntity> jobEntityManager, 
             JobServiceConfiguration jobServiceConfiguration) {
         
@@ -38,6 +39,7 @@ public class FindExpiredJobsCmd implements Command<List<? extends JobInfoEntity>
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public List<? extends JobInfoEntity> execute(CommandContext commandContext) {
         List<String> enabledCategories = jobServiceConfiguration.getEnabledJobCategories();

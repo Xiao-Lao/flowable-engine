@@ -39,16 +39,19 @@ public class MybatisHistoryJobDataManager extends AbstractDataManager<HistoryJob
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 获取托管实体类
     @Override
     public Class<? extends HistoryJobEntity> getManagedEntityClass() {
         return HistoryJobEntityImpl.class;
     }
 
+    // 创建新的实体实例
     @Override
     public HistoryJobEntity create() {
         return new HistoryJobEntityImpl();
     }
 
+    // 查找作业Execute
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoryJobEntity> findJobsToExecute(List<String> enabledCategories, Page page) {
@@ -62,17 +65,20 @@ public class MybatisHistoryJobDataManager extends AbstractDataManager<HistoryJob
         return getDbSqlSession().selectList("selectHistoryJobsToExecute", params);
     }
 
+    // 根据执行实例ID查找关联记录
     @Override
     public List<HistoryJobEntity> findJobsByExecutionId(final String executionId) {
         return getDbSqlSession().selectList("selectHistoryJobsByExecutionId", executionId);
     }
 
+    // 根据流程实例ID查找关联记录
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoryJobEntity> findJobsByProcessInstanceId(final String processInstanceId) {
         return getDbSqlSession().selectList("selectHistoryJobsByProcessInstanceId", processInstanceId);
     }
 
+    // 查找已过期的作业
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoryJobEntity> findExpiredJobs(List<String> enabledCategories, Page page) {
@@ -84,6 +90,7 @@ public class MybatisHistoryJobDataManager extends AbstractDataManager<HistoryJob
         return getDbSqlSession().selectList("selectExpiredHistoryJobs", params, page);
     }
 
+    // 根据查询条件查找记录
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoryJob> findHistoryJobsByQueryCriteria(HistoryJobQueryImpl jobQuery) {
@@ -91,11 +98,13 @@ public class MybatisHistoryJobDataManager extends AbstractDataManager<HistoryJob
         return getDbSqlSession().selectList(query, jobQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findHistoryJobCountByQueryCriteria(HistoryJobQueryImpl jobQuery) {
         return (Long) getDbSqlSession().selectOne("selectHistoryJobCountByQueryCriteria", jobQuery);
     }
 
+    // 更新指定部署下所有记录的租户ID
     @Override
     public void updateJobTenantIdForDeployment(String deploymentId, String newTenantId) {
         HashMap<String, Object> params = new HashMap<>();
@@ -104,6 +113,7 @@ public class MybatisHistoryJobDataManager extends AbstractDataManager<HistoryJob
         getDbSqlSession().directUpdate("updateHistoryJobTenantIdForDeployment", params);
     }
 
+    // 批量更新记录
     @Override
     public void bulkUpdateJobLockWithoutRevisionCheck(List<HistoryJobEntity> historyJobs, String lockOwner, Date lockExpirationTime) {
         Map<String, Object> params = new HashMap<>(3);
@@ -113,6 +123,7 @@ public class MybatisHistoryJobDataManager extends AbstractDataManager<HistoryJob
         bulkUpdateEntities("updateHistoryJobLocks", params, "historyJobs", historyJobs);
     }
 
+    // 重置已过期的作业锁，使其可被重新获取
     @Override
     public void resetExpiredJob(String jobId) {
         Map<String, Object> params = new HashMap<>(2);

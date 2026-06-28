@@ -48,6 +48,7 @@ public class ResetExpiredJobsRunnable implements Runnable {
     protected final Object MONITOR = new Object();
     protected final AtomicBoolean isWaiting = new AtomicBoolean(false);
 
+    // 重置已过期的作业锁，使其可被重新获取
     public ResetExpiredJobsRunnable(String name, AsyncExecutor asyncExecutor,
             JobInfoEntityManager<? extends JobInfoEntity>... jobEntityManagers) {
         this.name = name;
@@ -58,6 +59,7 @@ public class ResetExpiredJobsRunnable implements Runnable {
         this.jobInfoEntityManagers = Arrays.asList(jobEntityManagers);
     }
 
+    // 执行运行逻辑
     @Override
     public synchronized void run() {
         LOGGER.info("starting to reset expired jobs for engine {}", getEngineName());
@@ -99,6 +101,7 @@ public class ResetExpiredJobsRunnable implements Runnable {
         }
     }
 
+    // 重置状态
     protected void resetJobs(JobInfoEntityManager<? extends JobInfoEntity> jobEntityManager) {
 
         boolean hasExpiredJobs = true;
@@ -139,6 +142,7 @@ public class ResetExpiredJobsRunnable implements Runnable {
 
     }
 
+    // 停止并清理资源
     public void stop() {
         synchronized (MONITOR) {
             isInterrupted = true;
@@ -148,6 +152,7 @@ public class ResetExpiredJobsRunnable implements Runnable {
         }
     }
 
+    // 获取Engine名称
     protected String getEngineName() {
         return asyncExecutor.getJobServiceConfiguration().getEngineName();
     }

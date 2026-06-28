@@ -68,12 +68,14 @@ public class HistoricTaskLogEntryQueryImpl extends AbstractQuery<HistoricTaskLog
         return this;
     }
     
+    // 处理实例ID
     @Override
     public HistoricTaskLogEntryQuery processInstanceId(String processInstanceId) {
         this.processInstanceId = processInstanceId;
         return this;
     }
 
+    // 处理定义ID
     @Override
     public HistoricTaskLogEntryQuery processDefinitionId(String processDefinitionId) {
         this.processDefinitionId = processDefinitionId;
@@ -204,21 +206,25 @@ public class HistoricTaskLogEntryQueryImpl extends AbstractQuery<HistoricTaskLog
         return toLogNumber;
     }
 
+    // 执行计数查询并返回结果
     @Override
     public long executeCount(CommandContext commandContext) {
         return taskServiceConfiguration.getHistoricTaskLogEntryEntityManager().findHistoricTaskLogEntriesCountByQueryCriteria(this);
     }
 
+    // 执行操作
     @Override
     public List<HistoricTaskLogEntry> executeList(CommandContext commandContext) {
         return taskServiceConfiguration.getHistoricTaskLogEntryEntityManager().findHistoricTaskLogEntriesByQueryCriteria(this);
     }
 
+    // 排序数据
     @Override
     public HistoricTaskLogEntryQuery orderByLogNumber() {
         orderBy(HistoricTaskLogEntryQueryProperty.LOG_NUMBER);
         return this;
     }
+    // 排序数据
     @Override
     public HistoricTaskLogEntryQuery orderByTimeStamp() {
         orderBy(HistoricTaskLogEntryQueryProperty.TIME_STAMP);

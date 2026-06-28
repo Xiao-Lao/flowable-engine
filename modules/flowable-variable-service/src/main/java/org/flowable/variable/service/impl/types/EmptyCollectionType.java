@@ -40,6 +40,7 @@ public class EmptyCollectionType implements VariableType {
         return true;
     }
 
+    // 判断是否可存储
     @Override
     public boolean isAbleToStore(Object value) {
         if (value instanceof Collection) {
@@ -49,6 +50,7 @@ public class EmptyCollectionType implements VariableType {
         return false;
     }
 
+    // 设置值
     @Override
     public void setValue(Object value, ValueFields valueFields) {
         if (EMPTY_LIST_CLASS.isInstance(value)) {
@@ -58,6 +60,7 @@ public class EmptyCollectionType implements VariableType {
         }
     }
 
+    // 获取值
     @Override
     public Object getValue(ValueFields valueFields) {
         String value = valueFields.getTextValue();

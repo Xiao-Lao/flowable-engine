@@ -20,6 +20,7 @@ import org.flowable.variable.service.impl.persistence.entity.VariableInstanceEnt
  */
 public class VariableInstanceByTaskIdMatcher extends CachedEntityMatcherAdapter<VariableInstanceEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(VariableInstanceEntity variableInstanceEntity, Object parameter) {
         return variableInstanceEntity.getTaskId() != null

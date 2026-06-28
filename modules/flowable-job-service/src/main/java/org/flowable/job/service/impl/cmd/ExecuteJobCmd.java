@@ -38,11 +38,13 @@ public class ExecuteJobCmd implements Command<Object>, Serializable {
     protected String jobId;
     protected JobServiceConfiguration jobServiceConfiguration;
 
+    // 执行操作
     public ExecuteJobCmd(String jobId, JobServiceConfiguration jobServiceConfiguration) {
         this.jobId = jobId;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Object execute(CommandContext commandContext) {
 

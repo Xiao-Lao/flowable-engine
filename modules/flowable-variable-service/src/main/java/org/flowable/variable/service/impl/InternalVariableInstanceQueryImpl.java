@@ -89,6 +89,7 @@ public class InternalVariableInstanceQueryImpl
         return this;
     }
 
+    // 处理实例ID
     @Override
     public InternalVariableInstanceQuery processInstanceId(String processInstanceId) {
         if (StringUtils.isEmpty(processInstanceId)) {
@@ -203,6 +204,7 @@ public class InternalVariableInstanceQueryImpl
         return this;
     }
 
+    // 列出符合条件的记录
     @Override
     public List<VariableInstanceEntity> list() {
         return dataManager.findVariablesInstancesByQuery(this);
@@ -283,17 +285,20 @@ public class InternalVariableInstanceQueryImpl
         return this;
     }
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(Collection<VariableInstanceEntity> databaseEntities, Collection<CachedEntity> cachedEntities,
             VariableInstanceEntity entity, Object param) {
         return isRetained(entity, (InternalVariableInstanceQueryImpl) param);
     }
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(VariableInstanceEntity entity, Object param) {
         return isRetained(entity, (InternalVariableInstanceQueryImpl) param);
     }
 
+    // 判断是否Retained
     public boolean isRetained(VariableInstanceEntity entity, InternalVariableInstanceQueryImpl param) {
 
         if (param.executionId != null && !param.executionId.equals(entity.getExecutionId())) {

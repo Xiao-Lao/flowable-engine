@@ -39,27 +39,32 @@ public class HistoryJobEntityManagerImpl
         super(jobServiceConfiguration, historyJobDataManager);
     }
 
+    // 插入记录到数据库
     @Override
     public void insert(HistoryJobEntity jobEntity, boolean fireCreateEvent) {
         doInsert(jobEntity, fireCreateEvent);
     }
 
+    // 执行条件sert
     protected boolean doInsert(HistoryJobEntity jobEntity, boolean fireCreateEvent) {
         jobEntity.setCreateTime(getClock().getCurrentTime());
         super.insert(jobEntity, fireCreateEvent);
         return true;
     }
 
+    // 根据查询条件查找记录
     @Override
     public List<HistoryJob> findHistoryJobsByQueryCriteria(HistoryJobQueryImpl jobQuery) {
         return dataManager.findHistoryJobsByQueryCriteria(jobQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findHistoryJobCountByQueryCriteria(HistoryJobQueryImpl jobQuery) {
         return dataManager.findHistoryJobCountByQueryCriteria(jobQuery);
     }
 
+    // 执行删除操作
     @Override
     public void delete(HistoryJobEntity jobEntity) {
         super.delete(jobEntity, false);
@@ -76,6 +81,7 @@ public class HistoryJobEntityManagerImpl
         }
     }
 
+    // 删除NoCascade
     @Override
     public void deleteNoCascade(HistoryJobEntity historyJobEntity) {
         super.delete(historyJobEntity);

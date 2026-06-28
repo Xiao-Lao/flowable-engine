@@ -20,6 +20,7 @@ import org.flowable.job.service.impl.persistence.entity.TimerJobEntity;
  */
 public class TimerJobsByExecutionIdMatcher extends CachedEntityMatcherAdapter<TimerJobEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(TimerJobEntity jobEntity, Object param) {
         return jobEntity.getExecutionId() != null && jobEntity.getExecutionId().equals(param); // param = executionId

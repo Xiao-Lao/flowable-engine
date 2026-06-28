@@ -33,36 +33,43 @@ public abstract class JobInfoEntityManagerImpl<T extends JobInfoEntity, DM exten
         super(jobServiceConfiguration, jobServiceConfiguration.getEngineName(), jobDataManager);
     }
 
+    // 查找作业Execute
     @Override
     public List<T> findJobsToExecute(List<String> enabledCategories, Page page) {
         return dataManager.findJobsToExecute(enabledCategories, page);
     }
 
+    // 根据执行实例ID查找关联记录
     @Override
     public List<T> findJobsByExecutionId(String executionId) {
         return dataManager.findJobsByExecutionId(executionId);
     }
 
+    // 根据流程实例ID查找关联记录
     @Override
     public List<T> findJobsByProcessInstanceId(String processInstanceId) {
         return dataManager.findJobsByProcessInstanceId(processInstanceId);
     }
 
+    // 查找已过期的作业
     @Override
     public List<T> findExpiredJobs(List<String> enabledCategories, Page page) {
         return dataManager.findExpiredJobs(enabledCategories, page);
     }
 
+    // 重置已过期的作业锁，使其可被重新获取
     @Override
     public void resetExpiredJob(String jobId) {
         dataManager.resetExpiredJob(jobId);
     }
 
+    // 批量更新记录
     @Override
     public void bulkUpdateJobLockWithoutRevisionCheck(List<T> jobEntities, String lockOwner, Date lockExpirationTime) {
         dataManager.bulkUpdateJobLockWithoutRevisionCheck(jobEntities, lockOwner, lockExpirationTime);
     }
 
+    // 更新指定部署下所有记录的租户ID
     @Override
     public void updateJobTenantIdForDeployment(String deploymentId, String newTenantId) {
         dataManager.updateJobTenantIdForDeployment(deploymentId, newTenantId);

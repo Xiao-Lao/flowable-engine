@@ -41,6 +41,7 @@ public class AcquireExternalWorkerJobsCmd implements Command<List<AcquiredExtern
     protected final ExternalWorkerJobAcquireBuilderImpl builder;
     protected final JobServiceConfiguration jobServiceConfiguration;
 
+    // 获取并锁定待处理的外部工作者作业Cmd
     public AcquireExternalWorkerJobsCmd(String workerId, int numberOfJobs, ExternalWorkerJobAcquireBuilderImpl builder,
             JobServiceConfiguration jobServiceConfiguration) {
         
@@ -50,6 +51,7 @@ public class AcquireExternalWorkerJobsCmd implements Command<List<AcquiredExtern
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public List<AcquiredExternalWorkerJob> execute(CommandContext commandContext) {
         String topic = builder.getTopic();
@@ -90,6 +92,7 @@ public class AcquireExternalWorkerJobsCmd implements Command<List<AcquiredExtern
         return acquiredJobs;
     }
 
+    // 加锁以防止并发访问
     protected void lockJob(CommandContext commandContext, JobInfoEntity job, int lockTimeInMillis) {
         GregorianCalendar gregorianCalendar = new GregorianCalendar();
         gregorianCalendar.setTime(jobServiceConfiguration.getClock().getCurrentTime());

@@ -38,45 +38,53 @@ public class MybatisHistoricTaskInstanceDataManager extends AbstractDataManager<
         this.taskServiceConfiguration = taskServiceConfiguration;
     }
     
+    // 获取托管实体类
     @Override
     public Class<? extends HistoricTaskInstanceEntity> getManagedEntityClass() {
         return HistoricTaskInstanceEntityImpl.class;
     }
 
+    // 创建新的实体实例
     @Override
     public HistoricTaskInstanceEntity create() {
         return new HistoricTaskInstanceEntityImpl();
     }
 
+    // 创建新的实体实例
     @Override
     public HistoricTaskInstanceEntity create(TaskEntity task) {
         return new HistoricTaskInstanceEntityImpl(task);
     }
 
+    // 根据父任务ID查找子任务
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricTaskInstanceEntity> findHistoricTasksByParentTaskId(String parentTaskId) {
         return getDbSqlSession().selectList("selectHistoricTasksByParentTaskId", parentTaskId);
     }
 
+    // 根据父任务ID查找子任务
     @Override
     @SuppressWarnings("unchecked")
     public List<String> findHistoricTaskIdsByParentTaskIds(Collection<String> parentTaskIds) {
         return getDbSqlSession().selectList("selectHistoricTaskIdsByParentTaskIds", createSafeInValuesList(parentTaskIds));
     }
 
+    // 根据流程实例ID查找关联记录
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricTaskInstanceEntity> findHistoricTasksByProcessInstanceId(String processInstanceId) {
         return getDbSqlSession().selectList("selectHistoricTaskInstancesByProcessInstanceId", processInstanceId);
     }
     
+    // 根据流程实例ID列表查找历史任务ID列表
     @Override
     @SuppressWarnings("unchecked")
     public List<String> findHistoricTaskIdsForProcessInstanceIds(Collection<String> processInstanceIds) {
         return getDbSqlSession().selectList("selectHistoricTaskInstanceIdsForProcessInstanceIds", createSafeInValuesList(processInstanceIds));
     }
 
+    // 根据作用域ID列表和类型查找历史任务ID列表
     @Override
     @SuppressWarnings("unchecked")
     public List<String> findHistoricTaskIdsForScopeIdsAndScopeType(Collection<String> scopeIds, String scopeType) {
@@ -87,12 +95,14 @@ public class MybatisHistoricTaskInstanceDataManager extends AbstractDataManager<
         return getDbSqlSession().selectList("selectHistoricTaskInstanceIdsForScopeIdsAndScopeType", params);
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findHistoricTaskInstanceCountByQueryCriteria(HistoricTaskInstanceQueryImpl historicTaskInstanceQuery) {
         setSafeInValueLists(historicTaskInstanceQuery);
         return (Long) getDbSqlSession().selectOne("selectHistoricTaskInstanceCountByQueryCriteria", historicTaskInstanceQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricTaskInstance> findHistoricTaskInstancesByQueryCriteria(HistoricTaskInstanceQueryImpl historicTaskInstanceQuery) {
@@ -100,6 +110,7 @@ public class MybatisHistoricTaskInstanceDataManager extends AbstractDataManager<
         return getDbSqlSession().selectList("selectHistoricTaskInstancesByQueryCriteria", historicTaskInstanceQuery, getManagedEntityClass());
     }
 
+    // 根据查询条件查找记录
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricTaskInstance> findHistoricTaskInstancesAndRelatedEntitiesByQueryCriteria(HistoricTaskInstanceQueryImpl historicTaskInstanceQuery) {
@@ -107,32 +118,38 @@ public class MybatisHistoricTaskInstanceDataManager extends AbstractDataManager<
         return getDbSqlSession().selectList("selectHistoricTaskInstancesWithRelatedEntitiesByQueryCriteria", historicTaskInstanceQuery, getManagedEntityClass());
     }
 
+    // 通过原生SQL查询记录
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricTaskInstance> findHistoricTaskInstancesByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectHistoricTaskInstanceByNativeQuery", parameterMap);
     }
 
+    // 通过原生SQL查询记录
     @Override
     public long findHistoricTaskInstanceCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectHistoricTaskInstanceCountByNativeQuery", parameterMap);
     }
     
+    // 删除历史任务实例
     @Override
     public void deleteHistoricTaskInstances(HistoricTaskInstanceQueryImpl historicTaskInstanceQuery) {
         getDbSqlSession().delete("bulkDeleteHistoricTaskInstances", historicTaskInstanceQuery, HistoricTaskInstanceEntityImpl.class);
     }
 
+    // 批量删除记录
     @Override
     public void bulkDeleteHistoricTaskInstancesForIds(Collection<String> taskIds) {
         getDbSqlSession().delete("bulkDeleteHistoricTaskInstancesForIds", createSafeInValuesList(taskIds), HistoricTaskInstanceEntityImpl.class);
     }
 
+    // 删除历史任务实例中关联不存在的流程实例的记录
     @Override
     public void deleteHistoricTaskInstancesForNonExistingProcessInstances() {
         getDbSqlSession().delete("bulkDeleteHistoricTaskInstancesForNonExistingProcessInstances", null, HistoricTaskInstanceEntityImpl.class);
     }
     
+    // 删除历史任务实例中关联不存在的案例实例的记录
     @Override
     public void deleteHistoricTaskInstancesForNonExistingCaseInstances() {
         getDbSqlSession().delete("bulkDeleteHistoricTaskInstancesForNonExistingCaseInstances", null, HistoricTaskInstanceEntityImpl.class);
@@ -143,6 +160,7 @@ public class MybatisHistoricTaskInstanceDataManager extends AbstractDataManager<
         return taskServiceConfiguration.getIdGenerator();
     }
     
+    // 设置安全IN条件值列表
     protected void setSafeInValueLists(HistoricTaskInstanceQueryImpl historicTaskInstanceQuery) {
         if (historicTaskInstanceQuery.getCandidateGroups() != null) {
             historicTaskInstanceQuery.setSafeCandidateGroups(createSafeInValuesList(historicTaskInstanceQuery.getCandidateGroups()));

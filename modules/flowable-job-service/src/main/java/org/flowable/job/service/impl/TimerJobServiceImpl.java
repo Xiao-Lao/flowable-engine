@@ -33,61 +33,73 @@ public class TimerJobServiceImpl extends ServiceImpl implements TimerJobService 
         super(jobServiceConfiguration);
     }
     
+    // 根据ID查找记录
     @Override
     public TimerJobEntity findTimerJobById(String jobId) {
         return getTimerJobEntityManager().findById(jobId);
     }
 
+    // 根据执行实例ID查找关联记录
     @Override
     public List<TimerJobEntity> findTimerJobsByExecutionId(String executionId) {
         return getTimerJobEntityManager().findJobsByExecutionId(executionId);
     }
 
+    // 根据流程实例ID查找关联记录
     @Override
     public List<TimerJobEntity> findTimerJobsByProcessInstanceId(String processInstanceId) {
         return getTimerJobEntityManager().findJobsByProcessInstanceId(processInstanceId);
     }
 
+    // 根据类型和流程定义ID查找记录
     @Override
     public List<TimerJobEntity> findJobsByTypeAndProcessDefinitionId(String type, String processDefinitionId) {
         return getTimerJobEntityManager().findJobsByTypeAndProcessDefinitionId(type, processDefinitionId);
     }
 
+    // 根据组合条件查找作业
     @Override
     public List<TimerJobEntity> findJobsByTypeAndProcessDefinitionKeyNoTenantId(String type, String processDefinitionKey) {
         return getTimerJobEntityManager().findJobsByTypeAndProcessDefinitionKeyNoTenantId(type, processDefinitionKey);
     }
 
+    // 根据组合条件查找作业
     @Override
     public List<TimerJobEntity> findJobsByTypeAndProcessDefinitionKeyAndTenantId(String type, String processDefinitionKey, String tenantId) {
         return getTimerJobEntityManager().findJobsByTypeAndProcessDefinitionKeyAndTenantId(type, processDefinitionKey, tenantId);
     }
     
+    // 调度定时作业
     @Override
     public void scheduleTimerJob(TimerJobEntity timerJob) {
         getJobManager().scheduleTimerJob(timerJob);
     }
     
+    // 将作业移入定时作业队列
     @Override
     public AbstractRuntimeJobEntity moveJobToTimerJob(JobEntity job) {
         return getJobManager().moveJobToTimerJob(job);
     }
     
+    // 创建定时作业
     @Override
     public TimerJobEntity createTimerJob() {
         return getTimerJobEntityManager().create();
     }
 
+    // 插入定时作业记录到数据库
     @Override
     public void insertTimerJob(TimerJobEntity timerJob) {
         getTimerJobEntityManager().insert(timerJob);
     }
 
+    // 删除定时作业
     @Override
     public void deleteTimerJob(TimerJobEntity timerJob) {
         getTimerJobEntityManager().delete(timerJob);
     }
 
+    // 根据执行实例ID删除关联记录
     @Override
     public void deleteTimerJobsByExecutionId(String executionId) {
         TimerJobEntityManager timerJobEntityManager = getTimerJobEntityManager();

@@ -28,11 +28,13 @@ public class BulkMoveTimerJobsToExecutableJobsCmd implements Command<Void> {
     protected JobManager jobManager;
     protected List<TimerJobEntity> timerJobs;
 
+    // 批量移动记录
     public BulkMoveTimerJobsToExecutableJobsCmd(JobManager jobManager, List<TimerJobEntity> timerJobs) {
         this.jobManager = jobManager;
         this.timerJobs = timerJobs;
     }
 
+    // 执行操作
     @Override
     public Void execute(CommandContext commandContext) {
         jobManager.bulkMoveTimerJobsToExecutableJobs(timerJobs);

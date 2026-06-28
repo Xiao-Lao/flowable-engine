@@ -39,17 +39,20 @@ public class CancelJobsCmd implements Command<Void>, Serializable {
     
     protected List<String> jobIds;
 
+    // 取消作业Cmd
     public CancelJobsCmd(List<String> jobIds, JobServiceConfiguration jobServiceConfiguration) {
         this.jobIds = jobIds;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 取消作业Cmd
     public CancelJobsCmd(String jobId, JobServiceConfiguration jobServiceConfiguration) {
         this.jobIds = new ArrayList<>();
         jobIds.add(jobId);
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Void execute(CommandContext commandContext) {
         JobEntity jobToDelete = null;

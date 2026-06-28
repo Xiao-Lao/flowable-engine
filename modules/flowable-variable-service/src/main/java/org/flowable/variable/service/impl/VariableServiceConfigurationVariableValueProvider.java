@@ -31,11 +31,13 @@ public class VariableServiceConfigurationVariableValueProvider implements Variab
         this.variableServiceConfiguration = variableServiceConfiguration;
     }
 
+    // 查找变量类型
     @Override
     public VariableType findVariableType(Object value) {
         return variableServiceConfiguration.getVariableTypes().findVariableType(value);
     }
 
+    // 创建值字段s实例
     @Override
     public ValueFields createValueFields(String name, VariableType type, Object value) {
         VariableInstanceEntity variableInstanceEntity = variableServiceConfiguration.getVariableInstanceEntityManager().create();

@@ -147,109 +147,131 @@ class EmptyVariableScope implements VariableScope {
         return null;
     }
 
+    // 不支持此操作，抛出异常
     @Override
     public void setVariable(String variableName, Object value) {
         throw new UnsupportedOperationException("Empty object, no variables can be set");
     }
 
+    // 不支持此操作，抛出异常
     @Override
     public void setVariable(String variableName, Object value, boolean fetchAllVariables) {
         throw new UnsupportedOperationException("Empty object, no variables can be set");
     }
 
+    // 不支持此操作，抛出异常
     @Override
     public Object setVariableLocal(String variableName, Object value) {
         throw new UnsupportedOperationException("Empty object, no variables can be set");
     }
 
+    // 不支持此操作，抛出异常
     @Override
     public Object setVariableLocal(String variableName, Object value, boolean fetchAllVariables) {
         throw new UnsupportedOperationException("Empty object, no variables can be set");
     }
 
+    // 不支持此操作，抛出异常
     @Override
     public void setVariables(Map<String, ? extends Object> variables) {
         throw new UnsupportedOperationException("Empty object, no variables can be set");
     }
 
+    // 不支持此操作，抛出异常
     @Override
     public void setVariablesLocal(Map<String, ? extends Object> variables) {
         throw new UnsupportedOperationException("Empty object, no variables can be set");
     }
 
+    // 判断是否有变量
     @Override
     public boolean hasVariables() {
         return false;
     }
 
+    // 判断是否有变量本地
     @Override
     public boolean hasVariablesLocal() {
         return false;
     }
 
+    // 判断是否有变量
     @Override
     public boolean hasVariable(String variableName) {
         return false;
     }
 
+    // 判断是否有变量本地
     @Override
     public boolean hasVariableLocal(String variableName) {
         return false;
     }
 
+    // 创建变量本地实例
     public void createVariableLocal(String variableName, Object value) {
         throw new UnsupportedOperationException("Empty object, no variables can be created");
     }
 
+    // 创建变量本地实例
     public void createVariablesLocal(Map<String, ? extends Object> variables) {
         throw new UnsupportedOperationException("Empty object, no variables can be created");
     }
 
+    // 移除变量
     @Override
     public void removeVariable(String variableName) {
         throw new UnsupportedOperationException("Empty object, no variables can be removed");
     }
 
+    // 移除变量本地
     @Override
     public void removeVariableLocal(String variableName) {
         throw new UnsupportedOperationException("Empty object, no variables can be removed");
     }
 
+    // 移除变量
     @Override
     public void removeVariables() {
         throw new UnsupportedOperationException("Empty object, no variables can be removed");
     }
 
+    // 移除变量本地
     @Override
     public void removeVariablesLocal() {
         throw new UnsupportedOperationException("Empty object, no variables can be removed");
     }
 
+    // 移除变量
     @Override
     public void removeVariables(Collection<String> variableNames) {
         throw new UnsupportedOperationException("Empty object, no variables can be removed");
     }
 
+    // 移除变量本地
     @Override
     public void removeVariablesLocal(Collection<String> variableNames) {
         throw new UnsupportedOperationException("Empty object, no variables can be removed");
     }
 
+    // 不支持此操作，抛出异常
     @Override
     public void setTransientVariablesLocal(Map<String, Object> transientVariables) {
         throw new UnsupportedOperationException("Empty object, no variables can be set");
     }
 
+    // 不支持此操作，抛出异常
     @Override
     public void setTransientVariableLocal(String variableName, Object variableValue) {
         throw new UnsupportedOperationException("Empty object, no variables can be set");
     }
 
+    // 不支持此操作，抛出异常
     @Override
     public void setTransientVariables(Map<String, Object> transientVariables) {
         throw new UnsupportedOperationException("Empty object, no variables can be set");
     }
 
+    // 不支持此操作，抛出异常
     @Override
     public void setTransientVariable(String variableName, Object variableValue) {
         throw new UnsupportedOperationException("Empty object, no variables can be set");
@@ -275,21 +297,25 @@ class EmptyVariableScope implements VariableScope {
         return null;
     }
 
+    // 移除瞬态变量本地
     @Override
     public void removeTransientVariableLocal(String variableName) {
         throw new UnsupportedOperationException("Empty object, no variables can be removed");
     }
 
+    // 移除瞬态变量本地
     @Override
     public void removeTransientVariablesLocal() {
         throw new UnsupportedOperationException("Empty object, no variables can be removed");
     }
 
+    // 移除瞬态变量
     @Override
     public void removeTransientVariable(String variableName) {
         throw new UnsupportedOperationException("Empty object, no variables can be removed");
     }
 
+    // 移除瞬态变量
     @Override
     public void removeTransientVariables() {
         throw new UnsupportedOperationException("Empty object, no variables can be removed");

@@ -37,6 +37,7 @@ public class UnacquireOwnedJobsCmd implements Command<Void> {
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Void execute(CommandContext commandContext) {
         JobQueryImpl jobQuery = new JobQueryImpl(commandContext, jobServiceConfiguration);
@@ -71,6 +72,7 @@ public class UnacquireOwnedJobsCmd implements Command<Void> {
         return null;
     }
 
+    // 记录日志
     protected void logJobUnlocking(Job job) {
         if (LOGGER.isDebugEnabled()) {
             LOGGER.debug("Unacquired job {} with owner {} and tenantId {}", job, lockOwner, tenantId);

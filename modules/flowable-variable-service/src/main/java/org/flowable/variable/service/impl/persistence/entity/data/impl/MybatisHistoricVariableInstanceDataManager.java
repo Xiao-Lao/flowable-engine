@@ -54,26 +54,31 @@ public class MybatisHistoricVariableInstanceDataManager extends AbstractDataMana
         this.variableServiceConfiguration = variableServiceConfiguration;
     }
     
+    // 获取托管实体类
     @Override
     public Class<? extends HistoricVariableInstanceEntity> getManagedEntityClass() {
         return HistoricVariableInstanceEntityImpl.class;
     }
 
+    // 创建新的实体实例
     @Override
     public HistoricVariableInstanceEntity create() {
         return new HistoricVariableInstanceEntityImpl();
     }
 
+    // 插入记录到数据库
     @Override
     public void insert(HistoricVariableInstanceEntity entity) {
         super.insert(entity);
     }
 
+    // 根据流程实例ID查找关联记录
     @Override
     public List<HistoricVariableInstanceEntity> findHistoricVariableInstancesByProcessInstanceId(final String processInstanceId) {
         return findHistoricVariableInstancesByProcessInstanceId(processInstanceId, null);
     }
 
+    // 根据流程实例ID查找关联记录
     @Override
     public List<HistoricVariableInstanceEntity> findHistoricVariableInstancesByProcessInstanceId(String processInstanceId, Collection<String> variableNames) {
         Map<String, Object> params = new HashMap<>();
@@ -82,32 +87,38 @@ public class MybatisHistoricVariableInstanceDataManager extends AbstractDataMana
         return getList("selectHistoricVariableInstanceByProcessInstanceId", params, historicVariableInstanceByProcInstMatcher, true);
     }
 
+    // 根据任务ID查找关联记录
     @Override
     public List<HistoricVariableInstanceEntity> findHistoricVariableInstancesByTaskId(final String taskId) {
         return getList("selectHistoricVariableInstanceByTaskId", taskId, historicVariableInstanceByTaskIdMatcher, true);
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findHistoricVariableInstanceCountByQueryCriteria(HistoricVariableInstanceQueryImpl historicProcessVariableQuery) {
         return (Long) getDbSqlSession().selectOne("selectHistoricVariableInstanceCountByQueryCriteria", historicProcessVariableQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricVariableInstance> findHistoricVariableInstancesByQueryCriteria(HistoricVariableInstanceQueryImpl historicProcessVariableQuery) {
         return getDbSqlSession().selectList("selectHistoricVariableInstanceByQueryCriteria", historicProcessVariableQuery);
     }
 
+    // 根据变量实例ID查找历史变量实例
     @Override
     public HistoricVariableInstanceEntity findHistoricVariableInstanceByVariableInstanceId(String variableInstanceId) {
         return (HistoricVariableInstanceEntity) getDbSqlSession().selectOne("selectHistoricVariableInstanceByVariableInstanceId", variableInstanceId);
     }
     
+    // 根据作用域ID和作用域类型查找记录
     @Override
     public List<HistoricVariableInstanceEntity> findHistoricalVariableInstancesByScopeIdAndScopeType(String scopeId, String scopeType) {
         return findHistoricalVariableInstancesByScopeIdAndScopeType(scopeId, scopeType, null);
     }
     
+    // 根据作用域ID和作用域类型查找记录
     @Override
     public List<HistoricVariableInstanceEntity> findHistoricalVariableInstancesByScopeIdAndScopeType(String scopeId, String scopeType,
             Collection<String> variableNames) {
@@ -118,6 +129,7 @@ public class MybatisHistoricVariableInstanceDataManager extends AbstractDataMana
         return getList("selectHistoricVariableInstanceByScopeIdAndScopeType", params, historicVariableInstanceByScopeIdAndScopeTypeMatcher, true);
     }
     
+    // 根据子作用域ID和作用域类型查找记录
     @Override
     public List<HistoricVariableInstanceEntity> findHistoricalVariableInstancesBySubScopeIdAndScopeType(String subScopeId, String scopeType) {
         Map<String, String> params = new HashMap<>(2);
@@ -126,17 +138,20 @@ public class MybatisHistoricVariableInstanceDataManager extends AbstractDataMana
         return getList("selectHistoricVariableInstanceByScopeIdAndScopeType", params, historicVariableInstanceByScopeIdAndScopeTypeMatcher, true);
     }
 
+    // 通过原生SQL查询记录
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricVariableInstance> findHistoricVariableInstancesByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectHistoricVariableInstanceByNativeQuery", parameterMap);
     }
 
+    // 通过原生SQL查询记录
     @Override
     public long findHistoricVariableInstanceCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectHistoricVariableInstanceCountByNativeQuery", parameterMap);
     }
     
+    // 批量删除记录
     @Override
     public void bulkDeleteHistoricVariableInstancesByProcessInstanceIds(Collection<String> processInstanceIds) {
         // Using HistoricVariableInstanceEntity as the entity, because the deletion order of the ByteArrayEntity is after the HistoricVariableInstanceEntity
@@ -144,6 +159,7 @@ public class MybatisHistoricVariableInstanceDataManager extends AbstractDataMana
         getDbSqlSession().delete("bulkDeleteHistoricVariableInstancesForProcessInstanceIds", createSafeInValuesList(processInstanceIds), HistoricVariableInstanceEntity.class);
     }
     
+    // 批量删除记录
     @Override
     public void bulkDeleteHistoricVariableInstancesByTaskIds(Collection<String> taskIds) {
         // Using HistoricVariableInstanceEntity as the entity, because the deletion order of the ByteArrayEntity is after the HistoricVariableInstanceEntity
@@ -151,6 +167,7 @@ public class MybatisHistoricVariableInstanceDataManager extends AbstractDataMana
         getDbSqlSession().delete("bulkDeleteHistoricVariableInstancesForTaskIds", createSafeInValuesList(taskIds), HistoricVariableInstanceEntity.class);
     }
 
+    // 批量删除记录
     @Override
     public void bulkDeleteHistoricVariableInstancesByScopeIdsAndScopeType(Collection<String> scopeIds, String scopeType) {
         Map<String, Object> params = new HashMap<>(2);
@@ -162,6 +179,7 @@ public class MybatisHistoricVariableInstanceDataManager extends AbstractDataMana
         getDbSqlSession().delete("bulkDeleteHistoricVariableInstancesForScopeIdsAndScopeType", params, HistoricVariableInstanceEntity.class);
     }
 
+    // 删除历史变量实例中关联不存在的流程实例的记录
     @Override
     public void deleteHistoricVariableInstancesForNonExistingProcessInstances() {
         // Using HistoricVariableInstanceEntity as the entity, because the deletion order of the ByteArrayEntity is after the HistoricVariableInstanceEntity
@@ -169,6 +187,7 @@ public class MybatisHistoricVariableInstanceDataManager extends AbstractDataMana
         getDbSqlSession().delete("bulkDeleteHistoricVariableInstancesForNonExistingProcessInstances", null, HistoricVariableInstanceEntity.class);
     }
 
+    // 删除历史变量实例中关联不存在的案例实例的记录
     @Override
     public void deleteHistoricVariableInstancesForNonExistingCaseInstances() {
         // Using HistoricVariableInstanceEntity as the entity, because the deletion order of the ByteArrayEntity is after the HistoricVariableInstanceEntity

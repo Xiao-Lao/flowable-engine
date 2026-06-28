@@ -20,6 +20,7 @@ import org.flowable.task.service.impl.persistence.entity.TaskEntity;
  */
 public class TasksByExecutionIdMatcher extends CachedEntityMatcherAdapter<TaskEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(TaskEntity taskEntity, Object parameter) {
         return taskEntity.getExecutionId() != null && parameter.equals(taskEntity.getExecutionId());

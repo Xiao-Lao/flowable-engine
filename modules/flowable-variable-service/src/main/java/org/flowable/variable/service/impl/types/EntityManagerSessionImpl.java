@@ -47,6 +47,7 @@ public class EntityManagerSessionImpl implements EntityManagerSession {
         this.closeEntityManager = closeEntityManager;
     }
 
+    // 刷新缓存到持久层
     @Override
     public void flush() {
         if (entityManager != null && (!handleTransactions || isTransactionActive())) {
@@ -62,6 +63,7 @@ public class EntityManagerSessionImpl implements EntityManagerSession {
         }
     }
 
+    // 判断是否事务活跃
     protected boolean isTransactionActive() {
         if (handleTransactions && entityManager.getTransaction() != null) {
             return entityManager.getTransaction().isActive();
@@ -69,6 +71,7 @@ public class EntityManagerSessionImpl implements EntityManagerSession {
         return false;
     }
 
+    // 关闭并释放资源
     @Override
     public void close() {
         if (closeEntityManager && entityManager != null && entityManager.isOpen()) {
@@ -80,6 +83,7 @@ public class EntityManagerSessionImpl implements EntityManagerSession {
         }
     }
 
+    // 获取实体管理器
     @Override
     public EntityManager getEntityManager() {
         if (entityManager == null) {
@@ -88,6 +92,7 @@ public class EntityManagerSessionImpl implements EntityManagerSession {
             if (handleTransactions) {
                 // Add transaction listeners, if transactions should be handled
                 TransactionListener jpaTransactionCommitListener = new TransactionListener() {
+                    // 执行操作
                     @Override
                     public void execute(CommandContext commandContext) {
                         if (isTransactionActive()) {
@@ -97,6 +102,7 @@ public class EntityManagerSessionImpl implements EntityManagerSession {
                 };
 
                 TransactionListener jpaTransactionRollbackListener = new TransactionListener() {
+                    // 执行操作
                     @Override
                     public void execute(CommandContext commandContext) {
                         if (isTransactionActive()) {

@@ -118,6 +118,7 @@ public class ExternalWorkerJobQueryImpl extends AbstractQuery<ExternalWorkerJobQ
         return this;
     }
 
+    // 处理实例ID
     @Override
     public ExternalWorkerJobQuery processInstanceId(String processInstanceId) {
         if (processInstanceId == null) {
@@ -141,6 +142,7 @@ public class ExternalWorkerJobQueryImpl extends AbstractQuery<ExternalWorkerJobQ
         return this;
     }
 
+    // 处理定义ID
     @Override
     public ExternalWorkerJobQuery processDefinitionId(String processDefinitionId) {
         if (processDefinitionId == null) {
@@ -154,6 +156,7 @@ public class ExternalWorkerJobQueryImpl extends AbstractQuery<ExternalWorkerJobQ
         return this;
     }
 
+    // 处理定义键
     @Override
     public ExternalWorkerJobQuery processDefinitionKey(String processDefinitionKey) {
         if (processDefinitionKey == null) {
@@ -360,6 +363,7 @@ public class ExternalWorkerJobQueryImpl extends AbstractQuery<ExternalWorkerJobQ
         return this;
     }
 
+    // 处理r类型
     @Override
     public ExternalWorkerJobQuery handlerType(String handlerType) {
         if (handlerType == null) {
@@ -373,6 +377,7 @@ public class ExternalWorkerJobQueryImpl extends AbstractQuery<ExternalWorkerJobQ
         return this;
     }
 
+    // 处理r类型
     @Override
     public ExternalWorkerJobQuery handlerTypes(Collection<String> handlerTypes) {
         if (handlerTypes == null) {
@@ -488,6 +493,7 @@ public class ExternalWorkerJobQueryImpl extends AbstractQuery<ExternalWorkerJobQ
         return this;
     }
 
+    // 加锁以防止并发访问
     @Override
     public ExternalWorkerJobQuery lockOwner(String lockOwner) {
         if (inOrStatement) {
@@ -498,6 +504,7 @@ public class ExternalWorkerJobQueryImpl extends AbstractQuery<ExternalWorkerJobQ
         return this;
     }
 
+    // 加锁以防止并发访问
     @Override
     public ExternalWorkerJobQuery locked() {
         if (inOrStatement) {
@@ -508,6 +515,7 @@ public class ExternalWorkerJobQueryImpl extends AbstractQuery<ExternalWorkerJobQ
         return this;
     }
 
+    // 解锁以释放占用
     @Override
     public ExternalWorkerJobQuery unlocked() {
         if (inOrStatement) {
@@ -550,31 +558,37 @@ public class ExternalWorkerJobQueryImpl extends AbstractQuery<ExternalWorkerJobQ
         return orderBy(JobQueryProperty.DUEDATE);
     }
 
+    // 排序数据
     @Override
     public ExternalWorkerJobQuery orderByJobCreateTime() {
         return orderBy(JobQueryProperty.CREATE_TIME);
     }
 
+    // 排序数据
     @Override
     public ExternalWorkerJobQuery orderByExecutionId() {
         return orderBy(JobQueryProperty.EXECUTION_ID);
     }
 
+    // 排序数据
     @Override
     public ExternalWorkerJobQuery orderByJobId() {
         return orderBy(JobQueryProperty.JOB_ID);
     }
 
+    // 排序数据
     @Override
     public ExternalWorkerJobQuery orderByProcessInstanceId() {
         return orderBy(JobQueryProperty.PROCESS_INSTANCE_ID);
     }
 
+    // 排序数据
     @Override
     public ExternalWorkerJobQuery orderByJobRetries() {
         return orderBy(JobQueryProperty.RETRIES);
     }
 
+    // 排序数据
     @Override
     public ExternalWorkerJobQuery orderByTenantId() {
         return orderBy(JobQueryProperty.TENANT_ID);
@@ -587,6 +601,7 @@ public class ExternalWorkerJobQueryImpl extends AbstractQuery<ExternalWorkerJobQ
         return jobServiceConfiguration.getExternalWorkerJobEntityManager().findJobCountByQueryCriteria(this);
     }
 
+    // 执行操作
     @Override
     public List<ExternalWorkerJob> executeList(CommandContext commandContext) {
         return jobServiceConfiguration.getExternalWorkerJobEntityManager().findJobsByQueryCriteria(this);
@@ -614,6 +629,7 @@ public class ExternalWorkerJobQueryImpl extends AbstractQuery<ExternalWorkerJobQ
         return handlerTypes;
     } 
 
+    // 获取Now
     public Date getNow() {
         return jobServiceConfiguration.getClock().getCurrentTime();
     }

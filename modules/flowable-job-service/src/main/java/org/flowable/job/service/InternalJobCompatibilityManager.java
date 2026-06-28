@@ -24,12 +24,16 @@ public interface InternalJobCompatibilityManager {
     
     boolean isFlowable5Job(Job job);
 
+    // 执行操作
     void executeV5Job(Job job);
     
+    // 执行操作
     void executeV5JobWithLockAndRetry(Job job);
     
+    // 删除V5作业
     void deleteV5Job(String jobId);
     
+    // 处理失败V5作业
     void handleFailedV5Job(AbstractRuntimeJobEntity job, Throwable exception);
     
 }

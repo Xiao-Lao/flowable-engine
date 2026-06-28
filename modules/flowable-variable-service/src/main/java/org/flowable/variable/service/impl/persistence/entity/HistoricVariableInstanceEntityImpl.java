@@ -57,6 +57,7 @@ public class HistoricVariableInstanceEntityImpl extends AbstractVariableServiceE
 
     }
 
+    // 获取持久化状态
     @Override
     public Object getPersistentState() {
         HashMap<String, Object> persistentState = new HashMap<>();
@@ -86,6 +87,7 @@ public class HistoricVariableInstanceEntityImpl extends AbstractVariableServiceE
         return persistentState;
     }
 
+    // 获取值
     @Override
     public Object getValue() {
         if (!variableType.isCachable() || cachedValue == null) {
@@ -104,6 +106,7 @@ public class HistoricVariableInstanceEntityImpl extends AbstractVariableServiceE
         return null;
     }
 
+    // 设置字节数据
     @Override
     public void setBytes(byte[] bytes) {
         if (byteArrayRef == null) {

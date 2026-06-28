@@ -86,6 +86,7 @@ public class JsonType implements VariableType, MutableVariableType<Object, Objec
         return true;
     }
 
+    // 获取值
     @Override
     public Object getValue(ValueFields valueFields) {
         if (valueFields.getCachedValue() != null) {
@@ -117,6 +118,7 @@ public class JsonType implements VariableType, MutableVariableType<Object, Objec
         return jsonValue;
     }
 
+    // 设置值
     @Override
     public void setValue(Object value, ValueFields valueFields) {
         if (value == null) {
@@ -140,6 +142,7 @@ public class JsonType implements VariableType, MutableVariableType<Object, Objec
         }
     }
 
+    // 仅在值变更时更新值
     @Override
     public boolean updateValueIfChanged(Object originalNode, Object originalCopyNode, VariableInstanceEntity variableInstanceEntity) {
         boolean valueChanged = false;
@@ -174,6 +177,7 @@ public class JsonType implements VariableType, MutableVariableType<Object, Objec
         }
     }
     
+    // 获取变量服务配置
     protected VariableServiceConfiguration getVariableServiceConfiguration(ValueFields valueFields) {
         String engineType = getEngineType(valueFields.getScopeType());
         Map<String, AbstractEngineConfiguration> engineConfigurationMap = Context.getCommandContext().getEngineConfigurations();
@@ -193,6 +197,7 @@ public class JsonType implements VariableType, MutableVariableType<Object, Objec
         return (VariableServiceConfiguration) engineConfiguration.getServiceConfigurations().get(EngineConfigurationConstants.KEY_VARIABLE_SERVICE_CONFIG);
     } 
     
+    // 获取Engine类型
     protected String getEngineType(String scopeType) {
         if (StringUtils.isNotEmpty(scopeType)) {
             return scopeType;
@@ -201,6 +206,7 @@ public class JsonType implements VariableType, MutableVariableType<Object, Objec
         }
     }
 
+    // 判断是否可存储
     @Override
     public boolean isAbleToStore(Object value) {
         if (value == null) {

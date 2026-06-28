@@ -42,6 +42,7 @@ public class TenantAwareExecuteAsyncRunnableFactory implements ExecuteAsyncRunna
         this.jobExecutionObservationProvider = jobExecutionObservationProvider;
     }
 
+    // 创建异步作业
     @Override
     public Runnable createExecuteAsyncRunnable(JobInfo job, JobServiceConfiguration jobServiceConfiguration) {
         return new TenantAwareExecuteAsyncRunnable(job, jobServiceConfiguration, tenantInfoHolder, tenantId, jobExecutionObservationProvider);

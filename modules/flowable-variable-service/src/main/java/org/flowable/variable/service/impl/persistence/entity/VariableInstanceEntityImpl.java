@@ -58,6 +58,7 @@ public class VariableInstanceEntityImpl extends AbstractVariableServiceEntity im
     protected boolean deleted;
 
 
+    // 获取持久化状态
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -111,6 +112,7 @@ public class VariableInstanceEntityImpl extends AbstractVariableServiceEntity im
         return byteArrayRef.getBytes(getEngineType());
     }
 
+    // 设置字节数据
     @Override
     public void setBytes(byte[] bytes) {
         ensureByteArrayRefInitialized();
@@ -122,6 +124,7 @@ public class VariableInstanceEntityImpl extends AbstractVariableServiceEntity im
         return byteArrayRef;
     }
 
+    // 确保字节数组引用条件itialized
     protected void ensureByteArrayRefInitialized() {
         if (byteArrayRef == null) {
             byteArrayRef = new ByteArrayRef();
@@ -138,6 +141,7 @@ public class VariableInstanceEntityImpl extends AbstractVariableServiceEntity im
         return cachedValue;
     }
 
+    // 设置值
     @Override
     public void setValue(Object value) {
         type.setValue(value, this);
@@ -162,6 +166,7 @@ public class VariableInstanceEntityImpl extends AbstractVariableServiceEntity im
         return name;
     }
 
+    // 获取类型名称
     @Override
     public String getTypeName() {
         if (typeName != null) {

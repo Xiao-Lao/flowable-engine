@@ -31,10 +31,12 @@ public class AcquireTimerJobsCmd implements Command<List<TimerJobEntity>> {
 
     protected AsyncExecutor asyncExecutor;
 
+    // 获取并锁定待处理的定时作业Cmd
     public AcquireTimerJobsCmd(AsyncExecutor asyncExecutor) {
         this.asyncExecutor = asyncExecutor;
     }
 
+    // 执行操作
     @Override
     public List<TimerJobEntity> execute(CommandContext commandContext) {
         JobServiceConfiguration jobServiceConfiguration = asyncExecutor.getJobServiceConfiguration();
@@ -49,6 +51,7 @@ public class AcquireTimerJobsCmd implements Command<List<TimerJobEntity>> {
         return timerJobs;
     }
 
+    // 加锁以防止并发访问
     protected void lockJob(CommandContext commandContext, TimerJobEntity job, int lockTimeInMillis, JobServiceConfiguration jobServiceConfiguration) {
 
         // This will use the regular updates flush in the DbSqlSession
@@ -60,6 +63,7 @@ public class AcquireTimerJobsCmd implements Command<List<TimerJobEntity>> {
         job.setLockExpirationTime(jobExpirationTime.getTime());
     }
 
+    // 执行计算
     protected GregorianCalendar calculateLockExpirationTime(int lockTimeInMillis, JobServiceConfiguration jobServiceConfiguration) {
         GregorianCalendar gregorianCalendar = new GregorianCalendar();
         gregorianCalendar.setTime(jobServiceConfiguration.getClock().getCurrentTime());

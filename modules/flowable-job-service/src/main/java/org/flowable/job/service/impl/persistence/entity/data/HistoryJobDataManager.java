@@ -24,8 +24,10 @@ import org.flowable.job.service.impl.persistence.entity.HistoryJobEntity;
  */
 public interface HistoryJobDataManager extends DataManager<HistoryJobEntity>, JobInfoDataManager<HistoryJobEntity> {
 
+    // 根据查询条件查找记录
     List<HistoryJob> findHistoryJobsByQueryCriteria(HistoryJobQueryImpl query);
 
+    // 根据查询条件查找记录
     long findHistoryJobCountByQueryCriteria(HistoryJobQueryImpl query);
     
 }

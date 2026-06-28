@@ -42,71 +42,85 @@ public class TaskServiceImpl extends CommonServiceImpl<TaskServiceConfiguration>
         return getTaskEntityManager().findById(id);
     }
 
+    // 根据执行实例ID查找关联记录
     @Override
     public List<TaskEntity> findTasksByExecutionId(String executionId) {
         return getTaskEntityManager().findTasksByExecutionId(executionId);
     }
 
+    // 根据流程实例ID查找关联记录
     @Override
     public List<TaskEntity> findTasksByProcessInstanceId(String processInstanceId) {
         return getTaskEntityManager().findTasksByProcessInstanceId(processInstanceId);
     }
 
+    // 根据父任务ID查找子任务
     @Override
     public List<Task> findTasksByParentTaskId(String parentTaskId) {
         return getTaskEntityManager().findTasksByParentTaskId(parentTaskId);
     }
     
+    // 根据子作用域ID和作用域类型查找记录
     @Override
     public List<TaskEntity> findTasksBySubScopeIdScopeType(String subScopeId, String scopeType) {
         return getTaskEntityManager().findTasksBySubScopeIdAndScopeType(subScopeId, scopeType);
     }
 
+    // 创建任务查询对象
     @Override
     public TaskQuery createTaskQuery(CommandExecutor commandExecutor, AbstractEngineConfiguration engineConfiguration) {
         return new TaskQueryImpl(commandExecutor, configuration, getVariableServiceConfiguration(engineConfiguration), configuration.getIdmIdentityService());
     }
 
+    // 变更任务的办理人
     @Override
     public void changeTaskAssignee(TaskEntity taskEntity, String userId) {
         getTaskEntityManager().changeTaskAssignee(taskEntity, userId);
     }
 
+    // 变更任务的负责人
     @Override
     public void changeTaskOwner(TaskEntity taskEntity, String ownerId) {
         getTaskEntityManager().changeTaskOwner(taskEntity, ownerId);
     }
 
+    // 更新指定部署下所有记录的租户ID
     @Override
     public void updateTaskTenantIdForDeployment(String deploymentId, String tenantId) {
         getTaskEntityManager().updateTaskTenantIdForDeployment(deploymentId, tenantId);
     }
 
+    // 更新任务
     @Override
     public void updateTask(TaskEntity taskEntity, boolean fireUpdateEvent) {
         getTaskEntityManager().update(taskEntity, fireUpdateEvent);
     }
     
+    // 批量更新所有记录的关联实体计数标志
     @Override
     public void updateAllTaskRelatedEntityCountFlags(boolean configProperty) {
         getTaskEntityManager().updateAllTaskRelatedEntityCountFlags(configProperty);
     }
 
+    // 创建任务实例
     @Override
     public TaskEntity createTask() {
         return getTaskEntityManager().create();
     }
 
+    // 插入任务记录到数据库
     @Override
     public void insertTask(TaskEntity taskEntity, boolean fireCreateEvent) {
         getTaskEntityManager().insert(taskEntity, fireCreateEvent);
     }
 
+    // 删除任务
     @Override
     public void deleteTask(TaskEntity task, boolean fireEvents) {
         getTaskEntityManager().delete(task, fireEvents);
     }
     
+    // 根据执行实例ID删除关联记录
     @Override
     public void deleteTasksByExecutionId(String executionId) {
         getTaskEntityManager().deleteTasksByExecutionId(executionId);
@@ -116,11 +130,13 @@ public class TaskServiceImpl extends CommonServiceImpl<TaskServiceConfiguration>
         return configuration.getTaskEntityManager();
     }
 
+    // 创建任务实例
     @Override
     public TaskEntity createTask(TaskBuilder taskBuilder) {
         return getTaskEntityManager().createTask(taskBuilder);
     }
     
+    // 获取变量服务配置
     protected VariableServiceConfiguration getVariableServiceConfiguration(AbstractEngineConfiguration engineConfiguration) {
         return (VariableServiceConfiguration) engineConfiguration.getServiceConfigurations().get(EngineConfigurationConstants.KEY_VARIABLE_SERVICE_CONFIG);
     }

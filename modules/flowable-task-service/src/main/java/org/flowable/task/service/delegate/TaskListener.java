@@ -18,5 +18,6 @@ package org.flowable.task.service.delegate;
  */
 public interface TaskListener extends BaseTaskListener {
 
+    // 发送通知
     void notify(DelegateTask delegateTask);
 }

@@ -24,18 +24,25 @@ import org.flowable.job.service.impl.persistence.entity.SuspendedJobEntity;
  */
 public interface SuspendedJobDataManager extends DataManager<SuspendedJobEntity> {
 
+    // 根据关联ID查找作业
     SuspendedJobEntity findJobByCorrelationId(String correlationId);
 
+    // 根据执行实例ID查找关联记录
     List<SuspendedJobEntity> findJobsByExecutionId(String executionId);
 
+    // 根据流程实例ID查找关联记录
     List<SuspendedJobEntity> findJobsByProcessInstanceId(String processInstanceId);
     
+    // 根据子作用域ID和作用域类型查找记录
     List<SuspendedJobEntity> findJobsBySubScopeId(String subScopeId);
 
+    // 根据查询条件查找记录
     List<Job> findJobsByQueryCriteria(SuspendedJobQueryImpl jobQuery);
 
+    // 根据查询条件查找记录
     long findJobCountByQueryCriteria(SuspendedJobQueryImpl jobQuery);
 
+    // 更新指定部署下所有记录的租户ID
     void updateJobTenantIdForDeployment(String deploymentId, String newTenantId);
     
 }

@@ -40,11 +40,13 @@ public class ExecuteAsyncJobCmd implements Command<Object>, Serializable {
     protected JobInfoEntityManager<? extends JobInfoEntity> jobEntityManager;
     protected JobServiceConfiguration jobServiceConfiguration;
 
+    // 执行操作
     public ExecuteAsyncJobCmd(String jobId, JobServiceConfiguration jobServiceConfiguration) {
         this.jobId = jobId;
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
     
+    // 执行操作
     public ExecuteAsyncJobCmd(String jobId, JobInfoEntityManager<? extends JobInfoEntity> jobEntityManager,
             JobServiceConfiguration jobServiceConfiguration) {
         
@@ -53,6 +55,7 @@ public class ExecuteAsyncJobCmd implements Command<Object>, Serializable {
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行操作
     @Override
     public Object execute(CommandContext commandContext) {
         

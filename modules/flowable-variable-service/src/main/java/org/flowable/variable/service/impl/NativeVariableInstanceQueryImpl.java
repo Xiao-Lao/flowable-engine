@@ -45,6 +45,7 @@ public class NativeVariableInstanceQueryImpl extends AbstractNativeQuery<NativeV
         return variableServiceConfiguration.getVariableInstanceEntityManager().findVariableInstancesByNativeQuery(parameterMap);
     }
 
+    // 执行计数查询并返回结果
     @Override
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
         return variableServiceConfiguration.getVariableInstanceEntityManager().findVariableInstanceCountByNativeQuery(parameterMap);

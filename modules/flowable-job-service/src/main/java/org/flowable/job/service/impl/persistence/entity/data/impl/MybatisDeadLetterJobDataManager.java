@@ -43,21 +43,25 @@ public class MybatisDeadLetterJobDataManager extends AbstractDataManager<DeadLet
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
     
+    // 获取托管实体类
     @Override
     public Class<? extends DeadLetterJobEntity> getManagedEntityClass() {
         return DeadLetterJobEntityImpl.class;
     }
 
+    // 创建新的实体实例
     @Override
     public DeadLetterJobEntity create() {
         return new DeadLetterJobEntityImpl();
     }
 
+    // 根据关联ID查找作业
     @Override
     public DeadLetterJobEntity findJobByCorrelationId(String correlationId) {
         return getEntity("selectDeadLetterJobByCorrelationId", correlationId, deadLetterByCorrelationIdMatcher, true);
     }
 
+    // 根据查询条件查找记录
     @Override
     @SuppressWarnings("unchecked")
     public List<Job> findJobsByQueryCriteria(DeadLetterJobQueryImpl jobQuery) {
@@ -65,11 +69,13 @@ public class MybatisDeadLetterJobDataManager extends AbstractDataManager<DeadLet
         return getDbSqlSession().selectList(query, jobQuery);
     }
 
+    // 根据查询条件查找记录
     @Override
     public long findJobCountByQueryCriteria(DeadLetterJobQueryImpl jobQuery) {
         return (Long) getDbSqlSession().selectOne("selectDeadLetterJobCountByQueryCriteria", jobQuery);
     }
 
+    // 根据执行实例ID查找关联记录
     @Override
     public List<DeadLetterJobEntity> findJobsByExecutionId(String executionId) {
         DbSqlSession dbSqlSession = getDbSqlSession();
@@ -82,12 +88,14 @@ public class MybatisDeadLetterJobDataManager extends AbstractDataManager<DeadLet
         return getList(dbSqlSession, "selectDeadLetterJobsByExecutionId", executionId, deadLetterByExecutionIdMatcher, true);
     }
     
+    // 根据流程实例ID查找关联记录
     @Override
     @SuppressWarnings("unchecked")
     public List<DeadLetterJobEntity> findJobsByProcessInstanceId(final String processInstanceId) {
         return getDbSqlSession().selectList("selectDeadLetterJobsByProcessInstanceId", processInstanceId);
     }
 
+    // 更新指定部署下所有记录的租户ID
     @Override
     public void updateJobTenantIdForDeployment(String deploymentId, String newTenantId) {
         HashMap<String, Object> params = new HashMap<>();

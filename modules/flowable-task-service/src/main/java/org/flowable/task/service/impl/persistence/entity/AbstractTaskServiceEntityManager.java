@@ -30,6 +30,7 @@ public abstract class AbstractTaskServiceEntityManager<EntityImpl extends Entity
         super(taskServiceConfiguration, taskServiceConfiguration.getEngineName(), dataManager);
     }
 
+    // 创建实体事件实例
     @Override
     protected FlowableEntityEvent createEntityEvent(FlowableEngineEventType eventType, Entity entity) {
         return FlowableTaskEventBuilder.createEntityEvent(eventType, entity);

@@ -25,6 +25,7 @@ import org.flowable.variable.service.impl.persistence.entity.VariableInstanceEnt
  */
 public class CountingTaskUtil {
 
+    // 处理Delete变量实例实体计数
     public static void handleDeleteVariableInstanceEntityCount(VariableInstanceEntity variableInstance, boolean fireDeleteEvent,
             TaskServiceConfiguration taskServiceConfiguration) {
         
@@ -45,6 +46,7 @@ public class CountingTaskUtil {
         }
     }
 
+    // 处理条件sert变量实例实体计数
     public static void handleInsertVariableInstanceEntityCount(VariableInstanceEntity variableInstance, TaskServiceConfiguration taskServiceConfiguration) {
         if (variableInstance.getTaskId() != null && isTaskRelatedEntityCountEnabledGlobally(taskServiceConfiguration)) {
             CountingTaskEntity countingTaskEntity = (CountingTaskEntity) taskServiceConfiguration.getTaskEntityManager().findById(variableInstance.getTaskId());
@@ -65,6 +67,7 @@ public class CountingTaskUtil {
         return taskServiceConfiguration.isEnableTaskRelationshipCounts();
     }
 
+    // 判断是否任务相关实体计数已启用
     public static boolean isTaskRelatedEntityCountEnabled(TaskEntity taskEntity, TaskServiceConfiguration taskServiceConfiguration) {
         if (taskEntity instanceof CountingTaskEntity) {
             return isTaskRelatedEntityCountEnabled((CountingTaskEntity) taskEntity, taskServiceConfiguration);

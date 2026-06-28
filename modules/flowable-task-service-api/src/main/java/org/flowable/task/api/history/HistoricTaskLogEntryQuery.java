@@ -29,8 +29,10 @@ public interface HistoricTaskLogEntryQuery extends Query<HistoricTaskLogEntryQue
 
     HistoricTaskLogEntryQuery userId(String userId);
 
+    // 处理实例ID
     HistoricTaskLogEntryQuery processInstanceId(String processInstanceId);
 
+    // 处理定义ID
     HistoricTaskLogEntryQuery processDefinitionId(String processDefinitionId);
 
     HistoricTaskLogEntryQuery scopeId(String scopeId);
@@ -55,7 +57,9 @@ public interface HistoricTaskLogEntryQuery extends Query<HistoricTaskLogEntryQue
 
     HistoricTaskLogEntryQuery toLogNumber(long toLogNumber);
 
+    // 排序数据
     HistoricTaskLogEntryQuery orderByLogNumber();
 
+    // 排序数据
     HistoricTaskLogEntryQuery orderByTimeStamp();
 }
