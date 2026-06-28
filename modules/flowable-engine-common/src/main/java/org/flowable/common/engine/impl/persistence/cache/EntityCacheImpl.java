@@ -40,6 +40,7 @@ public class EntityCacheImpl implements EntityCache {
         return cachedObject;
     }
 
+    // 在一级缓存中按类型和ID查找实体
     @Override
     @SuppressWarnings("unchecked")
     public <T> T findInCache(Class<T> entityClass, String id) {
@@ -70,6 +71,7 @@ public class EntityCacheImpl implements EntityCache {
         return null;
     }
 
+    // 从缓存中移除指定实体
     @Override
     public void cacheRemove(Class<?> entityClass, String entityId) {
         Map<String, CachedEntity> classCache = cachedObjects.get(entityClass);
@@ -88,6 +90,7 @@ public class EntityCacheImpl implements EntityCache {
         return null;
     }
 
+    // 在一级缓存中按类型和ID查找实体
     @Override
     @SuppressWarnings("unchecked")
     public <T> List<T> findInCache(Class<T> entityClass) {

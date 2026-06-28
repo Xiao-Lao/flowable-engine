@@ -35,6 +35,7 @@ public class GetPropertiesCmd implements Command<Map<String, String>>, Serializa
         this.engineType = engineType;
     }
 
+    // 查询所有引擎属性键值对
     @Override
     public Map<String, String> execute(CommandContext commandContext) {
         List<PropertyEntity> propertyEntities = commandContext.getEngineConfigurations().get(engineType).getPropertyEntityManager().findAll();

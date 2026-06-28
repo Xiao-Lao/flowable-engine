@@ -38,6 +38,7 @@ public class EnsureCleanDbUtils {
 
     protected static final String DB_CHANGELOG_TABLE = "DATABASECHANGELOG";
 
+    // 测试后检查数据库是否清空，若有残留数据则输出详情并清理
     public static void assertAndEnsureCleanDb(
             String testName,
             Logger logger, AbstractEngineConfiguration engineConfiguration,
@@ -48,6 +49,7 @@ public class EnsureCleanDbUtils {
         assertAndEnsureCleanDb(testName, logger, engineConfiguration, tableNamesExcludedFromDbCleanCheck, hasNoException, dropAndRecreateDbCommandToUse);
     }
 
+    // 测试后检查数据库是否清空，若有残留数据则输出详情并清理
     public static void assertAndEnsureCleanDb(String testName, Logger logger, AbstractEngineConfiguration engineConfiguration,
             Collection<String> tableNamesExcludedFromDbCleanCheck, boolean hasNoException, Command<Void> dropAndRecreateDbCommand) {
         logger.debug("verifying that db is clean after test");

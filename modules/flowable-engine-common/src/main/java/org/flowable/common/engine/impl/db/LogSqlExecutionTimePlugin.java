@@ -55,6 +55,7 @@ public class LogSqlExecutionTimePlugin implements Interceptor {
     
     private static final Logger LOGGER = LoggerFactory.getLogger(LogSqlExecutionTimePlugin.class);
 
+    // 拦截MyBatis SQL执行，记录执行时间用于性能分析
     @Override
     public Object intercept(Invocation invocation) throws Throwable {
         long startTime = System.currentTimeMillis();

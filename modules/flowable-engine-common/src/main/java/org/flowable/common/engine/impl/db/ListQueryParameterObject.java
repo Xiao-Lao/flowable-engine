@@ -85,6 +85,7 @@ public class ListQueryParameterObject {
         this.maxResults = maxResults;
     }
     
+    // 添加排序条件到查询参数
     public void addOrder(String column, String sortOrder, NullHandlingOnOrder nullHandlingOnOrder) {
         
         if (orderByCollection == null) {

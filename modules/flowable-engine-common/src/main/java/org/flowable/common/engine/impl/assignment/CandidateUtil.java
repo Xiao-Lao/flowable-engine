@@ -24,6 +24,7 @@ import org.flowable.common.engine.impl.util.JsonUtil;
 
 public class CandidateUtil {
 
+    // 从逗号分隔的候选人字符串中提取候选人列表，支持EL表达式
     public static Collection<String> extractCandidates(Object value) {
         if (value instanceof Collection) {
             return (Collection<String>) value;

@@ -50,6 +50,7 @@ public class FlowableMailClientCreator {
         return createMailClient(serverConfiguration, serverInfo, fallbackServerInfo);
     }
 
+    // 根据配置创建邮件客户端实例
     protected static FlowableMailClient createMailClient(MailServerConfiguration serverConfiguration, MailServerInfo serverInfo,
             MailServerInfo fallbackServerInfo) {
         MailDefaultsConfiguration defaultsConfiguration = createMailDefaultsConfiguration(serverInfo, fallbackServerInfo);
@@ -94,6 +95,7 @@ public class FlowableMailClientCreator {
         return value;
     }
 
+    // 获取邮件强制接收人，用于测试环境
     protected static Collection<String> getForceTo(MailServerInfo serverInfo, MailServerInfo fallbackServerInfo) {
         String forceTo = null;
         if (serverInfo != null) {

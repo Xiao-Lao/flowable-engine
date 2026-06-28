@@ -43,6 +43,7 @@ public class SchemaOperationsEngineBuild implements Command<Void> {
         this.schemaOperation = schemaOperation;
     }
 
+    // 引擎启动时根据databaseSchemaUpdate策略执行DDL操作
     @Override
     public Void execute(CommandContext commandContext) {
 

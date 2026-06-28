@@ -29,6 +29,7 @@ public class GetLockValueCmd implements Command<String> {
         this.engineType = engineType;
     }
 
+    // 查询指定锁的当前值
     @Override
     public String execute(CommandContext commandContext) {
         PropertyEntity lockProperty = commandContext.getEngineConfigurations().get(engineType).getPropertyEntityManager().findById(lockName);

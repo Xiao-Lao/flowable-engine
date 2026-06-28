@@ -38,6 +38,7 @@ public class LoggingSessionUtil {
     protected static TimeZone utcTimeZone = TimeZone.getTimeZone("UTC");
     protected static StrongUuidGenerator idGenerator = new StrongUuidGenerator();
     
+    // 向日志会话添加格式化的日志数据
     public static void addLoggingData(String type, String message, String scopeId, String subScopeId, String scopeType, 
             String scopeDefinitionId, String elementId, String elementName, String elementType, String elementSubType, 
             String engineType, ObjectMapper objectMapper) {
@@ -54,6 +55,7 @@ public class LoggingSessionUtil {
         addLoggingData(type, loggingNode, engineType);
     }
     
+    // 向日志会话添加格式化的日志数据
     public static void addLoggingData(String type, String message, String engineType, ObjectMapper objectMapper) {
         ObjectNode loggingNode = objectMapper.createObjectNode();
         loggingNode.put("message", message);
@@ -84,6 +86,7 @@ public class LoggingSessionUtil {
         addLoggingData(type, loggingNode, engineType);
     }
     
+    // 向日志会话添加格式化的日志数据
     public static void addLoggingData(String type, ObjectNode data, String engineType) {
         data.put(ID, idGenerator.getNextId());
         data.put(TIMESTAMP, formatDate(new Date()));
@@ -93,6 +96,7 @@ public class LoggingSessionUtil {
         loggingSession.addLoggingData(type, data, engineType);
     }
     
+    // 填充日志数据的通用字段
     public static ObjectNode fillLoggingData(String message, String scopeId, String subScopeId, String scopeType, 
             String scopeDefinitionId, String elementId, String elementName, String elementType, String elementSubType, ObjectMapper objectMapper) {
         
@@ -118,6 +122,7 @@ public class LoggingSessionUtil {
         return loggingNode;
     }
     
+    // 填充日志数据的通用字段
     public static ObjectNode fillLoggingData(String message, String scopeId, String subScopeId, String scopeType, ObjectMapper objectMapper) {
         ObjectNode loggingNode = objectMapper.createObjectNode();
         loggingNode.put("message", message);

@@ -26,6 +26,7 @@ public class TransactionCommandContextCloseListener implements CommandContextClo
         this.transactionContext = transactionContext;
     }
 
+    // 命令上下文关闭时提交事务上下文
     @Override
     public void closing(CommandContext commandContext) {
 
@@ -41,6 +42,7 @@ public class TransactionCommandContextCloseListener implements CommandContextClo
 
     }
 
+    // 命令上下文关闭失败时回滚事务上下文
     @Override
     public void closeFailure(CommandContext commandContext) {
         transactionContext.rollback();

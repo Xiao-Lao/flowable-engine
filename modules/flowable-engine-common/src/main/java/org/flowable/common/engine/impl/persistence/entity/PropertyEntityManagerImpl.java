@@ -30,6 +30,7 @@ public class PropertyEntityManagerImpl
         super(engineConfiguration, propertyDataManager);
     }
 
+    // 查询所有引擎属性
     @Override
     public List<PropertyEntity> findAll() {
         return dataManager.findAll();

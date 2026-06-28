@@ -51,11 +51,13 @@ public class ChangeTenantIdBuilderImpl implements ChangeTenantIdBuilder {
         return this;
     }
 
+    // 模拟租户ID变更操作并返回影响统计
     @Override
     public ChangeTenantIdResult simulate() {
         return changeTenantIdManager.simulate(this);
     }
 
+    // 执行实际的租户ID变更操作
     @Override
     public ChangeTenantIdResult complete() {
         return changeTenantIdManager.complete(this);

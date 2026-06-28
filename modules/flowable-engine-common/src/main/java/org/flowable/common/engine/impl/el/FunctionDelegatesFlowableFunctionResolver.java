@@ -41,6 +41,7 @@ public class FunctionDelegatesFlowableFunctionResolver implements FlowableFuncti
         }
     }
 
+    // 遍历所有函数代理查找匹配的EL函数
     @Override
     public Method resolveFunction(String prefix, String localName) throws NoSuchMethodException {
         String functionName = prefix + ":" + localName;
@@ -53,6 +54,7 @@ public class FunctionDelegatesFlowableFunctionResolver implements FlowableFuncti
 
     }
 
+    // 遍历所有函数代理查找匹配的EL函数
     protected Method resolveFunction(FlowableFunctionDelegate functionDelegate, String prefix, String localName) throws NoSuchMethodException {
         return functionDelegate != null ? functionDelegate.functionMethod(prefix, localName) : null;
     }

@@ -55,6 +55,7 @@ public class InputStreamSource implements StreamSource {
         return "InputStream";
     }
 
+    // 将输入流全部读取为字节数组
     public byte[] getBytesFromInputStream(InputStream inStream) throws IOException {
         long length = inStream.available();
         byte[] bytes = new byte[(int) length];

@@ -32,6 +32,7 @@ public class ThreadLocalTenantContext implements TenantContext {
         this.tenantId.set(new Tenant(tenantId));
     }
 
+    // 清除当前线程的租户ID
     @Override
     public void clearTenantId() {
         tenantId.remove();

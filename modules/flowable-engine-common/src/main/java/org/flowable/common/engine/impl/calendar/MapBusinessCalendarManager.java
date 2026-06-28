@@ -36,6 +36,7 @@ public class MapBusinessCalendarManager implements BusinessCalendarManager {
         this.businessCalendars = new HashMap<>(businessCalendars);
     }
 
+    // 根据名称获取对应的业务日历实现
     @Override
     public BusinessCalendar getBusinessCalendar(String businessCalendarRef) {
         BusinessCalendar businessCalendar = businessCalendars.get(businessCalendarRef);

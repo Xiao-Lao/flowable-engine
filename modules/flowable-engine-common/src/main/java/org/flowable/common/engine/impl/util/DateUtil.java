@@ -76,6 +76,7 @@ public class DateUtil {
         return Date.from(defaultDateFormatter.parse(dateString, Instant::from));
     }
 
+    // 将日期字符串解析为Calendar对象，支持时区
     public static Calendar parseCalendar(String dateString, ZoneId zoneId) {
         return GregorianCalendar.from(defaultDateFormatter.withZone(zoneId).parse(dateString, ZonedDateTime::from));
     }

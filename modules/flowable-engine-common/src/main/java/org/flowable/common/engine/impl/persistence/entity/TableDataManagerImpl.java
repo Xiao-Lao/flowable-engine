@@ -134,12 +134,14 @@ public class TableDataManagerImpl implements TableDataManager {
         return schema;
     }
 
+    // 查询各数据库表的记录数
     protected long getTableCount(String tableName) {
         LOGGER.debug("selecting table count for {}", tableName);
         Long count = (Long) getDbSqlSession().selectOne("org.flowable.common.engine.impl.TablePageMap.selectTableCount", Collections.singletonMap("tableName", tableName));
         return count;
     }
 
+    // 分页查询指定表的数据
     @Override
     @SuppressWarnings("unchecked")
     public TablePage getTablePage(TablePageQueryImpl tablePageQuery, int firstResult, int maxResults) {
@@ -157,6 +159,7 @@ public class TableDataManagerImpl implements TableDataManager {
         return tablePage;
     }
 
+    // 获取指定表的列名和列类型等元数据
     @Override
     public TableMetaData getTableMetaData(String tableName) {
         TableMetaData result = new TableMetaData();

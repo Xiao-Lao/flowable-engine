@@ -69,6 +69,7 @@ public class DefaultExpressionManager implements ExpressionManager {
         this.beans = beans;
     }
 
+    // 将字符串表达式编译为可执行的Expression对象
     @Override
     public Expression createExpression(String text) {
         

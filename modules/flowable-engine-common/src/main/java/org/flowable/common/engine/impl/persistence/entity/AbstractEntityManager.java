@@ -47,11 +47,13 @@ public abstract class AbstractEntityManager<EntityImpl extends Entity, DM extend
         return getDataManager().create();
     }
 
+    // 插入实体并触发创建事件
     @Override
     public void insert(EntityImpl entity) {
         insert(entity, true);
     }
 
+    // 插入实体并触发创建事件
     @Override
     public void insert(EntityImpl entity, boolean fireCreateEvent) {
         getDataManager().insert(entity);
@@ -68,11 +70,13 @@ public abstract class AbstractEntityManager<EntityImpl extends Entity, DM extend
         }
     }
 
+    // 更新实体并触发更新事件
     @Override
     public EntityImpl update(EntityImpl entity) {
         return update(entity, true);
     }
 
+    // 更新实体并触发更新事件
     @Override
     public EntityImpl update(EntityImpl entity, boolean fireUpdateEvent) {
         EntityImpl updatedEntity = getDataManager().update(entity);
@@ -89,17 +93,20 @@ public abstract class AbstractEntityManager<EntityImpl extends Entity, DM extend
         }
     }
 
+    // 删除实体并触发删除事件
     @Override
     public void delete(String id) {
         EntityImpl entity = findById(id);
         delete(entity);
     }
 
+    // 删除实体并触发删除事件
     @Override
     public void delete(EntityImpl entity) {
         delete(entity, true);
     }
 
+    // 删除实体并触发删除事件
     @Override
     public void delete(EntityImpl entity, boolean fireDeleteEvent) {
         getDataManager().delete(entity);

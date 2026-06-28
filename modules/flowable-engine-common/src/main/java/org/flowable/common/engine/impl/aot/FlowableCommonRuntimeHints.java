@@ -23,6 +23,7 @@ import org.springframework.aot.hint.RuntimeHintsRegistrar;
  */
 public class FlowableCommonRuntimeHints implements RuntimeHintsRegistrar {
 
+    // 注册GraalVM原生编译所需的反射和资源提示
     @Override
     public void registerHints(RuntimeHints hints, ClassLoader classLoader) {
         ResourceHints resourceHints = hints.resources();

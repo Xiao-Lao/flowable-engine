@@ -35,11 +35,13 @@ public class VariableContainerWrapper implements VariableContainer {
         }
     }
 
+    // 检查包装的变量容器中是否存在指定变量
     @Override
     public boolean hasVariable(String variableName) {
         return variables.containsKey(variableName);
     }
 
+    // 从包装的变量容器中获取变量值
     @Override
     public Object getVariable(String variableName) {
         return variables.get(variableName);

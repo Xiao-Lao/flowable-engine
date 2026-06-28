@@ -28,6 +28,7 @@ public class DurationBusinessCalendar extends BusinessCalendarImpl {
         super(clockReader);
     }
 
+    // 解析ISO 8601持续时间表达式计算到期日
     @Override
     public Date resolveDuedate(String duedate, int maxIterations) {
         try {

@@ -28,6 +28,7 @@ public class LoggingSessionFactory implements SessionFactory {
         return LoggingSession.class;
     }
 
+    // 创建日志会话实例
     @Override
     public Session openSession(CommandContext commandContext) {
         return new LoggingSession(commandContext, loggingListener, objectMapper);

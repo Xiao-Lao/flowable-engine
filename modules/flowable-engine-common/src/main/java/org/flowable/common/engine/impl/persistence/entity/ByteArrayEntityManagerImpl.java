@@ -38,6 +38,7 @@ public class ByteArrayEntityManagerImpl
         return dataManager.findAll();
     }
 
+    // 根据ID删除字节数组实体
     @Override
     public void deleteByteArrayById(String byteArrayEntityId) {
         dataManager.deleteByteArrayNoRevisionCheck(byteArrayEntityId);

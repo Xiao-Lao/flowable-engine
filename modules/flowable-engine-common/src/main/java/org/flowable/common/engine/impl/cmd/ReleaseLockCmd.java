@@ -33,6 +33,7 @@ public class ReleaseLockCmd implements Command<Void> {
         this.delete = delete;
     }
 
+    // 释放数据库中指定名称的锁
     @Override
     public Void execute(CommandContext commandContext) {
         PropertyEntityManager propertyEntityManager = commandContext.getEngineConfigurations().get(engineType).getPropertyEntityManager();

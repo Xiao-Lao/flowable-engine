@@ -96,6 +96,7 @@ public class DefaultAsyncTaskExecutor implements AsyncTaskExecutor {
         }, executorService);
     }
 
+    // 创建并启动线程池执行器
     public void start() {
         if (executorService == null) {
             this.executorService = initializeExecutor();
@@ -103,6 +104,7 @@ public class DefaultAsyncTaskExecutor implements AsyncTaskExecutor {
         }
     }
 
+    // 关闭线程池，等待任务完成后强制终止
     @Override
     public void shutdown() {
         if (executorService != null && executorNeedsShutdown) {

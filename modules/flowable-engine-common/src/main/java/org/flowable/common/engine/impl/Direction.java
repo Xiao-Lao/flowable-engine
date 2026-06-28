@@ -37,6 +37,7 @@ public class Direction {
         return name;
     }
 
+    // 根据方向名称查找对应的Direction实例
     public static Direction findByName(String directionName) {
         return directions.get(directionName);
     }

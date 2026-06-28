@@ -31,6 +31,7 @@ public class SpringBeanFactoryProxyMap implements Map<Object, Object> {
         this.beanFactory = beanFactory;
     }
 
+    // 延迟从Spring BeanFactory中按名称获取Bean
     @Override
     public Object get(Object key) {
         if ((key == null) || !String.class.isAssignableFrom(key.getClass())) {
@@ -39,6 +40,7 @@ public class SpringBeanFactoryProxyMap implements Map<Object, Object> {
         return beanFactory.getBean((String) key);
     }
 
+    // 检查Spring BeanFactory中是否包含指定名称的Bean
     @Override
     public boolean containsKey(Object key) {
         if ((key == null) || !String.class.isAssignableFrom(key.getClass())) {

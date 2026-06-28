@@ -89,6 +89,7 @@ public class AdvancedCycleBusinessCalendar extends CycleBusinessCalendar {
         this.defaultScheduleVersion = defaultScheduleVersion;
     }
 
+    // 解析周期表达式并计算下一个到期日
     @Override
     public Date resolveDuedate(String duedateDescription, int maxIterations) {
         LOGGER.info("Resolving Due Date: {}", duedateDescription);

@@ -38,6 +38,7 @@ public class LoggingSessionCommandContextCloseListener implements CommandContext
         this.objectMapper = objectMapper;
     }
     
+    // 命令上下文关闭时刷新日志会话
     @Override
     public void closing(CommandContext commandContext) {
         // nothing to do

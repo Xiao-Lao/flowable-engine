@@ -43,6 +43,7 @@ public class LoggingSession implements Session {
         this.commandContextCloseListener = new LoggingSessionCommandContextCloseListener(this, loggingListener, objectMapper); 
     }
     
+    // 添加日志数据到当前日志会话
     public void addLoggingData(String type, ObjectNode data, String engineType) {
         if (loggingData == null) {
             loggingData = new ArrayList<>();
@@ -62,6 +63,7 @@ public class LoggingSession implements Session {
         loggingData.add(data);
     }
     
+    // 将收集的日志数据通过监听器批量发送
     @Override
     public void flush() {
 

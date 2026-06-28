@@ -59,6 +59,7 @@ public class FlowableEventDispatcherImpl implements FlowableEventDispatcher {
         eventSupport.removeEventListener(listenerToRemove);
     }
 
+    // 将事件分发给所有已注册的监听器
     @Override
     public void dispatchEvent(FlowableEvent event, String engineType) {
         if (enabled) {

@@ -26,6 +26,7 @@ public class VariableListenerSession implements Session {
     
     protected Map<String, List<VariableListenerSessionData>> variableData;
 
+    // 记录变量变更数据，供flush时触发变量监听器
     public void addVariableData(String variableName, String changeType, String scopeId, String scopeType, String scopeDefinitionId) {
         if (variableData == null) {
             variableData = new LinkedHashMap<>();
@@ -39,6 +40,7 @@ public class VariableListenerSession implements Session {
         variableData.get(variableName).add(sessionData);
     }
     
+    // 触发所有已记录的变量变更对应的监听器
     @Override
     public void flush() {
 

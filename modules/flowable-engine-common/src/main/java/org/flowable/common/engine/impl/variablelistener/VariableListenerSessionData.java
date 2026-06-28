@@ -62,9 +62,11 @@ public class VariableListenerSessionData {
     public void setScopeDefinitionId(String scopeDefinitionId) {
         this.scopeDefinitionId = scopeDefinitionId;
     }
+    // 检查指定元素是否已被处理过
     public boolean containsProcessedElementId(String elementId) {
         return this.processedElementIds.contains(elementId);
     }
+    // 标记指定元素为已处理
     public void addProcessedElementId(String elementId) {
         this.processedElementIds.add(elementId);
     }

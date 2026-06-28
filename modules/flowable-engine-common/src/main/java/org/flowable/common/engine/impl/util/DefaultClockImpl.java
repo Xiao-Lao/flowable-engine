@@ -48,6 +48,7 @@ public class DefaultClockImpl implements org.flowable.common.engine.impl.runtime
         CURRENT_TIME = currentTime;
     }
 
+    // 重置为系统时钟，清除自定义时间设置
     @Override
     public void reset() {
         CURRENT_TIME = null;
@@ -67,6 +68,7 @@ public class DefaultClockImpl implements org.flowable.common.engine.impl.runtime
         return (Calendar) CURRENT_TIME.clone();
     }
 
+    // 获取当前时间的Calendar表示
     @Override
     public Calendar getCurrentCalendar(TimeZone timeZone) {
         return TimeZoneUtil.convertToTimeZone(getCurrentCalendar(), timeZone);

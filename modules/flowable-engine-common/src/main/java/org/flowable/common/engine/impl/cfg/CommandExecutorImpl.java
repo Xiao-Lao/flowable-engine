@@ -46,11 +46,13 @@ public class CommandExecutorImpl implements CommandExecutor {
         return defaultConfig;
     }
 
+    // 通过拦截器链执行命令
     @Override
     public <T> T execute(Command<T> command) {
         return execute(defaultConfig, command);
     }
 
+    // 通过拦截器链执行命令
     @Override
     public <T> T execute(CommandConfig config, Command<T> command) {
         return first.execute(config, command, this);

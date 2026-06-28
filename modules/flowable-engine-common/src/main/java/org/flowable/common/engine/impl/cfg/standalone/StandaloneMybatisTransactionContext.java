@@ -61,6 +61,7 @@ public class StandaloneMybatisTransactionContext implements TransactionContext {
         transactionListeners.add(transactionListener);
     }
 
+    // 提交事务：先按优先级执行事务监听器，再提交MyBatis会话
     @Override
     public void commit() {
 
@@ -115,6 +116,7 @@ public class StandaloneMybatisTransactionContext implements TransactionContext {
         }
     }
 
+    // 回滚MyBatis会话事务
     @Override
     public void rollback() {
         try {

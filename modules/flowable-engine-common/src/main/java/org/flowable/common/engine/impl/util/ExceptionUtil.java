@@ -21,6 +21,7 @@ public class ExceptionUtil {
         throw (E) t;
     }
 
+    // 递归检查异常链中是否包含指定类型的异常
     public static boolean containsCause(Throwable chain, Class<? extends Throwable> exceptionType) {
         Throwable exception = chain;
         while (exception != null) {

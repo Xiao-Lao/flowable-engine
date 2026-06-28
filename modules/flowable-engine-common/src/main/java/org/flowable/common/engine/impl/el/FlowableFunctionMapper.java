@@ -37,6 +37,7 @@ public class FlowableFunctionMapper extends FunctionMapper {
         this.functionResolver = functionResolver;
     }
 
+    // 根据前缀和名称查找注册的EL函数
     @Override
     public Method resolveFunction(String prefix, String localName) {
         if (functionResolver != null) {

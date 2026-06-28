@@ -30,6 +30,7 @@ public class CommonDbSchemaManager extends ServiceSqlScriptBasedDbSchemaManager 
         return "org/flowable/common/db/";
     }
     
+    // 检查数据库中记录的引擎版本与当前版本是否匹配
     @Override
     public void schemaCheckVersion() {
         // Schema check is ignored for the common DB

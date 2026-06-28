@@ -184,6 +184,7 @@ public class JSR223FlowableScriptEngine implements FlowableScriptEngine {
             return this;
         }
 
+        // 使用JSR-223脚本引擎执行脚本
         @Override
         public ScriptEvaluation evaluate() throws FlowableScriptException {
             if (StringUtils.isEmpty(language)) {
@@ -204,6 +205,7 @@ public class JSR223FlowableScriptEngine implements FlowableScriptEngine {
             }
         }
 
+        // 创建脚本变量绑定
         protected Bindings createBindings() {
             return new ScriptBindings(Collections.singletonList(resolver), scopeContainer, inputVariableContainer, storeScriptVariables);
         }

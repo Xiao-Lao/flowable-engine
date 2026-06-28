@@ -18,6 +18,7 @@ import java.util.TimeZone;
 
 public class TimeZoneUtil {
 
+    // 将日期转换到指定时区
     public static Calendar convertToTimeZone(Calendar time, TimeZone timeZone) {
         Calendar foreignTime = new GregorianCalendar(timeZone);
         foreignTime.setTimeInMillis(time.getTimeInMillis());

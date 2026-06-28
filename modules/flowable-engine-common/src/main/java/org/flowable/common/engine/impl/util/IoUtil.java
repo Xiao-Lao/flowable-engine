@@ -32,6 +32,7 @@ import org.flowable.common.engine.api.FlowableException;
  */
 public class IoUtil {
 
+    // 将输入流内容全部读取为字节数组
     public static byte[] readInputStream(InputStream inputStream, String inputStreamName) {
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         byte[] buffer = new byte[16 * 1024];
@@ -47,6 +48,7 @@ public class IoUtil {
         return outputStream.toByteArray();
     }
 
+    // 将文件内容读取为字符串
     public static String readFileAsString(String filePath) {
         byte[] buffer = new byte[(int) getFile(filePath).length()];
         BufferedInputStream inputStream = null;
@@ -61,6 +63,7 @@ public class IoUtil {
         return new String(buffer);
     }
 
+    // 获取文件对象，先尝试绝对路径再从类路径查找
     public static File getFile(String filePath) {
         URL url = IoUtil.class.getClassLoader().getResource(filePath);
         try {
@@ -70,6 +73,7 @@ public class IoUtil {
         }
     }
 
+    // 将字符串内容写入文件
     public static void writeStringToFile(String content, String filePath) {
         BufferedOutputStream outputStream = null;
         try {

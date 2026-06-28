@@ -40,6 +40,7 @@ public class Context {
         getStack(commandContextThreadLocal).push(commandContext);
     }
 
+    // 从当前线程栈中弹出命令上下文
     public static void removeCommandContext() {
         getStack(commandContextThreadLocal).pop();
     }

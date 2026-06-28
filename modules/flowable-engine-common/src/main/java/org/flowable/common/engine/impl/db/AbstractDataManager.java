@@ -60,6 +60,7 @@ public abstract class AbstractDataManager<EntityImpl extends Entity> implements 
         return getSession(EntityCache.class);
     }
 
+    // 根据ID查询实体，优先从一级缓存获取
     @Override
     public EntityImpl findById(String entityId) {
         if (entityId == null) {
@@ -76,23 +77,27 @@ public abstract class AbstractDataManager<EntityImpl extends Entity> implements 
         return getDbSqlSession().selectById(getManagedEntityClass(), entityId, false);
     }
 
+    // 通过DbSqlSession插入实体到数据库
     @Override
     public void insert(EntityImpl entity) {
         getDbSqlSession().insert(entity, getIdGenerator());
     }
 
+    // 通过DbSqlSession更新实体
     @Override
     public EntityImpl update(EntityImpl entity) {
         getDbSqlSession().update(entity);
         return entity;
     }
 
+    // 通过DbSqlSession删除实体
     @Override
     public void delete(String id) {
         EntityImpl entity = findById(id);
         delete(entity);
     }
 
+    // 通过DbSqlSession删除实体
     @Override
     public void delete(EntityImpl entity) {
         getDbSqlSession().delete(entity);

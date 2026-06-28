@@ -56,6 +56,7 @@ public class TenantAwareDataSource implements DataSource {
         return getCurrentDataSource().getConnection();
     }
 
+    // 根据当前租户上下文选择对应的数据源获取连接
     @Override
     public Connection getConnection(String username, String password) throws SQLException {
         return getCurrentDataSource().getConnection(username, password);

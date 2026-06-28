@@ -32,6 +32,7 @@ public class MaxAllowedLengthVariableVerifier implements VariableLengthVerifier 
         this.maxAllowedLength = maxAllowedLength;
     }
 
+    // 校验变量值长度是否超过最大允许长度
     @Override
     public void verifyLength(int length, ValueFields valueFields, VariableType variableType) {
         if (length > maxAllowedLength) {

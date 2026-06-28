@@ -29,6 +29,7 @@ public class DueDateBusinessCalendar extends BusinessCalendarImpl {
         super(clockReader);
     }
 
+    // 解析绝对日期或ISO 8601持续时间计算到期日
     @Override
     public Date resolveDuedate(String duedate, int maxIterations) {
         try {

@@ -139,6 +139,7 @@ public class MapDelegateVariableContainer implements VariableContainer {
         return this.transientVariables;
     }
 
+    // 从瞬态变量容器中移除指定变量
     public MapDelegateVariableContainer removeTransientVariable(String key){
         this.transientVariables.remove(key);
         return this;

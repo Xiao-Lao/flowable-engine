@@ -58,6 +58,7 @@ public class CachedEntity {
         this.originalPersistentState = originalPersistentState;
     }
 
+    // 通过比对原始状态判断实体是否被修改
     public boolean hasChanged() {
         Object currentPersistentState = entity.getPersistentState();
         return currentPersistentState != null && !entity.getPersistentState().equals(originalPersistentState)
