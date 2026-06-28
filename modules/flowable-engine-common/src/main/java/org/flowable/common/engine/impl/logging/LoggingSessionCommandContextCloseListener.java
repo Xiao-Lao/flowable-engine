@@ -44,6 +44,7 @@ public class LoggingSessionCommandContextCloseListener implements CommandContext
         // nothing to do
     }
     
+    // 命令上下文关闭完成后的回调
     @Override
     public void closed(CommandContext commandContext) {
         LoggingSessionUtil.addEngineLoggingData(LoggingSessionConstants.TYPE_COMMAND_CONTEXT_CLOSE, 
@@ -52,6 +53,7 @@ public class LoggingSessionCommandContextCloseListener implements CommandContext
         loggingListener.loggingGenerated(loggingData);
     }
 
+    // 命令上下文关闭失败时的处理
     @Override
     public void closeFailure(CommandContext commandContext) {
         LoggingSessionUtil.addEngineLoggingData(LoggingSessionConstants.TYPE_COMMAND_CONTEXT_CLOSE_FAILURE, 

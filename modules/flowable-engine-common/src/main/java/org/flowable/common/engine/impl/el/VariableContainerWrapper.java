@@ -29,6 +29,7 @@ public class VariableContainerWrapper implements VariableContainer {
     protected String scopeType;
     protected String tenantId;
     
+    // 包装变量容器，提供扩展访问
     public VariableContainerWrapper(Map<String, Object> variables) {
         if (variables != null) {
             this.variables.putAll(variables);

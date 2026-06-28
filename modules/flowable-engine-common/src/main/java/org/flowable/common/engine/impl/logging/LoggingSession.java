@@ -39,6 +39,7 @@ public class LoggingSession implements Session {
         initCommandContextCloseListener();
     }
 
+    // 注册命令上下文关闭监听器，在命令结束时自动输出日志
     protected void initCommandContextCloseListener() {
         this.commandContextCloseListener = new LoggingSessionCommandContextCloseListener(this, loggingListener, objectMapper); 
     }
@@ -69,6 +70,7 @@ public class LoggingSession implements Session {
 
     }
 
+    // 关闭日志会话，输出收集的日志数据
     @Override
     public void close() {
 

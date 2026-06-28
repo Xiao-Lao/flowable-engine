@@ -34,6 +34,7 @@ public class SimulateChangeTenantIdCmd extends BaseChangeTenantIdCmd {
         this.entityTypes = entityTypes;
     }
 
+    // 模拟按模块依次变更租户ID并统计影响行数
     @Override
     protected Map<String, Long> executeOperation(DbSqlSession dbSqlSession, Map<String, Object> parameters) {
         if (LOGGER.isDebugEnabled()) {

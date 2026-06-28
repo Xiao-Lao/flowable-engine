@@ -56,6 +56,7 @@ public class JSR223FlowableScriptEngine implements FlowableScriptEngine {
         cachedEngines = new HashMap<>();
     }
 
+    // 创建JSR-223脚本执行请求
     @Override
     public FlowableScriptEvaluationRequest createEvaluationRequest() {
         return new JavaScriptingFlowableScriptEvaluationRequest();

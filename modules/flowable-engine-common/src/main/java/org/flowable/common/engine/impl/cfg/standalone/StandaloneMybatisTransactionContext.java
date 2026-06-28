@@ -48,6 +48,7 @@ public class StandaloneMybatisTransactionContext implements TransactionContext {
         this.dbSqlSession = Context.getCommandContext().getSession(DbSqlSession.class);
     }
 
+    // 注册事务生命周期监听器
     @Override
     public void addTransactionListener(TransactionState transactionState, TransactionListener transactionListener) {
         if (stateTransactionListeners == null) {

@@ -54,10 +54,12 @@ public abstract class BaseChangeTenantIdCmd implements Command<ChangeTenantIdRes
         return result;
     }
 
+    // 变更完成后的回调处理
     protected void beforeReturn(CommandContext commandContext, ChangeTenantIdResult result) {
         // Nothing to do
     }
 
+    // 执行具体的变更操作
     protected abstract Map<String, Long> executeOperation(DbSqlSession dbSqlSession, Map<String, Object> parameters);
 
     protected AbstractEngineConfiguration getEngineConfiguration(CommandContext commandContext) {

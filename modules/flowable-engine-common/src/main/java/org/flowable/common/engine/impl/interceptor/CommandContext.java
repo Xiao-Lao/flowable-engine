@@ -252,6 +252,7 @@ public class CommandContext {
         this.exception = null;
     }
 
+    // 向命令上下文中添加自定义属性
     public void addAttribute(String key, Object value) {
         if (attributes == null) {
             attributes = new HashMap<>(1);
@@ -259,6 +260,7 @@ public class CommandContext {
         attributes.put(key, value);
     }
 
+    // 从命令上下文中获取自定义属性
     public Object getAttribute(String key) {
         if (attributes != null) {
             return attributes.get(key);

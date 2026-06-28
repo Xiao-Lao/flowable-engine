@@ -44,6 +44,7 @@ public class ExecuteChangeTenantIdCmd extends BaseChangeTenantIdCmd {
         this.dispatchEvent = dispatchEvent;
     }
 
+    // 按模块依次执行租户ID变更
     @Override
     protected Map<String, Long> executeOperation(DbSqlSession dbSqlSession, Map<String, Object> parameters) {
         if (LOGGER.isDebugEnabled()) {
@@ -63,6 +64,7 @@ public class ExecuteChangeTenantIdCmd extends BaseChangeTenantIdCmd {
         return results;
     }
 
+    // 变更完成后发送确认事件
     @Override
     protected void beforeReturn(CommandContext commandContext, ChangeTenantIdResult result) {
         FlowableEventDispatcher eventDispatcher = getEngineConfiguration(commandContext)

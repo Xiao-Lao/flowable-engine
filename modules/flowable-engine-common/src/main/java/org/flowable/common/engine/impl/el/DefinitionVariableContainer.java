@@ -31,6 +31,7 @@ public class DefinitionVariableContainer implements VariableContainer {
     protected String scopeType;
     protected String tenantId;
 
+    // 创建流程定义级别的变量容器
     public DefinitionVariableContainer(String definitionId, String definitionKey, String deploymentId, String scopeType, String tenantId) {
         this.definitionId = definitionId;
         this.definitionKey = definitionKey;

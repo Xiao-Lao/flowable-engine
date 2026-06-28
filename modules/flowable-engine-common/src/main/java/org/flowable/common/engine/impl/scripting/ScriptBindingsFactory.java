@@ -32,6 +32,7 @@ public class ScriptBindingsFactory {
         this.resolverFactories = resolverFactories;
     }
 
+    // 创建脚本变量解析器链
     public Resolver createResolver(ScriptEngineRequest request) {
         List<Resolver> scriptResolvers = new ArrayList<>();
         scriptResolvers.addAll(request.getAdditionalResolvers());

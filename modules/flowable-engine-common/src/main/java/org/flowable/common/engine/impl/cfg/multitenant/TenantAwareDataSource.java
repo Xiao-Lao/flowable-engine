@@ -43,6 +43,7 @@ public class TenantAwareDataSource implements DataSource {
         this.tenantInfoHolder = tenantInfoHolder;
     }
 
+    // 注册租户专属数据源
     public void addDataSource(Object key, DataSource dataSource) {
         dataSources.put(key, dataSource);
     }

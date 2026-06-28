@@ -47,6 +47,7 @@ public class MapBusinessCalendarManager implements BusinessCalendarManager {
         return businessCalendar;
     }
 
+    // 注册业务日历实现
     public BusinessCalendarManager addBusinessCalendar(String businessCalendarRef, BusinessCalendar businessCalendar) {
         businessCalendars.put(businessCalendarRef, businessCalendar);
         return this;

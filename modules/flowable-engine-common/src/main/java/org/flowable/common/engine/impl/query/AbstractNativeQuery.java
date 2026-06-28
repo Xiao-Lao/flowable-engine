@@ -102,6 +102,7 @@ public abstract class AbstractNativeQuery<T extends NativeQuery<?, ?>, U> extend
         return executeCount(Context.getCommandContext(), generateParameterMap());
     }
 
+    // 根据查询类型分发执行原生SQL查询
     @Override
     public Object execute(CommandContext commandContext) {
         if (resultType == ResultType.LIST) {
@@ -125,6 +126,7 @@ public abstract class AbstractNativeQuery<T extends NativeQuery<?, ?>, U> extend
      */
     public abstract List<U> executeList(CommandContext commandContext, Map<String, Object> parameterMap);
 
+    // 执行查询并确保结果唯一，多个结果时抛异常
     public U executeSingleResult(CommandContext commandContext) {
         List<U> results = executeList(commandContext, generateParameterMap());
         if (results.size() == 1) {

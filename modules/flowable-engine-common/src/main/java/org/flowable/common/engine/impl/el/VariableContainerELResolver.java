@@ -29,6 +29,7 @@ public class VariableContainerELResolver extends ELResolver {
     public static final String LOGGED_IN_USER_KEY = "authenticatedUserId";
     public static final String CURRENT_TENANT_ID_KEY = "currentTenantId";
 
+    // 从变量容器中解析变量值
     @Override
     public Object getValue(ELContext context, Object base, Object property) {
         if (base == null) {

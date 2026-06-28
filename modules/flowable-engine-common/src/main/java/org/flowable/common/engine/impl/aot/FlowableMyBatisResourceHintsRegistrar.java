@@ -36,6 +36,7 @@ import org.springframework.core.io.ClassPathResource;
  */
 public class FlowableMyBatisResourceHintsRegistrar {
 
+    // 注册MyBatis映射资源到AOT运行时提示
     public static void registerMappingResources(String baseFolder, RuntimeHints runtimeHints, ClassLoader classLoader) {
         ResourceHints resourceHints = runtimeHints.resources();
         String mappingsPath = baseFolder + "/mappings.xml";
@@ -53,6 +54,7 @@ public class FlowableMyBatisResourceHintsRegistrar {
         }
     }
 
+    // 解析并注册单个MyBatis映射器的运行时提示
     public static void registerMapper(String mapperPath, RuntimeHints hints, ClassLoader classLoader) {
         ResourceHints resourceHints = hints.resources();
         ClassPathResource mapperResource = new ClassPathResource(mapperPath);
