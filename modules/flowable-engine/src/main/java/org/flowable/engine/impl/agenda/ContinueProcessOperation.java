@@ -80,6 +80,7 @@ public class ContinueProcessOperation extends AbstractOperation {
         this(commandContext, execution, false, false, null);
     }
 
+    // 执行议程操作的核心逻辑
     @Override
     public void run() {
         FlowElement currentFlowElement = getCurrentFlowElement(execution);
@@ -92,11 +93,13 @@ public class ContinueProcessOperation extends AbstractOperation {
         }
     }
 
+    // 执行流程启动时的执行监听器
     protected void executeProcessStartExecutionListeners() {
         org.flowable.bpmn.model.Process process = ProcessDefinitionUtil.getProcess(execution.getProcessDefinitionId());
         executeExecutionListeners(process, execution.getParent(), ExecutionListener.EVENTNAME_START);
     }
 
+    // 继续执行流程节点
     protected void continueThroughFlowNode(FlowNode flowNode) {
         
         execution.setActive(true);
@@ -128,6 +131,7 @@ public class ContinueProcessOperation extends AbstractOperation {
         }
     }
 
+    // 为子流程创建子执行实例
     protected void createChildExecutionForSubProcess(SubProcess subProcess) {
         ExecutionEntity parentScopeExecution = findFirstParentScopeExecution(execution);
 
@@ -144,6 +148,7 @@ public class ContinueProcessOperation extends AbstractOperation {
         execution = subProcessExecution;
     }
 
+    // 同步执行流程节点的活动行为
     protected void executeSynchronous(FlowNode flowNode) {
         CommandContextUtil.getActivityInstanceEntityManager(commandContext).recordActivityStart(execution);
 
@@ -180,6 +185,7 @@ public class ContinueProcessOperation extends AbstractOperation {
         }
     }
 
+    // 异步执行流程节点，创建异步作业
     protected void executeAsynchronous(FlowNode flowNode) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         JobService jobService = processEngineConfiguration.getJobServiceConfiguration().getJobService();
@@ -195,6 +201,7 @@ public class ContinueProcessOperation extends AbstractOperation {
         }
     }
 
+    // 同步执行多实例流程节点
     protected void executeMultiInstanceSynchronous(FlowNode flowNode) {
 
         if (!hasMultiInstanceRootExecution(execution, flowNode)) {
@@ -236,6 +243,7 @@ public class ContinueProcessOperation extends AbstractOperation {
         }
     }
     
+    // 判断是否存在多实例根执行实例
     protected boolean hasMultiInstanceRootExecution(ExecutionEntity execution, FlowNode flowNode) {
         ExecutionEntity currentExecution = execution.getParent();
         while (currentExecution != null) {
@@ -247,6 +255,7 @@ public class ContinueProcessOperation extends AbstractOperation {
         return false;
     }
     
+    // 创建多实例根执行实例
     protected ExecutionEntity createMultiInstanceRootExecution(ExecutionEntity execution) {
         ExecutionEntity parentExecution = execution.getParent();
         FlowElement flowElement = execution.getCurrentFlowElement();
@@ -262,6 +271,7 @@ public class ContinueProcessOperation extends AbstractOperation {
         return multiInstanceRootExecution;
     }
 
+    // 执行流程节点的活动行为
     protected void executeActivityBehavior(ActivityBehavior activityBehavior, FlowNode flowNode) {
         LOGGER.debug("Executing activityBehavior {} on activity '{}' with execution {}", activityBehavior.getClass(), flowNode.getId(), execution.getId());
 
@@ -304,6 +314,7 @@ public class ContinueProcessOperation extends AbstractOperation {
         }
     }
 
+    // 继续执行顺序流
     protected void continueThroughSequenceFlow(SequenceFlow sequenceFlow) {
         // Execution listener. Sequenceflow only 'take' makes sense ... but we've supported all three since the beginning
         if (CollectionUtil.isNotEmpty(sequenceFlow.getExecutionListeners())) {
@@ -352,6 +363,7 @@ public class ContinueProcessOperation extends AbstractOperation {
         agenda.planContinueProcessOperation(execution);
     }
 
+    // 创建边界事件
     protected List<ExecutionEntity> createBoundaryEvents(List<BoundaryEvent> boundaryEvents, ExecutionEntity execution) {
 
         List<ExecutionEntity> boundaryEventExecutions = new ArrayList<>(boundaryEvents.size());
@@ -386,6 +398,7 @@ public class ContinueProcessOperation extends AbstractOperation {
         return boundaryEventExecutions;
     }
 
+    // 执行边界事件
     protected void executeBoundaryEvents(List<ExecutionEntity> boundaryEventExecutions) {
         if (!CollectionUtil.isEmpty(boundaryEventExecutions)) {
 

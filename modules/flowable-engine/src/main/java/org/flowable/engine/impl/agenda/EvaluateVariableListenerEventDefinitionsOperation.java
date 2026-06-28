@@ -50,6 +50,7 @@ public class EvaluateVariableListenerEventDefinitionsOperation extends AbstractO
         this.processInstanceId = processInstanceId; 
     }
 
+    // 执行议程操作的核心逻辑
     @Override
     public void run() {
         BpmnModel bpmnModel = ProcessDefinitionUtil.getBpmnModel(processDefinitionId);

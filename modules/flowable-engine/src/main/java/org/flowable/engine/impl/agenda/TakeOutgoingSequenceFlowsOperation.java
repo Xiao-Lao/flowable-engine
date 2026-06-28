@@ -78,6 +78,7 @@ public class TakeOutgoingSequenceFlowsOperation extends AbstractOperation {
         this.forcedSynchronous = forcedSynchronous;
     }
 
+    // 执行议程操作的核心逻辑
     @Override
     public void run() {
         FlowElement currentFlowElement = getCurrentFlowElement(execution);
@@ -113,6 +114,7 @@ public class TakeOutgoingSequenceFlowsOperation extends AbstractOperation {
         }
     }
 
+    // 获取流程节点
     protected FlowNode getFlowNode(FlowElement currentFlowElement) {
         FlowNode sourceFlowNode = null;
         if (currentFlowElement instanceof FlowNode) {
@@ -127,6 +129,7 @@ public class TakeOutgoingSequenceFlowsOperation extends AbstractOperation {
         return sourceFlowNode;
     }
 
+    // 处理异步
     protected void handleAsynchronousLeave(FlowElement currentFlowElement, FlowNode sourceFlowNode) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         JobService jobService = processEngineConfiguration.getJobServiceConfiguration().getJobService();
@@ -144,6 +147,7 @@ public class TakeOutgoingSequenceFlowsOperation extends AbstractOperation {
         jobService.scheduleAsyncJob(job);
     }
 
+    // 处理流程节点
     protected void handleFlowNode(FlowNode flowNode) {
         boolean continueNormally = handleActivityEnd(flowNode);
         if (continueNormally) {
@@ -156,6 +160,7 @@ public class TakeOutgoingSequenceFlowsOperation extends AbstractOperation {
         }
     }
 
+    // 处理活动结束
     protected boolean handleActivityEnd(FlowNode flowNode) {
         // a process instance execution can never leave a flow node, but it can pass here whilst cleaning up
         // hence the check for NOT being a process instance
@@ -195,6 +200,7 @@ public class TakeOutgoingSequenceFlowsOperation extends AbstractOperation {
         return continueNormally;
     }
     
+    // 离开当前流程节点
     protected void leaveFlowNode(FlowNode flowNode) {
 
         LOGGER.debug("Leaving flow node {} with id '{}' by following it's {} outgoing sequenceflow",
@@ -290,6 +296,7 @@ public class TakeOutgoingSequenceFlowsOperation extends AbstractOperation {
         }
     }
 
+    // 处理AdHoc子流程
     protected void handleAdhocSubProcess(FlowNode flowNode) {
         boolean completeAdhocSubProcess = false;
         AdhocSubProcess adhocSubProcess = (AdhocSubProcess) flowNode.getParentContainer();
@@ -325,11 +332,13 @@ public class TakeOutgoingSequenceFlowsOperation extends AbstractOperation {
         }
     }
 
+    // 处理顺序流
     protected void handleSequenceFlow() {
         CommandContextUtil.getActivityInstanceEntityManager(commandContext).recordActivityEnd(execution, null);
         agenda.planContinueProcessOperation(execution);
     }
 
+    // 清理upCompensation
     protected void cleanupCompensation() {
 
         // The compensation is at the end here. Simply stop the execution.
@@ -361,6 +370,7 @@ public class TakeOutgoingSequenceFlowsOperation extends AbstractOperation {
         }
     }
 
+    // 清理执行实例
     protected void cleanupExecutions(FlowElement currentFlowElement) {
         if (execution.getParentId() != null && execution.isScope()) {
 
@@ -436,6 +446,7 @@ public class TakeOutgoingSequenceFlowsOperation extends AbstractOperation {
         return true;
     }
 
+    // 判断是否应该监听器
     protected boolean shouldExecuteEndListeners(FlowNode flowNode) {
         if (CollectionUtil.isEmpty(flowNode.getExecutionListeners())) {
             return false;

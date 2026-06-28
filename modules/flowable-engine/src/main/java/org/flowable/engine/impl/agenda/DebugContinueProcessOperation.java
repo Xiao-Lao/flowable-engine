@@ -43,6 +43,7 @@ public class DebugContinueProcessOperation extends ContinueProcessOperation {
         this.debugger = debugger;
     }
 
+    // 继续执行流程节点
     @Override
     protected void continueThroughFlowNode(FlowNode flowNode) {
         if (debugger.isBreakpoint(execution)) {

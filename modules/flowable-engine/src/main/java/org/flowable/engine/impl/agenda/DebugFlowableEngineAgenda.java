@@ -28,6 +28,7 @@ public class DebugFlowableEngineAgenda extends DefaultFlowableEngineAgenda {
         this.processDebugger = processDebugger;
     }
 
+    // 规划继续流程执行操作
     @Override
     public void planContinueProcessOperation(ExecutionEntity execution) {
         planOperation(new DebugContinueProcessOperation(processDebugger, commandContext, execution), execution);
