@@ -71,6 +71,7 @@ public class SpringProcessEngineConfiguration extends ProcessEngineConfiguration
         deploymentStrategies.add(new ResourceParentFolderAutoDeploymentStrategy());
     }
 
+    // 构建Engine
     @Override
     public ProcessEngine buildEngine() {
         ProcessEngine processEngine = super.buildEngine();
@@ -79,6 +80,7 @@ public class SpringProcessEngineConfiguration extends ProcessEngineConfiguration
         return processEngine;
     }
 
+    // 初始化相关组件和配置
     @Override
     public void initBeans() {
         if (beans == null) {
@@ -86,6 +88,7 @@ public class SpringProcessEngineConfiguration extends ProcessEngineConfiguration
         }
     }
 
+    // 创建默认的事件注册引擎配置器
     @Override
     protected EngineConfigurator createDefaultEventRegistryEngineConfigurator() {
         return new SpringEventRegistryConfigurator();
@@ -95,6 +98,7 @@ public class SpringProcessEngineConfiguration extends ProcessEngineConfiguration
         this.transactionSynchronizationAdapterOrder = transactionSynchronizationAdapterOrder;
     }
 
+    // 初始化相关组件和配置
     @Override
     public void initDefaultCommandConfig() {
         if (defaultCommandConfig == null) {
@@ -102,6 +106,7 @@ public class SpringProcessEngineConfiguration extends ProcessEngineConfiguration
         }
     }
 
+    // 创建事务拦截器
     @Override
     public CommandInterceptor createTransactionInterceptor() {
         if (transactionManager == null) {
@@ -111,6 +116,7 @@ public class SpringProcessEngineConfiguration extends ProcessEngineConfiguration
         return new SpringTransactionInterceptor(transactionManager);
     }
 
+    // 初始化相关组件和配置
     @Override
     public void initTransactionContextFactory() {
         if (transactionContextFactory == null && transactionManager != null) {
@@ -118,6 +124,7 @@ public class SpringProcessEngineConfiguration extends ProcessEngineConfiguration
         }
     }
 
+    // 初始化相关组件和配置
     @Override
     public void initJpa() {
         super.initJpa();
@@ -221,6 +228,7 @@ public class SpringProcessEngineConfiguration extends ProcessEngineConfiguration
         this.deploymentStrategies = deploymentStrategies;
     }
 
+    // 启动组件
     @Override
     public void start() {
         synchronized (lifeCycleMonitor) {
@@ -235,6 +243,7 @@ public class SpringProcessEngineConfiguration extends ProcessEngineConfiguration
         }
     }
 
+    // 停止组件
     @Override
     public void stop() {
         synchronized (lifeCycleMonitor) {

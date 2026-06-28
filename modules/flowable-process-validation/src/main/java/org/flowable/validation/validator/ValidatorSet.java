@@ -47,10 +47,12 @@ public class ValidatorSet {
         }
     }
 
+    // 移除Validator
     public void removeValidator(Class<? extends Validator> validatorClass) {
         validators.remove(validatorClass);
     }
 
+    // 向校验器集合中添加校验器
     public void addValidator(Validator validator) {
         if (validators == null) {
             validators = new HashMap<>();

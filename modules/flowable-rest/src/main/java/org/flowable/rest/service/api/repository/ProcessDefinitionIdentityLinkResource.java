@@ -43,6 +43,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Process Definitions" }, authorizations = { @Authorization(value = "basicAuth") })
 public class ProcessDefinitionIdentityLinkResource extends BaseProcessDefinitionResource {
 
+    // 根据ID获取流程定义身份关联详情
     @ApiOperation(value = "Get a candidate starter from a process definition", tags = { "Process Definitions" }, nickname = "getIdentityLink")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the process definition was found and the identity link was returned."),
@@ -66,6 +67,7 @@ public class ProcessDefinitionIdentityLinkResource extends BaseProcessDefinition
         return restResponseFactory.createRestIdentityLink(link);
     }
 
+    // 删除指定的流程定义身份关联
     @ApiOperation(value = "Delete a candidate starter from a process definition", tags = { "Process Definitions" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the process definition was found and the identity link was removed. The response body is intentionally empty."),
@@ -94,6 +96,7 @@ public class ProcessDefinitionIdentityLinkResource extends BaseProcessDefinition
         }
     }
 
+    // 校验身份关联参数的合法性
     protected void validateIdentityLinkArguments(String family, String identityId) {
         if (family == null || (!RestUrls.SEGMENT_IDENTITYLINKS_FAMILY_GROUPS.equals(family) && !RestUrls.SEGMENT_IDENTITYLINKS_FAMILY_USERS.equals(family))) {
             throw new FlowableIllegalArgumentException("Identity link family should be 'users' or 'groups'.");
@@ -103,6 +106,7 @@ public class ProcessDefinitionIdentityLinkResource extends BaseProcessDefinition
         }
     }
 
+    // 获取指定资源，不存在则抛出404异常
     protected IdentityLink getIdentityLink(String family, String identityId, String processDefinitionId) {
         boolean isUser = family.equals(RestUrls.SEGMENT_IDENTITYLINKS_FAMILY_USERS);
 

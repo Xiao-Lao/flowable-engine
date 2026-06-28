@@ -51,6 +51,7 @@ import io.swagger.annotations.Authorization;
 public class UserPictureResource extends BaseUserResource {
 
 
+    // 根据ID获取用户头像详情
     @ApiOperation(value = "Get a user’s picture", produces = "application/octet-stream", tags = {
             "Users" }, notes = "The response body contains the raw picture data, representing the user’s picture. The Content-type of the response corresponds to the mimeType that was set when creating the picture.")
     @ApiResponses(value = {
@@ -80,6 +81,7 @@ public class UserPictureResource extends BaseUserResource {
         }
     }
 
+    // 更新用户头像的头像图片
     @ApiOperation(consumes = "multipart/form-data", value = "Updating a user’s picture", tags = {
             "Users" },  notes = "The request should be of type multipart/form-data. There should be a single file-part included with the binary value of the picture. On top of that, the following additional form-fields can be present:\n"
                     + "\n"

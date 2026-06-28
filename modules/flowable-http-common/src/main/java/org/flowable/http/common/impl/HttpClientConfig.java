@@ -172,6 +172,7 @@ public class HttpClientConfig {
         this.multipartMode = multipartMode;
     }
 
+    // 处理文件上传请求
     public void merge(HttpClientConfig other) {
         if (this.connectTimeout != other.getConnectTimeout()) {
             setConnectTimeout(other.getConnectTimeout());
@@ -260,6 +261,7 @@ public class HttpClientConfig {
         this.defaultParallelInSameTransaction = defaultParallelInSameTransaction;
     }
 
+    // 关闭并释放资源
     public void close() {
         if (closeRunnable != null) {
             closeRunnable.run();

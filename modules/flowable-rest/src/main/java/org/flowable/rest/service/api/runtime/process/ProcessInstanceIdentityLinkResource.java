@@ -41,6 +41,7 @@ import io.swagger.annotations.Authorization;
 public class ProcessInstanceIdentityLinkResource extends BaseProcessInstanceResource {
 
 
+    // 根据ID获取流程实例身份关联详情
     @ApiOperation(value = "Get a single identity link on a process instance", tags = { "Process Instance Identity Links" }, nickname = "getProcessInstanceIdentityLinks")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the process instance was found and the specified link is retrieved."),
@@ -65,6 +66,7 @@ public class ProcessInstanceIdentityLinkResource extends BaseProcessInstanceReso
         return restResponseFactory.createRestIdentityLink(link);
     }
 
+    // 删除指定的流程实例身份关联
     @ApiOperation(value = "Delete an identity link on a process instance", tags = { "Process Instance Identity Links" }, nickname = "deleteProcessInstanceIdentityLinks", code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the process instance was found and the link has been deleted. Response body is left empty intentionally."),
@@ -95,6 +97,7 @@ public class ProcessInstanceIdentityLinkResource extends BaseProcessInstanceReso
         }
     }
 
+    // 校验身份关联参数的合法性
     protected void validateIdentityLinkArguments(String family, String identityId, String type) {
         if (family == null || (!RestUrls.SEGMENT_IDENTITYLINKS_FAMILY_GROUPS.equals(family) && !RestUrls.SEGMENT_IDENTITYLINKS_FAMILY_USERS.equals(family))) {
             throw new FlowableIllegalArgumentException("Identity link family should be 'users' or 'groups'.");
@@ -107,6 +110,7 @@ public class ProcessInstanceIdentityLinkResource extends BaseProcessInstanceReso
         }
     }
 
+    // 获取指定资源，不存在则抛出404异常
     protected IdentityLink getIdentityLink(String identityId, String family, String type, String processInstanceId) {
         // Perhaps it would be better to offer getting a single identity link
         // from the API

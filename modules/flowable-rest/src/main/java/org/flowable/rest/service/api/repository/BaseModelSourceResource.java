@@ -21,6 +21,7 @@ import org.springframework.web.multipart.MultipartFile;
  */
 public abstract class BaseModelSourceResource extends BaseModelResource {
 
+    // 处理文件上传请求
     public byte[] getFileBytes(MultipartFile file) {
         byte[] byteArray = null;
         try {

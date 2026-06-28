@@ -60,6 +60,7 @@ public class ProcessInstanceVariableResource extends BaseExecutionVariableResour
         super(RestResponseFactory.VARIABLE_PROCESS);
     }
 
+    // 根据ID获取流程实例变量详情
     @ApiOperation(value = "Get a variable for a process instance", tags = { "Process Instance Variables" }, nickname = "getProcessInstanceVariable")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates both the process instance and variable were found and variable is returned."),
@@ -83,6 +84,7 @@ public class ProcessInstanceVariableResource extends BaseExecutionVariableResour
                     "    \"type\":\"integer\"\n" +
                     "    \"value\":123,\n" +
                     " }"),
+    // 更新流程实例变量信息
             @ApiImplicitParam(name = "file", dataType = "file", paramType = "form"),
             @ApiImplicitParam(name = "name", dataType = "string", paramType = "form", example = "Simple content item"),
             @ApiImplicitParam(name = "type", dataType = "string", paramType = "form", example = "integer"),
@@ -135,6 +137,7 @@ public class ProcessInstanceVariableResource extends BaseExecutionVariableResour
                     "    \"type\":\"integer\"\n" +
                     "    \"value\":123,\n" +
                     " }"),
+    // 更新流程实例变量信息
             @ApiImplicitParam(name = "file", dataType = "file", paramType = "form"),
             @ApiImplicitParam(name = "name", dataType = "string", paramType = "form", example = "Simple content item"),
             @ApiImplicitParam(name = "type", dataType = "string", paramType = "form", example = "integer"),

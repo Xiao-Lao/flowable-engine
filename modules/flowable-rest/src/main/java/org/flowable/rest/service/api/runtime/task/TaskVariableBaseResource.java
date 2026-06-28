@@ -48,11 +48,13 @@ public class TaskVariableBaseResource extends TaskBaseResource implements Initia
 
     protected boolean isSerializableVariableAllowed;
 
+    // Spring Bean初始化回调，在所有属性注入完成后执行初始化逻辑
     @Override
     public void afterPropertiesSet() {
         isSerializableVariableAllowed = env.getProperty("rest.variables.allow.serializable", Boolean.class, true);
     }
 
+    // 从请求路径中获取变量，不存在则抛出404异常
     public RestVariable getVariableFromRequest(String taskId, String variableName, String scope, boolean includeBinary) {
         Task task = getTaskFromRequestWithoutAccessCheck(taskId);
 
@@ -62,6 +64,7 @@ public class TaskVariableBaseResource extends TaskBaseResource implements Initia
         return getVariableFromRequestWithoutAccessCheck(task, variableName, scope, includeBinary);
     }
 
+    // 从请求路径中获取变量，不检查访问权限
     public RestVariable getVariableFromRequestWithoutAccessCheck(Task task, String variableName, String scope, boolean includeBinary) {
 
         String taskId = task.getId();
@@ -120,6 +123,7 @@ public class TaskVariableBaseResource extends TaskBaseResource implements Initia
         return variableFound;
     }
 
+    // 处理文件上传请求
     protected RestVariable setBinaryVariable(MultipartHttpServletRequest request, Task task, boolean isNew) {
 
         // Validate input and set defaults
@@ -217,6 +221,7 @@ public class TaskVariableBaseResource extends TaskBaseResource implements Initia
         return getVariableFromRequestWithoutAccessCheck(task, restVariable.getName(), scope.name(), false);
     }
 
+    // 获取指定资源，不存在则抛出404异常
     protected void setVariable(Task task, String name, Object value, RestVariableScope scope, boolean isNew) {
         // Create can only be done on new variables. Existing variables should
         // be updated using PUT

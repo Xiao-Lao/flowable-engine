@@ -37,6 +37,7 @@ import io.swagger.annotations.Authorization;
 @RestController
 public class ActivityInstanceCollectionResource extends ActivityInstanceBaseResource {
 
+    // 查询活动实例列表，支持分页和条件过滤
     @ApiOperation(value = "List activity instances", tags = { "History" }, nickname = "listActivityInstances", notes = "For all 'Like' parameters the '%' wildcard character must be URL-encoded as '%25' (for example '?nameLike=acme%25' to match names starting with 'acme').")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates that activity instances could be queried."),

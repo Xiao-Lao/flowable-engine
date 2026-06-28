@@ -56,6 +56,7 @@ public class TaskResource extends TaskBaseResource {
     @Autowired(required = false)
     protected FormHandlerRestApiInterceptor formHandlerRestApiInterceptor;
 
+    // 根据ID获取任务详情
     @ApiOperation(value = "Get a task", tags = {"Tasks"})
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the task was found and returned."),
@@ -66,6 +67,7 @@ public class TaskResource extends TaskBaseResource {
         return restResponseFactory.createTaskResponse(getTaskFromRequest(taskId));
     }
 
+    // 更新任务信息
     @ApiOperation(value = "Update a task", tags = {
             "Tasks"}, notes = "All request values are optional. For example, you can only include the assignee attribute in the request body JSON-object, only updating the assignee of the task, leaving all other fields unaffected. When an attribute is explicitly included and is set to null, the task-value will be updated to null. Example: {\"dueDate\" : null} will clear the duedate of the task).")
     @ApiResponses(value = {
@@ -98,6 +100,7 @@ public class TaskResource extends TaskBaseResource {
         return restResponseFactory.createTaskResponse(task);
     }
 
+    // 对任务执行指定操作(如激活、挂起等)
     @ApiOperation(value = "Tasks actions", tags = {"Tasks"}, notes = "")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the action was executed."),
@@ -138,6 +141,7 @@ public class TaskResource extends TaskBaseResource {
         }
     }
 
+    // 删除指定的任务
     @ApiOperation(value = "Delete a task", tags = {"Tasks"}, code = 204)
     @ApiImplicitParams({
             @ApiImplicitParam(name = "cascadeHistory", dataType = "string", value = "Whether or not to delete the HistoricTask instance when deleting the task (if applicable). If not provided, this value defaults to false.", paramType = "query"),
@@ -175,6 +179,7 @@ public class TaskResource extends TaskBaseResource {
         }
     }
 
+    // 获取任务的表单数据
     @ApiOperation(value = "Get a task form", tags = {"Tasks"})
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates request was successful and the task form is returned"),
@@ -237,6 +242,7 @@ public class TaskResource extends TaskBaseResource {
                 .complete();
     }
 
+    // 将任务标记为已解决
     protected void resolveTask(Task task, TaskActionRequest actionRequest) {
         taskService.resolveTask(task.getId());
     }

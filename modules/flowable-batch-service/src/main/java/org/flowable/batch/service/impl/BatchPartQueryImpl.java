@@ -51,11 +51,13 @@ public class BatchPartQueryImpl extends AbstractQuery<BatchPartQuery, BatchPart>
         this.batchServiceConfiguration = batchServiceConfiguration;
     }
 
+    // 执行计数查询
     @Override
     public long executeCount(CommandContext commandContext) {
         return batchServiceConfiguration.getBatchPartEntityManager().findBatchPartCountByQueryCriteria(this);
     }
 
+    // 执行列表查询
     @Override
     public List<BatchPart> executeList(CommandContext commandContext) {
         return batchServiceConfiguration.getBatchPartEntityManager().findBatchPartsByQueryCriteria(this);

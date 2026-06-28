@@ -37,6 +37,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Historic Task Log Entries" }, authorizations = { @Authorization(value = "basicAuth") })
 public class HistoricTaskLogCollectionResource extends HistoricTaskLogEntryBaseResource {
 
+    // 查询历史任务日志列表，支持分页和条件过滤
     @ApiOperation(value = "List historic task log entries", tags = { "History Task" }, nickname = "getHistoricTaskLogEntries")
     @ApiImplicitParams({
         @ApiImplicitParam(name = "taskId", dataType = "string", value = "An id of the historic task instance.", paramType = "query"),

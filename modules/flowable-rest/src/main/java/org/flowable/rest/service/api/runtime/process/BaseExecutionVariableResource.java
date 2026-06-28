@@ -65,11 +65,13 @@ public class BaseExecutionVariableResource implements InitializingBean {
         this.variableType = variableType;
     }
 
+    // Spring Bean初始化回调，在所有属性注入完成后执行初始化逻辑
     @Override
     public void afterPropertiesSet() {
         isSerializableVariableAllowed = env.getProperty("rest.variables.allow.serializable", Boolean.class, true);
     }
 
+    // 获取指定资源，不存在则抛出404异常
     protected byte[] getVariableDataByteArray(Execution execution, String variableName, String scope,
             HttpServletResponse response) {
 
@@ -99,6 +101,7 @@ public class BaseExecutionVariableResource implements InitializingBean {
         }
     }
 
+    // 处理文件上传请求
     protected RestVariable setBinaryVariable(MultipartHttpServletRequest request, Execution execution, boolean isNew, boolean async) {
 
         // Validate input and set defaults
@@ -211,6 +214,7 @@ public class BaseExecutionVariableResource implements InitializingBean {
         return newRestVariable;
     }
 
+    // 获取指定资源，不存在则抛出404异常
     protected void setVariable(Execution execution, String name, Object value, RestVariableScope scope, boolean isNew, boolean async) {
         // Create can only be done on new variables. Existing variables should
         // be updated using PUT
@@ -270,6 +274,7 @@ public class BaseExecutionVariableResource implements InitializingBean {
         return variableFound;
     }
 
+    // 从请求路径中获取变量，不存在则抛出404异常
     public RestVariable getVariableFromRequest(Execution execution, String variableName, String scope, boolean includeBinary) {
 
         if (execution == null) {
@@ -284,6 +289,7 @@ public class BaseExecutionVariableResource implements InitializingBean {
         return getVariableFromRequestWithoutAccessCheck(execution, variableName, variableScope, includeBinary);
     }
 
+    // 从请求路径中获取变量，不检查访问权限
     public RestVariable getVariableFromRequestWithoutAccessCheck(Execution execution, String variableName, RestVariableScope variableScope, boolean includeBinary) {
 
         boolean variableFound = false;
@@ -329,6 +335,7 @@ public class BaseExecutionVariableResource implements InitializingBean {
         return restResponseFactory.createRestVariable(variableName, value, variableScope, executionId, variableType, includeBinary);
     }
 
+    // 从请求路径中获取执行实例，不检查访问权限
     protected Execution getExecutionFromRequestWithoutAccessCheck(String executionId) {
         Execution execution = runtimeService.createExecutionQuery().executionId(executionId).singleResult();
         if (execution == null) {

@@ -91,6 +91,7 @@ public abstract class BaseHttpActivityDelegate {
 
     protected abstract FlowableHttpClient createHttpClient();
 
+    // 创建HTTP请求对象
     protected RequestData createRequest(VariableContainer variableContainer, String fallbackPrefix) {
         HttpRequest request = new HttpRequest();
         RequestData requestData = new RequestData();

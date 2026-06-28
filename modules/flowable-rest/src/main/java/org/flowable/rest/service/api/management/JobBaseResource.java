@@ -63,6 +63,7 @@ public class JobBaseResource {
         return job;
     }
     
+    // 校验Job的合法性
     protected void validateJob(Job job, String jobId) {
         if (job == null) {
             throw new FlowableObjectNotFoundException("Could not find a job with id '" + jobId + "'.", Job.class);
@@ -73,6 +74,7 @@ public class JobBaseResource {
         }
     }
 
+    // 校验历史作业参数的合法性
     protected void validateHistoryJob(HistoryJob job, String jobId) {
         if (job == null) {
             throw new FlowableObjectNotFoundException("Could not find a history job with id '" + jobId + "'.", HistoryJob.class);

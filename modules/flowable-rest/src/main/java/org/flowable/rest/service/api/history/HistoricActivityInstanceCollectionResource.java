@@ -39,6 +39,7 @@ import io.swagger.annotations.Authorization;
 @RestController
 public class HistoricActivityInstanceCollectionResource extends HistoricActivityInstanceBaseResource {
 
+    // 查询历史活动实例列表，支持分页和条件过滤
     @ApiOperation(value = "List historic activity instances", tags = { "History" }, nickname = "listHistoricActivityInstances", notes = "For all 'Like' parameters the '%' wildcard character must be URL-encoded as '%25' (for example '?nameLike=acme%25' to match names starting with 'acme').")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates that historic activity instances could be queried."),

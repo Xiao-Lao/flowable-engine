@@ -24,6 +24,7 @@ import org.flowable.validation.validator.ValidatorImpl;
  */
 public class MessageValidator extends ValidatorImpl {
 
+    // 校验消息定义的定义是否符合规范
     @Override
     public void validate(BpmnModel bpmnModel, ProcessValidationContext validationContext) {
         if (bpmnModel.getMessages() != null && !bpmnModel.getMessages().isEmpty()) {

@@ -39,6 +39,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Task Comments" }, authorizations = { @Authorization(value = "basicAuth") })
 public class TaskCommentResource extends TaskBaseResource {
 
+    // 根据ID获取任务评论详情
     @ApiOperation(value = " Get a comment on a task", tags = { "Task Comments" }, nickname = "getTaskComment")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the task and comment were found and the comment is returned."),
@@ -57,6 +58,7 @@ public class TaskCommentResource extends TaskBaseResource {
         return restResponseFactory.createRestComment(comment);
     }
 
+    // 删除指定的任务评论
     @ApiOperation(value = "Delete a comment on a task", tags = { "Task Comments" }, nickname = "deleteTaskComment", code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the task and comment were found and the comment is deleted. Response body is left empty intentionally."),

@@ -38,6 +38,7 @@ import jakarta.servlet.http.HttpServletResponse;
 @Api(tags = { "Executions" }, authorizations = { @Authorization(value = "basicAuth") })
 public class ExecutionResource extends ExecutionBaseResource {
 
+    // 根据ID获取执行实例详情
     @ApiOperation(value = "Get an execution", tags = { "Executions" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the execution was found and returned."),
@@ -48,6 +49,7 @@ public class ExecutionResource extends ExecutionBaseResource {
         return restResponseFactory.createExecutionResponse(getExecutionFromRequest(executionId));
     }
 
+    // 更新执行实例信息
     @ApiOperation(value = "Execute an action on an execution", tags = { "Executions" }, notes = "")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the execution was found and the action is performed."),
@@ -109,6 +111,7 @@ public class ExecutionResource extends ExecutionBaseResource {
         }
     }
     
+    // 变更执行实例的活动状态
     @ApiOperation(value = "Change the state of an execution", tags = { "Executions" },
             notes = "", nickname = "changeExecutionActivityState")
     @ApiResponses(value = {

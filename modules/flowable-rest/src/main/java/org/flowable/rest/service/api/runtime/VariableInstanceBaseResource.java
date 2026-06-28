@@ -51,6 +51,7 @@ public class VariableInstanceBaseResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 根据查询请求参数构建变量实例查询，设置过滤条件并返回分页结果
     protected DataResponse<VariableInstanceResponse> getQueryResponse(VariableInstanceQueryRequest queryRequest, Map<String, String> allRequestParams) {
         VariableInstanceQuery query = runtimeService.createVariableInstanceQuery();
 
@@ -96,6 +97,7 @@ public class VariableInstanceBaseResource {
                 restResponseFactory::createVariableInstanceResponseList);
     }
 
+    // 添加变量相关的查询条件
     protected void addVariables(VariableInstanceQuery variableInstanceQuery, List<QueryVariable> variables) {
         for (QueryVariable variable : variables) {
             if (variable.getVariableOperation() == null) {

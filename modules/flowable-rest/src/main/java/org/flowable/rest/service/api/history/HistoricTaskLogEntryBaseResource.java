@@ -49,6 +49,7 @@ public class HistoricTaskLogEntryBaseResource {
     @Autowired(required = false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 根据查询请求参数构建历史任务日志条目查询，设置过滤条件并返回分页结果
     protected DataResponse<HistoricTaskLogEntryResponse> getQueryResponse(HistoricTaskLogEntryQueryRequest request, Map<String, String> allRequestParams) {
         HistoricTaskLogEntryQuery query = this.historyService.createHistoricTaskLogEntryQuery();
 

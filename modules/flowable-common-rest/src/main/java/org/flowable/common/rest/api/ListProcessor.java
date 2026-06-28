@@ -25,6 +25,7 @@ import java.util.function.Function;
 @FunctionalInterface
 public interface ListProcessor<REQ, RES> extends Function<List<REQ>, List<RES>> {
 
+    // 应用配置
     @Override
     default List<RES> apply(List<REQ> res) {
         return processList(res);

@@ -53,6 +53,7 @@ public class HistoricProcessInstanceVariableDataResource extends HistoricProcess
     @Autowired
     protected HistoryService historyService;
 
+    // 获取历史流程实例变量的二进制数据内容
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the process instance was found and the requested variable data is returned."),
             @ApiResponse(code = 404, message = "Indicates the requested process instance was not found or the process instance does not have a variable with the given name or the variable does not have a binary stream available. Status message provides additional information.") })
@@ -88,6 +89,7 @@ public class HistoricProcessInstanceVariableDataResource extends HistoricProcess
         }
     }
 
+    // 从请求路径中获取变量，不存在则抛出404异常
     public RestVariable getVariableFromRequest(boolean includeBinary, String processInstanceId, String variableName) {
 
         HistoricProcessInstance processObject = historyService.createHistoricProcessInstanceQuery().processInstanceId(processInstanceId).includeProcessVariables().singleResult();

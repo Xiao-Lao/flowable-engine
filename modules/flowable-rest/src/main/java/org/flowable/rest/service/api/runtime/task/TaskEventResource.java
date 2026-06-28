@@ -39,6 +39,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Tasks" }, authorizations = { @Authorization(value = "basicAuth") })
 public class TaskEventResource extends TaskBaseResource {
 
+    // 根据ID获取任务事件详情
     @ApiOperation(value = "Get an event on a task", tags = { "Tasks" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the task and event were found and the event is returned."),
@@ -57,6 +58,7 @@ public class TaskEventResource extends TaskBaseResource {
         return restResponseFactory.createEventResponse(event);
     }
 
+    // 删除指定的任务事件
     @ApiOperation(value = "Delete an event on a task", tags = { "Tasks" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the task was found and the events are returned."),

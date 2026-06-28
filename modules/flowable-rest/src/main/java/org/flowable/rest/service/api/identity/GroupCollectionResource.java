@@ -70,6 +70,7 @@ public class GroupCollectionResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 查询用户组列表，支持分页和条件过滤
     @ApiOperation(value = "List groups", nickname="listGroups", tags = { "Groups" }, produces = "application/json", notes = "For all 'Like' parameters the '%' wildcard character must be URL-encoded as '%25' (for example '?nameLike=acme%25' to match names starting with 'acme').")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "id", dataType = "string", value = "Only return group with the given id", paramType = "query"),
@@ -112,6 +113,7 @@ public class GroupCollectionResource {
         return paginateList(allRequestParams, query, "id", properties, restResponseFactory::createGroupResponseList);
     }
 
+    // 创建新的用户组
     @ApiOperation(value = "Create a group", tags = { "Groups" }, code = 201)
     @ApiResponses(value = {
             @ApiResponse(code = 201, message = "Indicates the group was created."),

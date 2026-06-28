@@ -54,6 +54,7 @@ public class ProcessInstanceDiagramResource extends BaseProcessInstanceResource 
     @Autowired
     protected ProcessEngineConfiguration processEngineConfiguration;
 
+    // 获取流程实例流程图的图片资源
     @ApiOperation(value = "Get diagram for a process instance", tags = { "Process Instances" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the process instance was found and the diagram was returned."),

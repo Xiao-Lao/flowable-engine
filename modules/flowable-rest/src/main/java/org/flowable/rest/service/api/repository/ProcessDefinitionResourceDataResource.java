@@ -35,6 +35,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Process Definitions" }, authorizations = { @Authorization(value = "basicAuth") })
 public class ProcessDefinitionResourceDataResource extends BaseDeploymentResourceDataResource {
 
+    // 获取流程定义资源的二进制数据内容
     @ApiOperation(value = "Get a process definition resource content", tags = { "Process Definitions" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates both process definition and resource have been found and the resource data has been returned."),

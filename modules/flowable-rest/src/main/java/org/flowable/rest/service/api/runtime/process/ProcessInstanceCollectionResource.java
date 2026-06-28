@@ -66,6 +66,7 @@ public class ProcessInstanceCollectionResource extends BaseProcessInstanceResour
     @Autowired
     protected RepositoryService repositoryService;
 
+    // 查询流程实例列表，支持分页和条件过滤
     @ApiOperation(value = "List process instances", nickname ="listProcessInstances", tags = { "Process Instances" }, notes = "For all 'Like' parameters the '%' wildcard character must be URL-encoded as '%25' (for example '?nameLike=acme%25' to match names starting with 'acme').")
     @ApiImplicitParams({
         @ApiImplicitParam(name = "id", dataType = "string", value = "Only return process instances with the given version.", paramType = "query"),
@@ -310,6 +311,7 @@ public class ProcessInstanceCollectionResource extends BaseProcessInstanceResour
         return getQueryResponse(queryRequest, allRequestParams);
     }
 
+    // 创建新的流程实例
     @ApiOperation(value = "Start a process instance", tags = { "Process Instances" },
             notes = "Note that also a *transientVariables* property is accepted as part of this json, that follows the same structure as the *variables* property.\n\n"
             + "Only one of *processDefinitionId*, *processDefinitionKey* or *message* can be used in the request body. \n\n"
@@ -451,6 +453,7 @@ public class ProcessInstanceCollectionResource extends BaseProcessInstanceResour
         }
     }
 
+    // 批量操作流程实例
     @ApiOperation(value = "Bulk delete process instances", tags = { "Process Instances" }, nickname = "deleteProcessInstances", code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the bulk of process instances was found and deleted. Response body is left empty intentionally."),

@@ -57,6 +57,7 @@ public class TableDataResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 获取数据库表的二进制数据内容
     @ApiOperation(value = "Get row data for a single table", tags = { "Database tables" })
     @ApiImplicitParams({
             @ApiImplicitParam(name = "start", dataType = "integer", value = "Index of the first row to fetch. Defaults to 0.", paramType = "query"),

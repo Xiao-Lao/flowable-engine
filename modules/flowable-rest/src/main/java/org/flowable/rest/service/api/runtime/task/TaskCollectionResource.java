@@ -54,6 +54,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Tasks" }, authorizations = { @Authorization(value = "basicAuth") })
 public class TaskCollectionResource extends TaskBaseResource {
 
+    // 查询任务列表，支持分页和条件过滤
     @ApiOperation(value = "List of tasks", nickname="listTasks", tags = { "Tasks" }, notes = "For all 'Like' parameters the '%' wildcard character must be URL-encoded as '%25' (for example '?nameLike=acme%25' to match names starting with 'acme').")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "taskId", dataType = "string", value = "Only return tasks with the given id.", paramType = "query"),
@@ -377,6 +378,7 @@ public class TaskCollectionResource extends TaskBaseResource {
         return getTasksFromQueryRequest(request, requestParams);
     }
 
+    // 创建新的任务
     @ApiOperation(value = "Create Task", tags = { "Tasks" }, code = 201)
     @ApiResponses(value = {
             @ApiResponse(code = 201, message = "Indicates request was successful and the tasks are returned"),
@@ -403,6 +405,7 @@ public class TaskCollectionResource extends TaskBaseResource {
         return restResponseFactory.createTaskResponse(task);
     }
 
+    // 更新任务信息
     @ApiOperation(value = "Update Tasks", tags = { "Tasks" })
     @ApiResponses(value = {
             @ApiResponse(code = 201, message = "Indicates request was successful and the tasks are returned"),

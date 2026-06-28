@@ -27,6 +27,7 @@ import org.flowable.validation.validator.ProcessLevelValidator;
  */
 public class ScriptTaskValidator extends ProcessLevelValidator {
 
+    // 执行具体的校验逻辑
     @Override
     protected void executeValidation(BpmnModel bpmnModel, Process process, ProcessValidationContext validationContext) {
         List<ScriptTask> scriptTasks = process.findFlowElementsOfType(ScriptTask.class);

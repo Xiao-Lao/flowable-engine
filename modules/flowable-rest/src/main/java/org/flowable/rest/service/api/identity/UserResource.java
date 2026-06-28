@@ -38,6 +38,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Users" }, authorizations = { @Authorization(value = "basicAuth") })
 public class UserResource extends BaseUserResource {
 
+    // 根据ID获取用户详情
     @ApiOperation(value = "Get a single user", tags = { "Users" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the user exists and is returned."),
@@ -48,6 +49,7 @@ public class UserResource extends BaseUserResource {
         return restResponseFactory.createUserResponse(getUserFromRequest(userId), false);
     }
 
+    // 更新用户信息
     @ApiOperation(value = "Update a user", tags = { "Users" }, notes = "All request values are optional. "
             + "For example, you can only include the firstName attribute in the request body JSON-object, only updating the firstName of the user, leaving all other fields unaffected. "
             + "When an attribute is explicitly included and is set to null, the user-value will be updated to null. "
@@ -82,6 +84,7 @@ public class UserResource extends BaseUserResource {
         return restResponseFactory.createUserResponse(user, false);
     }
 
+    // 删除指定的用户
     @ApiOperation(value = "Delete a user", tags = { "Users" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the user was found and  has been deleted. Response-body is intentionally empty."),

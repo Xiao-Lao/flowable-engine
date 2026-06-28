@@ -51,6 +51,7 @@ public class HistoricVariableInstanceBaseResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 根据查询请求参数构建历史变量实例查询，设置过滤条件并返回分页结果
     protected DataResponse<HistoricVariableInstanceResponse> getQueryResponse(HistoricVariableInstanceQueryRequest queryRequest, Map<String, String> allRequestParams) {
         HistoricVariableInstanceQuery query = historyService.createHistoricVariableInstanceQuery();
 
@@ -96,6 +97,7 @@ public class HistoricVariableInstanceBaseResource {
                 restResponseFactory::createHistoricVariableInstanceResponseList);
     }
 
+    // 添加变量相关的查询条件
     protected void addVariables(HistoricVariableInstanceQuery variableInstanceQuery, List<QueryVariable> variables) {
         for (QueryVariable variable : variables) {
             if (variable.getVariableOperation() == null) {

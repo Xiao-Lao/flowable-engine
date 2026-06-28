@@ -60,6 +60,7 @@ public class ProcessInstanceResource extends BaseProcessInstanceResource {
     @Autowired
     protected ProcessMigrationService migrationService;
 
+    // 根据ID获取流程实例详情
     @ApiOperation(value = "Get a process instance", tags = { "Process Instances" }, nickname = "getProcessInstance")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the process instance was found and returned."),
@@ -87,6 +88,7 @@ public class ProcessInstanceResource extends BaseProcessInstanceResource {
         return processInstanceResponse;
     }
 
+    // 删除指定的流程实例
     @ApiOperation(value = "Delete a process instance", tags = { "Process Instances" }, nickname = "deleteProcessInstance", code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the process instance was found and deleted. Response body is left empty intentionally."),
@@ -103,6 +105,7 @@ public class ProcessInstanceResource extends BaseProcessInstanceResource {
         runtimeService.deleteProcessInstance(processInstance.getId(), deleteReason);
     }
 
+    // 更新流程实例信息
     @ApiOperation(value = "Update process instance properties or execute an action on a process instance (body needs to contain an 'action' property for the latter).", tags = { "Process Instances" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the process instance was found and the update/action was executed."),
@@ -180,6 +183,7 @@ public class ProcessInstanceResource extends BaseProcessInstanceResource {
 
     }
 
+    // 变更流程实例的活动状态
     @ApiOperation(value = "Change the state a process instance", tags = { "Process Instances" }, notes = "")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the process instance was found and change state activity was executed."),
@@ -211,6 +215,7 @@ public class ProcessInstanceResource extends BaseProcessInstanceResource {
         
     }
     
+    // 评估流程实例的条件事件
     @ApiOperation(value = "Evaluate the conditions of a process instance", tags = { "Process Instances" }, notes = "")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the process instance was found and the evaluation of the conditions was executed."),
@@ -226,6 +231,7 @@ public class ProcessInstanceResource extends BaseProcessInstanceResource {
         runtimeService.evaluateConditionalEvents(processInstance.getId());
     }
     
+    // 执行流程实例的流程迁移
     @ApiOperation(value = "Migrate process instance", tags = { "Process Instances" }, notes = "")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the process instance was found and migration was executed."),
@@ -245,6 +251,7 @@ public class ProcessInstanceResource extends BaseProcessInstanceResource {
         migrationService.migrateProcessInstance(processInstanceId, migrationDocument);
     }
     
+    // 校验流程实例的迁移方案是否可行
     @ApiOperation(value = "Validate process instance migration", tags = { "Process Instances" }, notes = "")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the process instance was found and migration was executed."),
@@ -269,6 +276,7 @@ public class ProcessInstanceResource extends BaseProcessInstanceResource {
         return validationResponse;
     }
     
+    // 向运行中的流程实例动态注入活动节点
     @ApiOperation(value = "Inject activity in a process instance", tags = { "Process Instances" },
             notes = "")
     @ApiResponses(value = {

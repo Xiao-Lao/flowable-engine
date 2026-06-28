@@ -33,6 +33,7 @@ public class FlowElementValidator extends ProcessLevelValidator {
 
     protected static final int ID_MAX_LENGTH = 255;
 
+    // 执行具体的校验逻辑
     @Override
     protected void executeValidation(BpmnModel bpmnModel, Process process, ProcessValidationContext validationContext) {
         for (FlowElement flowElement : process.getFlowElements()) {
@@ -47,6 +48,7 @@ public class FlowElementValidator extends ProcessLevelValidator {
 
     }
 
+    // 校验约束规则
     protected void handleConstraints(Process process, Activity activity, ProcessValidationContext validationContext) {
         if (activity.getId() != null && activity.getId().length() > ID_MAX_LENGTH) {
             validationContext.addError(Problems.FLOW_ELEMENT_ID_TOO_LONG, process, activity,
@@ -54,6 +56,7 @@ public class FlowElementValidator extends ProcessLevelValidator {
         }
     }
 
+    // 校验多实例循环特性配置
     protected void handleMultiInstanceLoopCharacteristics(Process process, Activity activity, ProcessValidationContext validationContext) {
         MultiInstanceLoopCharacteristics multiInstanceLoopCharacteristics = activity.getLoopCharacteristics();
         if (multiInstanceLoopCharacteristics != null) {
@@ -77,6 +80,7 @@ public class FlowElementValidator extends ProcessLevelValidator {
         }
     }
 
+    // 校验数据关联配置
     protected void handleDataAssociations(Process process, Activity activity, ProcessValidationContext validationContext) {
         if (activity.getDataInputAssociations() != null) {
             for (DataAssociation dataAssociation : activity.getDataInputAssociations()) {

@@ -40,6 +40,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Task Attachments" }, authorizations = { @Authorization(value = "basicAuth") })
 public class TaskAttachmentResource extends TaskBaseResource {
 
+    // 根据ID获取任务附件详情
     @ApiOperation(value = "Get an attachment on a task", tags = { "Task Attachments" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the task and attachment were found and the attachment is returned."),
@@ -58,6 +59,7 @@ public class TaskAttachmentResource extends TaskBaseResource {
         return restResponseFactory.createAttachmentResponse(attachment);
     }
 
+    // 删除指定的任务附件
     @ApiOperation(value = "Delete an attachment on a task", tags = { "Task Attachments"}, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the task and attachment were found and the attachment is deleted. Response body is left empty intentionally."),

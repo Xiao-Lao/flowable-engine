@@ -34,6 +34,7 @@ public class ProcessDefinitionFormType extends AbstractFormType {
         return TYPE_NAME;
     }
 
+    // 执行数据格式转换
     @Override
     public Object convertFormValueToModelValue(String propertyValue) {
         if (propertyValue != null) {
@@ -48,6 +49,7 @@ public class ProcessDefinitionFormType extends AbstractFormType {
         return null;
     }
 
+    // 执行数据格式转换
     @Override
     public String convertModelValueToFormValue(Object modelValue) {
         if (modelValue == null) {

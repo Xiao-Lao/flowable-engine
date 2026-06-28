@@ -66,6 +66,7 @@ public class HistoricProcessInstanceBaseResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 根据查询请求参数构建历史流程实例查询，设置过滤条件并返回分页结果
     protected DataResponse<HistoricProcessInstanceResponse> getQueryResponse(HistoricProcessInstanceQueryRequest queryRequest, Map<String, String> allRequestParams) {
         HistoricProcessInstanceQuery query = historyService.createHistoricProcessInstanceQuery();
 
@@ -288,6 +289,7 @@ public class HistoricProcessInstanceBaseResource {
         return responseList;
     }
     
+    // 从请求路径中获取历史流程实例，不存在则抛出404异常
     protected HistoricProcessInstance getHistoricProcessInstanceFromRequest(String processInstanceId) {
         HistoricProcessInstance processInstance = getHistoricProcessInstanceFromRequestWithoutAccessCheck(processInstanceId);
 
@@ -298,6 +300,7 @@ public class HistoricProcessInstanceBaseResource {
         return processInstance;
     }
 
+    // 从请求路径中获取历史流程实例，不检查访问权限
     protected HistoricProcessInstance getHistoricProcessInstanceFromRequestWithoutAccessCheck(String processInstanceId) {
         HistoricProcessInstance processInstance = historyService.createHistoricProcessInstanceQuery().processInstanceId(processInstanceId).singleResult();
         if (processInstance == null) {
@@ -307,6 +310,7 @@ public class HistoricProcessInstanceBaseResource {
         return processInstance;
     }
 
+    // 添加变量相关的查询条件
     protected void addVariables(HistoricProcessInstanceQuery processInstanceQuery, List<QueryVariable> variables) {
         for (QueryVariable variable : variables) {
             if (variable.getVariableOperation() == null) {

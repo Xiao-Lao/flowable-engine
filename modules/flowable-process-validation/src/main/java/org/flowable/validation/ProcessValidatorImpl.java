@@ -26,11 +26,13 @@ public class ProcessValidatorImpl implements ProcessValidator {
 
     protected List<ValidatorSet> validatorSets;
 
+    // 校验Process的定义是否符合规范
     @Override
     public List<ValidationError> validate(BpmnModel bpmnModel) {
         return validate(bpmnModel, null);
     }
 
+    // 校验Process的定义是否符合规范
     @Override
     public List<ValidationError> validate(BpmnModel bpmnModel, ProcessValidationContext validationContext) {
         List<ValidationError> allErrors = new ArrayList<>();
@@ -69,6 +71,7 @@ public class ProcessValidatorImpl implements ProcessValidator {
         this.validatorSets = validatorSets;
     }
 
+    // 向校验器集合中添加校验器
     public void addValidatorSet(ValidatorSet validatorSet) {
         if (validatorSets == null) {
             validatorSets = new ArrayList<>();

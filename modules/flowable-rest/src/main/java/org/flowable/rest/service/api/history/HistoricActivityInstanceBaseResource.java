@@ -57,6 +57,7 @@ public class HistoricActivityInstanceBaseResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 根据查询请求参数构建历史活动实例查询，设置过滤条件并返回分页结果
     protected DataResponse<HistoricActivityInstanceResponse> getQueryResponse(HistoricActivityInstanceQueryRequest queryRequest, Map<String, String> allRequestParams) {
         HistoricActivityInstanceQuery query = historyService.createHistoricActivityInstanceQuery();
 

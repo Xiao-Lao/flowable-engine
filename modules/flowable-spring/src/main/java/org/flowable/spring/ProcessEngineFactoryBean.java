@@ -48,6 +48,7 @@ public class ProcessEngineFactoryBean implements FactoryBean<ProcessEngine>, Dis
         this.applicationContext = applicationContext;
     }
 
+    // Spring FactoryBean接口方法，返回工厂管理的对象实例
     @Override
     public ProcessEngine getObject() throws Exception {
         configureExternallyManagedTransactions();

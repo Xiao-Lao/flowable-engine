@@ -51,6 +51,7 @@ public class HistoricProcessInstanceCommentResource extends HistoricProcessInsta
     @Autowired
     protected TaskService taskService;
     
+    // 根据ID获取历史流程实例评论详情
     @ApiOperation(value = "Get a comment on a historic process instance", tags = { "History Process" }, notes = "")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the historic process instance and comment were found and the comment is returned."),
@@ -68,6 +69,7 @@ public class HistoricProcessInstanceCommentResource extends HistoricProcessInsta
         return restResponseFactory.createRestComment(comment);
     }
 
+    // 删除指定的历史流程实例评论
     @ApiOperation(value = "Delete a comment on a historic process instance", tags = { "History Process" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the historic process instance and comment were found and the comment is deleted. Response body is left empty intentionally."),

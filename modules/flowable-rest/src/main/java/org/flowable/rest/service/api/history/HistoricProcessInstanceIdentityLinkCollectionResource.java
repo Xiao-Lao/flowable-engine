@@ -45,6 +45,7 @@ public class HistoricProcessInstanceIdentityLinkCollectionResource extends Histo
     @Autowired
     protected HistoryService historyService;
 
+    // 查询历史流程实例身份关联列表，支持分页和条件过滤
     @ApiOperation(value = "List identity links of a historic process instance", nickname="listHistoricProcessInstanceIdentityLinks", tags = { "History Process" }, notes = "")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates request was successful and the identity links are returned", response = HistoricIdentityLinkResponse.class, responseContainer = "List"),

@@ -53,6 +53,7 @@ public class HistoricDetailDataResource extends HistoricDetailBaseResource {
     @Autowired
     protected HistoryService historyService;
 
+    // 获取历史详情的二进制数据内容
     @ApiOperation(value = "Get the binary data for a historic detail variable", tags = {"History" }, nickname = "getHistoricDetailVariableData",
             notes = "The response body contains the binary value of the variable. When the variable is of type binary, the content-type of the response is set to application/octet-stream, regardless of the content of the variable or the request accept-type header. In case of serializable, application/x-java-serialized-object is used as content-type.")
     @ApiResponses(value = {
@@ -87,6 +88,7 @@ public class HistoricDetailDataResource extends HistoricDetailBaseResource {
         }
     }
 
+    // 从请求路径中获取变量，不存在则抛出404异常
     public RestVariable getVariableFromRequest(boolean includeBinary, String detailId) {
         Object value = null;
         HistoricVariableUpdate variableUpdate = null;

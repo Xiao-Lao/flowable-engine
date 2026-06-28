@@ -28,6 +28,7 @@ import org.flowable.validation.validator.ProcessLevelValidator;
  */
 public class ExecutionListenerValidator extends ProcessLevelValidator {
 
+    // 执行具体的校验逻辑
     @Override
     protected void executeValidation(BpmnModel bpmnModel, Process process, ProcessValidationContext validationContext) {
 
@@ -38,6 +39,7 @@ public class ExecutionListenerValidator extends ProcessLevelValidator {
         }
     }
 
+    // 校验Listeners的合法性
     protected void validateListeners(Process process, FlowElement flowElement, List<FlowableListener> listeners, ProcessValidationContext validationContext) {
         if (listeners != null) {
             for (FlowableListener listener : listeners) {
