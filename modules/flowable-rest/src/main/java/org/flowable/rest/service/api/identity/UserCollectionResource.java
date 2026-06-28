@@ -73,6 +73,7 @@ public class UserCollectionResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 查询用户列表，支持分页和条件过滤
     @ApiOperation(value = "List users", nickname = "listUsers", tags = { "Users" }, notes = "For all 'Like' parameters the '%' wildcard character must be URL-encoded as '%25' (for example '?nameLike=acme%25' to match names starting with 'acme').")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "id", dataType = "string", value = "Only return group with the given id", paramType = "query"),
@@ -139,6 +140,7 @@ public class UserCollectionResource {
         return paginateList(allRequestParams, query, "id", properties, restResponseFactory::createUserResponseList);
     }
 
+    // 创建新的用户
     @ApiOperation(value = "Create a user", tags = { "Users" }, code = 201)
     @ApiResponses(value = {
             @ApiResponse(code = 201, message = "Indicates the user was created."),

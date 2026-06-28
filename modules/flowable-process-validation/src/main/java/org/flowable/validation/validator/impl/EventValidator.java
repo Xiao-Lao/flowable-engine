@@ -34,6 +34,7 @@ import org.flowable.validation.validator.ProcessLevelValidator;
  */
 public class EventValidator extends ProcessLevelValidator {
 
+    // 执行具体的校验逻辑
     @Override
     protected void executeValidation(BpmnModel bpmnModel, Process process, ProcessValidationContext validationContext) {
         List<Event> events = process.findFlowElementsOfType(Event.class);
@@ -56,6 +57,7 @@ public class EventValidator extends ProcessLevelValidator {
         }
     }
 
+    // 校验消息事件定义
     protected void handleMessageEventDefinition(BpmnModel bpmnModel, Process process, Event event, EventDefinition eventDefinition, ProcessValidationContext validationContext) {
         MessageEventDefinition messageEventDefinition = (MessageEventDefinition) eventDefinition;
 
@@ -72,6 +74,7 @@ public class EventValidator extends ProcessLevelValidator {
         }
     }
 
+    // 校验信号事件定义
     protected void handleSignalEventDefinition(BpmnModel bpmnModel, Process process, Event event, EventDefinition eventDefinition, ProcessValidationContext validationContext) {
         SignalEventDefinition signalEventDefinition = (SignalEventDefinition) eventDefinition;
 
@@ -86,6 +89,7 @@ public class EventValidator extends ProcessLevelValidator {
         }
     }
 
+    // 校验定时器事件定义
     protected void handleTimerEventDefinition(Process process, Event event, EventDefinition eventDefinition, ProcessValidationContext validationContext) {
         TimerEventDefinition timerEventDefinition = (TimerEventDefinition) eventDefinition;
         if (StringUtils.isEmpty(timerEventDefinition.getTimeDate()) && StringUtils.isEmpty(timerEventDefinition.getTimeCycle()) && StringUtils.isEmpty(timerEventDefinition.getTimeDuration())) {
@@ -94,6 +98,7 @@ public class EventValidator extends ProcessLevelValidator {
         }
     }
 
+    // 校验补偿事件定义
     protected void handleCompensationEventDefinition(BpmnModel bpmnModel, Process process, Event event, EventDefinition eventDefinition, ProcessValidationContext validationContext) {
         CompensateEventDefinition compensateEventDefinition = (CompensateEventDefinition) eventDefinition;
 

@@ -151,6 +151,7 @@ public class RestResponseFactory {
         initializeVariableConverters();
     }
 
+    // 批量将任务领域对象转换为REST响应对象列表
     public List<TaskResponse> createTaskResponseList(List<Task> tasks) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<TaskResponse> responseList = new ArrayList<>(tasks.size());
@@ -160,10 +161,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将任务领域对象转换为REST响应对象，并填充关联资源的URL
     public TaskResponse createTaskResponse(Task task) {
         return createTaskResponse(task, createUrlBuilder());
     }
 
+    // 将任务领域对象转换为REST响应对象，并填充关联资源的URL
     public TaskResponse createTaskResponse(Task task, RestUrlBuilder urlBuilder) {
         TaskResponse response = new TaskResponse(task);
         response.setUrl(urlBuilder.buildUrl(RestUrls.URL_TASK, task.getId()));
@@ -198,6 +201,7 @@ public class RestResponseFactory {
         return response;
     }
 
+    // 批量将部署领域对象转换为REST响应对象列表
     public List<DeploymentResponse> createDeploymentResponseList(List<Deployment> deployments) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<DeploymentResponse> responseList = new ArrayList<>(deployments.size());
@@ -207,14 +211,17 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将部署领域对象转换为REST响应对象，并填充关联资源的URL
     public DeploymentResponse createDeploymentResponse(Deployment deployment) {
         return createDeploymentResponse(deployment, createUrlBuilder());
     }
 
+    // 将部署领域对象转换为REST响应对象，并填充关联资源的URL
     public DeploymentResponse createDeploymentResponse(Deployment deployment, RestUrlBuilder urlBuilder) {
         return new DeploymentResponse(deployment, urlBuilder.buildUrl(RestUrls.URL_DEPLOYMENT, deployment.getId()));
     }
 
+    // 批量将部署资源领域对象转换为REST响应对象列表
     public List<DeploymentResourceResponse> createDeploymentResourceResponseList(String deploymentId, List<String> resourceList, ContentTypeResolver contentTypeResolver) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         // Add additional metadata to the artifact-strings before returning
@@ -225,10 +232,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将部署资源领域对象转换为REST响应对象，并填充关联资源的URL
     public DeploymentResourceResponse createDeploymentResourceResponse(String deploymentId, String resourceId, String contentType) {
         return createDeploymentResourceResponse(deploymentId, resourceId, contentType, createUrlBuilder());
     }
 
+    // 将部署资源领域对象转换为REST响应对象，并填充关联资源的URL
     public DeploymentResourceResponse createDeploymentResourceResponse(String deploymentId, String resourceId, String contentType, RestUrlBuilder urlBuilder) {
         // Create URL's
         String resourceUrl = urlBuilder.buildUrl(RestUrls.URL_DEPLOYMENT_RESOURCE, deploymentId, resourceId);
@@ -245,6 +254,7 @@ public class RestResponseFactory {
         return new DeploymentResourceResponse(resourceId, resourceUrl, resourceContentUrl, contentType, type);
     }
 
+    // 批量将流程定义领域对象转换为REST响应对象列表
     public List<ProcessDefinitionResponse> createProcessDefinitionResponseList(List<ProcessDefinition> processDefinitions) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<ProcessDefinitionResponse> responseList = new ArrayList<>(processDefinitions.size());
@@ -254,10 +264,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将流程定义领域对象转换为REST响应对象，并填充关联资源的URL
     public ProcessDefinitionResponse createProcessDefinitionResponse(ProcessDefinition processDefinition) {
         return createProcessDefinitionResponse(processDefinition, createUrlBuilder());
     }
 
+    // 将流程定义领域对象转换为REST响应对象，并填充关联资源的URL
     public ProcessDefinitionResponse createProcessDefinitionResponse(ProcessDefinition processDefinition, RestUrlBuilder urlBuilder) {
         ProcessDefinitionResponse response = new ProcessDefinitionResponse();
         response.setUrl(urlBuilder.buildUrl(RestUrls.URL_PROCESS_DEFINITION, processDefinition.getId()));
@@ -290,6 +302,7 @@ public class RestResponseFactory {
         }
     }
 
+    // 将引擎变量转换为REST API变量表示形式
     public List<RestVariable> createRestVariables(Map<String, Object> variables, String id, int variableType, RestVariableScope scope) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<RestVariable> result = new ArrayList<>(variables.size());
@@ -301,10 +314,12 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 将引擎变量转换为REST API变量表示形式
     public RestVariable createRestVariable(String name, Object value, RestVariableScope scope, String id, int variableType, boolean includeBinaryValue) {
         return createRestVariable(name, value, scope, id, variableType, includeBinaryValue, createUrlBuilder());
     }
 
+    // 将引擎变量转换为REST API变量表示形式
     public RestVariable createRestVariable(String name, Object value, RestVariableScope scope, String id, int variableType, boolean includeBinaryValue, RestUrlBuilder urlBuilder) {
 
         RestVariableConverter converter = null;
@@ -359,6 +374,7 @@ public class RestResponseFactory {
         return restVar;
     }
 
+    // 创建二进制类型的REST变量
     public RestVariable createBinaryRestVariable(String name, RestVariableScope scope, String type, String taskId, String executionId, String processInstanceId) {
 
         RestUrlBuilder urlBuilder = createUrlBuilder();
@@ -380,6 +396,7 @@ public class RestResponseFactory {
         return restVar;
     }
 
+    // 将REST变量转换为引擎可识别的实际Java对象
     public Object getVariableValue(RestVariable restVariable) {
         Object value = null;
 
@@ -405,6 +422,7 @@ public class RestResponseFactory {
         return value;
     }
 
+    // 将REST变量转换为引擎可识别的实际Java对象
     public Object getVariableValue(QueryVariable restVariable) {
         Object value = null;
 
@@ -435,6 +453,7 @@ public class RestResponseFactory {
         return value;
     }
 
+    // 批量创建REST身份关联对象
     public List<RestIdentityLink> createRestIdentityLinks(List<IdentityLink> links) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<RestIdentityLink> responseList = new ArrayList<>(links.size());
@@ -444,18 +463,22 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 创建REST身份关联对象
     public RestIdentityLink createRestIdentityLink(IdentityLink link) {
         return createRestIdentityLink(link, createUrlBuilder());
     }
 
+    // 创建REST身份关联对象
     public RestIdentityLink createRestIdentityLink(IdentityLink link, RestUrlBuilder urlBuilder) {
         return createRestIdentityLink(link.getType(), link.getUserId(), link.getGroupId(), link.getTaskId(), link.getProcessDefinitionId(), link.getProcessInstanceId(), urlBuilder);
     }
 
+    // 创建REST身份关联对象
     public RestIdentityLink createRestIdentityLink(String type, String userId, String groupId, String taskId, String processDefinitionId, String processInstanceId) {
         return createRestIdentityLink(type, userId, groupId, taskId, processDefinitionId, processInstanceId, createUrlBuilder());
     }
 
+    // 创建REST身份关联对象
     public RestIdentityLink createRestIdentityLink(String type, String userId, String groupId, String taskId, String processDefinitionId, String processInstanceId, RestUrlBuilder urlBuilder) {
         RestIdentityLink result = new RestIdentityLink();
         result.setUser(userId);
@@ -478,6 +501,7 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 批量将RestComment领域对象转换为REST响应对象列表
     public List<CommentResponse> createRestCommentList(List<Comment> comments) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<CommentResponse> responseList = new ArrayList<>(comments.size());
@@ -487,10 +511,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 创建REST评论对象
     public CommentResponse createRestComment(Comment comment) {
         return createRestComment(comment, createUrlBuilder());
     }
 
+    // 创建REST评论对象
     public CommentResponse createRestComment(Comment comment, RestUrlBuilder urlBuilder) {
         CommentResponse result = new CommentResponse();
         result.setAuthor(comment.getUserId());
@@ -511,6 +537,7 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 批量将事件领域对象转换为REST响应对象列表
     public List<EventResponse> createEventResponseList(List<Event> events) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<EventResponse> responseList = new ArrayList<>(events.size());
@@ -520,10 +547,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将事件领域对象转换为REST响应对象，并填充关联资源的URL
     public EventResponse createEventResponse(Event event) {
         return createEventResponse(event, createUrlBuilder());
     }
 
+    // 将事件领域对象转换为REST响应对象，并填充关联资源的URL
     public EventResponse createEventResponse(Event event, RestUrlBuilder urlBuilder) {
         EventResponse result = new EventResponse();
         result.setAction(event.getAction());
@@ -541,10 +570,12 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 将附件领域对象转换为REST响应对象，并填充关联资源的URL
     public AttachmentResponse createAttachmentResponse(Attachment attachment) {
         return createAttachmentResponse(attachment, createUrlBuilder());
     }
 
+    // 将附件领域对象转换为REST响应对象，并填充关联资源的URL
     public AttachmentResponse createAttachmentResponse(Attachment attachment, RestUrlBuilder urlBuilder) {
         AttachmentResponse result = new AttachmentResponse();
         result.setId(attachment.getId());
@@ -571,6 +602,7 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 批量将流程实例领域对象转换为REST响应对象列表
     public List<ProcessInstanceResponse> createProcessInstanceResponseList(List<ProcessInstance> processInstances) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<ProcessInstanceResponse> responseList = new ArrayList<>(processInstances.size());
@@ -580,10 +612,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将流程实例领域对象转换为REST响应对象，并填充关联资源的URL
     public ProcessInstanceResponse createProcessInstanceResponse(ProcessInstance processInstance) {
         return createProcessInstanceResponse(processInstance, createUrlBuilder());
     }
 
+    // 将流程实例领域对象转换为REST响应对象，并填充关联资源的URL
     public ProcessInstanceResponse createProcessInstanceResponse(ProcessInstance processInstance, RestUrlBuilder urlBuilder) {
         ProcessInstanceResponse result = internalCreateProcessInstanceResponse(processInstance, urlBuilder);
         if (processInstance.getProcessVariables() != null) {
@@ -596,6 +630,7 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 将流程实例领域对象转换为REST响应对象，并填充关联资源的URL
     public ProcessInstanceResponse createProcessInstanceResponse(ProcessInstance processInstance, boolean returnVariables,
             Map<String, Object> runtimeVariableMap, List<HistoricVariableInstance> historicVariableList) {
 
@@ -655,6 +690,7 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 批量将执行实例领域对象转换为REST响应对象列表
     public List<ExecutionResponse> createExecutionResponseList(List<Execution> executions) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<ExecutionResponse> responseList = new ArrayList<>(executions.size());
@@ -664,10 +700,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将执行实例领域对象转换为REST响应对象，并填充关联资源的URL
     public ExecutionResponse createExecutionResponse(Execution execution) {
         return createExecutionResponse(execution, createUrlBuilder());
     }
 
+    // 将执行实例领域对象转换为REST响应对象，并填充关联资源的URL
     public ExecutionResponse createExecutionResponse(Execution execution, RestUrlBuilder urlBuilder) {
         ExecutionResponse result = new ExecutionResponse();
         result.setActivityId(execution.getActivityId());
@@ -693,6 +731,7 @@ public class RestResponseFactory {
         return result;
     }
     
+    // 批量将活动实例领域对象转换为REST响应对象列表
     public List<ActivityInstanceResponse> createActivityInstanceResponseList(List<ActivityInstance> activityInstances) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<ActivityInstanceResponse> responseList = new ArrayList<>(activityInstances.size());
@@ -702,10 +741,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将活动实例领域对象转换为REST响应对象，并填充关联资源的URL
     public ActivityInstanceResponse createActivityInstanceResponse(ActivityInstance activityInstance) {
         return createActivityInstanceResponse(activityInstance, createUrlBuilder());
     }
 
+    // 将活动实例领域对象转换为REST响应对象，并填充关联资源的URL
     public ActivityInstanceResponse createActivityInstanceResponse(ActivityInstance activityInstance, RestUrlBuilder urlBuilder) {
         ActivityInstanceResponse result = new ActivityInstanceResponse();
         result.setActivityId(activityInstance.getActivityId());
@@ -727,6 +768,7 @@ public class RestResponseFactory {
         return result;
     }
     
+    // 批量将变量实例领域对象转换为REST响应对象列表
     public List<VariableInstanceResponse> createVariableInstanceResponseList(List<VariableInstance> variableInstances) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<VariableInstanceResponse> responseList = new ArrayList<>(variableInstances.size());
@@ -736,10 +778,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将变量实例领域对象转换为REST响应对象，并填充关联资源的URL
     public VariableInstanceResponse createVariableInstanceResponse(VariableInstance variableInstance) {
         return createVariableInstanceResponse(variableInstance, createUrlBuilder());
     }
 
+    // 将变量实例领域对象转换为REST响应对象，并填充关联资源的URL
     public VariableInstanceResponse createVariableInstanceResponse(VariableInstance variableInstance, RestUrlBuilder urlBuilder) {
         VariableInstanceResponse result = new VariableInstanceResponse();
         result.setId(variableInstance.getId());
@@ -764,6 +808,7 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 将表单数据领域对象转换为REST响应对象，并填充关联资源的URL
     public FormDataResponse createFormDataResponse(FormData formData) {
         FormDataResponse result = new FormDataResponse();
         result.setDeploymentId(formData.getDeploymentId());
@@ -815,6 +860,7 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 批量将历史流程实例领域对象转换为REST响应对象列表
     public List<HistoricProcessInstanceResponse> createHistoricProcessInstanceResponseList(List<HistoricProcessInstance> processInstances) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<HistoricProcessInstanceResponse> responseList = new ArrayList<>(processInstances.size());
@@ -824,10 +870,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将历史流程实例领域对象转换为REST响应对象，并填充关联资源的URL
     public HistoricProcessInstanceResponse createHistoricProcessInstanceResponse(HistoricProcessInstance processInstance) {
         return createHistoricProcessInstanceResponse(processInstance, createUrlBuilder());
     }
 
+    // 将历史流程实例领域对象转换为REST响应对象，并填充关联资源的URL
     public HistoricProcessInstanceResponse createHistoricProcessInstanceResponse(HistoricProcessInstance processInstance, RestUrlBuilder urlBuilder) {
         HistoricProcessInstanceResponse result = new HistoricProcessInstanceResponse();
         result.setBusinessKey(processInstance.getBusinessKey());
@@ -865,6 +913,7 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 批量将历史任务实例领域对象转换为REST响应对象列表
     public List<HistoricTaskInstanceResponse> createHistoricTaskInstanceResponseList(List<HistoricTaskInstance> taskInstances) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<HistoricTaskInstanceResponse> responseList = new ArrayList<>(taskInstances.size());
@@ -874,10 +923,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将历史任务实例领域对象转换为REST响应对象，并填充关联资源的URL
     public HistoricTaskInstanceResponse createHistoricTaskInstanceResponse(HistoricTaskInstance taskInstance) {
         return createHistoricTaskInstanceResponse(taskInstance, createUrlBuilder());
     }
 
+    // 将历史任务实例领域对象转换为REST响应对象，并填充关联资源的URL
     public HistoricTaskInstanceResponse createHistoricTaskInstanceResponse(HistoricTaskInstance taskInstance, RestUrlBuilder urlBuilder) {
         HistoricTaskInstanceResponse result = new HistoricTaskInstanceResponse();
         result.setAssignee(taskInstance.getAssignee());
@@ -927,6 +978,7 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 批量将历史任务日志条目领域对象转换为REST响应对象列表
     public List<HistoricTaskLogEntryResponse> createHistoricTaskLogEntryResponseList(List<HistoricTaskLogEntry> logEntries) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<HistoricTaskLogEntryResponse> responseList = new ArrayList<>(logEntries.size());
@@ -936,6 +988,7 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将历史任务日志条目领域对象转换为REST响应对象，并填充关联资源的URL
     public HistoricTaskLogEntryResponse createHistoricTaskLogEntryResponse(HistoricTaskLogEntry logEntry, RestUrlBuilder urlBuilder) {
         HistoricTaskLogEntryResponse response = new HistoricTaskLogEntryResponse();
         response.setLogNumber(logEntry.getLogNumber());
@@ -955,6 +1008,7 @@ public class RestResponseFactory {
         return response;
     }
 
+    // 批量将历史活动实例领域对象转换为REST响应对象列表
     public List<HistoricActivityInstanceResponse> createHistoricActivityInstanceResponseList(List<HistoricActivityInstance> activityInstances) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<HistoricActivityInstanceResponse> responseList = new ArrayList<>(activityInstances.size());
@@ -964,10 +1018,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将历史活动实例领域对象转换为REST响应对象，并填充关联资源的URL
     public HistoricActivityInstanceResponse createHistoricActivityInstanceResponse(HistoricActivityInstance activityInstance) {
         return createHistoricActivityInstanceResponse(activityInstance, createUrlBuilder());
     }
 
+    // 将历史活动实例领域对象转换为REST响应对象，并填充关联资源的URL
     public HistoricActivityInstanceResponse createHistoricActivityInstanceResponse(HistoricActivityInstance activityInstance, RestUrlBuilder urlBuilder) {
         HistoricActivityInstanceResponse result = new HistoricActivityInstanceResponse();
         result.setActivityId(activityInstance.getActivityId());
@@ -989,6 +1045,7 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 批量将历史变量实例领域对象转换为REST响应对象列表
     public List<HistoricVariableInstanceResponse> createHistoricVariableInstanceResponseList(List<HistoricVariableInstance> variableInstances) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<HistoricVariableInstanceResponse> responseList = new ArrayList<>(variableInstances.size());
@@ -998,10 +1055,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将历史变量实例领域对象转换为REST响应对象，并填充关联资源的URL
     public HistoricVariableInstanceResponse createHistoricVariableInstanceResponse(HistoricVariableInstance variableInstance) {
         return createHistoricVariableInstanceResponse(variableInstance, createUrlBuilder());
     }
 
+    // 将历史变量实例领域对象转换为REST响应对象，并填充关联资源的URL
     public HistoricVariableInstanceResponse createHistoricVariableInstanceResponse(HistoricVariableInstance variableInstance, RestUrlBuilder urlBuilder) {
         HistoricVariableInstanceResponse result = new HistoricVariableInstanceResponse();
         result.setId(variableInstance.getId());
@@ -1024,6 +1083,7 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 将历史详情领域对象转换为REST响应对象，并填充关联资源的URL
     public List<HistoricDetailResponse> createHistoricDetailResponse(List<HistoricDetail> detailList) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<HistoricDetailResponse> responseList = new ArrayList<>(detailList.size());
@@ -1033,10 +1093,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将历史详情领域对象转换为REST响应对象，并填充关联资源的URL
     public HistoricDetailResponse createHistoricDetailResponse(HistoricDetail detail) {
         return createHistoricDetailResponse(detail, createUrlBuilder());
     }
 
+    // 将历史详情领域对象转换为REST响应对象，并填充关联资源的URL
     public HistoricDetailResponse createHistoricDetailResponse(HistoricDetail detail, RestUrlBuilder urlBuilder) {
         HistoricDetailResponse result = new HistoricDetailResponse();
         result.setId(detail.getId());
@@ -1065,6 +1127,7 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 批量将历史身份关联领域对象转换为REST响应对象列表
     public List<HistoricIdentityLinkResponse> createHistoricIdentityLinkResponseList(List<HistoricIdentityLink> identityLinks) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<HistoricIdentityLinkResponse> responseList = new ArrayList<>(identityLinks.size());
@@ -1074,10 +1137,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将历史身份关联领域对象转换为REST响应对象，并填充关联资源的URL
     public HistoricIdentityLinkResponse createHistoricIdentityLinkResponse(HistoricIdentityLink identityLink) {
         return createHistoricIdentityLinkResponse(identityLink, createUrlBuilder());
     }
 
+    // 将历史身份关联领域对象转换为REST响应对象，并填充关联资源的URL
     public HistoricIdentityLinkResponse createHistoricIdentityLinkResponse(HistoricIdentityLink identityLink, RestUrlBuilder urlBuilder) {
         HistoricIdentityLinkResponse result = new HistoricIdentityLinkResponse();
         result.setType(identityLink.getType());
@@ -1094,6 +1159,7 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 批量将数据库表领域对象转换为REST响应对象列表
     public List<TableResponse> createTableResponseList(Map<String, Long> tableCounts) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<TableResponse> tables = new ArrayList<>(tableCounts.size());
@@ -1103,10 +1169,12 @@ public class RestResponseFactory {
         return tables;
     }
 
+    // 将数据库表领域对象转换为REST响应对象，并填充关联资源的URL
     public TableResponse createTableResponse(String name, Long count) {
         return createTableResponse(name, count, createUrlBuilder());
     }
 
+    // 将数据库表领域对象转换为REST响应对象，并填充关联资源的URL
     public TableResponse createTableResponse(String name, Long count, RestUrlBuilder urlBuilder) {
         TableResponse result = new TableResponse();
         result.setName(name);
@@ -1115,22 +1183,27 @@ public class RestResponseFactory {
         return result;
     }
 
+    // 批量将作业领域对象转换为REST响应对象列表
     public List<JobResponse> createJobResponseList(List<Job> jobs) {
         return createJobResponseList(jobs, RestUrls.URL_JOB);
     }
 
+    // 批量将TimerJob领域对象转换为REST响应对象列表
     public List<JobResponse> createTimerJobResponseList(List<Job> jobs) {
         return createJobResponseList(jobs, RestUrls.URL_TIMER_JOB);
     }
 
+    // 批量将SuspendedJob领域对象转换为REST响应对象列表
     public List<JobResponse> createSuspendedJobResponseList(List<Job> jobs) {
         return createJobResponseList(jobs, RestUrls.URL_SUSPENDED_JOB);
     }
 
+    // 批量将DeadLetterJob领域对象转换为REST响应对象列表
     public List<JobResponse> createDeadLetterJobResponseList(List<Job> jobs) {
         return createJobResponseList(jobs, RestUrls.URL_DEADLETTER_JOB);
     }
 
+    // 批量将作业领域对象转换为REST响应对象列表
     protected List<JobResponse> createJobResponseList(List<Job> jobs, String[] urlJobSegments) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<JobResponse> responseList = new ArrayList<>(jobs.size());
@@ -1140,26 +1213,32 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将作业领域对象转换为REST响应对象，并填充关联资源的URL
     public JobResponse createJobResponse(Job job) {
         return createJobResponse(job, createUrlBuilder());
     }
 
+    // 将TimerJob领域对象转换为REST响应对象，并填充关联资源的URL
     public JobResponse createTimerJobResponse(Job job) {
         return createJobResponse(job, createUrlBuilder(), RestUrls.URL_TIMER_JOB);
     }
 
+    // 将SuspendedJob领域对象转换为REST响应对象，并填充关联资源的URL
     public JobResponse createSuspendedJobResponse(Job job) {
         return createJobResponse(job, createUrlBuilder(), RestUrls.URL_SUSPENDED_JOB);
     }
 
+    // 将DeadLetterJob领域对象转换为REST响应对象，并填充关联资源的URL
     public JobResponse createDeadLetterJobResponse(Job job) {
         return createJobResponse(job, createUrlBuilder(), RestUrls.URL_DEADLETTER_JOB);
     }
 
+    // 将作业领域对象转换为REST响应对象，并填充关联资源的URL
     public JobResponse createJobResponse(Job job, RestUrlBuilder urlBuilder) {
         return createJobResponse(job, urlBuilder, RestUrls.URL_JOB);
     }
 
+    // 将作业领域对象转换为REST响应对象，并填充关联资源的URL
     protected JobResponse createJobResponse(Job job, RestUrlBuilder urlBuilder, String[] urlJobSegments) {
         JobResponse response = new JobResponse();
         response.setId(job.getId());
@@ -1198,6 +1277,7 @@ public class RestResponseFactory {
         return response;
     }
 
+    // 批量将历史作业领域对象转换为REST响应对象列表
     public List<HistoryJobResponse> createHistoryJobResponseList(List<HistoryJob> jobs) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<HistoryJobResponse> responseList = new ArrayList<>(jobs.size());
@@ -1207,10 +1287,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将历史作业领域对象转换为REST响应对象，并填充关联资源的URL
     public HistoryJobResponse createHistoryJobResponse(HistoryJob job) {
         return createHistoryJobResponse(job, createUrlBuilder());
     }
 
+    // 将历史作业领域对象转换为REST响应对象，并填充关联资源的URL
     public HistoryJobResponse createHistoryJobResponse(HistoryJob job, RestUrlBuilder urlBuilder) {
         HistoryJobResponse response = new HistoryJobResponse();
         response.setId(job.getId());
@@ -1233,6 +1315,7 @@ public class RestResponseFactory {
         return response;
     }
     
+    // 将批处理领域对象转换为REST响应对象，并填充关联资源的URL
     public List<BatchResponse> createBatchResponse(List<Batch> batches) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<BatchResponse> responseList = new ArrayList<>(batches.size());
@@ -1242,10 +1325,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将批处理领域对象转换为REST响应对象，并填充关联资源的URL
     public BatchResponse createBatchResponse(Batch batch) {
         return createBatchResponse(batch, createUrlBuilder());
     }
 
+    // 将批处理领域对象转换为REST响应对象，并填充关联资源的URL
     public BatchResponse createBatchResponse(Batch batch, RestUrlBuilder urlBuilder) {
         BatchResponse response = new BatchResponse();
         response.setId(batch.getId());
@@ -1262,10 +1347,12 @@ public class RestResponseFactory {
         return response;
     }
 
+    // 将批处理摘要领域对象转换为REST响应对象，并填充关联资源的URL
     public BatchSummaryResponse createBatchSummaryResponse(BatchSummary batchSummary) {
         return createBatchSummaryResponse(batchSummary, createUrlBuilder());
     }
 
+    // 将批处理摘要领域对象转换为REST响应对象，并填充关联资源的URL
     public BatchSummaryResponse createBatchSummaryResponse(BatchSummary batchSummary, RestUrlBuilder urlBuilder) {
         BatchSummaryResponse response = new BatchSummaryResponse();
         response.setId(batchSummary.getBatchId());
@@ -1282,6 +1369,7 @@ public class RestResponseFactory {
         return response;
     }
 
+    // 将批处理分片领域对象转换为REST响应对象，并填充关联资源的URL
     public List<BatchPartResponse> createBatchPartResponse(List<BatchPart> batchParts) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<BatchPartResponse> responseList = new ArrayList<>(batchParts.size());
@@ -1291,10 +1379,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将批处理分片领域对象转换为REST响应对象，并填充关联资源的URL
     public BatchPartResponse createBatchPartResponse(BatchPart batchPart) {
         return createBatchPartResponse(batchPart, createUrlBuilder());
     }
 
+    // 将批处理分片领域对象转换为REST响应对象，并填充关联资源的URL
     public BatchPartResponse createBatchPartResponse(BatchPart batchPart, RestUrlBuilder urlBuilder) {
         BatchPartResponse response = new BatchPartResponse();
         response.setId(batchPart.getId());
@@ -1316,6 +1406,7 @@ public class RestResponseFactory {
         return response;
     }
 
+    // 批量将事件订阅领域对象转换为REST响应对象列表
     public List<EventSubscriptionResponse> createEventSubscriptionResponseList(List<EventSubscription> eventSubscriptions) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<EventSubscriptionResponse> responseList = new ArrayList<>(eventSubscriptions.size());
@@ -1325,10 +1416,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将事件订阅领域对象转换为REST响应对象，并填充关联资源的URL
     public EventSubscriptionResponse createEventSubscriptionResponse(EventSubscription eventSubscription) {
         return createEventSubscriptionResponse(eventSubscription, createUrlBuilder());
     }
 
+    // 将事件订阅领域对象转换为REST响应对象，并填充关联资源的URL
     public EventSubscriptionResponse createEventSubscriptionResponse(EventSubscription eventSubscription, RestUrlBuilder urlBuilder) {
         EventSubscriptionResponse response = new EventSubscriptionResponse();
         response.setId(eventSubscription.getId());
@@ -1363,10 +1456,12 @@ public class RestResponseFactory {
         return response;
     }
 
+    // 批量将用户领域对象转换为REST响应对象列表
     public List<UserResponse> createUserResponseList(List<User> users) {
         return createUserResponseList(users, false);
     }
 
+    // 批量将用户领域对象转换为REST响应对象列表
     public List<UserResponse> createUserResponseList(List<User> users, boolean includePassword) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<UserResponse> responseList = new ArrayList<>(users.size());
@@ -1376,10 +1471,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将用户领域对象转换为REST响应对象，并填充关联资源的URL
     public UserResponse createUserResponse(User user, boolean includePassword) {
         return createUserResponse(user, includePassword, createUrlBuilder());
     }
 
+    // 将用户领域对象转换为REST响应对象，并填充关联资源的URL
     public UserResponse createUserResponse(User user, boolean incudePassword, RestUrlBuilder urlBuilder) {
         UserResponse response = new UserResponse();
         response.setFirstName(user.getFirstName());
@@ -1400,6 +1497,7 @@ public class RestResponseFactory {
         return response;
     }
 
+    // 将UserInfoKeys领域对象转换为REST响应对象，并填充关联资源的URL
     public List<UserInfoResponse> createUserInfoKeysResponse(List<String> keys, String userId) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<UserInfoResponse> responseList = new ArrayList<>(keys.size());
@@ -1409,10 +1507,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将用户信息领域对象转换为REST响应对象，并填充关联资源的URL
     public UserInfoResponse createUserInfoResponse(String key, String value, String userId) {
         return createUserInfoResponse(key, value, userId, createUrlBuilder());
     }
 
+    // 将用户信息领域对象转换为REST响应对象，并填充关联资源的URL
     public UserInfoResponse createUserInfoResponse(String key, String value, String userId, RestUrlBuilder urlBuilder) {
         UserInfoResponse response = new UserInfoResponse();
         response.setKey(key);
@@ -1421,6 +1521,7 @@ public class RestResponseFactory {
         return response;
     }
 
+    // 批量将用户组领域对象转换为REST响应对象列表
     public List<GroupResponse> createGroupResponseList(List<Group> groups) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<GroupResponse> responseList = new ArrayList<>(groups.size());
@@ -1430,10 +1531,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将用户组领域对象转换为REST响应对象，并填充关联资源的URL
     public GroupResponse createGroupResponse(Group group) {
         return createGroupResponse(group, createUrlBuilder());
     }
 
+    // 将用户组领域对象转换为REST响应对象，并填充关联资源的URL
     public GroupResponse createGroupResponse(Group group, RestUrlBuilder urlBuilder) {
         GroupResponse response = new GroupResponse();
         response.setId(group.getId());
@@ -1444,10 +1547,12 @@ public class RestResponseFactory {
         return response;
     }
 
+    // 将成员关系领域对象转换为REST响应对象，并填充关联资源的URL
     public MembershipResponse createMembershipResponse(String userId, String groupId) {
         return createMembershipResponse(userId, groupId, createUrlBuilder());
     }
 
+    // 将成员关系领域对象转换为REST响应对象，并填充关联资源的URL
     public MembershipResponse createMembershipResponse(String userId, String groupId, RestUrlBuilder urlBuilder) {
         MembershipResponse response = new MembershipResponse();
         response.setGroupId(groupId);
@@ -1456,6 +1561,7 @@ public class RestResponseFactory {
         return response;
     }
 
+    // 批量将模型领域对象转换为REST响应对象列表
     public List<ModelResponse> createModelResponseList(List<Model> models) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<ModelResponse> responseList = new ArrayList<>(models.size());
@@ -1465,10 +1571,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将模型领域对象转换为REST响应对象，并填充关联资源的URL
     public ModelResponse createModelResponse(Model model) {
         return createModelResponse(model, createUrlBuilder());
     }
 
+    // 将模型领域对象转换为REST响应对象，并填充关联资源的URL
     public ModelResponse createModelResponse(Model model, RestUrlBuilder urlBuilder) {
         ModelResponse response = new ModelResponse();
 
@@ -1499,6 +1607,7 @@ public class RestResponseFactory {
         return response;
     }
 
+    // 批量将决策领域对象转换为REST响应对象列表
     public List<DecisionResponse> createDecisionResponseList(List<DmnDecision> decisions, String processDefinitionId) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<DecisionResponse> responseList = new ArrayList<>(decisions.size());
@@ -1508,10 +1617,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将决策领域对象转换为REST响应对象，并填充关联资源的URL
     public DecisionResponse createDecisionResponse(DmnDecision decision, String processDefinitionId) {
         return createDecisionResponse(decision, processDefinitionId, createUrlBuilder());
     }
 
+    // 将决策领域对象转换为REST响应对象，并填充关联资源的URL
     public DecisionResponse createDecisionResponse(DmnDecision decision, String processDefinitionId, RestUrlBuilder urlBuilder) {
         DecisionResponse decisionResponse = new DecisionResponse(decision);
         decisionResponse.setUrl(urlBuilder.buildUrl(RestUrls.URL_PROCESS_DEFINITION_DECISION_COLLECTION, processDefinitionId));
@@ -1519,6 +1630,7 @@ public class RestResponseFactory {
         return decisionResponse;
     }
 
+    // 批量将表单定义领域对象转换为REST响应对象列表
     public List<FormDefinitionResponse> createFormDefinitionResponseList(List<FormDefinition> formDefinitions, String processDefinitionId) {
         RestUrlBuilder urlBuilder = createUrlBuilder();
         List<FormDefinitionResponse> responseList = new ArrayList<>(formDefinitions.size());
@@ -1528,10 +1640,12 @@ public class RestResponseFactory {
         return responseList;
     }
 
+    // 将FormDefintion领域对象转换为REST响应对象，并填充关联资源的URL
     public FormDefinitionResponse createFormDefintionResponse(FormDefinition formDefinition, String processDefinitionId) {
         return createFormDefinitionResponse(formDefinition, processDefinitionId, createUrlBuilder());
     }
 
+    // 将表单定义领域对象转换为REST响应对象，并填充关联资源的URL
     public FormDefinitionResponse createFormDefinitionResponse(FormDefinition formDefinition, String processDefinitionId, RestUrlBuilder urlBuilder) {
         FormDefinitionResponse formDefinitionResponse = new FormDefinitionResponse(formDefinition);
         formDefinitionResponse.setUrl(urlBuilder.buildUrl(RestUrls.URL_PROCESS_DEFINITION_FORM_DEFINITIONS_COLLECTION, processDefinitionId));
@@ -1575,6 +1689,7 @@ public class RestResponseFactory {
         return urlBuilder.toString();
     }
 
+    // 创建REST URL构建器
     protected RestUrlBuilder createUrlBuilder() {
         return RestUrlBuilder.fromCurrentRequest();
     }

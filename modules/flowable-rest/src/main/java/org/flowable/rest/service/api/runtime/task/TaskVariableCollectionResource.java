@@ -59,6 +59,7 @@ public class TaskVariableCollectionResource extends TaskVariableBaseResource {
     @Autowired
     protected ObjectMapper objectMapper;
 
+    // 查询任务变量列表，支持分页和条件过滤
     @ApiOperation(value = "List variables for a task", tags = {"Task Variables" }, nickname = "listTaskVariables")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the task was found and the requested variables are returned"),
@@ -108,6 +109,7 @@ public class TaskVariableCollectionResource extends TaskVariableBaseResource {
                     "    \"type\":\"integer\"\n" +
                     "    \"value\":123,\n" +
                     " }"),
+    // 创建新的任务变量
             @ApiImplicitParam(name = "name", value = "Required name of the variable", dataType = "string", paramType = "form", example = "Simple content item"),
             @ApiImplicitParam(name = "type", value = "Type of variable that is created. If omitted, reverts to raw JSON-value type (string, boolean, integer or double)",dataType = "string", paramType = "form", example = "integer"),
             @ApiImplicitParam(name = "scope",value = "Scope of variable that is created. If omitted, local is assumed.", dataType = "string",  paramType = "form", example = "local")
@@ -211,6 +213,7 @@ public class TaskVariableCollectionResource extends TaskVariableBaseResource {
         return result;
     }
 
+    // 批量删除任务变量
     @ApiOperation(value = "Delete all local variables on a task", tags = { "Tasks" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates all local task variables have been deleted. Response-body is intentionally empty."),
@@ -227,6 +230,7 @@ public class TaskVariableCollectionResource extends TaskVariableBaseResource {
         taskService.removeVariablesLocal(task.getId(), currentVariables);
     }
 
+    // 添加变量相关的查询条件
     protected void addGlobalVariables(Task task, Map<String, RestVariable> variableMap) {
         if (task.getExecutionId() != null) {
             Map<String, Object> rawVariables = runtimeService.getVariables(task.getExecutionId());
@@ -242,6 +246,7 @@ public class TaskVariableCollectionResource extends TaskVariableBaseResource {
         }
     }
 
+    // 添加变量相关的查询条件
     protected void addLocalVariables(Task task, Map<String, RestVariable> variableMap) {
         Map<String, Object> rawVariables = taskService.getVariablesLocal(task.getId());
         List<RestVariable> localVariables = restResponseFactory.createRestVariables(rawVariables, task.getId(), RestResponseFactory.VARIABLE_TASK, RestVariableScope.LOCAL);

@@ -34,6 +34,7 @@ public class BaseUserResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 从请求路径中获取用户实例，不存在则抛出404异常
     protected User getUserFromRequest(String userId) {
         User user = identityService.createUserQuery().userId(userId).singleResult();
 

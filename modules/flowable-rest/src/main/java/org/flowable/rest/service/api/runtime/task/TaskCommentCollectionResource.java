@@ -43,6 +43,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Task Comments" }, authorizations = { @Authorization(value = "basicAuth") })
 public class TaskCommentCollectionResource extends TaskBaseResource {
 
+    // 查询任务评论列表，支持分页和条件过滤
     @ApiOperation(value = "List comments on a task", tags = { "Task Comments" }, nickname = "listTaskComments")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the task was found and the comments are returned."),
@@ -54,6 +55,7 @@ public class TaskCommentCollectionResource extends TaskBaseResource {
         return restResponseFactory.createRestCommentList(taskService.getTaskComments(task.getId()));
     }
 
+    // 创建新的任务评论
     @ApiOperation(value = "Create a new comment on a task", tags = { "Task Comments" }, nickname = "createTaskComments", code = 201)
     @ApiResponses(value = {
             @ApiResponse(code = 201, message = "Indicates the comment was created and the result is returned."),

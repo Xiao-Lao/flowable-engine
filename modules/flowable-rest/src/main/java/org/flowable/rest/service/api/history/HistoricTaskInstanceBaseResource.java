@@ -72,6 +72,7 @@ public class HistoricTaskInstanceBaseResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 根据查询请求参数构建历史任务实例查询，设置过滤条件并返回分页结果
     protected DataResponse<HistoricTaskInstanceResponse> getQueryResponse(HistoricTaskInstanceQueryRequest queryRequest, Map<String, String> allRequestParams) {
         HistoricTaskInstanceQuery query = historyService.createHistoricTaskInstanceQuery();
 
@@ -338,6 +339,7 @@ public class HistoricTaskInstanceBaseResource {
         return taskInstance;
     }
 
+    // 添加变量相关的查询条件
     protected void addTaskVariables(HistoricTaskInstanceQuery taskInstanceQuery, List<QueryVariable> variables) {
         for (QueryVariable variable : variables) {
             if (variable.getVariableOperation() == null) {
@@ -430,6 +432,7 @@ public class HistoricTaskInstanceBaseResource {
         }
     }
 
+    // 添加变量相关的查询条件
     protected void addProcessVariables(HistoricTaskInstanceQuery taskInstanceQuery, List<QueryVariable> variables) {
         for (QueryVariable variable : variables) {
             if (variable.getVariableOperation() == null) {

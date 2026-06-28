@@ -41,6 +41,7 @@ public class ProcessInstanceVariableDataResource extends BaseExecutionVariableRe
         super(RestResponseFactory.VARIABLE_PROCESS);
     }
 
+    // 获取流程实例变量的二进制数据内容
     @ApiOperation(value = "Get the binary data for a variable", tags = { "Process Instance Variables" }, nickname = "getProcessInstanceVariableData")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the process instance was found and the requested variables are returned."),

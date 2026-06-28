@@ -35,6 +35,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Groups" }, authorizations = { @Authorization(value = "basicAuth") })
 public class GroupMembershipResource extends BaseGroupResource {
 
+    // 删除指定的用户组成员
     @ApiOperation(value = "Delete a member from a group", tags = { "Groups" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the group was found and the member has been deleted. The response body is left empty intentionally."),

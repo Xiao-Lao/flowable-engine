@@ -29,6 +29,7 @@ public class ProcessValidationContextImpl implements ProcessValidationContext {
         this.validatorSet = validatorSet;
     }
 
+    // 添加Entry
     @Override
     public ValidationError addEntry(ValidationError entry) {
         entry.setValidatorSetName(validatorSet.getName());

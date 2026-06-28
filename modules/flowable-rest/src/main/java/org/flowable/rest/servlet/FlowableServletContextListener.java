@@ -28,6 +28,7 @@ public class FlowableServletContextListener implements ServletContextListener {
 
     protected static final Logger LOGGER = LoggerFactory.getLogger(FlowableServletContextListener.class);
 
+    // Servlet上下文初始化时回调，启动流程引擎
     @Override
     public void contextInitialized(ServletContextEvent event) {
         LOGGER.info("Booting Flowable Process Engine");
@@ -42,6 +43,7 @@ public class FlowableServletContextListener implements ServletContextListener {
         }
     }
 
+    // Servlet上下文销毁时回调，关闭流程引擎
     @Override
     public void contextDestroyed(ServletContextEvent event) {
         LOGGER.info("Destroying Flowable Process Engine");

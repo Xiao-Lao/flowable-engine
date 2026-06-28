@@ -41,6 +41,7 @@ public class BasicAuthenticationProvider implements AuthenticationProvider {
     
     protected boolean verifyRestApiPrivilege;
 
+    // 执行认证逻辑，验证用户的用户名和密码
     @Override
     public Authentication authenticate(Authentication authentication) throws AuthenticationException {
         String userId = authentication.getName();
@@ -66,6 +67,7 @@ public class BasicAuthenticationProvider implements AuthenticationProvider {
         }
     }
 
+    // 判断是否支持指定的认证令牌类型
     @Override
     public boolean supports(Class<?> authentication) {
         return authentication.equals(UsernamePasswordAuthenticationToken.class);

@@ -46,6 +46,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Models" }, authorizations = { @Authorization(value = "basicAuth") })
 public class ModelSourceResource extends BaseModelSourceResource {
 
+    // 获取模型的源数据
     @ApiOperation(value = "Get the editor source for a model", tags = { "Models" },
             notes = "Response body contains the model’s raw editor source. The response’s content-type is set to application/octet-stream, regardless of the content of the source.")
     @ApiResponses(value = {
@@ -64,6 +65,7 @@ public class ModelSourceResource extends BaseModelSourceResource {
         return editorSource;
     }
 
+    // 更新模型的源数据
     @ApiOperation(value = "Set the editor source for a model", tags = { "Models" }, consumes = "multipart/form-data",
             notes = "Response body contains the model’s raw editor source. The response’s content-type is set to application/octet-stream, regardless of the content of the source.",
             code = 204)

@@ -50,6 +50,7 @@ public class BatchPartCollectionResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 查询批处理分片列表，支持分页和条件过滤
     @ApiOperation(value = "List batch parts", tags = { "Batches" }, nickname = "listBatchesPart")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "status", dataType = "string", value = "Only return batch parts for the given status", paramType = "query")

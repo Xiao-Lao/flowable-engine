@@ -40,6 +40,7 @@ public class PropertiesCollectionResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 查询属性列表，支持分页和条件过滤
     @ApiOperation(value = "List engine properties", tags = { "Engine" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the properties are returned."),

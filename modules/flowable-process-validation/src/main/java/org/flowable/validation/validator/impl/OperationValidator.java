@@ -24,6 +24,7 @@ import org.flowable.validation.validator.ValidatorImpl;
  */
 public class OperationValidator extends ValidatorImpl {
 
+    // 校验操作定义的定义是否符合规范
     @Override
     public void validate(BpmnModel bpmnModel, ProcessValidationContext validationContext) {
         if (bpmnModel.getInterfaces() != null) {

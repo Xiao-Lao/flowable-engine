@@ -30,6 +30,7 @@ public class SpringConfigurationHelper {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(SpringConfigurationHelper.class);
 
+    // 构建并初始化流程引擎
     public static ProcessEngine buildProcessEngine(URL resource) {
         LOGGER.debug("==== BUILDING SPRING APPLICATION CONTEXT AND PROCESS ENGINE =========================================");
 

@@ -44,6 +44,7 @@ public class BatchQueryProperty implements QueryProperty {
         return name;
     }
 
+    // 按名称查找
     public static BatchQueryProperty findByName(String propertyName) {
         return properties.get(propertyName);
     }

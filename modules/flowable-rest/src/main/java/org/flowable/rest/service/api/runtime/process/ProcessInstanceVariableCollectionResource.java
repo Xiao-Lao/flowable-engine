@@ -52,6 +52,7 @@ public class ProcessInstanceVariableCollectionResource extends BaseVariableColle
         super(RestResponseFactory.VARIABLE_PROCESS);
     }
 
+    // 查询流程实例变量列表，支持分页和条件过滤
     @ApiOperation(value = "List variables for a process instance", nickname="listProcessInstanceVariables", tags = {"Process Instance Variables" },
             notes = "In case the variable is a binary variable or serializable, the valueUrl points to an URL to fetch the raw value. If it’s a plain variable, the value is present in the response. Note that only local scoped variables are returned, as there is no global scope for process-instance variables.")
     @ApiResponses(value = {
@@ -77,6 +78,7 @@ public class ProcessInstanceVariableCollectionResource extends BaseVariableColle
                     "    \"type\":\"integer\"\n" +
                     "    \"value\":123,\n" +
                     " }"),
+    // 更新流程实例变量信息
             @ApiImplicitParam(name = "file", dataType = "file", paramType = "form"),
             @ApiImplicitParam(name = "name", dataType = "string", paramType = "form", example = "Simple content item"),
             @ApiImplicitParam(name = "type", dataType = "string", paramType = "form", example = "integer"),
@@ -107,6 +109,7 @@ public class ProcessInstanceVariableCollectionResource extends BaseVariableColle
                     "    \"type\":\"integer\"\n" +
                     "    \"value\":123,\n" +
                     " }"),
+    // 更新流程实例变量信息
             @ApiImplicitParam(name = "file", dataType = "file", paramType = "form"),
             @ApiImplicitParam(name = "name", dataType = "string", paramType = "form", example = "Simple content item"),
             @ApiImplicitParam(name = "type", dataType = "string", paramType = "form", example = "integer"),
@@ -135,6 +138,7 @@ public class ProcessInstanceVariableCollectionResource extends BaseVariableColle
                     "    \"type\":\"integer\"\n" +
                     "    \"value\":123,\n" +
                     " }"),
+    // 创建执行变量
             @ApiImplicitParam(name = "file", dataType = "file", paramType = "form"),
             @ApiImplicitParam(name = "name", dataType = "string", paramType = "form", example = "Simple content item"),
             @ApiImplicitParam(name = "type", dataType = "string", paramType = "form", example = "integer"),
@@ -165,6 +169,7 @@ public class ProcessInstanceVariableCollectionResource extends BaseVariableColle
                     "    \"type\":\"integer\"\n" +
                     "    \"value\":123,\n" +
                     " }"),
+    // 创建新的流程实例变量
             @ApiImplicitParam(name = "file", dataType = "file", paramType = "form"),
             @ApiImplicitParam(name = "name", dataType = "string", paramType = "form", example = "Simple content item"),
             @ApiImplicitParam(name = "type", dataType = "string", paramType = "form", example = "integer"),

@@ -38,6 +38,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Groups" }, authorizations = { @Authorization(value = "basicAuth") })
 public class GroupResource extends BaseGroupResource {
 
+    // 根据ID获取用户组详情
     @ApiOperation(value = "Get a single group", tags = { "Groups" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the group exists and is returned."),
@@ -48,6 +49,7 @@ public class GroupResource extends BaseGroupResource {
         return restResponseFactory.createGroupResponse(getGroupFromRequest(groupId));
     }
 
+    // 更新用户组信息
     @ApiOperation(value = "Update a group", tags = {
             "Groups" }, notes = "All request values are optional. For example, you can only include the name attribute in the request body JSON-object, only updating the name of the group, leaving all other fields unaffected. When an attribute is explicitly included and is set to null, the group-value will be updated to null.")
     @ApiResponses(value = {
@@ -74,6 +76,7 @@ public class GroupResource extends BaseGroupResource {
         return restResponseFactory.createGroupResponse(group);
     }
 
+    // 删除指定的用户组
     @ApiOperation(value = "Delete a group", tags = { "Groups" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the group was found and  has been deleted. Response-body is intentionally empty."),

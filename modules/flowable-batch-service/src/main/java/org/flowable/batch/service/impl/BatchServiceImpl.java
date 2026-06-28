@@ -41,6 +41,7 @@ public class BatchServiceImpl extends CommonServiceImpl<BatchServiceConfiguratio
         return getBatchEntityManager().findById(id);
     }
     
+    // 按搜索关键字查找批处理记录
     @Override
     public List<Batch> findBatchesBySearchKey(String searchKey) {
         return getBatchEntityManager().findBatchesBySearchKey(searchKey);
@@ -51,31 +52,37 @@ public class BatchServiceImpl extends CommonServiceImpl<BatchServiceConfiguratio
         return getBatchEntityManager().findAllBatches();
     }
     
+    // 查找符合查询条件的批处理列表
     @Override
     public List<Batch> findBatchesByQueryCriteria(BatchQuery batchQuery) {
         return getBatchEntityManager().findBatchesByQueryCriteria((BatchQueryImpl) batchQuery);
     }
 
+    // 查找符合查询条件的批处理数量
     @Override
     public long findBatchCountByQueryCriteria(BatchQuery batchQuery) {
         return getBatchEntityManager().findBatchCountByQueryCriteria((BatchQueryImpl) batchQuery);
     }
     
+    // 创建批处理构建器
     @Override
     public BatchBuilder createBatchBuilder() {
         return new BatchBuilderImpl(configuration);
     }
     
+    // 持久化批处理实例到数据库
     @Override
     public void insertBatch(Batch batch) {
         getBatchEntityManager().insert((BatchEntity) batch);
     }
     
+    // 更新批处理
     @Override
     public Batch updateBatch(Batch batch) {
         return getBatchEntityManager().update((BatchEntity) batch);
     }
     
+    // 删除批处理
     @Override
     public void deleteBatch(String batchId) {
         getBatchEntityManager().delete(batchId);
@@ -86,21 +93,25 @@ public class BatchServiceImpl extends CommonServiceImpl<BatchServiceConfiguratio
         return getBatchPartEntityManager().findById(id);
     }
     
+    // 查找指定批处理下的所有分片
     @Override
     public List<BatchPart> findBatchPartsByBatchId(String batchId) {
         return getBatchPartEntityManager().findBatchPartsByBatchId(batchId);
     }
     
+    // 查找指定批处理下特定状态的分片
     @Override
     public List<BatchPart> findBatchPartsByBatchIdAndStatus(String batchId, String status) {
         return getBatchPartEntityManager().findBatchPartsByBatchIdAndStatus(batchId, status);
     }
     
+    // 按作用域ID和类型查找批处理分片
     @Override
     public List<BatchPart> findBatchPartsByScopeIdAndType(String scopeId, String scopeType) {
         return getBatchPartEntityManager().findBatchPartsByScopeIdAndType(scopeId, scopeType);
     }
     
+    // 创建批处理分片
     @Override
     public BatchPart createBatchPart(Batch batch, String status, String scopeId, String subScopeId, String scopeType) {
         return getBatchPartEntityManager().createBatchPart((BatchEntity) batch, status, scopeId, subScopeId, scopeType);
@@ -129,6 +140,7 @@ public class BatchServiceImpl extends CommonServiceImpl<BatchServiceConfiguratio
         return batchSummary;
     }
 
+    // 创建批处理实例
     public Batch createBatch(BatchBuilder batchBuilder) {
         return getBatchEntityManager().createBatch(batchBuilder);
     }

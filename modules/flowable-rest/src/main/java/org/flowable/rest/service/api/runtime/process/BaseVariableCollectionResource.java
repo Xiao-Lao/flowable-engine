@@ -45,6 +45,7 @@ public class BaseVariableCollectionResource extends BaseExecutionVariableResourc
         super(variableType);
     }
 
+    // 处理流程变量
     protected List<RestVariable> processVariables(Execution execution, String scope) {
         Map<String, RestVariable> variableMap = new HashMap<>();
 
@@ -72,6 +73,7 @@ public class BaseVariableCollectionResource extends BaseExecutionVariableResourc
         return result;
     }
 
+    // 删除所有本地变量
     public void deleteAllLocalVariables(Execution execution) {
         Collection<String> currentVariables = runtimeService.getVariablesLocal(execution.getId()).keySet();
         if (restApiInterceptor != null) {
@@ -80,6 +82,7 @@ public class BaseVariableCollectionResource extends BaseExecutionVariableResourc
         runtimeService.removeVariablesLocal(execution.getId(), currentVariables);
     }
 
+    // 创建执行变量
     protected Object createExecutionVariable(Execution execution, boolean override, boolean async, HttpServletRequest request, HttpServletResponse response) {
         Object result = null;
         if (request instanceof MultipartHttpServletRequest) {
@@ -182,6 +185,7 @@ public class BaseVariableCollectionResource extends BaseExecutionVariableResourc
         return result;
     }
 
+    // 添加变量相关的查询条件
     protected void addGlobalVariables(Execution execution, Map<String, RestVariable> variableMap) {
         Map<String, Object> rawVariables = runtimeService.getVariables(execution.getId());
         List<RestVariable> globalVariables = restResponseFactory.createRestVariables(rawVariables, execution.getId(), variableType, RestVariableScope.GLOBAL);
@@ -196,6 +200,7 @@ public class BaseVariableCollectionResource extends BaseExecutionVariableResourc
         }
     }
 
+    // 添加变量相关的查询条件
     protected void addLocalVariables(Execution execution, Map<String, RestVariable> variableMap) {
         Map<String, Object> rawLocalvariables = runtimeService.getVariablesLocal(execution.getId());
         List<RestVariable> localVariables = restResponseFactory.createRestVariables(rawLocalvariables, execution.getId(), variableType, RestVariableScope.LOCAL);

@@ -22,6 +22,7 @@ import org.flowable.common.engine.api.FlowableIllegalArgumentException;
  */
 public class LocalDateTimeRestVariableConverter implements RestVariableConverter {
 
+    // 返回此转换器对应的REST变量类型名称
     @Override
     public String getRestTypeName() {
         return "localDateTime";
@@ -47,6 +48,7 @@ public class LocalDateTimeRestVariableConverter implements RestVariableConverter
         return null;
     }
 
+    // 将LocalDateTime类型的变量值转换为REST表示形式
     @Override
     public void convertVariableValue(Object variableValue, EngineRestVariable result) {
         if (variableValue != null) {

@@ -29,6 +29,7 @@ public class JsonObjectRestVariableConverter implements RestVariableConverter {
         this.objectMapper = objectMapper;
     }
 
+    // 返回此转换器对应的REST变量类型名称
     @Override
     public String getRestTypeName() {
         return "json";
@@ -54,6 +55,7 @@ public class JsonObjectRestVariableConverter implements RestVariableConverter {
         return null;
     }
 
+    // 将JsonObject类型的变量值转换为REST表示形式
     @Override
     public void convertVariableValue(Object variableValue, EngineRestVariable result) {
         if (variableValue != null) {

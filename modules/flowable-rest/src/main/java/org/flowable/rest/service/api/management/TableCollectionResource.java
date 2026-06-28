@@ -44,6 +44,7 @@ public class TableCollectionResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 查询数据库表列表，支持分页和条件过滤
     @ApiOperation(value = " List tables", tags = { "Database tables" }, nickname = "listTables")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the request was successful.")

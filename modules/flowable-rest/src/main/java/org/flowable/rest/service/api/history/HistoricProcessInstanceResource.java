@@ -45,6 +45,7 @@ public class HistoricProcessInstanceResource extends HistoricProcessInstanceBase
     @Autowired
     protected HistoryService historyService;
 
+    // 根据ID获取历史流程实例详情
     @ApiOperation(value = "Get a historic process instance", tags = { "History Process" }, nickname = "getHistoricProcessInstance")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates that the historic process instances could be found."),
@@ -63,6 +64,7 @@ public class HistoricProcessInstanceResource extends HistoricProcessInstanceBase
         return processInstanceResponse;
     }
 
+    // 删除指定的历史流程实例
     @ApiOperation(value = " Delete a historic process instance", tags = { "History Process" }, nickname = "deleteHistoricProcessInstance", code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates that the historic process instance was deleted."),

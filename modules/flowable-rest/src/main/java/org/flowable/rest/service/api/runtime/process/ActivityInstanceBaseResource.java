@@ -57,6 +57,7 @@ public class ActivityInstanceBaseResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 根据查询请求参数构建活动实例查询，设置过滤条件并返回分页结果
     protected DataResponse<ActivityInstanceResponse> getQueryResponse(ActivityInstanceQueryRequest queryRequest, Map<String, String> allRequestParams) {
         ActivityInstanceQuery query = runtimeService.createActivityInstanceQuery();
 

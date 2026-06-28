@@ -37,6 +37,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Process Instances" }, authorizations = { @Authorization(value = "basicAuth") })
 public class ProcessInstanceQueryResource extends BaseProcessInstanceResource {
 
+    // 通过POST请求体中的JSON条件查询流程实例列表
     @ApiOperation(value = "Query process instances", tags = {"Process Instances", "Query" },
             notes = "The request body can contain all possible filters that can be used in the List process instances URL query. On top of these, it’s possible to provide an array of variables to include in the query, with their format described here.\n"
                     + "\n" + "The general paging and sorting query-parameters can be used for this URL.")

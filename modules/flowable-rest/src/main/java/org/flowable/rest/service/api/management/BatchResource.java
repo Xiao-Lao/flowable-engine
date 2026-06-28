@@ -45,6 +45,7 @@ public class BatchResource extends BatchBaseResource {
     @Autowired
     protected ProcessEngineConfigurationImpl processEngineConfiguration;
     
+    // 根据ID获取批处理详情
     @ApiOperation(value = "Get a single batch", tags = { "Batches" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the batch exists and is returned."),
@@ -56,6 +57,7 @@ public class BatchResource extends BatchBaseResource {
         return restResponseFactory.createBatchResponse(batch);
     }
     
+    // 获取批处理的摘要信息
     @ApiOperation(value = "Get a batch summary", tags = { "Batches" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the batch exists and the summary is returned."),
@@ -68,6 +70,7 @@ public class BatchResource extends BatchBaseResource {
         return restResponseFactory.createBatchSummaryResponse(batchSummary);
     }
 
+    // 根据ID获取批处理详情
     @ApiOperation(value = "Get the batch document", tags = { "Batches" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the requested batch was found and the batch document has been returned. The response contains the raw batch document and always has a Content-type of application/json."),
@@ -87,6 +90,7 @@ public class BatchResource extends BatchBaseResource {
         return batchDocument;
     }
 
+    // 删除指定的批处理
     @ApiOperation(value = "Delete a batch", tags = { "Batches" }, nickname = "deleteBatch", code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the batch was found and has been deleted. Response-body is intentionally empty."),

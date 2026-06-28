@@ -34,6 +34,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Process Definitions" }, authorizations = { @Authorization(value = "basicAuth") })
 public class ProcessDefinitionDecisionCollectionResource extends BaseProcessDefinitionResource {
 
+    // 查询流程定义关联决策列表，支持分页和条件过滤
     @ApiOperation(value = "List decisions for a process-definition", nickname = "listProcessDefinitionDecisions", tags = { "Process Definitions" })
     @ApiResponses(value = {
         @ApiResponse(code = 200, message = "Indicates the process definition was found and the decisions are returned.", response = DecisionResponse.class, responseContainer = "List"),

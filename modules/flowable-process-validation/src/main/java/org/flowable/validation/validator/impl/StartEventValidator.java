@@ -29,6 +29,7 @@ import org.flowable.validation.validator.ProcessLevelValidator;
  */
 public class StartEventValidator extends ProcessLevelValidator {
 
+    // 执行具体的校验逻辑
     @Override
     protected void executeValidation(BpmnModel bpmnModel, Process process, ProcessValidationContext validationContext) {
         List<StartEvent> startEvents = process.findFlowElementsOfType(StartEvent.class, false);
@@ -36,6 +37,7 @@ public class StartEventValidator extends ProcessLevelValidator {
         validateMultipleStartEvents(startEvents, process, validationContext);
     }
 
+    // 校验事件定义类型的合法性
     protected void validateEventDefinitionTypes(List<StartEvent> startEvents, Process process, ProcessValidationContext validationContext) {
         for (StartEvent startEvent : startEvents) {
             if (startEvent.getEventDefinitions() != null && !startEvent.getEventDefinitions().isEmpty()) {
@@ -51,6 +53,7 @@ public class StartEventValidator extends ProcessLevelValidator {
         }
     }
 
+    // 校验多启动事件配置的合法性
     protected void validateMultipleStartEvents(List<StartEvent> startEvents, Process process, ProcessValidationContext validationContext) {
 
         // Multiple none events are not supported

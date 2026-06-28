@@ -60,6 +60,7 @@ public class ExecutionVariableResource extends BaseExecutionVariableResource {
         super(RestResponseFactory.VARIABLE_EXECUTION);
     }
 
+    // 根据ID获取执行变量详情
     @ApiOperation(value = "Get a variable for an execution", tags = { "Executions" }, nickname = "getExecutionVariable")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates both the execution and variable were found and variable is returned."),
@@ -84,6 +85,7 @@ public class ExecutionVariableResource extends BaseExecutionVariableResource {
                     "    \"value\":123,\n" +
                     "    \"scope\":\"global\"\n" +
                     " }"),
+    // 更新执行变量信息
             @ApiImplicitParam(name = "file", dataType = "file", paramType = "form"),
             @ApiImplicitParam(name = "name", dataType = "string", paramType = "form", example = "intProcVar"),
             @ApiImplicitParam(name = "type", dataType = "string", paramType = "form", example = "integer"),
@@ -139,6 +141,7 @@ public class ExecutionVariableResource extends BaseExecutionVariableResource {
                     "    \"value\":123,\n" +
                     "    \"scope\":\"global\"\n" +
                     " }"),
+    // 更新执行变量信息
             @ApiImplicitParam(name = "file", dataType = "file", paramType = "form"),
             @ApiImplicitParam(name = "name", dataType = "string", paramType = "form", example = "intProcVar"),
             @ApiImplicitParam(name = "type", dataType = "string", paramType = "form", example = "integer"),
@@ -177,6 +180,7 @@ public class ExecutionVariableResource extends BaseExecutionVariableResource {
         }
     }
 
+    // 删除指定的执行变量
     @ApiOperation(value = "Delete a variable for an execution", tags = { "Executions" }, nickname = "deletedExecutionVariable", code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates both the execution and variable were found and variable has been deleted."),

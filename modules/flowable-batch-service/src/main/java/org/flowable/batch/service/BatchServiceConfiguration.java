@@ -81,6 +81,7 @@ public class BatchServiceConfiguration extends AbstractServiceConfiguration<Batc
         }
     }
 
+    // 初始化相关组件和配置
     public void initEntityManagers() {
         if (batchEntityManager == null) {
             batchEntityManager = new BatchEntityManagerImpl(this, batchDataManager);

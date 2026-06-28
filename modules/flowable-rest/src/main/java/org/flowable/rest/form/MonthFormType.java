@@ -29,12 +29,14 @@ public class MonthFormType extends AbstractFormType {
         return TYPE_NAME;
     }
 
+    // 执行数据格式转换
     @Override
     public Object convertFormValueToModelValue(String propertyValue) {
         Integer month = Integer.valueOf(propertyValue);
         return month;
     }
 
+    // 执行数据格式转换
     @Override
     public String convertModelValueToFormValue(Object modelValue) {
         if (modelValue == null) {

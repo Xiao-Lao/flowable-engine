@@ -41,6 +41,7 @@ public class BatchPartResource extends BatchPartBaseResource {
     @Autowired
     protected ProcessEngineConfigurationImpl processEngineConfiguration;
     
+    // 根据ID获取批处理分片详情
     @ApiOperation(value = "Get a single batch part", tags = { "Batch parts" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the batch part exists and is returned."),
@@ -52,6 +53,7 @@ public class BatchPartResource extends BatchPartBaseResource {
         return restResponseFactory.createBatchPartResponse(batchPart);
     }
     
+    // 根据ID获取批处理分片详情
     @ApiOperation(value = "Get the batch part document", tags = { "Batches" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the requested batch part was found and the batch part document has been returned. The response contains the raw batch part document and always has a Content-type of application/json."),

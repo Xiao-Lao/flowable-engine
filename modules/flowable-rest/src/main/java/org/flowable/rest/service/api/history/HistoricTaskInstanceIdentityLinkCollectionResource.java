@@ -45,6 +45,7 @@ public class HistoricTaskInstanceIdentityLinkCollectionResource extends Historic
     @Autowired
     protected HistoryService historyService;
 
+    // 查询历史任务实例身份关联列表，支持分页和条件过滤
     @ApiOperation(value = "List identity links of a historic task instance", nickname ="listHistoricTaskInstanceIdentityLinks", tags = { "History Task" }, notes = "")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates request was successful and the identity links are returned", response = HistoricIdentityLinkResponse.class, responseContainer = "List"),

@@ -37,6 +37,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "History" }, authorizations = { @Authorization(value = "basicAuth") })
 public class HistoricDetailQueryResource extends HistoricDetailBaseResource {
 
+    // 通过POST请求体中的JSON条件查询历史详情列表
     @ApiOperation(value = "Query for historic details", tags = {"History", "Query" },
             notes = "All supported JSON parameter fields allowed are exactly the same as the parameters found for getting a collection of historic process instances, but passed in as JSON-body arguments rather than URL-parameters to allow for more advanced querying and preventing errors with request-uri’s that are too long.")
     @ApiImplicitParams({

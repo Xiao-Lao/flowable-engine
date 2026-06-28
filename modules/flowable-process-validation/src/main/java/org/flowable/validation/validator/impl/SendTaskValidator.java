@@ -29,6 +29,7 @@ import org.flowable.validation.validator.Problems;
  */
 public class SendTaskValidator extends ExternalInvocationTaskValidator {
 
+    // 执行具体的校验逻辑
     @Override
     protected void executeValidation(BpmnModel bpmnModel, Process process, ProcessValidationContext validationContext) {
         List<SendTask> sendTasks = process.findFlowElementsOfType(SendTask.class);
@@ -57,6 +58,7 @@ public class SendTaskValidator extends ExternalInvocationTaskValidator {
         }
     }
 
+    // 检查相关条件是否满足
     protected void verifyWebservice(BpmnModel bpmnModel, Process process, SendTask sendTask, ProcessValidationContext validationContext) {
         if (ImplementationType.IMPLEMENTATION_TYPE_WEBSERVICE.equalsIgnoreCase(sendTask.getImplementationType()) && StringUtils.isNotEmpty(sendTask.getOperationRef())) {
 

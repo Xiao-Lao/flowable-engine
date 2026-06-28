@@ -24,6 +24,7 @@ import org.flowable.http.common.api.HttpResponse;
  */
 public interface AsyncExecutableHttpRequest extends ExecutableHttpRequest {
 
+    // 发送HTTP请求并返回响应结果
     @Override
     default HttpResponse call() {
         try {

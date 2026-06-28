@@ -58,6 +58,7 @@ public interface ProcessValidationContext {
         return addError(problem, process, null, baseElement, description, isWarning);
     }
 
+    // 添加Error
     default ValidationError addError(String problem, Process process, FlowElement flowElement, BaseElement baseElement, String description,
             boolean isWarning) {
         ValidationError error = new ValidationError();
@@ -87,6 +88,7 @@ public interface ProcessValidationContext {
         return addEntry(error);
     }
 
+    // 添加Error
     default ValidationError addError(String problem, Process process, String id, String description) {
         ValidationError error = new ValidationError();
 

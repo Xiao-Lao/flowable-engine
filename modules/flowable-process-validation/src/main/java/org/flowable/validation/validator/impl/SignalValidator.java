@@ -26,6 +26,7 @@ import org.flowable.validation.validator.ValidatorImpl;
  */
 public class SignalValidator extends ValidatorImpl {
 
+    // 校验信号定义的定义是否符合规范
     @Override
     public void validate(BpmnModel bpmnModel, ProcessValidationContext validationContext) {
         Collection<Signal> signals = bpmnModel.getSignals();

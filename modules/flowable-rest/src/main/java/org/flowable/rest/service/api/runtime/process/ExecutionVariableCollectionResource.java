@@ -50,6 +50,7 @@ public class ExecutionVariableCollectionResource extends BaseVariableCollectionR
         super(RestResponseFactory.VARIABLE_EXECUTION);
     }
 
+    // 查询执行变量列表，支持分页和条件过滤
     @ApiOperation(value = "List variables for an execution", tags = { "Executions" }, nickname = "listExecutionVariables")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the execution was found and variables are returned."),
@@ -72,6 +73,7 @@ public class ExecutionVariableCollectionResource extends BaseVariableCollectionR
                     "    \"type\":\"integer\"\n" +
                     "    \"value\":123,\n" +
                     " }"),
+    // 更新执行变量信息
             @ApiImplicitParam(name = "name", value = "Required name of the variable", dataType = "string", paramType = "form", example = "Simple content item"),
             @ApiImplicitParam(name = "type", value = "Type of variable that is updated. If omitted, reverts to raw JSON-value type (string, boolean, integer or double)",dataType = "string", paramType = "form", example = "integer"),
             @ApiImplicitParam(name = "scope",value = "Scope of variable to be returned. When local, only task-local variable value is returned. When global, only variable value from the task’s parent execution-hierarchy are returned. When the parameter is omitted, a local variable will be returned if it exists, otherwise a global variable..", dataType = "string",  paramType = "form", example = "local")
@@ -98,6 +100,7 @@ public class ExecutionVariableCollectionResource extends BaseVariableCollectionR
                     "    \"type\":\"integer\"\n" +
                     "    \"value\":123,\n" +
                     " }"),
+    // 更新执行变量信息
             @ApiImplicitParam(name = "name", value = "Required name of the variable", dataType = "string", paramType = "form", example = "Simple content item"),
             @ApiImplicitParam(name = "type", value = "Type of variable that is updated. If omitted, reverts to raw JSON-value type (string, boolean, integer or double)",dataType = "string", paramType = "form", example = "integer"),
             @ApiImplicitParam(name = "scope",value = "Scope of variable to be returned. When local, only task-local variable value is returned. When global, only variable value from the task’s parent execution-hierarchy are returned. When the parameter is omitted, a local variable will be returned if it exists, otherwise a global variable..", dataType = "string",  paramType = "form", example = "local")
@@ -123,6 +126,7 @@ public class ExecutionVariableCollectionResource extends BaseVariableCollectionR
                     "    \"type\":\"integer\"\n" +
                     "    \"value\":123,\n" +
                     " }"),
+    // 创建执行变量
             @ApiImplicitParam(name = "name", value = "Required name of the variable", dataType = "string", paramType = "form", example = "Simple content item"),
             @ApiImplicitParam(name = "type", value = "Type of variable that is updated. If omitted, reverts to raw JSON-value type (string, boolean, integer or double)",dataType = "string", paramType = "form", example = "integer"),
             @ApiImplicitParam(name = "scope",value = "Scope of variable to be returned. When local, only task-local variable value is returned. When global, only variable value from the task’s parent execution-hierarchy are returned. When the parameter is omitted, a local variable will be returned if it exists, otherwise a global variable..", dataType = "string",  paramType = "form", example = "local")
@@ -151,6 +155,7 @@ public class ExecutionVariableCollectionResource extends BaseVariableCollectionR
                     "    \"type\":\"integer\"\n" +
                     "    \"value\":123,\n" +
                     " }"),
+    // 创建新的执行变量
             @ApiImplicitParam(name = "name", value = "Required name of the variable", dataType = "string", paramType = "form", example = "Simple content item"),
             @ApiImplicitParam(name = "type", value = "Type of variable that is updated. If omitted, reverts to raw JSON-value type (string, boolean, integer or double)",dataType = "string", paramType = "form", example = "integer"),
             @ApiImplicitParam(name = "scope",value = "Scope of variable to be returned. When local, only task-local variable value is returned. When global, only variable value from the task’s parent execution-hierarchy are returned. When the parameter is omitted, a local variable will be returned if it exists, otherwise a global variable..", dataType = "string",  paramType = "form", example = "local")
@@ -168,6 +173,7 @@ public class ExecutionVariableCollectionResource extends BaseVariableCollectionR
         createExecutionVariable(execution, false, true, request, response);
     }
 
+    // 批量删除执行变量
     @ApiOperation(value = "Delete all variables for an execution", tags = { "Executions" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the execution was found and variables have been deleted."),

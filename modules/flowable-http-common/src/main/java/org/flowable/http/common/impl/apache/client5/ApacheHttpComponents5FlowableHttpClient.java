@@ -95,6 +95,7 @@ public class ApacheHttpComponents5FlowableHttpClient implements FlowableAsyncHtt
         this(config, clientBuilder -> {});
     }
 
+    // 处理文件上传请求
     public ApacheHttpComponents5FlowableHttpClient(HttpClientConfig config, Consumer<HttpAsyncClientBuilder> clientBuilderCustomizer) {
         HttpAsyncClientBuilder httpClientBuilder = HttpAsyncClients.custom();
 
@@ -140,6 +141,7 @@ public class ApacheHttpComponents5FlowableHttpClient implements FlowableAsyncHtt
         this.connectionRequestTimeout = config.getConnectionRequestTimeout();
     }
 
+    // 处理文件上传请求
     public ApacheHttpComponents5FlowableHttpClient(HttpAsyncClient client, int socketTimeout, int connectTimeout,
             int connectionRequestTimeout) {
         this.client = client;
@@ -149,6 +151,7 @@ public class ApacheHttpComponents5FlowableHttpClient implements FlowableAsyncHtt
         this.connectionRequestTimeout = connectionRequestTimeout;
     }
 
+    // 解析多部分传输模式
     protected static HttpMultipartMode resolveMultipartMode(String mode) {
         if (mode == null) {
             return HttpMultipartMode.STRICT;
@@ -162,12 +165,14 @@ public class ApacheHttpComponents5FlowableHttpClient implements FlowableAsyncHtt
         };
     }
 
+    // 关闭并释放资源
     public void close() {
         if (closeClient && client instanceof ModalCloseable) {
             ((ModalCloseable) client).close(CloseMode.GRACEFUL);
         }
     }
 
+    // 构建HTTP请求对象
     @Override
     public AsyncExecutableHttpRequest prepareRequest(HttpRequest requestInfo) {
         try {
@@ -222,11 +227,13 @@ public class ApacheHttpComponents5FlowableHttpClient implements FlowableAsyncHtt
         }
     }
 
+    // 创建请求URI
     protected URI createUri(String url) throws URISyntaxException {
         String uri = SPACE_CHARACTER_PATTERN.matcher(url).replaceAll(ENCODED_SPACE_CHARACTER);
         return new URI(PLUS_CHARACTER_PATTERN.matcher(uri).replaceAll(ENCODED_PLUS_CHARACTER));
     }
 
+    // 处理文件上传请求
     protected void setRequestEntity(HttpRequest requestInfo, AsyncRequestBuilder requestBase) throws UnsupportedEncodingException {
         if (requestInfo.getBody() != null) {
             if (StringUtils.isNotEmpty(requestInfo.getBodyEncoding())) {
@@ -293,6 +300,7 @@ public class ApacheHttpComponents5FlowableHttpClient implements FlowableAsyncHtt
         }
     }
 
+    // 创建HTTP请求配置
     protected RequestConfig createRequestConfig(HttpRequest request) {
         return RequestConfig.custom()
                 .setRedirectsEnabled(!request.isNoRedirects())

@@ -42,6 +42,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Task Identity Links" }, authorizations = { @Authorization(value = "basicAuth") })
 public class TaskIdentityLinkResource extends TaskBaseResource {
 
+    // 根据ID获取任务身份关联详情
     @ApiOperation(value = "Get a single identity link on a task", tags = { "Task Identity Links" }, nickname = "getTaskInstanceIdentityLinks")
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the task and identity link was found and returned."),
@@ -64,6 +65,7 @@ public class TaskIdentityLinkResource extends TaskBaseResource {
         return restResponseFactory.createRestIdentityLink(link);
     }
 
+    // 删除指定的任务身份关联
     @ApiOperation(value = "Delete an identity link on a task", tags = { "Task Identity Links" }, nickname = "deleteTaskInstanceIdentityLinks", code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicates the task and identity link were found and the link has been deleted. Response-body is intentionally empty."),
@@ -92,6 +94,7 @@ public class TaskIdentityLinkResource extends TaskBaseResource {
         }
     }
 
+    // 校验身份关联参数的合法性
     protected void validateIdentityLinkArguments(String family, String identityId, String type) {
         if (family == null || (!RestUrls.SEGMENT_IDENTITYLINKS_FAMILY_GROUPS.equals(family) && !RestUrls.SEGMENT_IDENTITYLINKS_FAMILY_USERS.equals(family))) {
             throw new FlowableIllegalArgumentException("Identity link family should be 'users' or 'groups'.");
@@ -104,6 +107,7 @@ public class TaskIdentityLinkResource extends TaskBaseResource {
         }
     }
 
+    // 获取指定资源，不存在则抛出404异常
     protected IdentityLink getIdentityLink(String family, String identityId, String type, String taskId) {
         boolean isUser = family.equals(RestUrls.SEGMENT_IDENTITYLINKS_FAMILY_USERS);
 

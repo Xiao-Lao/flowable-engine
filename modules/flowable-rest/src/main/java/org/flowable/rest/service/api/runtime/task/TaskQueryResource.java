@@ -37,6 +37,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Tasks" }, authorizations = { @Authorization(value = "basicAuth") })
 public class TaskQueryResource extends TaskBaseResource {
 
+    // 通过POST请求体中的JSON条件查询任务列表
     @ApiOperation(value = "Query for tasks", nickname="queryTasks", tags = {"Tasks", "Query"},
             notes = "All supported JSON parameter fields allowed are exactly the same as the parameters found for getting a collection of tasks (except for candidateGroupIn which is only available in this POST task query REST service), but passed in as JSON-body arguments rather than URL-parameters to allow for more advanced querying and preventing errors with request-uri’s that are too long. On top of that, the query allows for filtering based on task and process variables. The taskVariables and processInstanceVariables are both JSON-arrays containing objects with the format as described here.")
     @ApiImplicitParams({

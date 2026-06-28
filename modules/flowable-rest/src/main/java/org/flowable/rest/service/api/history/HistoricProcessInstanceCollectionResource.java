@@ -46,6 +46,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "History Process" }, authorizations = { @Authorization(value = "basicAuth") })
 public class HistoricProcessInstanceCollectionResource extends HistoricProcessInstanceBaseResource {
 
+    // 查询历史流程实例列表，支持分页和条件过滤
     @ApiOperation(value = "List of historic process instances", tags = { "History Process" }, nickname = "listHistoricProcessInstances", notes = "For all 'Like' parameters the '%' wildcard character must be URL-encoded as '%25' (for example '?nameLike=acme%25' to match names starting with 'acme').")
     @ApiImplicitParams({
         @ApiImplicitParam(name = "processInstanceId", dataType = "string", value = "An id of the historic process instance.", paramType = "query"),
@@ -296,6 +297,7 @@ public class HistoricProcessInstanceCollectionResource extends HistoricProcessIn
         return getQueryResponse(queryRequest, allRequestParams);
     }
 
+    // 批量操作历史流程实例
     @ApiOperation(value = "Post action request to delete a bulk of historic process instances", tags = {
             "Manage History Process Instances" }, nickname = "bulkDeleteHistoricProcessInstances", code = 204)
     @ApiResponses(value = {

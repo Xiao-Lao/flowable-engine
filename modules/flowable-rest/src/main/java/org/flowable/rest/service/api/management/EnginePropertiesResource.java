@@ -53,12 +53,14 @@ public class EnginePropertiesResource {
     @Autowired
     protected ManagementService managementService;
 
+    // 校验是否有权限访问属性信息
     protected void validateAccessToProperties() {
         if (restApiInterceptor != null) {
             restApiInterceptor.accessEngineProperties();
         }
     }
     
+    // 获取引擎属性配置信息
     @ApiOperation(value = "Get all engine properties", tags = { "EngineProperties" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates that engine properties were found and returned."),
@@ -69,6 +71,7 @@ public class EnginePropertiesResource {
         return managementService.getProperties();
     }
 
+    // 删除指定的引擎属性
     @ApiOperation(value = "Delete an engine property", tags = { "EngineProperties" }, code = 204)
     @ApiResponses(value = {
         @ApiResponse(code = 204, message = "Indicates the property was found and has been deleted. Response-body is intentionally empty."),
@@ -87,6 +90,7 @@ public class EnginePropertiesResource {
         });
     }
 
+    // 校验指定属性是否存在
     protected void validatePropertyExists(String engineProperty) {
         Map<String, String> properties = managementService.getProperties();
         if (!properties.containsKey(engineProperty)) {
@@ -94,6 +98,7 @@ public class EnginePropertiesResource {
         }
     }
 
+    // 获取引擎属性信息
     @ApiOperation(value = "Create a new engine property", tags = { "EngineProperties" }, code = 201)
     @ApiResponses(value = {
         @ApiResponse(code = 201, message = "Indicates the property is created"),
@@ -120,6 +125,7 @@ public class EnginePropertiesResource {
         });
     }
 
+    // 更新引擎属性信息
     @ApiOperation(value = "Update an engine property", tags = { "EngineProperties" })
     @ApiResponses(value = {
         @ApiResponse(code = 200, message = "Indicates the property is updated"),

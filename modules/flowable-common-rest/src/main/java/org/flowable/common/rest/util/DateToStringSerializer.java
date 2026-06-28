@@ -21,6 +21,7 @@ import tools.jackson.databind.ValueSerializer;
 
 public class DateToStringSerializer extends ValueSerializer<Date> {
 
+    // 将对象序列化为指定格式
     @Override
     public void serialize(Date tmpDate, JsonGenerator jsonGenerator, SerializationContext ctxt) throws JacksonException {
         if (tmpDate != null) {

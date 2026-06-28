@@ -37,6 +37,7 @@ import io.swagger.annotations.Authorization;
 @Api(tags = { "Groups" }, authorizations = { @Authorization(value = "basicAuth") })
 public class GroupMembershipCollectionResource extends BaseGroupResource {
 
+    // 创建新的用户组成员
     @ApiOperation(value = "Add a member to a group", tags = { "Groups" }, code = 201)
     @ApiResponses(value = {
             @ApiResponse(code = 201, message = "Indicates the group was found and the member has been added."),

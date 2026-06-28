@@ -42,6 +42,7 @@ public class TableColumnsResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 获取数据库表列的二进制数据内容
     @ApiOperation(value = "Get column info for a single table", tags = { "Database tables" })
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Indicates the table exists and the table column info is returned."),

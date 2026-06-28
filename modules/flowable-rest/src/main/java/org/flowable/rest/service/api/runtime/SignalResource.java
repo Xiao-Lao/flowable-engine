@@ -54,6 +54,7 @@ public class SignalResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 向运行中的执行实例发送信号事件
     @ApiOperation(value = "Signal event received", tags = { "Runtime" }, code = 204)
     @ApiResponses(value = {
             @ApiResponse(code = 204, message = "Indicated signal has been processed and no errors occurred."),

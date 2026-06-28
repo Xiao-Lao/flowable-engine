@@ -42,6 +42,7 @@ public class BaseDeploymentResourceDataResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 获取指定资源，不存在则抛出404异常
     protected byte[] getDeploymentResourceData(String deploymentId, String resourceName, HttpServletResponse response) {
 
         if (deploymentId == null) {

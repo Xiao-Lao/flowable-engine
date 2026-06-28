@@ -33,6 +33,7 @@ public class BatchBaseResource {
         return batch;
     }
     
+    // 校验Batch的合法性
     protected void validateBatch(Batch batch, String batchId) {
         if (batch == null) {
             throw new FlowableObjectNotFoundException("Could not find a batch with id '" + batchId + "'.", Batch.class);

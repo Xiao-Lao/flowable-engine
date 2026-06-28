@@ -32,6 +32,7 @@ import org.flowable.validation.validator.Problems;
  */
 public class ServiceTaskValidator extends ExternalInvocationTaskValidator {
 
+    // 执行具体的校验逻辑
     @Override
     protected void executeValidation(BpmnModel bpmnModel, Process process, ProcessValidationContext validationContext) {
         List<ServiceTask> serviceTasks = process.findFlowElementsOfType(ServiceTask.class);
@@ -43,6 +44,7 @@ public class ServiceTaskValidator extends ExternalInvocationTaskValidator {
         }
     }
 
+    // 检查相关条件是否满足
     protected void verifyImplementation(Process process, ServiceTask serviceTask, ProcessValidationContext validationContext) {
         if (!ImplementationType.IMPLEMENTATION_TYPE_CLASS.equalsIgnoreCase(serviceTask.getImplementationType())
                 && !ImplementationType.IMPLEMENTATION_TYPE_DELEGATEEXPRESSION.equalsIgnoreCase(serviceTask.getImplementationType())
@@ -55,6 +57,7 @@ public class ServiceTaskValidator extends ExternalInvocationTaskValidator {
         }
     }
 
+    // 检查相关条件是否满足
     protected void verifyType(Process process, ServiceTask serviceTask, ProcessValidationContext validationContext) {
         if (StringUtils.isNotEmpty(serviceTask.getType())) {
 
@@ -90,10 +93,12 @@ public class ServiceTaskValidator extends ExternalInvocationTaskValidator {
         }
     }
 
+    // 校验未知类型的服务任务
     protected void validateUnknownServiceTaskType(Process process, ServiceTask serviceTask, ProcessValidationContext validationContext) {
         validationContext.addError(Problems.SERVICE_TASK_INVALID_TYPE, process, serviceTask, "Invalid or unsupported service task type");
     }
 
+    // 检查相关条件是否满足
     protected void verifyResultVariableName(Process process, ServiceTask serviceTask, ProcessValidationContext validationContext) {
         if (StringUtils.isNotEmpty(serviceTask.getResultVariableName())
                 && (ImplementationType.IMPLEMENTATION_TYPE_CLASS.equals(serviceTask.getImplementationType()) || 
@@ -107,6 +112,7 @@ public class ServiceTaskValidator extends ExternalInvocationTaskValidator {
         }
     }
 
+    // 检查相关条件是否满足
     protected void verifyWebservice(BpmnModel bpmnModel, Process process, ServiceTask serviceTask, ProcessValidationContext validationContext) {
         if (ImplementationType.IMPLEMENTATION_TYPE_WEBSERVICE.equalsIgnoreCase(serviceTask.getImplementationType()) && StringUtils.isNotEmpty(serviceTask.getOperationRef())) {
 

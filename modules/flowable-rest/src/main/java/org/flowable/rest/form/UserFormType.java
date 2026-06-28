@@ -34,6 +34,7 @@ public class UserFormType extends AbstractFormType {
         return TYPE_NAME;
     }
 
+    // 执行数据格式转换
     @Override
     public Object convertFormValueToModelValue(String propertyValue) {
         // Check if user exists
@@ -49,6 +50,7 @@ public class UserFormType extends AbstractFormType {
         return null;
     }
 
+    // 执行数据格式转换
     @Override
     public String convertModelValueToFormValue(Object modelValue) {
         return (String) modelValue;

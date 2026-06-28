@@ -35,6 +35,7 @@ public class BaseGroupResource {
     @Autowired(required=false)
     protected BpmnRestApiInterceptor restApiInterceptor;
 
+    // 从请求路径中获取用户组实例，不存在则抛出404异常
     protected Group getGroupFromRequest(String groupId) {
         Group group = identityService.createGroupQuery().groupId(groupId).singleResult();
 
