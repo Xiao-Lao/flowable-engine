@@ -36,15 +36,18 @@ public class MapDelegateVariableContainer implements VariableContainer {
     protected final Map<String, Object> transientVariables;
     protected final VariableContainer delegate;
 
+    // 创建基于Map和委托的变量容器
     public MapDelegateVariableContainer(Map<String, Object> transientVariables, VariableContainer delegate) {
         this.transientVariables = transientVariables;
         this.delegate = delegate;
     }
 
+    // 创建基于Map和委托的变量容器
     public MapDelegateVariableContainer(VariableContainer delegate) {
         this(new HashMap<>(), delegate);
     }
 
+    // 创建基于Map和委托的变量容器
     public MapDelegateVariableContainer() {
         this(new HashMap<>(), VariableContainer.empty());
     }

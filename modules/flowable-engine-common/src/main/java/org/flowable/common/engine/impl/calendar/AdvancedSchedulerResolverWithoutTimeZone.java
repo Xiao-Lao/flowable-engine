@@ -24,6 +24,7 @@ import org.flowable.common.engine.impl.runtime.ClockReader;
  */
 public class AdvancedSchedulerResolverWithoutTimeZone implements AdvancedSchedulerResolver {
 
+    // 解析不带时区的cron/持续时间表达式计算下次触发时间
     @Override
     public Date resolve(String duedateDescription, ClockReader clockReader, TimeZone timeZone) {
         return new CycleBusinessCalendar(clockReader).resolveDuedate(duedateDescription);

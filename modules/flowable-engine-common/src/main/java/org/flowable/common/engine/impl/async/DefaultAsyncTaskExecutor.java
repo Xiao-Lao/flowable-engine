@@ -74,16 +74,19 @@ public class DefaultAsyncTaskExecutor implements AsyncTaskExecutor {
         }
     }
 
+    // 提交Runnable到线程池执行
     @Override
     public void execute(Runnable task) {
         executorService.execute(task);
     }
 
+    // 提交异步任务到线程池执行
     @Override
     public CompletableFuture<?> submit(Runnable task) {
         return CompletableFuture.runAsync(task, executorService);
     }
 
+    // 提交异步任务到线程池执行
     @Override
     public <T> CompletableFuture<T> submit(Callable<T> task) {
         return CompletableFuture.supplyAsync(() -> {

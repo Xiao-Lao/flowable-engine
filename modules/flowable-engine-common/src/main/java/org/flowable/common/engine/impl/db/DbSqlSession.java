@@ -192,16 +192,19 @@ public class DbSqlSession implements Session {
         return selectList(statement, new ListQueryParameterObject(parameter, firstResult, maxResults));
     }
 
+    // 执行列表查询，跳过实体缓存
     @SuppressWarnings("rawtypes")
     public List selectListNoCacheLoadAndStore(String statement, Object parameter) {
         return selectListWithRawParameter(statement, new ListQueryParameterObject(parameter, -1, -1), false);
     }
 
+    // 执行查询但不经过一级缓存
     @SuppressWarnings({ "rawtypes" })
     public List selectListWithRawParameterNoCacheLoadAndStore(String statement, Object parameter) {
         return selectListWithRawParameter(statement, parameter, false);
     }
 
+    // 执行查询但不经过一级缓存
     @SuppressWarnings({ "rawtypes" })
     public List selectListWithRawParameterNoCacheLoadAndStore(String statement, ListQueryParameterObject parameter, Class entityClass) {
         parameter.setDatabaseType(dbSqlSessionFactory.getDatabaseType());
@@ -213,12 +216,14 @@ public class DbSqlSession implements Session {
         }
     }
     
+    // 执行查询但不经过一级缓存
     @SuppressWarnings({ "rawtypes" })
     public List selectListWithRawParameterNoCacheLoadAndStore(String statement, ListQueryParameterObject parameter) {
         parameter.setDatabaseType(dbSqlSessionFactory.getDatabaseType());
         return selectListWithRawParameter(statement, parameter, false);
     }
 
+    // 执行列表查询，跳过实体缓存
     @SuppressWarnings("rawtypes")
     public List selectListNoCacheLoadAndStore(String statement, ListQueryParameterObject parameter, Class entityClass) {
         ListQueryParameterObject parameterToUse = parameter;
@@ -234,6 +239,7 @@ public class DbSqlSession implements Session {
         }
     }
     
+    // 执行列表查询，跳过实体缓存
     @SuppressWarnings("rawtypes")
     public List selectListNoCacheLoadAndStore(String statement, ListQueryParameterObject parameter) {
         ListQueryParameterObject parameterToUse = parameter;
@@ -245,6 +251,7 @@ public class DbSqlSession implements Session {
         return selectListWithRawParameter(statement, parameterToUse, false);
     }
 
+    // 执行MyBatis查询返回列表，不做额外参数处理
     @SuppressWarnings("rawtypes")
     public List selectListWithRawParameter(String statement, Object parameter) {
         // All other selectList methods eventually end up here, passing it into the method
@@ -284,6 +291,7 @@ public class DbSqlSession implements Session {
         return sqlSession.selectList(statement, parameter);
     }
         
+    // 执行MyBatis查询返回列表，不做额外参数处理
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public List selectListWithRawParameter(String statement, Object parameter, boolean useCache) {
         statement = dbSqlSessionFactory.mapStatement(statement);

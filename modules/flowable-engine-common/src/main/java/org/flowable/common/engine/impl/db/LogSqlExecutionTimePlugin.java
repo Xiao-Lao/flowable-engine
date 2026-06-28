@@ -66,6 +66,7 @@ public class LogSqlExecutionTimePlugin implements Interceptor {
         return retVal;
     }
 
+    // 将此插件包装到MyBatis Executor上
     @Override
     public Object plugin(Object target) {
         return Plugin.wrap(target, this);

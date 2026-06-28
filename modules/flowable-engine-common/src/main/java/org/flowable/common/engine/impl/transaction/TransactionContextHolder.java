@@ -38,10 +38,12 @@ public class TransactionContextHolder {
         getStack(transactionContextThreadLocal).push(transactionContext);
     }
 
+    // 移除当前线程的事务上下文
     public static void removeTransactionContext() {
         getStack(transactionContextThreadLocal).pop();
     }
 
+    // 判断当前线程是否有活跃的事务上下文
     public static boolean isTransactionContextActive() {
         return !getStack(transactionContextThreadLocal).isEmpty();
     }

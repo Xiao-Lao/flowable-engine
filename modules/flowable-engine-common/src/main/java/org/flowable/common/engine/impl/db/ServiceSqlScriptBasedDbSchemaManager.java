@@ -86,6 +86,7 @@ public abstract class ServiceSqlScriptBasedDbSchemaManager extends AbstractSqlSc
         return feedback;
     }
     
+    // 检查服务模块的数据库版本
     @Override
     public void schemaCheckVersion() {
         String dbVersion = getSchemaVersion();

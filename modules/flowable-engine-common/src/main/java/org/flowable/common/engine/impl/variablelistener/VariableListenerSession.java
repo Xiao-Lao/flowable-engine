@@ -46,6 +46,7 @@ public class VariableListenerSession implements Session {
 
     }
 
+    // 关闭变量监听器会话
     @Override
     public void close() {
 

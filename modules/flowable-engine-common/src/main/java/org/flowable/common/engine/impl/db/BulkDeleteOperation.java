@@ -30,6 +30,7 @@ public class BulkDeleteOperation {
         this.parameter = parameter;
     }
 
+    // 执行MyBatis批量删除操作
     public void execute(SqlSession sqlSession, Class<? extends Entity> clazz) {
         sqlSession.delete(statement, parameter);
     }

@@ -43,6 +43,7 @@ public class ThreadLocalTenantContext implements TenantContext {
         return tenantId.get() != null;
     }
 
+    // 创建租户信息快照
     protected record Tenant(String tenantId) {
 
     }

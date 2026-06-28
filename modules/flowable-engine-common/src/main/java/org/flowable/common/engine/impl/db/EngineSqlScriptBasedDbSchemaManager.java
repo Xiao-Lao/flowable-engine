@@ -43,6 +43,7 @@ public abstract class EngineSqlScriptBasedDbSchemaManager extends AbstractSqlScr
 
     protected abstract String getDbVersionForChangelogVersion(String changeLogVersion);
 
+    // 对比数据库中记录的版本与当前代码版本
     @Override
     public void schemaCheckVersion() {
         try {

@@ -53,6 +53,7 @@ public class Context {
         TransactionContextHolder.setTransactionContext(transactionContext);
     }
 
+    // 移除当前线程的事务上下文
     public static void removeTransactionContext() {
         TransactionContextHolder.removeTransactionContext();
     }

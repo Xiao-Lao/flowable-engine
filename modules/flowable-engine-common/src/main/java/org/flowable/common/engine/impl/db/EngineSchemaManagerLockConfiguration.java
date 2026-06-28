@@ -25,6 +25,7 @@ public class EngineSchemaManagerLockConfiguration implements SchemaManagerLockCo
 
     protected final Supplier<AbstractEngineConfiguration> engineConfigurationSupplier;
 
+    // 构建Schema管理器的锁配置
     public EngineSchemaManagerLockConfiguration(Supplier<AbstractEngineConfiguration> engineConfigurationSupplier) {
         this.engineConfigurationSupplier = engineConfigurationSupplier;
     }

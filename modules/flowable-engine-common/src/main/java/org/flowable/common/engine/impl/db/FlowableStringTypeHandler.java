@@ -58,16 +58,19 @@ public class FlowableStringTypeHandler extends BaseTypeHandler<String> {
         ps.setString(i, parameter);
     }
 
+    // 读取结果集中的字符串值
     @Override
     public String getNullableResult(ResultSet rs, String columnName) throws SQLException {
         return rs.getString(columnName);
     }
 
+    // 读取结果集中的字符串值
     @Override
     public String getNullableResult(ResultSet rs, int columnIndex) throws SQLException {
         return rs.getString(columnIndex);
     }
 
+    // 读取结果集中的字符串值
     @Override
     public String getNullableResult(CallableStatement cs, int columnIndex) throws SQLException {
         return cs.getString(columnIndex);

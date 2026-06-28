@@ -21,6 +21,7 @@ import org.flowable.common.engine.impl.interceptor.CommandContext;
  */
 public class StandaloneMybatisTransactionContextFactory implements TransactionContextFactory {
 
+    // 创建独立MyBatis事务上下文
     @Override
     public TransactionContext openTransactionContext(CommandContext commandContext) {
         return new StandaloneMybatisTransactionContext(commandContext);

@@ -185,6 +185,7 @@ public class DbSqlSessionFactory implements SessionFactory {
         return bulkInserteableEntityClasses != null && bulkInserteableEntityClasses.contains(entityClass);
     }
 
+    // 获取指定类的批量插入SQL语句名
     @SuppressWarnings("rawtypes")
     public String getBulkInsertStatement(Class clazz) {
         return getStatement(clazz, bulkInsertStatements, "bulkInsert");
