@@ -104,6 +104,7 @@ public class RuleEngineExecutorImpl implements RuleEngineExecutor {
         return executionContext.getAuditContainer();
     }
 
+    // 评估决策表：遍历所有规则，根据命中策略决定是否继续评估，最终组合决策结果
     protected void evaluateDecisionTable(DecisionTable decisionTable, ELExecutionContext executionContext) {
         if (decisionTable == null || decisionTable.getRules().isEmpty()) {
             throw new IllegalArgumentException("no rules present in table");
@@ -161,6 +162,7 @@ public class RuleEngineExecutorImpl implements RuleEngineExecutor {
         LOGGER.debug("End table evaluation: {}", decisionTable.getId());
     }
 
+    // 执行单条规则：逐个评估输入条件，全部满足则标记规则有效
     protected boolean executeRule(DecisionRule rule, ELExecutionContext executionContext) {
         if (rule == null) {
             throw new FlowableException("rule cannot be null");
@@ -225,10 +227,12 @@ public class RuleEngineExecutorImpl implements RuleEngineExecutor {
         return conditionResult;
     }
 
+    // 执行单个输入条件表达式的求值
     protected Boolean executeInputExpressionEvaluation(RuleInputClauseContainer ruleContainer, ELExecutionContext executionContext) {
         return ELExpressionExecutor.executeInputExpression(ruleContainer.getInputClause(), ruleContainer.getInputEntry(), expressionManager, executionContext);
     }
 
+    // 处理有效规则的所有输出结论
     protected void executeOutputEntryAction(int ruleNumber, List<RuleOutputClauseContainer> ruleOutputContainers, HitPolicy hitPolicy, ELExecutionContext executionContext) {
         LOGGER.debug("Start conclusion processing");
 
@@ -239,6 +243,7 @@ public class RuleEngineExecutorImpl implements RuleEngineExecutor {
         LOGGER.debug("End conclusion processing");
     }
 
+    // 求值单个输出表达式，类型转换后更新执行上下文并按命中策略组合结果
     protected void composeOutputEntryResult(int ruleNumber, RuleOutputClauseContainer ruleClauseContainer, HitPolicy hitPolicy, ELExecutionContext executionContext) {
         LOGGER.debug("Start evaluation conclusion {} of valid rule {}", ruleClauseContainer.getOutputClause().getOutputNumber(), ruleNumber);
 
@@ -298,6 +303,7 @@ public class RuleEngineExecutorImpl implements RuleEngineExecutor {
         LOGGER.debug("End evaluation conclusion {} of valid rule {}", ruleClauseContainer.getOutputClause().getOutputNumber(), ruleNumber);
     }
 
+    // 递归获取异常根因的消息
     protected String getExceptionMessage(Exception exception) {
         Throwable rootCause = exception;
         while (rootCause.getCause() != null) {
@@ -306,6 +312,7 @@ public class RuleEngineExecutorImpl implements RuleEngineExecutor {
         return rootCause.getMessage();
     }
 
+    // 根据命中策略枚举获取对应的策略行为实现
     protected AbstractHitPolicy getHitPolicyBehavior(HitPolicy hitPolicy) {
         AbstractHitPolicy hitPolicyBehavior = hitPolicyBehaviors.get(hitPolicy.getValue());
 
@@ -320,6 +327,7 @@ public class RuleEngineExecutorImpl implements RuleEngineExecutor {
         return hitPolicyBehavior;
     }
 
+    // 校验决策表配置合法性（如COLLECT聚合不支持多输出且输出类型必须为number）
     protected void sanityCheckDecisionTable(DecisionTable decisionTable) {
         if (decisionTable.getHitPolicy() == HitPolicy.COLLECT && decisionTable.getAggregation() != null && decisionTable.getOutputs() != null) {
             if (decisionTable.getOutputs().size() > 1) {

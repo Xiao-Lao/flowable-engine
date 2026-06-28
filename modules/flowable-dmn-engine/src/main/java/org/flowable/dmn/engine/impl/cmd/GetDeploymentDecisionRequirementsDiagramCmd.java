@@ -41,6 +41,7 @@ public class GetDeploymentDecisionRequirementsDiagramCmd implements Command<Inpu
         this.decisionId = decisionId;
     }
 
+    // 获取决策关联的需求图资源流
     @Override
     public InputStream execute(CommandContext commandContext) {
         DecisionEntity decisionEntity = CommandContextUtil.getDmnEngineConfiguration(commandContext).getDeploymentManager().findDeployedDecisionById(decisionId);

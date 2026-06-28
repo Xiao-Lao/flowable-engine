@@ -58,6 +58,7 @@ public abstract class DmnElement {
         return extensionElements;
     }
 
+    // 按名称分组添加扩展元素
     public void addExtensionElement(DmnExtensionElement extensionElement) {
         if (extensionElement != null && extensionElement.getName() != null && !extensionElement.getName().trim().isEmpty()) {
             List<DmnExtensionElement> elementList = null;
@@ -81,6 +82,7 @@ public abstract class DmnElement {
         this.attributes = attributes;
     }
 
+    // 根据命名空间和名称查找扩展属性值
     public String getAttributeValue(String namespace, String name) {
         List<DmnExtensionAttribute> attributes = getAttributes().get(name);
         if (attributes != null && !attributes.isEmpty()) {
@@ -94,6 +96,7 @@ public abstract class DmnElement {
         return null;
     }
 
+    // 按名称分组添加扩展属性
     public void addAttribute(DmnExtensionAttribute attribute) {
         if (attribute != null && attribute.getName() != null && !attribute.getName().trim().isEmpty()) {
             List<DmnExtensionAttribute> attributeList = null;
@@ -105,6 +108,7 @@ public abstract class DmnElement {
         }
     }
 
+    // 从另一个元素深拷贝所有属性和扩展元素
     public void setValues(DmnElement otherElement) {
         setId(otherElement.getId());
 

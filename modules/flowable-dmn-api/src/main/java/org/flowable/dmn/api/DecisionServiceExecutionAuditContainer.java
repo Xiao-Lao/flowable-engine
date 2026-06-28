@@ -38,16 +38,20 @@ public class DecisionServiceExecutionAuditContainer extends DecisionExecutionAud
     public void setDecisionServiceResult(Map<String, List<Map<String, Object>>> decisionServiceResult) {
         this.decisionServiceResult = decisionServiceResult;
     }
+    // 将指定决策的执行结果添加到决策服务结果集中
     public void addDecisionServiceResult(String decisionKey, List<Map<String, Object>> decisionResult) {
         decisionServiceResult.put(decisionKey, decisionResult);
     }
+    // 获取决策服务中指定决策key的执行结果
     public List<Map<String, Object>> getDecisionServiceResultForDecision(String decisionKey) {
         return decisionServiceResult.get(decisionKey);
     }
 
+    // 获取指定决策key对应的子决策执行审计容器
     public DecisionExecutionAuditContainer getChildDecisionExecution(String decisionKey) {
         return childDecisionExecutions.get(decisionKey);
     }
+    // 将子决策的执行审计记录关联到决策服务中
     public void addChildDecisionExecution(String decisionKey, DecisionExecutionAuditContainer decisionResult) {
         childDecisionExecutions.put(decisionKey, decisionResult);
     }

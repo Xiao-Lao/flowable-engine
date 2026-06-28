@@ -33,6 +33,7 @@ public class RuleExpressionCondition {
         this.expression = expression;
     }
 
+    // 将变量包装为容器后求值EL表达式，结果必须为Boolean
     public boolean evaluate(Map<String, Object> variables, ELExecutionContext executionContext) {
         VariableContainerWrapper variableContainer = new VariableContainerWrapper(variables);
         variableContainer.setInstanceId(executionContext.getInstanceId());

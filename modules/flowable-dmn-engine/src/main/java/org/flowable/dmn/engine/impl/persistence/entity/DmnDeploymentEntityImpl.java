@@ -74,6 +74,7 @@ public class DmnDeploymentEntityImpl extends AbstractDmnEngineNoRevisionEntity i
 
     // Deployed artifacts manipulation ////////////////////////////////////////////
 
+    // 按类型分组存储部署产物（如决策定义）
     @Override
     public void addDeployedArtifact(Object deployedArtifact) {
         if (deployedArtifacts == null) {
@@ -90,6 +91,7 @@ public class DmnDeploymentEntityImpl extends AbstractDmnEngineNoRevisionEntity i
         artifacts.add(deployedArtifact);
     }
 
+    // 按类型获取部署产物，支持子类匹配
     @Override
     @SuppressWarnings("unchecked")
     public <T> List<T> getDeployedArtifacts(Class<T> clazz) {

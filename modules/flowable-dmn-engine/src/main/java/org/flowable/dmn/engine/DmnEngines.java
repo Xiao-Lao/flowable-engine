@@ -93,6 +93,7 @@ public abstract class DmnEngines {
         }
     }
 
+    // 从 Spring配置资源初始化DMN引擎，通过反射调用Spring配置助手
     protected static void initDmnEngineFromSpringResource(URL resource) {
         try {
             Class<?> springConfigurationHelperClass = ReflectUtil.loadClass("org.flowable.dmn.spring.SpringDmnConfigurationHelper");
@@ -123,6 +124,7 @@ public abstract class DmnEngines {
         dmnEngines.remove(dmnEngine.getName());
     }
 
+    // 从配置URL初始化DMN引擎，处理重复初始化和异常记录
     private static EngineInfo initDmnEngineFromResource(URL resourceUrl) {
         EngineInfo dmnEngineInfo = dmnEngineInfosByResourceUrl.get(resourceUrl.toString());
         // if there is an existing dmn engine info
@@ -155,6 +157,7 @@ public abstract class DmnEngines {
         return dmnEngineInfo;
     }
 
+    // 从配置资源构建DMN引擎实例
     protected static DmnEngine buildDmnEngine(URL resource) {
         try (InputStream inputStream = resource.openStream()) {
             DmnEngineConfiguration dmnEngineConfiguration = DmnEngineConfiguration.createDmnEngineConfigurationFromInputStream(inputStream);

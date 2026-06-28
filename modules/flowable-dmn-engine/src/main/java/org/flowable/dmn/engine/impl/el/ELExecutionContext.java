@@ -36,12 +36,14 @@ public class ELExecutionContext {
     protected String tenantId;
     protected boolean forceDMN11;
 
+    // 检查变量ID是否有效，空值则抛出异常
     public void checkExecutionContext(String variableId) {
         if (StringUtils.isEmpty(variableId)) {
             throw new IllegalArgumentException("Variable id cannot be empty");
         }
     }
 
+    // 按规则号累加输出结果，同一规则可有多个输出变量
     public void addRuleResult(int ruleNumber, String outputName, Object outputValue) {
         Map<String, Object> ruleResult;
         if (ruleResults.containsKey(ruleNumber)) {

@@ -101,6 +101,7 @@ public class FlowableDmnExtension implements ParameterResolver, BeforeEachCallba
 
     protected final Logger logger = LoggerFactory.getLogger(getClass());
 
+    // 测试前根据@DmnDeployment注解自动部署DMN资源
     @Override
     public void beforeEach(ExtensionContext context) {
         FlowableDmnTestHelper flowableTestHelper = getTestHelper(context);
@@ -125,6 +126,7 @@ public class FlowableDmnExtension implements ParameterResolver, BeforeEachCallba
         }
     }
 
+    // 测试后清理部署资源并重置引擎时钟
     @Override
     public void afterEach(ExtensionContext context) {
         FlowableDmnTestHelper flowableTestHelper = getTestHelper(context);
@@ -146,6 +148,7 @@ public class FlowableDmnExtension implements ParameterResolver, BeforeEachCallba
             || parameterContext.isAnnotated(DmnDeploymentId.class);
     }
 
+    // 根据参数类型注入DmnEngine、服务实例或部署ID
     @Override
     public Object resolveParameter(ParameterContext parameterContext, ExtensionContext context) {
         FlowableDmnTestHelper flowableTestHelper = getTestHelper(context);

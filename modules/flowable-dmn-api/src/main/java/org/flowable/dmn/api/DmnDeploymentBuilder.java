@@ -30,14 +30,19 @@ import org.flowable.dmn.model.DmnDefinition;
  */
 public interface DmnDeploymentBuilder {
 
+    // 从输入流添加部署资源
     DmnDeploymentBuilder addInputStream(String resourceName, InputStream inputStream);
 
+    // 从类路径添加部署资源
     DmnDeploymentBuilder addClasspathResource(String resource);
 
+    // 以字符串形式添加部署资源
     DmnDeploymentBuilder addString(String resourceName, String text);
 
+    // 以字节数组形式添加DMN资源
     DmnDeploymentBuilder addDmnBytes(String resourceName, byte[] dmnBytes);
 
+    // 以DMN模型对象形式添加部署资源
     DmnDeploymentBuilder addDmnModel(String resourceName, DmnDefinition dmnDefinition);
 
     /**
@@ -67,6 +72,7 @@ public interface DmnDeploymentBuilder {
      */
     DmnDeploymentBuilder parentDeploymentId(String parentDeploymentId);
 
+    // 启用重复过滤，若资源未变化则跳过部署
     DmnDeploymentBuilder enableDuplicateFiltering();
 
     /**

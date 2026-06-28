@@ -42,6 +42,7 @@ public class DmnCommandInvoker extends AbstractCommandInterceptor {
 
     }
 
+    // 执行命令：将命令加入议程并循环执行所有议程操作
     @SuppressWarnings("unchecked")
     @Override
     public <T> T execute(final CommandConfig config, final Command<T> command, CommandExecutor commandExecutor) {
@@ -67,6 +68,7 @@ public class DmnCommandInvoker extends AbstractCommandInterceptor {
         return (T) commandContext.getResult();
     }
 
+    // 循环执行议程中的操作直到队列清空
     protected void executeOperations(CommandContext commandContext) {
         DmnEngineAgenda agenda = CommandContextUtil.getAgenda(commandContext);
         while (!agenda.isEmpty()) {

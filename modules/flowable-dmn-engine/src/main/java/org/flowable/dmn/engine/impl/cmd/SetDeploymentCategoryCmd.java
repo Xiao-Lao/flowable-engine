@@ -32,6 +32,7 @@ public class SetDeploymentCategoryCmd implements Command<Void> {
         this.category = category;
     }
 
+    // 更新部署的分类属性
     @Override
     public Void execute(CommandContext commandContext) {
 

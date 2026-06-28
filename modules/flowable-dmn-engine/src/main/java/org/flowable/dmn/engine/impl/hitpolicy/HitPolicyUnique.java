@@ -34,6 +34,7 @@ public class HitPolicyUnique extends AbstractHitPolicy implements EvaluateRuleVa
         return HitPolicy.UNIQUE.getValue();
     }
 
+    // UNIQUE策略：检查是否已有其他有效规则，有则违反唯一性约束
     @Override
     public void evaluateRuleValidity(int ruleNumber, ELExecutionContext executionContext) {
         //TODO: not on audit container
@@ -54,6 +55,7 @@ public class HitPolicyUnique extends AbstractHitPolicy implements EvaluateRuleVa
         }
     }
 
+    // 组合决策结果，非严格模式下多规则有效时取最后一条结果
     @Override
     public void composeDecisionResults(ELExecutionContext executionContext) {
         List<Map<String, Object>> ruleResults = new ArrayList<>(executionContext.getRuleResults().values());

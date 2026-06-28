@@ -30,6 +30,7 @@ public class CachingAndArtifactsManager {
     /**
      * Ensures that the definition is cached in the appropriate places, including the deployment's collection of deployed artifacts and the deployment manager's cache.
      */
+    // 将解析后的决策定义放入缓存并注册为部署产物
     public void updateCachingAndArtifacts(ParsedDeployment parsedDeployment) {
         final DmnEngineConfiguration dmnEngineConfiguration = CommandContextUtil.getDmnEngineConfiguration();
         DeploymentCache<DecisionCacheEntry> decisionCache = dmnEngineConfiguration.getDeploymentManager().getDecisionCache();

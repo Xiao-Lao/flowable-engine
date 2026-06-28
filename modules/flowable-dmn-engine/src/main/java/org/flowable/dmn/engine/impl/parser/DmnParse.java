@@ -71,6 +71,7 @@ public class DmnParse implements DmnXMLConstants {
         return this;
     }
 
+    // 解析DMN XML文件，生成决策定义模型并创建决策实体
     public DmnParse execute(DmnEngineConfiguration dmnEngineConfig) {
         try {
 

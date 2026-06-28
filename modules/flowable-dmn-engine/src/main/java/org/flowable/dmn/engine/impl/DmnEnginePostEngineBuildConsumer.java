@@ -23,6 +23,7 @@ import org.flowable.dmn.engine.DmnEngineConfiguration;
  */
 public class DmnEnginePostEngineBuildConsumer implements Consumer<DmnEngine> {
 
+    // 引擎构建完成后通知所有生命周期监听器
     @Override
     public void accept(DmnEngine dmnEngine) {
         DmnEngineConfiguration engineConfiguration = dmnEngine.getDmnEngineConfiguration();

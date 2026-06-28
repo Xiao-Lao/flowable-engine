@@ -44,6 +44,7 @@ public enum BuiltinAggregator {
         return value;
     }
 
+    // 根据字符串值查找对应的聚合函数枚举
     public static BuiltinAggregator get(String value) {
         return lookup.get(value);
     }

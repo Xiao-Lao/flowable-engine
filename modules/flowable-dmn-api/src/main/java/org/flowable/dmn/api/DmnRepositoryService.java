@@ -25,12 +25,16 @@ import org.flowable.dmn.model.DmnDefinition;
  */
 public interface DmnRepositoryService {
 
+    // 创建DMN部署构建器，用于组装和部署决策资源
     DmnDeploymentBuilder createDeployment();
 
+    // 删除指定的部署及其关联的决策定义
     void deleteDeployment(String deploymentId);
 
+    // 创建决策定义查询器
     DmnDecisionQuery createDecisionQuery();
 
+    // 创建原生SQL决策定义查询器
     NativeDecisionQuery createNativeDecisionQuery();
 
     /**
@@ -63,21 +67,30 @@ public interface DmnRepositoryService {
      */
     void changeDeploymentParentDeploymentId(String deploymentId, String newParentDeploymentId);
 
+    // 获取指定部署中包含的所有资源名称列表
     List<String> getDeploymentResourceNames(String deploymentId);
 
+    // 以输入流形式获取部署中的指定资源
     InputStream getResourceAsStream(String deploymentId, String resourceName);
 
+    // 创建部署查询器
     DmnDeploymentQuery createDeploymentQuery();
 
+    // 创建原生SQL部署查询器
     NativeDmnDeploymentQuery createNativeDeploymentQuery();
 
+    // 根据ID获取决策定义
     DmnDecision getDecision(String decisionId);
 
+    // 获取决策定义对应的DMN XML资源流
     InputStream getDmnResource(String decisionId);
 
+    // 修改决策定义的分类
     void setDecisionCategory(String decisionId, String category);
 
+    // 获取解析后的DMN定义模型对象
     DmnDefinition getDmnDefinition(String decisionId);
 
+    // 获取决策需求图（DRD）的图片流
     InputStream getDecisionRequirementsDiagram(String decisionId);
 }

@@ -45,6 +45,7 @@ public class DeployCmd<T> implements Command<DmnDeployment>, Serializable {
         this.deploymentBuilder = deploymentBuilder;
     }
 
+    // 执行DMN部署：支持重复部署过滤，保存资源并触发部署管理器处理
     @Override
     public DmnDeployment execute(CommandContext commandContext) {
 
@@ -114,6 +115,7 @@ public class DeployCmd<T> implements Command<DmnDeployment>, Serializable {
         return deployment;
     }
 
+    // 比较新旧部署的资源内容是否有差异，用于重复部署过滤
     protected boolean deploymentsDiffer(DmnDeploymentEntity deployment, DmnDeploymentEntity saved) {
 
         if (deployment.getResources() == null || saved.getResources() == null) {

@@ -48,6 +48,7 @@ public enum HitPolicy {
         return value;
     }
 
+    // 根据字符串值查找对应的命中策略枚举
     public static HitPolicy get(String value) {
         return lookup.get(value);
     }

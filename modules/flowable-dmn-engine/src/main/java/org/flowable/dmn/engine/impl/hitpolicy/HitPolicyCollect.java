@@ -36,6 +36,7 @@ public class HitPolicyCollect extends AbstractHitPolicy implements ComposeDecisi
         return HitPolicy.COLLECT.getValue();
     }
 
+    // COLLECT策略：收集所有有效规则输出，根据聚合函数(SUM/MIN/MAX/COUNT)计算最终结果
     @Override
     public void composeDecisionResults(ELExecutionContext executionContext) {
         List<Map<String, Object>> decisionResults = new ArrayList<>();
@@ -80,6 +81,7 @@ public class HitPolicyCollect extends AbstractHitPolicy implements ComposeDecisi
         return aggregator == null;
     }
 
+    // 收集所有规则输出值，DMN1.1模式下去重
     protected Entry<String, List<Double>> composeOutputValues(ELExecutionContext executionContext) {
         Collection<Map<String, Object>> ruleResults = new ArrayList<>(executionContext.getRuleResults().values());
 
@@ -91,6 +93,7 @@ public class HitPolicyCollect extends AbstractHitPolicy implements ComposeDecisi
         return createOutputDoubleValues(ruleResults);
     }
 
+    // 将规则输出值按输出名分组为Double列表，用于聚合计算
     protected Entry<String, List<Double>> createOutputDoubleValues(Collection<Map<String, Object>> ruleResults) {
         Map<String, List<Double>> distinctOutputDoubleValues = new HashMap<>();
 
