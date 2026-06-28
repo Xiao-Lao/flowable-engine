@@ -34,6 +34,7 @@ import org.flowable.common.engine.impl.util.JsonUtil;
  */
 public class DefaultVariableValueConversionHandler implements VariableValueConversionHandler {
 
+    // 根据目标类型名称将值转换为对应的Java类型
     @Override
     public Object convertValue(Object value, String type, VariableJsonMapper variableJsonMapper) {
         return switch (type.toLowerCase()) {
@@ -50,6 +51,7 @@ public class DefaultVariableValueConversionHandler implements VariableValueConve
         };
     }
 
+    // 将值转为String，JSON节点取其文本或序列化
     protected String convertToString(Object value) {
         if (value instanceof String stringValue) {
             return stringValue;
@@ -64,6 +66,7 @@ public class DefaultVariableValueConversionHandler implements VariableValueConve
         return value.toString();
     }
 
+    // 将值转为Integer，支持Number和String类型
     protected Integer convertToInteger(Object value) {
         if (value instanceof Integer intValue) {
             return intValue;
@@ -77,6 +80,7 @@ public class DefaultVariableValueConversionHandler implements VariableValueConve
         throw new FlowableException("Cannot convert value of type " + value.getClass().getName() + " to Integer");
     }
 
+    // 将值转为Long，支持Number和String类型
     protected Long convertToLong(Object value) {
         if (value instanceof Long longValue) {
             return longValue;
@@ -90,6 +94,7 @@ public class DefaultVariableValueConversionHandler implements VariableValueConve
         throw new FlowableException("Cannot convert value of type " + value.getClass().getName() + " to Long");
     }
 
+    // 将值转为Double，支持Number和String类型
     protected Double convertToDouble(Object value) {
         if (value instanceof Double doubleValue) {
             return doubleValue;
@@ -103,6 +108,7 @@ public class DefaultVariableValueConversionHandler implements VariableValueConve
         throw new FlowableException("Cannot convert value of type " + value.getClass().getName() + " to Double");
     }
 
+    // 将值转为Boolean，支持String类型
     protected Boolean convertToBoolean(Object value) {
         if (value instanceof Boolean booleanValue) {
             return booleanValue;
@@ -113,6 +119,7 @@ public class DefaultVariableValueConversionHandler implements VariableValueConve
         throw new FlowableException("Cannot convert value of type " + value.getClass().getName() + " to Boolean");
     }
 
+    // 将值转为Date，支持各种时间类型和ISO 8601持续时间字符串
     protected Date convertToDate(Object value) {
         if (value instanceof Date dateValue) {
             return dateValue;
@@ -139,6 +146,7 @@ public class DefaultVariableValueConversionHandler implements VariableValueConve
         throw new FlowableException("Cannot convert value of type " + value.getClass().getName() + " to Date");
     }
 
+    // 将值转为LocalDate，支持各种时间类型和ISO 8601字符串
     protected LocalDate convertToLocalDate(Object value) {
         if (value instanceof LocalDate localDate) {
             return localDate;
@@ -165,6 +173,7 @@ public class DefaultVariableValueConversionHandler implements VariableValueConve
         throw new FlowableException("Cannot convert value of type " + value.getClass().getName() + " to LocalDate");
     }
 
+    // 将值转为JSON对象节点，字符串会被解析为JSON
     protected Object convertToJson(Object value, VariableJsonMapper variableJsonMapper) {
         if (value != null && JsonUtil.isObjectNode(value)) {
             return value;
@@ -179,6 +188,7 @@ public class DefaultVariableValueConversionHandler implements VariableValueConve
         throw new FlowableException("Cannot convert value of type " + value.getClass().getName() + " to JSON object");
     }
 
+    // 将值转为JSON数组节点，字符串会被解析为JSON数组
     protected Object convertToArray(Object value, VariableJsonMapper variableJsonMapper) {
         if (value != null && JsonUtil.isArrayNode(value)) {
             return value;
