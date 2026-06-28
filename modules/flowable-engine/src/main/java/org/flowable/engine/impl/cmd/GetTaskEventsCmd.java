@@ -33,6 +33,7 @@ public class GetTaskEventsCmd implements Command<List<Event>>, Serializable {
         this.taskId = taskId;
     }
 
+    // 执行获取任务
     @Override
     public List<Event> execute(CommandContext commandContext) {
         return CommandContextUtil.getCommentEntityManager(commandContext).findEventsByTaskId(taskId);

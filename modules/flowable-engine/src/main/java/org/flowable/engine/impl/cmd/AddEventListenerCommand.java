@@ -39,6 +39,7 @@ public class AddEventListenerCommand implements Command<Void> {
         this.listener = listener;
     }
 
+    // 执行注册事件监听器 - 校验参数
     @Override
     public Void execute(CommandContext commandContext) {
         if (listener == null) {

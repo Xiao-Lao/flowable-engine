@@ -30,6 +30,7 @@ public class GetNextIdBlockCmd implements Command<IdBlock> {
         this.idBlockSize = idBlockSize;
     }
 
+    // 执行获取操作 - 查找目标实体
     @Override
     public IdBlock execute(CommandContext commandContext) {
         PropertyEntity property = (PropertyEntity) CommandContextUtil.getPropertyEntityManager(commandContext).findById("next.dbid");

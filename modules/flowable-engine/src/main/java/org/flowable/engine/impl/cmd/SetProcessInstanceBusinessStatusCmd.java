@@ -52,6 +52,7 @@ public class SetProcessInstanceBusinessStatusCmd implements Command<Void>, Seria
         this.businessStatus = businessStatus;
     }
 
+    // 执行设置流程实例业务状态 - 校验参数、查找目标实体、发布引擎事件
     @Override
     public Void execute(CommandContext commandContext) {
         ExecutionEntityManager executionManager = CommandContextUtil.getExecutionEntityManager(commandContext);

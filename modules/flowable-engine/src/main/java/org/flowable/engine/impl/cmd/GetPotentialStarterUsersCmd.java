@@ -39,6 +39,7 @@ public class GetPotentialStarterUsersCmd implements Command<List<User>>, Seriali
         this.processDefinitionId = processDefinitionId;
     }
 
+    // 执行获取操作 - 查找目标实体
     @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public List<User> execute(CommandContext commandContext) {

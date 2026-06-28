@@ -34,6 +34,7 @@ public class SuspendTaskCmd extends NeedsActiveTaskCmd<Void> {
         this.userId = userId;
     }
 
+    // 执行挂起任务
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

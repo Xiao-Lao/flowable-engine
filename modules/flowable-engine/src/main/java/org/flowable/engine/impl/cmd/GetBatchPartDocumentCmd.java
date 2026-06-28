@@ -27,6 +27,7 @@ public class GetBatchPartDocumentCmd implements Command<String> {
         this.batchPartId = batchPartId;
     }
     
+    // 执行获取操作
     @Override
     public String execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

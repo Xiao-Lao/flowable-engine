@@ -34,6 +34,7 @@ public class GetAppResourceModelCmd implements Command<AppModel>, Serializable {
         this.deploymentId = deploymentId;
     }
 
+    // 执行获取模型 - 校验参数
     @Override
     public AppModel execute(CommandContext commandContext) {
         if (deploymentId == null) {

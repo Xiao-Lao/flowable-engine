@@ -43,6 +43,7 @@ public class GetTaskVariablesCmd implements Command<Map<String, Object>>, Serial
         this.isLocal = isLocal;
     }
 
+    // 执行获取任务变量 - 校验参数
     @Override
     public Map<String, Object> execute(CommandContext commandContext) {
         if (taskId == null) {

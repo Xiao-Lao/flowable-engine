@@ -39,6 +39,7 @@ public class GetPotentialStarterGroupsCmd implements Command<List<Group>>, Seria
         this.processDefinitionId = processDefinitionId;
     }
 
+    // 执行获取操作 - 查找目标实体
     @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public List<Group> execute(CommandContext commandContext) {

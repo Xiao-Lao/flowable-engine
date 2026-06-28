@@ -39,6 +39,7 @@ public class GetProcessDefinitionHistoryLevelModelCmd implements Command<History
         this.processDefinitionId = processDefinitionId;
     }
 
+    // 执行获取流程定义信息 - 校验参数、查找目标实体
     @Override
     public HistoryLevel execute(CommandContext commandContext) {
         if (processDefinitionId == null) {

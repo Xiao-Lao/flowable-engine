@@ -27,6 +27,7 @@ public class DeleteRelatedDataOfRemovedHistoricProcessInstancesCmd implements Co
 
     private static final long serialVersionUID = 1L;
 
+    // 执行删除流程实例 - 记录历史
     @Override
     public Object execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

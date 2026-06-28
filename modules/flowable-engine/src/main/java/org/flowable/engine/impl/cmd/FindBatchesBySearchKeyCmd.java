@@ -28,6 +28,7 @@ public class FindBatchesBySearchKeyCmd implements Command<List<Batch>> {
         this.searchKey = searchKey;
     }
     
+    // 执行查找操作
     @Override
     public List<Batch> execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

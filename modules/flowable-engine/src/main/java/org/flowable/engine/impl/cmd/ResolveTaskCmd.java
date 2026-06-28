@@ -41,6 +41,7 @@ public class ResolveTaskCmd extends NeedsActiveTaskCmd<Void> {
         this.transientVariables = transientVariables;
     }
 
+    // 执行归还被委派的任务 - 委托TaskHelper处理任务完成、设置流程变量
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
         if (variables != null) {

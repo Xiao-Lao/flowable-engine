@@ -25,6 +25,7 @@ public class DeleteTaskAndActivityDataOfRemovedHistoricProcessInstancesCmd imple
 
     private static final long serialVersionUID = 1L;
 
+    // 执行删除任务
     @Override
     public Object execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

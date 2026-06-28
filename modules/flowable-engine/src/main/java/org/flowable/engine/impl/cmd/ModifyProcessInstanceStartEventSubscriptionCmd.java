@@ -43,6 +43,7 @@ public class ModifyProcessInstanceStartEventSubscriptionCmd extends AbstractProc
         this.builder = builder;
     }
 
+    // 执行命令 - 校验参数
     @Override
     public Void execute(CommandContext commandContext) {
         ProcessDefinition newProcessDefinition;

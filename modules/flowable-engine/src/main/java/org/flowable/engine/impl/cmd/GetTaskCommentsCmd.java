@@ -33,6 +33,7 @@ public class GetTaskCommentsCmd implements Command<List<Comment>>, Serializable 
         this.taskId = taskId;
     }
 
+    // 执行获取任务批注
     @Override
     public List<Comment> execute(CommandContext commandContext) {
         return CommandContextUtil.getCommentEntityManager(commandContext).findCommentsByTaskId(taskId);

@@ -36,6 +36,7 @@ public class DeleteHistoricTaskInstanceCmd implements Command<Object>, Serializa
         this.taskId = taskId;
     }
 
+    // 执行删除历史任务 - 校验参数、记录历史
     @Override
     public Object execute(CommandContext commandContext) {
 

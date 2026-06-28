@@ -31,6 +31,7 @@ public class ChangeActivityStateCmd implements Command<Void> {
         this.changeActivityStateBuilder = changeActivityStateBuilder;
     }
 
+    // 执行变更活动状态(动态流程跳转) - 校验参数
     @Override
     public Void execute(CommandContext commandContext) {
         if (changeActivityStateBuilder.getMoveExecutionIdList().isEmpty() && changeActivityStateBuilder.getMoveActivityIdList().isEmpty()

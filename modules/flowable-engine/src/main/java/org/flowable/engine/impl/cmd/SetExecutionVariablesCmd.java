@@ -38,6 +38,7 @@ public class SetExecutionVariablesCmd extends NeedsActiveExecutionCmd<Object> {
         this.isLocal = isLocal;
     }
 
+    // 执行设置执行变量 - 兼容Flowable5旧版本、设置流程变量
     @Override
     protected Object execute(CommandContext commandContext, ExecutionEntity execution) {
 

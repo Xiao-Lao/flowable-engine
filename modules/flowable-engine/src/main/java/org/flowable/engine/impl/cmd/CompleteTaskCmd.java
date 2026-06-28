@@ -89,6 +89,7 @@ public class CompleteTaskCmd extends NeedsActiveTaskCmd<Void> {
         this.userId = userId;
     }
 
+    // 执行完成用户任务 - 委托TaskHelper处理任务完成、兼容Flowable5旧版本
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
         if (StringUtils.isNotEmpty(task.getScopeId()) && ScopeTypes.CMMN.equals(task.getScopeType())) {

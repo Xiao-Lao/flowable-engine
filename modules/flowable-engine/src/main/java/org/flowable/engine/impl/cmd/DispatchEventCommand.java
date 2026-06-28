@@ -34,6 +34,7 @@ public class DispatchEventCommand implements Command<Void> {
         this.event = event;
     }
 
+    // 执行分发事件 - 校验参数、发布引擎事件
     @Override
     public Void execute(CommandContext commandContext) {
         if (event == null) {

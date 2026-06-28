@@ -49,6 +49,7 @@ public abstract class AbstractSetProcessInstanceStateCmd implements Command<Void
         this.processInstanceId = processInstanceId;
     }
 
+    // 执行设置流程实例状态的抽象基类 - 校验参数、查找目标实体、兼容Flowable5旧版本
     @Override
     public Void execute(CommandContext commandContext) {
 

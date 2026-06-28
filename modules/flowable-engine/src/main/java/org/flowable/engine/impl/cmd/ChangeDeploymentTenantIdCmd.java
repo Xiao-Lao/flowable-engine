@@ -50,6 +50,7 @@ public class ChangeDeploymentTenantIdCmd implements Command<Void>, Serializable 
         this(deploymentId, newTenantId, MergeMode.VERIFY);
     }
 
+    // 部署
     public ChangeDeploymentTenantIdCmd(String deploymentId, String newTenantId, MergeMode mergeMode) {
         this.deploymentId = deploymentId;
         this.newTenantId = newTenantId;
@@ -77,6 +78,7 @@ public class ChangeDeploymentTenantIdCmd implements Command<Void>, Serializable 
         this.deploymentMergeStrategy = deploymentMergeStrategy;
     }
 
+    // 执行变更部署的租户ID - 校验参数、查找目标实体、兼容Flowable5旧版本
     @Override
     public Void execute(CommandContext commandContext) {
         if (deploymentId == null) {

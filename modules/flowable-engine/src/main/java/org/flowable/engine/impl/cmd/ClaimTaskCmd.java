@@ -38,6 +38,7 @@ public class ClaimTaskCmd extends NeedsActiveTaskCmd<Void> {
         this.userId = userId;
     }
 
+    // 执行签收任务 - 委托TaskHelper处理任务完成、记录历史、兼容Flowable5旧版本
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
         if (Flowable5Util.isFlowable5ProcessDefinitionId(commandContext, task.getProcessDefinitionId())) {

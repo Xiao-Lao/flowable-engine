@@ -35,6 +35,7 @@ public class SetTaskDueDateCmd extends NeedsActiveTaskCmd<Void> {
         this.dueDate = dueDate;
     }
 
+    // 执行设置任务截止日期 - 兼容Flowable5旧版本
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
         if (Flowable5Util.isFlowable5ProcessDefinitionId(commandContext, task.getProcessDefinitionId())) {

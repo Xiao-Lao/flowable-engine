@@ -42,6 +42,7 @@ public class GetProcessInstanceMigrationBatchResultCmd implements Command<Proces
         this.batchId = batchId;
     }
 
+    // 执行获取流程实例
     @Override
     public ProcessInstanceBatchMigrationResult execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -63,6 +64,7 @@ public class GetProcessInstanceMigrationBatchResultCmd implements Command<Proces
         return null;
     }
 
+    // 转换FromBatch
     protected ProcessInstanceBatchMigrationResult convertFromBatch(Batch batch, ObjectMapper objectMapper) {
         ProcessInstanceBatchMigrationResult result = new ProcessInstanceBatchMigrationResult();
 
@@ -75,6 +77,7 @@ public class GetProcessInstanceMigrationBatchResultCmd implements Command<Proces
         return result;
     }
 
+    // 转换FromBatchPart - 根据不同条件分支处理
     protected ProcessInstanceBatchMigrationPartResult convertFromBatchPart(BatchPart batchPart, ObjectMapper objectMapper) {
         ProcessInstanceBatchMigrationPartResult partResult = new ProcessInstanceBatchMigrationPartResult();
 

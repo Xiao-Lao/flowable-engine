@@ -35,6 +35,7 @@ public class GetIdentityLinksForProcessDefinitionCmd implements Command<List<Ide
         this.processDefinitionId = processDefinitionId;
     }
 
+    // 执行获取身份关联 - 查找目标实体
     @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public List<IdentityLink> execute(CommandContext commandContext) {

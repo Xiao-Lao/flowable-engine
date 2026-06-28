@@ -40,6 +40,7 @@ public class ExecuteActivityForAdhocSubProcessCmd implements Command<Execution>,
         this.activityId = activityId;
     }
 
+    // 执行执行活动 - 查找目标实体
     @Override
     public Execution execute(CommandContext commandContext) {
         ExecutionEntity execution = CommandContextUtil.getExecutionEntityManager(commandContext).findById(executionId);

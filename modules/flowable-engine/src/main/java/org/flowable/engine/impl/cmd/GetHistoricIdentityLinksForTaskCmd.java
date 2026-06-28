@@ -45,6 +45,7 @@ public class GetHistoricIdentityLinksForTaskCmd implements Command<List<Historic
         this.processInstanceId = processInstanceId;
     }
 
+    // 执行获取任务
     @Override
     public List<HistoricIdentityLink> execute(CommandContext commandContext) {
         if (taskId != null) {
@@ -54,6 +55,7 @@ public class GetHistoricIdentityLinksForTaskCmd implements Command<List<Historic
         }
     }
 
+    // 获取任务实例 - 查找并校验目标任务
     @SuppressWarnings({ "unchecked", "rawtypes" })
     protected List<HistoricIdentityLink> getLinksForTask(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -97,6 +99,7 @@ public class GetHistoricIdentityLinksForTaskCmd implements Command<List<Historic
         return (List) identityLinks;
     }
 
+    // 获取流程实例
     @SuppressWarnings({ "unchecked", "rawtypes" })
     protected List<HistoricIdentityLink> getLinksForProcessInstance(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

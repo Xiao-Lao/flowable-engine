@@ -41,6 +41,7 @@ public class GetExecutionVariableCmd implements Command<Object>, Serializable {
         this.isLocal = isLocal;
     }
 
+    // 执行获取执行实例 - 校验参数、查找目标实体、兼容Flowable5旧版本
     @Override
     public Object execute(CommandContext commandContext) {
         if (executionId == null) {

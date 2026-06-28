@@ -31,6 +31,7 @@ public class GetModelEditorSourceExtraCmd implements Command<byte[]>, Serializab
         this.modelId = modelId;
     }
 
+    // 执行获取流程模型 - 校验参数
     @Override
     public byte[] execute(CommandContext commandContext) {
         if (modelId == null) {

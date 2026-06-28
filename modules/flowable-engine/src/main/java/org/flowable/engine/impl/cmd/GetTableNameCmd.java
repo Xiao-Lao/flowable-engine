@@ -37,6 +37,7 @@ public class GetTableNameCmd implements Command<String>, Serializable {
         this.withPrefix = withPrefix;
     }
 
+    // 执行获取名称 - 校验参数
     @Override
     public String execute(CommandContext commandContext) {
         if (entityClass == null) {

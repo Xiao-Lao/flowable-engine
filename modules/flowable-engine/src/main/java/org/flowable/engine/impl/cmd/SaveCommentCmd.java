@@ -34,6 +34,7 @@ public class SaveCommentCmd implements Command<Void>, Serializable {
         this.comment = comment;
     }
 
+    // 执行保存批注 - 校验参数
     @Override
     public Void execute(CommandContext commandContext) {
         if (comment == null) {

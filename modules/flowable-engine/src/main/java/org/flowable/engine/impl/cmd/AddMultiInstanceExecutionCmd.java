@@ -48,6 +48,7 @@ public class AddMultiInstanceExecutionCmd implements Command<Execution>, Seriali
         this.executionVariables = executionVariables;
     }
 
+    // 执行添加执行实例 - 兼容Flowable5旧版本、设置流程变量
     @Override
     public Execution execute(CommandContext commandContext) {
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager();
@@ -87,6 +88,7 @@ public class AddMultiInstanceExecutionCmd implements Command<Execution>, Seriali
         return childExecution;
     }
     
+    // 活动 - 根据不同条件分支处理
     protected ExecutionEntity searchForMultiInstanceActivity(String activityId, String parentExecutionId, ExecutionEntityManager executionEntityManager) {
         List<ExecutionEntity> childExecutions = executionEntityManager.findChildExecutionsByParentExecutionId(parentExecutionId);
         

@@ -51,6 +51,7 @@ public class DeployCmd<T> implements Command<Deployment>, Serializable {
         this.deploymentBuilder = deploymentBuilder;
     }
 
+    // 执行部署操作 - 兼容Flowable5旧版本
     @Override
     public Deployment execute(CommandContext commandContext) {
 
@@ -70,6 +71,7 @@ public class DeployCmd<T> implements Command<Deployment>, Serializable {
         return executeDeploy(commandContext);
     }
 
+    // 执行Deploy - 触发监听器并分发引擎事件
     protected Deployment executeDeploy(CommandContext commandContext) {
         DeploymentEntity deployment = deploymentBuilder.getDeployment();
 
@@ -146,6 +148,7 @@ public class DeployCmd<T> implements Command<Deployment>, Serializable {
         return deployment;
     }
 
+    // 部署流程定义
     protected Deployment deployAsFlowable5ProcessDefinition(CommandContext commandContext) {
         Flowable5CompatibilityHandler flowable5CompatibilityHandler = CommandContextUtil.getProcessEngineConfiguration(commandContext).getFlowable5CompatibilityHandler();
         if (flowable5CompatibilityHandler == null) {
@@ -155,6 +158,7 @@ public class DeployCmd<T> implements Command<Deployment>, Serializable {
         return flowable5CompatibilityHandler.deploy(deploymentBuilder);
     }
 
+    // 根据不同条件分支执行相应的处理逻辑
     protected boolean deploymentsDiffer(DeploymentEntity deployment, DeploymentEntity saved) {
 
         if (deployment.getResources() == null || saved.getResources() == null) {
@@ -184,6 +188,7 @@ public class DeployCmd<T> implements Command<Deployment>, Serializable {
         return false;
     }
 
+    // 流程定义
     protected void scheduleProcessDefinitionActivation(CommandContext commandContext, DeploymentEntity deployment) {
         for (ProcessDefinitionEntity processDefinitionEntity : deployment.getDeployedArtifacts(ProcessDefinitionEntity.class)) {
 

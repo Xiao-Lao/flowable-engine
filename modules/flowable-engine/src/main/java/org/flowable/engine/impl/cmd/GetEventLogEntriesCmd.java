@@ -41,6 +41,7 @@ public class GetEventLogEntriesCmd implements Command<List<EventLogEntry>> {
         this.pageSize = pageSize;
     }
 
+    // 执行获取事件日志
     @Override
     public List<EventLogEntry> execute(CommandContext commandContext) {
         if (processInstanceId != null) {

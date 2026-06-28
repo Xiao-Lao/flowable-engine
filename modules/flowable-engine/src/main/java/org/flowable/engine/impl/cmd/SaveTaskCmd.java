@@ -49,6 +49,7 @@ public class SaveTaskCmd implements Command<Void>, Serializable {
         this.task = (TaskEntity) task;
     }
 
+    // 执行保存任务 - 校验参数、委托TaskHelper处理任务完成、发布引擎事件
     @Override
     public Void execute(CommandContext commandContext) {
         if (task == null) {
@@ -106,6 +107,7 @@ public class SaveTaskCmd implements Command<Void>, Serializable {
         return null;
     }
 
+    // 处理所有者逻辑
     protected void handleOwnerChange(ProcessEngineConfigurationImpl processEngineConfiguration) {
         IdentityLinkInterceptor identityLinkInterceptor = processEngineConfiguration.getIdentityLinkInterceptor();
         if (identityLinkInterceptor != null && task.getOwner() != null) {
@@ -113,6 +115,7 @@ public class SaveTaskCmd implements Command<Void>, Serializable {
         }
     }
 
+    // 处理办理人逻辑
     protected void handleAssigneeChange(CommandContext commandContext, ProcessEngineConfigurationImpl processEngineConfiguration) {
         processEngineConfiguration.getListenerNotificationHelper().executeTaskListeners(task, TaskListener.EVENTNAME_ASSIGNMENT);
 
@@ -127,6 +130,7 @@ public class SaveTaskCmd implements Command<Void>, Serializable {
         }
     }
 
+    // 处理任务逻辑
     protected void handleSubTaskCount(TaskService taskService, TaskInfo originalTaskEntity) {
         if (CountingEntityUtil.isTaskRelatedEntityCountEnabled(task)) {
             

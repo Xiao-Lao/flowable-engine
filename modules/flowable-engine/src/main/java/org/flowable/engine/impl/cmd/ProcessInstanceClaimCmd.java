@@ -49,6 +49,7 @@ public class ProcessInstanceClaimCmd implements Command<Void>, Serializable {
         this.userId = userId;
     }
 
+    // 执行处理实例 - 校验参数、查找目标实体
     @Override
     public Void execute(CommandContext commandContext) {
         ExecutionEntityManager executionManager = CommandContextUtil.getExecutionEntityManager(commandContext);

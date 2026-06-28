@@ -28,6 +28,7 @@ public class DeleteBatchCmd implements Command<Void> {
         this.batchId = batchId;
     }
     
+    // 执行删除操作
     @Override
     public Void execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

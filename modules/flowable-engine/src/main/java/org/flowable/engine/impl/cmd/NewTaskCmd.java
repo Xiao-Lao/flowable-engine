@@ -34,6 +34,7 @@ public class NewTaskCmd implements Command<Task>, Serializable {
         this.taskId = taskId;
     }
 
+    // 执行命令的核心逻辑
     @Override
     public Task execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

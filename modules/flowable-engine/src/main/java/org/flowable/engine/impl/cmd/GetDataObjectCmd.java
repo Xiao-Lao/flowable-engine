@@ -59,6 +59,7 @@ public class GetDataObjectCmd implements Command<DataObject>, Serializable {
         this.withLocalizationFallback = withLocalizationFallback;
     }
 
+    // 执行获取数据对象 - 校验参数、查找目标实体、兼容Flowable5旧版本
     @Override
     public DataObject execute(CommandContext commandContext) {
         if (executionId == null) {

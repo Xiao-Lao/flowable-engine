@@ -41,12 +41,14 @@ public class InjectParallelEmbeddedSubProcessCmd extends AbstractDynamicInjectio
         this.dynamicEmbeddedSubProcessBuilder = dynamicEmbeddedSubProcessBuilder;
     }
 
+    // 执行动态注入并行嵌入式子流程
     @Override
     public Void execute(CommandContext commandContext) {
         createDerivedProcessDefinitionForTask(commandContext, taskId);
         return null;
     }
 
+    // 更新
     @Override
     protected void updateBpmnProcess(CommandContext commandContext, Process process,
             BpmnModel bpmnModel, ProcessDefinitionEntity originalProcessDefinitionEntity, DeploymentEntity newDeploymentEntity) {
@@ -55,6 +57,7 @@ public class InjectParallelEmbeddedSubProcessCmd extends AbstractDynamicInjectio
                         originalProcessDefinitionEntity, newDeploymentEntity, commandContext);
     }
 
+    // 更新执行实例
     @Override
     protected void updateExecutions(CommandContext commandContext, ProcessDefinitionEntity processDefinitionEntity,
                                     ExecutionEntity processInstance, List<ExecutionEntity> childExecutions) {

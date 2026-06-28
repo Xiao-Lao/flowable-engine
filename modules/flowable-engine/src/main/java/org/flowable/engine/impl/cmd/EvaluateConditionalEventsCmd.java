@@ -41,6 +41,7 @@ public class EvaluateConditionalEventsCmd extends NeedsActiveExecutionCmd<Object
         this.transientVariables = transientVariables;
     }
 
+    // 执行命令 - 设置流程变量
     @Override
     protected Object execute(CommandContext commandContext, ExecutionEntity execution) {
         if (!execution.isProcessInstanceType()) {

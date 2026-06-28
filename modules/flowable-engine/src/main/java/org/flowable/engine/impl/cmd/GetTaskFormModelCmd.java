@@ -50,6 +50,7 @@ public class GetTaskFormModelCmd implements Command<FormInfo>, Serializable {
         this.ignoreVariables = ignoreVariables;
     }
 
+    // 执行获取任务表单 - 校验参数
     @Override
     public FormInfo execute(CommandContext commandContext) {
         boolean historic = false;

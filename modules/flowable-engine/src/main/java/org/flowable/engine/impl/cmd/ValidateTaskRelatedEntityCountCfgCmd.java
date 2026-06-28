@@ -30,6 +30,7 @@ public class ValidateTaskRelatedEntityCountCfgCmd implements Command<Void> {
 
     public static final String PROPERTY_TASK_RELATED_ENTITY_COUNT = "cfg.task-related-entities-count";
 
+    // 执行校验任务 - 查找目标实体、持久化新实体
     @Override
     public Void execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

@@ -34,6 +34,7 @@ public class SetProcessInstanceAssigneeCmd extends AbstractProcessInstanceIdenti
         this.assigneeUserId = assigneeUserId;
     }
 
+    // 执行设置流程实例
     @Override
     public Void execute(CommandContext commandContext) {
         // remove ALL assignee identity links (there should only be one of course)

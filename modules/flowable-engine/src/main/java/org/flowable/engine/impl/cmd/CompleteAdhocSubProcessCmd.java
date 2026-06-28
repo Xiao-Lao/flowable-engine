@@ -38,6 +38,7 @@ public class CompleteAdhocSubProcessCmd implements Command<Void>, Serializable {
         this.executionId = executionId;
     }
 
+    // 执行完成子流程 - 查找目标实体
     @Override
     public Void execute(CommandContext commandContext) {
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager(commandContext);

@@ -41,6 +41,7 @@ public class GetDeploymentProcessDiagramLayoutCmd implements Command<DiagramLayo
         this.processDefinitionId = processDefinitionId;
     }
 
+    // 执行获取部署
     @Override
     public DiagramLayout execute(CommandContext commandContext) {
         InputStream processModelStream = new GetDeploymentProcessModelCmd(processDefinitionId).execute(commandContext);

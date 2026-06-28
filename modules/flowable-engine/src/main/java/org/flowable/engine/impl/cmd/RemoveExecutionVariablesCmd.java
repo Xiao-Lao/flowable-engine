@@ -36,6 +36,7 @@ public class RemoveExecutionVariablesCmd extends NeedsActiveExecutionCmd<Void> {
         this.isLocal = isLocal;
     }
 
+    // 执行移除执行变量 - 兼容Flowable5旧版本
     @Override
     protected Void execute(CommandContext commandContext, ExecutionEntity execution) {
         if (Flowable5Util.isFlowable5ProcessDefinitionId(commandContext, execution.getProcessDefinitionId())) {

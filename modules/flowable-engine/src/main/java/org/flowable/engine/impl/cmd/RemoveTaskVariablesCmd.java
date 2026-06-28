@@ -36,6 +36,7 @@ public class RemoveTaskVariablesCmd extends NeedsActiveTaskCmd<Void> {
         this.isLocal = isLocal;
     }
 
+    // 执行移除任务变量 - 兼容Flowable5旧版本
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
 

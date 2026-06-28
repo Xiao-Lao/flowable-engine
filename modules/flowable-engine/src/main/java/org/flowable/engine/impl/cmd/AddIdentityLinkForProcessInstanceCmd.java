@@ -49,6 +49,7 @@ public class AddIdentityLinkForProcessInstanceCmd implements Command<Void>, Seri
         this.type = type;
     }
 
+    // 校验 - 确保操作前置条件满足
     protected void validateParams(String processInstanceId, String userId, String groupId, String type) {
 
         if (processInstanceId == null) {
@@ -65,6 +66,7 @@ public class AddIdentityLinkForProcessInstanceCmd implements Command<Void>, Seri
 
     }
 
+    // 执行添加身份关联(候选人/参与人) - 查找目标实体、记录历史、兼容Flowable5旧版本
     @Override
     public Void execute(CommandContext commandContext) {
 
