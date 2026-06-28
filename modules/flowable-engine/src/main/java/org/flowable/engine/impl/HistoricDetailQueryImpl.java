@@ -107,11 +107,13 @@ public class HistoricDetailQueryImpl extends AbstractQuery<HistoricDetailQuery, 
         return this;
     }
 
+    // 执行Count
     @Override
     public long executeCount(CommandContext commandContext) {
         return CommandContextUtil.getHistoricDetailEntityManager(commandContext).findHistoricDetailCountByQueryCriteria(this);
     }
 
+    // 执行List
     @Override
     public List<HistoricDetail> executeList(CommandContext commandContext) {
         List<HistoricDetail> historicDetails = CommandContextUtil.getHistoricDetailEntityManager(commandContext).findHistoricDetailsByQueryCriteria(this);

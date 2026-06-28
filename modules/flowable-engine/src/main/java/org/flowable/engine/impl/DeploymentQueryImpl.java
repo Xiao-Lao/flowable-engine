@@ -63,6 +63,7 @@ public class DeploymentQueryImpl extends AbstractQuery<DeploymentQuery, Deployme
         super(commandExecutor);
     }
 
+    // 部署mentId
     @Override
     public DeploymentQueryImpl deploymentId(String deploymentId) {
         if (deploymentId == null) {
@@ -72,6 +73,7 @@ public class DeploymentQueryImpl extends AbstractQuery<DeploymentQuery, Deployme
         return this;
     }
 
+    // 部署mentIds
     @Override
     public DeploymentQueryImpl deploymentIds(List<String> deploymentIds) {
         if (deploymentIds == null) {
@@ -81,6 +83,7 @@ public class DeploymentQueryImpl extends AbstractQuery<DeploymentQuery, Deployme
         return this;
     }
 
+    // 部署mentName
     @Override
     public DeploymentQueryImpl deploymentName(String deploymentName) {
         if (deploymentName == null) {
@@ -90,6 +93,7 @@ public class DeploymentQueryImpl extends AbstractQuery<DeploymentQuery, Deployme
         return this;
     }
 
+    // 部署mentNameLike
     @Override
     public DeploymentQueryImpl deploymentNameLike(String nameLike) {
         if (nameLike == null) {
@@ -99,6 +103,7 @@ public class DeploymentQueryImpl extends AbstractQuery<DeploymentQuery, Deployme
         return this;
     }
 
+    // 部署分类
     @Override
     public DeploymentQueryImpl deploymentCategory(String deploymentCategory) {
         if (deploymentCategory == null) {
@@ -108,6 +113,7 @@ public class DeploymentQueryImpl extends AbstractQuery<DeploymentQuery, Deployme
         return this;
     }
 
+    // 部署分类
     @Override
     public DeploymentQueryImpl deploymentCategoryLike(String categoryLike) {
         if (categoryLike == null) {
@@ -117,6 +123,7 @@ public class DeploymentQueryImpl extends AbstractQuery<DeploymentQuery, Deployme
         return this;
     }
 
+    // 部署分类
     @Override
     public DeploymentQueryImpl deploymentCategoryNotEquals(String deploymentCategoryNotEquals) {
         if (deploymentCategoryNotEquals == null) {
@@ -126,6 +133,7 @@ public class DeploymentQueryImpl extends AbstractQuery<DeploymentQuery, Deployme
         return this;
     }
 
+    // 部署mentKey
     @Override
     public DeploymentQueryImpl deploymentKey(String deploymentKey) {
         if (deploymentKey == null) {
@@ -135,6 +143,7 @@ public class DeploymentQueryImpl extends AbstractQuery<DeploymentQuery, Deployme
         return this;
     }
 
+    // 部署mentKeyLike
     @Override
     public DeploymentQueryImpl deploymentKeyLike(String deploymentKeyLike) {
         if (deploymentKeyLike == null) {
@@ -144,6 +153,7 @@ public class DeploymentQueryImpl extends AbstractQuery<DeploymentQuery, Deployme
         return this;
     }
 
+    // 部署租户
     @Override
     public DeploymentQueryImpl deploymentTenantId(String tenantId) {
         if (tenantId == null) {
@@ -153,6 +163,7 @@ public class DeploymentQueryImpl extends AbstractQuery<DeploymentQuery, Deployme
         return this;
     }
 
+    // 部署租户
     @Override
     public DeploymentQueryImpl deploymentTenantIdLike(String tenantIdLike) {
         if (tenantIdLike == null) {
@@ -201,6 +212,7 @@ public class DeploymentQueryImpl extends AbstractQuery<DeploymentQuery, Deployme
         return this;
     }
 
+    // 处理DefinitionKey
     @Override
     public DeploymentQueryImpl processDefinitionKey(String key) {
         if (key == null) {
@@ -210,6 +222,7 @@ public class DeploymentQueryImpl extends AbstractQuery<DeploymentQuery, Deployme
         return this;
     }
 
+    // 处理DefinitionKeyLike
     @Override
     public DeploymentQueryImpl processDefinitionKeyLike(String keyLike) {
         if (keyLike == null) {
@@ -253,11 +266,13 @@ public class DeploymentQueryImpl extends AbstractQuery<DeploymentQuery, Deployme
 
     // results ////////////////////////////////////////////////////////
 
+    // 执行Count
     @Override
     public long executeCount(CommandContext commandContext) {
         return CommandContextUtil.getDeploymentEntityManager(commandContext).findDeploymentCountByQueryCriteria(this);
     }
 
+    // 执行List
     @Override
     public List<Deployment> executeList(CommandContext commandContext) {
         return CommandContextUtil.getDeploymentEntityManager(commandContext).findDeploymentsByQueryCriteria(this);

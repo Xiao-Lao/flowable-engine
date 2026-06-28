@@ -36,11 +36,13 @@ public class NativeHistoricDetailQueryImpl extends AbstractNativeQuery<NativeHis
 
     // results ////////////////////////////////////////////////////////////////
 
+    // 执行List
     @Override
     public List<HistoricDetail> executeList(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getHistoricDetailEntityManager(commandContext).findHistoricDetailsByNativeQuery(parameterMap);
     }
 
+    // 执行Count
     @Override
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getHistoricDetailEntityManager(commandContext).findHistoricDetailCountByNativeQuery(parameterMap);

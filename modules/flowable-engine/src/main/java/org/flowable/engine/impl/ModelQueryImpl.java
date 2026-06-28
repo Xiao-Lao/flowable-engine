@@ -134,6 +134,7 @@ public class ModelQueryImpl extends AbstractQuery<ModelQuery, Model> implements 
         return this;
     }
 
+    // 部署mentId
     @Override
     public ModelQuery deploymentId(String deploymentId) {
         if (deploymentId == null) {
@@ -152,6 +153,7 @@ public class ModelQueryImpl extends AbstractQuery<ModelQuery, Model> implements 
         return this;
     }
 
+    // 部署ed
     @Override
     public ModelQuery deployed() {
         if (notDeployed) {
@@ -229,11 +231,13 @@ public class ModelQueryImpl extends AbstractQuery<ModelQuery, Model> implements 
 
     // results ////////////////////////////////////////////
 
+    // 执行Count
     @Override
     public long executeCount(CommandContext commandContext) {
         return CommandContextUtil.getModelEntityManager(commandContext).findModelCountByQueryCriteria(this);
     }
 
+    // 执行List
     @Override
     public List<Model> executeList(CommandContext commandContext) {
         return CommandContextUtil.getModelEntityManager(commandContext).findModelsByQueryCriteria(this);

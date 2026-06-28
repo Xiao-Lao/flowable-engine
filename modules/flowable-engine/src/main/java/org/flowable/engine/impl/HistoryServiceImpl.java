@@ -68,127 +68,152 @@ public class HistoryServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         super(processEngineConfiguration);
     }
 
+    // 创建历史流程实例查询对象
     @Override
     public HistoricProcessInstanceQuery createHistoricProcessInstanceQuery() {
         return new HistoricProcessInstanceQueryImpl(commandExecutor, configuration);
     }
 
+    // 创建历史活动实例查询对象
     @Override
     public HistoricActivityInstanceQuery createHistoricActivityInstanceQuery() {
         return new HistoricActivityInstanceQueryImpl(commandExecutor);
     }
 
+    // 创建历史任务实例查询对象
     @Override
     public HistoricTaskInstanceQuery createHistoricTaskInstanceQuery() {
         return new HistoricTaskInstanceQueryImpl(commandExecutor, configuration.getDatabaseType(),
                 configuration.getTaskServiceConfiguration(), configuration.getVariableServiceConfiguration());
     }
 
+    // 创建历史明细查询对象
     @Override
     public HistoricDetailQuery createHistoricDetailQuery() {
         return new HistoricDetailQueryImpl(commandExecutor);
     }
 
+    // 创建历史明细查询对象
     @Override
     public NativeHistoricDetailQuery createNativeHistoricDetailQuery() {
         return new NativeHistoricDetailQueryImpl(commandExecutor);
     }
 
+    // 创建变量实例查询对象
     @Override
     public HistoricVariableInstanceQuery createHistoricVariableInstanceQuery() {
         return new HistoricVariableInstanceQueryImpl(commandExecutor, configuration.getVariableServiceConfiguration());
     }
 
+    // 创建变量实例查询对象
     @Override
     public NativeHistoricVariableInstanceQuery createNativeHistoricVariableInstanceQuery() {
         return new NativeHistoricVariableInstanceQueryImpl(commandExecutor, configuration.getVariableServiceConfiguration());
     }
 
+    // 删除历史任务实例
     @Override
     public void deleteHistoricTaskInstance(String taskId) {
         commandExecutor.execute(new DeleteHistoricTaskInstanceCmd(taskId));
     }
 
+    // 删除历史流程实例
     @Override
     public void deleteHistoricProcessInstance(String processInstanceId) {
         commandExecutor.execute(new DeleteHistoricProcessInstanceCmd(processInstanceId));
     }
 
+    // 通过命令模式执行历史流程实例操作
     @Override
     public void bulkDeleteHistoricProcessInstances(Collection<String> instanceIds) {
         commandExecutor.execute(new BulkDeleteHistoricProcessInstancesCmd(instanceIds));
     }
 
+    // 删除已移除历史流程实例的任务和活动数据
     @Override
     public void deleteTaskAndActivityDataOfRemovedHistoricProcessInstances() {
         commandExecutor.execute(new DeleteTaskAndActivityDataOfRemovedHistoricProcessInstancesCmd());
     }
 
+    // 删除已移除历史流程实例的关联数据
     @Override
     public void deleteRelatedDataOfRemovedHistoricProcessInstances() {
         commandExecutor.execute(new DeleteRelatedDataOfRemovedHistoricProcessInstancesCmd());
     }
 
+    // 创建历史流程实例查询对象
     @Override
     public NativeHistoricProcessInstanceQuery createNativeHistoricProcessInstanceQuery() {
         return new NativeHistoricProcessInstanceQueryImpl(commandExecutor);
     }
 
+    // 创建历史任务实例查询对象
     @Override
     public NativeHistoricTaskInstanceQuery createNativeHistoricTaskInstanceQuery() {
         return new NativeHistoricTaskInstanceQueryImpl(commandExecutor, configuration.getTaskServiceConfiguration());
     }
 
+    // 创建历史活动实例查询对象
     @Override
     public NativeHistoricActivityInstanceQuery createNativeHistoricActivityInstanceQuery() {
         return new NativeHistoricActivityInstanceQueryImpl(commandExecutor);
     }
 
+    // 通过命令模式执行身份关联操作
     @Override
     public List<HistoricIdentityLink> getHistoricIdentityLinksForProcessInstance(String processInstanceId) {
         return commandExecutor.execute(new GetHistoricIdentityLinksForTaskCmd(null, processInstanceId));
     }
 
+    // 通过命令模式执行身份关联操作
     @Override
     public List<HistoricIdentityLink> getHistoricIdentityLinksForTask(String taskId) {
         return commandExecutor.execute(new GetHistoricIdentityLinksForTaskCmd(taskId, null));
     }
     
+    // 通过命令模式执行流程实例操作
     @Override
     public List<HistoricEntityLink> getHistoricEntityLinkChildrenForProcessInstance(String processInstanceId) {
         return commandExecutor.execute(new GetHistoricEntityLinkChildrenForProcessInstanceCmd(processInstanceId));
     }
 
+    // 通过命令模式执行流程实例操作
     @Override
     public List<HistoricEntityLink> getHistoricEntityLinkChildrenWithSameRootAsProcessInstance(String processInstanceId) {
         return commandExecutor.execute(new GetHistoricEntityLinkChildrenWithSameRootAsProcessInstanceCmd(processInstanceId));
     }
 
+    // 通过命令模式执行实体关联操作
     @Override
     public List<HistoricEntityLink> getHistoricEntityLinkChildrenForTask(String taskId) {
         return commandExecutor.execute(new GetHistoricEntityLinkChildrenForTaskCmd(taskId));
     }
 
+    // 通过命令模式执行流程实例操作
     @Override
     public List<HistoricEntityLink> getHistoricEntityLinkParentsForProcessInstance(String processInstanceId) {
         return commandExecutor.execute(new GetHistoricEntityLinkParentsForProcessInstanceCmd(processInstanceId));
     }
 
+    // 通过命令模式执行实体关联操作
     @Override
     public List<HistoricEntityLink> getHistoricEntityLinkParentsForTask(String taskId) {
         return commandExecutor.execute(new GetHistoricEntityLinkParentsForTaskCmd(taskId));
     }
 
+    // 创建流程实例查询对象
     @Override
     public ProcessInstanceHistoryLogQuery createProcessInstanceHistoryLogQuery(String processInstanceId) {
         return new ProcessInstanceHistoryLogQueryImpl(commandExecutor, processInstanceId, configuration);
     }
 
+    // 删除历史任务日志条目
     @Override
     public void deleteHistoricTaskLogEntry(long logNumber) {
         commandExecutor.execute(new DeleteHistoricTaskLogEntryByLogNumberCmd(logNumber));
     }
 
+    // 创建任务构建器
     @Override
     public HistoricTaskLogEntryBuilder createHistoricTaskLogEntryBuilder(TaskInfo task) {
         return new HistoricTaskLogEntryBuilderImpl(commandExecutor, task, configuration.getTaskServiceConfiguration());
@@ -199,11 +224,13 @@ public class HistoryServiceImpl extends CommonEngineServiceImpl<ProcessEngineCon
         return new HistoricTaskLogEntryBuilderImpl(commandExecutor, configuration.getTaskServiceConfiguration());
     }
 
+    // 创建任务查询对象
     @Override
     public HistoricTaskLogEntryQuery createHistoricTaskLogEntryQuery() {
         return new HistoricTaskLogEntryQueryImpl(commandExecutor, configuration.getTaskServiceConfiguration());
     }
 
+    // 创建原生查询对象
     @Override
     public NativeHistoricTaskLogEntryQuery createNativeHistoricTaskLogEntryQuery() {
         return new NativeHistoricTaskLogEntryQueryImpl(commandExecutor, configuration.getTaskServiceConfiguration());

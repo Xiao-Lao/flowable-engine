@@ -97,6 +97,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 处理分类
     @Override
     public ProcessDefinitionQueryImpl processDefinitionCategory(String category) {
         if (category == null) {
@@ -106,6 +107,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 处理分类
     @Override
     public ProcessDefinitionQueryImpl processDefinitionCategoryLike(String categoryLike) {
         if (categoryLike == null) {
@@ -115,6 +117,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 处理分类
     @Override
     public ProcessDefinitionQueryImpl processDefinitionCategoryNotEquals(String categoryNotEquals) {
         if (categoryNotEquals == null) {
@@ -124,6 +127,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 处理DefinitionName
     @Override
     public ProcessDefinitionQueryImpl processDefinitionName(String name) {
         if (name == null) {
@@ -133,6 +137,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 处理DefinitionNameLike
     @Override
     public ProcessDefinitionQueryImpl processDefinitionNameLike(String nameLike) {
         if (nameLike == null) {
@@ -142,6 +147,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 处理DefinitionNameLikeIgnoreCase
     @Override
     public ProcessDefinitionQueryImpl processDefinitionNameLikeIgnoreCase(String nameLikeIgnoreCase) {
         if (nameLikeIgnoreCase == null) {
@@ -151,6 +157,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 部署mentId
     @Override
     public ProcessDefinitionQueryImpl deploymentId(String deploymentId) {
         if (deploymentId == null) {
@@ -160,6 +167,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 部署mentIds
     @Override
     public ProcessDefinitionQueryImpl deploymentIds(Set<String> deploymentIds) {
         if (deploymentIds == null) {
@@ -178,6 +186,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 处理DefinitionKey
     @Override
     public ProcessDefinitionQueryImpl processDefinitionKey(String key) {
         if (key == null) {
@@ -187,6 +196,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 处理DefinitionKeyLike
     @Override
     public ProcessDefinitionQueryImpl processDefinitionKeyLike(String keyLike) {
         if (keyLike == null) {
@@ -196,6 +206,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 处理资源
     @Override
     public ProcessDefinitionQueryImpl processDefinitionResourceName(String resourceName) {
         if (resourceName == null) {
@@ -205,6 +216,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 处理资源
     @Override
     public ProcessDefinitionQueryImpl processDefinitionResourceNameLike(String resourceNameLike) {
         if (resourceNameLike == null) {
@@ -249,6 +261,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 检查Version
     protected void checkVersion(Integer version) {
         if (version == null) {
             throw new FlowableIllegalArgumentException("version is null");
@@ -275,6 +288,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 处理租户
     @Override
     public ProcessDefinitionQuery processDefinitionTenantId(String tenantId) {
         if (tenantId == null) {
@@ -284,6 +298,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 处理租户
     @Override
     public ProcessDefinitionQuery processDefinitionTenantIdLike(String tenantIdLike) {
         if (tenantIdLike == null) {
@@ -343,6 +358,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 获取组
     public Collection<String> getAuthorizationGroups() {
         if (authorizationGroupsSet) {
             // if authorizationGroupsSet is true then startableByUserOrGroups was called
@@ -354,6 +370,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return CommandContextUtil.getProcessEngineConfiguration().getCandidateManager().getGroupsForCandidateUser(authorizationUserId);
     }
 
+    // 启动用户
     @Override
     public ProcessDefinitionQueryImpl startableByUser(String userId) {
         if (userId == null) {
@@ -363,6 +380,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return this;
     }
 
+    // 启动组
     @Override
     public ProcessDefinitionQuery startableByUserOrGroups(String userId, Collection<String> groups) {
         if (userId == null && (groups == null || groups.isEmpty())) {
@@ -413,11 +431,13 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
 
     // results ////////////////////////////////////////////
 
+    // 执行Count
     @Override
     public long executeCount(CommandContext commandContext) {
         return CommandContextUtil.getProcessDefinitionEntityManager(commandContext).findProcessDefinitionCountByQueryCriteria(this);
     }
 
+    // 执行List
     @Override
     public List<ProcessDefinition> executeList(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -455,6 +475,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return ids;
     }
 
+    // 获取SafeIds
     public List<List<String>> getSafeIds() {
         return getSafeList(ids);
     }
@@ -563,6 +584,7 @@ public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQ
         return eventSubscriptionType;
     }
 
+    // 判断是否IncludeAuthorization
     public boolean isIncludeAuthorization() {
         return authorizationUserId != null || (authorizationGroups != null && !authorizationGroups.isEmpty());
     }

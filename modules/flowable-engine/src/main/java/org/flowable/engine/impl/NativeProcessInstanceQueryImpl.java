@@ -36,11 +36,13 @@ public class NativeProcessInstanceQueryImpl extends AbstractNativeQuery<NativePr
 
     // results ////////////////////////////////////////////////////////////////
 
+    // 执行List
     @Override
     public List<ProcessInstance> executeList(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getExecutionEntityManager(commandContext).findProcessInstanceByNativeQuery(parameterMap);
     }
 
+    // 执行Count
     @Override
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getExecutionEntityManager(commandContext)

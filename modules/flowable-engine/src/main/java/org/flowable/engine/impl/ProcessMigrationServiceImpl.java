@@ -32,21 +32,25 @@ public class ProcessMigrationServiceImpl extends CommonEngineServiceImpl<Process
         super(configuration);
     }
 
+    // 创建流程实例构建器
     @Override
     public ProcessInstanceMigrationBuilder createProcessInstanceMigrationBuilder() {
         return new ProcessInstanceMigrationBuilderImpl(this);
     }
 
+    // 创建流程实例
     @Override
     public ProcessInstanceMigrationBuilder createProcessInstanceMigrationBuilderFromProcessInstanceMigrationDocument(ProcessInstanceMigrationDocument document) {
         return createProcessInstanceMigrationBuilder().fromProcessInstanceMigrationDocument(document);
     }
 
+    // 校验流程迁移方案
     @Override
     public ProcessInstanceMigrationValidationResult validateMigrationForProcessInstance(String processInstanceId, ProcessInstanceMigrationDocument processInstanceMigrationDocument) {
         return commandExecutor.execute(new ProcessInstanceMigrationValidationCmd(processInstanceId, processInstanceMigrationDocument));
     }
 
+    // 校验流程迁移方案
     @Override
     public ProcessInstanceMigrationValidationResult validateMigrationForProcessInstancesOfProcessDefinition(String processDefinitionId, ProcessInstanceMigrationDocument processInstanceMigrationDocument) {
         return commandExecutor.execute(new ProcessInstanceMigrationValidationCmd(processInstanceMigrationDocument, processDefinitionId));
@@ -57,11 +61,13 @@ public class ProcessMigrationServiceImpl extends CommonEngineServiceImpl<Process
         return commandExecutor.execute(new ProcessInstanceMigrationValidationCmd(processDefinitionKey, processDefinitionVersion, processDefinitionTenantId, processInstanceMigrationDocument));
     }
 
+    // 迁移流程实例
     @Override
     public void migrateProcessInstance(String processInstanceId, ProcessInstanceMigrationDocument processInstanceMigrationDocument) {
         commandExecutor.execute(new ProcessInstanceMigrationCmd(processInstanceId, processInstanceMigrationDocument));
     }
 
+    // 迁移流程实例
     @Override
     public void migrateProcessInstancesOfProcessDefinition(String processDefinitionId, ProcessInstanceMigrationDocument processInstanceMigrationDocument) {
         commandExecutor.execute(new ProcessInstanceMigrationCmd(processInstanceMigrationDocument, processDefinitionId));
@@ -72,6 +78,7 @@ public class ProcessMigrationServiceImpl extends CommonEngineServiceImpl<Process
         commandExecutor.execute(new ProcessInstanceMigrationCmd(processDefinitionKey, processDefinitionVersion, processDefinitionTenantId, processInstanceMigrationDocument));
     }
 
+    // 通过命令模式执行流程实例操作
     @Override
     public Batch batchMigrateProcessInstancesOfProcessDefinition(String processDefinitionId, ProcessInstanceMigrationDocument processInstanceMigrationDocument) {
         return commandExecutor.execute(new ProcessInstanceMigrationBatchCmd(processDefinitionId, processInstanceMigrationDocument));
@@ -82,6 +89,7 @@ public class ProcessMigrationServiceImpl extends CommonEngineServiceImpl<Process
         return commandExecutor.execute(new ProcessInstanceMigrationBatchCmd(processDefinitionKey, processDefinitionVersion, processDefinitionTenantId, processInstanceMigrationDocument));
     }
 
+    // 通过命令模式执行流程实例操作
     @Override
     public ProcessInstanceBatchMigrationResult getResultsOfBatchProcessInstanceMigration(String migrationBatchId) {
         return commandExecutor.execute(new GetProcessInstanceMigrationBatchResultCmd(migrationBatchId));

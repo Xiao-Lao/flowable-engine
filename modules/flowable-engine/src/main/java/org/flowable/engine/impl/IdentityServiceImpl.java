@@ -50,111 +50,133 @@ public class IdentityServiceImpl extends CommonEngineServiceImpl<ProcessEngineCo
         return getIdmIdentityService().newUser(userId);
     }
 
+    // 保存组
     @Override
     public void saveGroup(Group group) {
         getIdmIdentityService().saveGroup(group);
     }
 
+    // 保存用户
     @Override
     public void saveUser(User user) {
         getIdmIdentityService().saveUser(user);
     }
 
+    // 更新用户
     @Override
     public void updateUserPassword(User user) {
         getIdmIdentityService().updateUserPassword(user);
     }
 
+    // 创建用户查询对象
     @Override
     public UserQuery createUserQuery() {
         return getIdmIdentityService().createUserQuery();
     }
 
+    // 创建原生查询对象
     @Override
     public NativeUserQuery createNativeUserQuery() {
         return getIdmIdentityService().createNativeUserQuery();
     }
 
+    // 创建组查询对象
     @Override
     public GroupQuery createGroupQuery() {
         return getIdmIdentityService().createGroupQuery();
     }
 
+    // 创建原生查询对象
     @Override
     public NativeGroupQuery createNativeGroupQuery() {
         return getIdmIdentityService().createNativeGroupQuery();
     }
 
+    // 通过命令模式执行组操作
     @Override
     public List<Group> getPotentialStarterGroups(String processDefinitionId) {
         return commandExecutor.execute(new GetPotentialStarterGroupsCmd(processDefinitionId));
     }
 
+    // 通过命令模式执行用户操作
     @Override
     public List<User> getPotentialStarterUsers(String processDefinitionId) {
         return commandExecutor.execute(new GetPotentialStarterUsersCmd(processDefinitionId));
     }
 
+    // 创建Membership
     @Override
     public void createMembership(String userId, String groupId) {
         getIdmIdentityService().createMembership(userId, groupId);
     }
 
+    // 删除组
     @Override
     public void deleteGroup(String groupId) {
         getIdmIdentityService().deleteGroup(groupId);
     }
 
+    // 删除Membership
     @Override
     public void deleteMembership(String userId, String groupId) {
         getIdmIdentityService().deleteMembership(userId, groupId);
     }
 
+    // 检查Password
     @Override
     public boolean checkPassword(String userId, String password) {
         return getIdmIdentityService().checkPassword(userId, password);
     }
 
+    // 删除用户
     @Override
     public void deleteUser(String userId) {
         getIdmIdentityService().deleteUser(userId);
     }
 
+    // 设置用户
     @Override
     public void setUserPicture(String userId, Picture picture) {
         getIdmIdentityService().setUserPicture(userId, picture);
     }
 
+    // 获取用户
     @Override
     public Picture getUserPicture(String userId) {
         return getIdmIdentityService().getUserPicture(userId);
     }
 
+    // 设置用户
     @Override
     public void setAuthenticatedUserId(String authenticatedUserId) {
         Authentication.setAuthenticatedUserId(authenticatedUserId);
     }
 
+    // 获取用户
     @Override
     public String getUserInfo(String userId, String key) {
         return getIdmIdentityService().getUserInfo(userId, key);
     }
 
+    // 获取用户
     @Override
     public List<String> getUserInfoKeys(String userId) {
         return getIdmIdentityService().getUserInfoKeys(userId);
     }
 
+    // 设置用户
     @Override
     public void setUserInfo(String userId, String key, String value) {
         getIdmIdentityService().setUserInfo(userId, key, value);
     }
 
+    // 删除用户
     @Override
     public void deleteUserInfo(String userId, String key) {
         getIdmIdentityService().deleteUserInfo(userId, key);
     }
     
+    // 获取IDM身份服务
     protected IdmIdentityService getIdmIdentityService() {
         IdmIdentityService idmIdentityService = EngineServiceUtil.getIdmIdentityService(configuration);
         if (idmIdentityService == null) {

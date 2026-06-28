@@ -73,11 +73,13 @@ public class HistoricActivityInstanceQueryImpl extends AbstractQuery<HistoricAct
         super(commandExecutor);
     }
 
+    // 执行Count
     @Override
     public long executeCount(CommandContext commandContext) {
         return CommandContextUtil.getHistoricActivityInstanceEntityManager(commandContext).findHistoricActivityInstanceCountByQueryCriteria(this);
     }
 
+    // 执行List
     @Override
     public List<HistoricActivityInstance> executeList(CommandContext commandContext) {
         return CommandContextUtil.getHistoricActivityInstanceEntityManager(commandContext).findHistoricActivityInstancesByQueryCriteria(this);
@@ -89,6 +91,7 @@ public class HistoricActivityInstanceQueryImpl extends AbstractQuery<HistoricAct
         return this;
     }
 
+    // 处理InstanceIds
     @Override
     public HistoricActivityInstanceQueryImpl processInstanceIds(Set<String> processInstanceIds) {
         if (processInstanceIds == null) {
@@ -324,6 +327,7 @@ public class HistoricActivityInstanceQueryImpl extends AbstractQuery<HistoricAct
         return this;
     }
 
+    // 通过命令模式执行历史活动实例操作
     @Override
     public void delete() {
         if (commandExecutor != null) {
@@ -333,6 +337,7 @@ public class HistoricActivityInstanceQueryImpl extends AbstractQuery<HistoricAct
         }
     }
 
+    // 删除WithRelatedData
     @Override
     @Deprecated
     public void deleteWithRelatedData() {

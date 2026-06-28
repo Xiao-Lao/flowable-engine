@@ -78,6 +78,7 @@ public class DataObjectImpl implements DataObject {
         this.name = name;
     }
 
+    // 获取LocalizedName
     @Override
     public String getLocalizedName() {
         if (localizedName != null && localizedName.length() > 0) {
@@ -91,6 +92,7 @@ public class DataObjectImpl implements DataObject {
         this.localizedName = localizedName;
     }
 
+    // 获取Description
     @Override
     public String getDescription() {
         if (localizedDescription != null && localizedDescription.length() > 0) {
