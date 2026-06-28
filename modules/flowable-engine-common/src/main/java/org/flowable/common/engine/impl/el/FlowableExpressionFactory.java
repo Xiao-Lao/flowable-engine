@@ -39,6 +39,7 @@ public class FlowableExpressionFactory extends ExpressionFactoryImpl {
         return new FlowableExpressionBuilder(features);
     }
 
+    // 注册自定义的AST函数创建器（如variables:get等快捷函数）
     public void setAstFunctionCreators(Collection<FlowableAstFunctionCreator> astFunctionCreators) {
         TreeBuilder storeBuilder = this.store.getBuilder();
         if (storeBuilder instanceof FlowableExpressionBuilder expressionBuilder) {
@@ -116,6 +117,7 @@ public class FlowableExpressionFactory extends ExpressionFactoryImpl {
             return identifier(name);
         }
 
+        // 通过注册的函数创建器来构建AST函数节点
         @Override
         protected AstFunction createAstFunction(String name, int index, AstParameters params) {
             return flowableContext.getAstFunctionCreator(name).createFunction(name, index, params, context.isEnabled(Builder.Feature.VARARGS), this);
