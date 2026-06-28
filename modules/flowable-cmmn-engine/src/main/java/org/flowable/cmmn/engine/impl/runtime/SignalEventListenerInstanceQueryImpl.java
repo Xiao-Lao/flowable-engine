@@ -32,65 +32,76 @@ public class SignalEventListenerInstanceQueryImpl implements SignalEventListener
 
     protected PlanItemInstanceQuery innerQuery;
 
+    // 构造函数，初始化相关组件和配置
     public SignalEventListenerInstanceQueryImpl(CommandExecutor commandExecutor, CmmnEngineConfiguration cmmnEngineConfiguration) {
         innerQuery = new PlanItemInstanceQueryImpl(commandExecutor, cmmnEngineConfiguration)
                 .planItemDefinitionType(PlanItemDefinitionType.SIGNAL_EVENT_LISTENER);
     }
 
+    // ID
     @Override
     public SignalEventListenerInstanceQuery id(String id) {
         innerQuery.planItemInstanceId(id);
         return this;
     }
 
+    // 案例实例ID
     @Override
     public SignalEventListenerInstanceQuery caseInstanceId(String caseInstanceId) {
         innerQuery.caseInstanceId(caseInstanceId);
         return this;
     }
 
+    // 案例定义ID
     @Override
     public SignalEventListenerInstanceQuery caseDefinitionId(String caseDefinitionId) {
         innerQuery.caseDefinitionId(caseDefinitionId);
         return this;
     }
 
+    // 元素ID
     @Override
     public SignalEventListenerInstanceQuery elementId(String elementId) {
         innerQuery.planItemInstanceElementId(elementId);
         return this;
     }
 
+    // 规划项定义ID
     @Override
     public SignalEventListenerInstanceQuery planItemDefinitionId(String planItemDefinitionId) {
         innerQuery.planItemDefinitionId(planItemDefinitionId);
         return this;
     }
 
+    // 名称
     @Override
     public SignalEventListenerInstanceQuery name(String name) {
         innerQuery.planItemInstanceName(name);
         return this;
     }
 
+    // 阶段实例ID
     @Override
     public SignalEventListenerInstanceQuery stageInstanceId(String stageInstanceId) {
         innerQuery.stageInstanceId(stageInstanceId);
         return this;
     }
 
+    // 状态可用
     @Override
     public SignalEventListenerInstanceQuery stateAvailable() {
         innerQuery.planItemInstanceStateAvailable();
         return this;
     }
 
+    // 状态已挂起
     @Override
     public SignalEventListenerInstanceQuery stateSuspended() {
         innerQuery.planItemInstanceState(PlanItemInstanceState.SUSPENDED);
         return this;
     }
 
+    // 排序名称
     @Override
     public SignalEventListenerInstanceQuery orderByName() {
         innerQuery.orderByName();
@@ -109,12 +120,14 @@ public class SignalEventListenerInstanceQueryImpl implements SignalEventListener
         return this;
     }
 
+    // 排序
     @Override
     public SignalEventListenerInstanceQuery orderBy(QueryProperty property) {
         innerQuery.orderBy(property);
         return this;
     }
 
+    // 排序
     @Override
     public SignalEventListenerInstanceQuery orderBy(QueryProperty property, NullHandlingOnOrder nullHandlingOnOrder) {
         innerQuery.orderBy(property, nullHandlingOnOrder);
@@ -142,6 +155,7 @@ public class SignalEventListenerInstanceQueryImpl implements SignalEventListener
         return convertPlanItemInstances(innerQuery.listPage(firstResult, maxResults));
     }
 
+    // 转换计划项实例
     protected List<SignalEventListenerInstance> convertPlanItemInstances(List<PlanItemInstance> instances) {
         if (instances == null) {
             return null;

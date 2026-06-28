@@ -44,6 +44,7 @@ public class PlanItemExpressionActivityBehavior extends CoreCmmnActivityBehavior
         this.storeResultVariableAsTransient = storeResultVariableAsTransient;
     }
     
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         try {
@@ -61,6 +62,7 @@ public class PlanItemExpressionActivityBehavior extends CoreCmmnActivityBehavior
         }
     }
 
+    // 执行完成逻辑
     protected void complete(Object value, PlanItemInstanceEntity planItemInstanceEntity) {
         if (resultVariable != null) {
             if (storeResultVariableAsTransient) {

@@ -59,6 +59,7 @@ public class CompletePlanItemInstanceOperation extends AbstractMovePlanItemInsta
         return true;
     }
 
+    // 内部执行
     @Override
     protected void internalExecute() {
         if (isStage(planItemInstanceEntity)) {
@@ -80,6 +81,7 @@ public class CompletePlanItemInstanceOperation extends AbstractMovePlanItemInsta
         CommandContextUtil.getCmmnHistoryManager(commandContext).recordPlanItemInstanceCompleted(planItemInstanceEntity);
     }
 
+    // 获取异步离开转换元数据
     @Override
     protected Map<String, String> getAsyncLeaveTransitionMetadata() {
         Map<String, String> metadata = new HashMap<>();

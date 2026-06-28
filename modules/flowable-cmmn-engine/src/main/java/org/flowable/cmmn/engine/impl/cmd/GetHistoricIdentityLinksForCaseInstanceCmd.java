@@ -32,6 +32,7 @@ public class GetHistoricIdentityLinksForCaseInstanceCmd implements Command<List<
     
     protected String caseInstanceId;
 
+    // 构造函数，初始化相关组件和配置
     public GetHistoricIdentityLinksForCaseInstanceCmd(String caseInstanceId) {
         if (caseInstanceId == null) {
             throw new FlowableIllegalArgumentException("caseInstanceId is required");
@@ -39,6 +40,7 @@ public class GetHistoricIdentityLinksForCaseInstanceCmd implements Command<List<
         this.caseInstanceId = caseInstanceId;
     }
 
+    // 执行核心操作逻辑
     @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public List<HistoricIdentityLink> execute(CommandContext commandContext) {

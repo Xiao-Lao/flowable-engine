@@ -58,6 +58,7 @@ public class DeleteHistoricCaseInstancesUsingBatchesCmd implements Command<Strin
         this.sequential = sequential;
     }
 
+    // 执行核心操作逻辑
     @Override
     public String execute(CommandContext commandContext) {
         if (historicCaseInstanceQuery == null) {
@@ -177,6 +178,7 @@ public class DeleteHistoricCaseInstancesUsingBatchesCmd implements Command<Strin
         jobService.scheduleAsyncJob(job);
     }
 
+    // 填充查询节点
     protected void populateQueryNode(ObjectNode queryNode, HistoricCaseInstanceQueryImpl query) {
 
         putIfNotNull(queryNode, "caseDefinitionId", query.getCaseDefinitionId());
@@ -256,6 +258,7 @@ public class DeleteHistoricCaseInstancesUsingBatchesCmd implements Command<Strin
         }
     }
 
+    // 填充查询变量值
     protected void populateQueryVariableValue(ArrayNode queryVariablesArrayNode, QueryVariableValue variableValue) {
         if (variableValue != null) {
             ObjectNode variableNode = queryVariablesArrayNode.addObject();

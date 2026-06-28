@@ -32,11 +32,13 @@ public class IOParameterUtil {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(IOParameterUtil.class);
 
+    // 处理参数
     public static void processInParameters(List<IOParameter> inParameters, VariableContainer sourceContainer, VariableContainer targetContainer,
             ExpressionManager expressionManager) {
         processParameters(inParameters, sourceContainer, targetContainer::setVariable, targetContainer::setTransientVariable, expressionManager, "In");
     }
 
+    // 处理参数
     public static void processInParameters(List<IOParameter> inParameters, VariableContainer sourceContainer, Map<String, Object> targetContainer,
             ExpressionManager expressionManager) {
         processParameters(inParameters, sourceContainer, targetContainer::put, targetContainer::put, expressionManager, "In");
@@ -47,6 +49,7 @@ public class IOParameterUtil {
         processParameters(outParameters, sourceContainer, targetContainer::setVariable, targetContainer::setTransientVariable, expressionManager, "Out");
     }
 
+    // 处理参数
     protected static void processParameters(List<IOParameter> parameters, VariableContainer sourceContainer, BiConsumer<String, Object> targetVariableConsumer,
             BiConsumer<String, Object> targetTransientVariableConsumer, ExpressionManager expressionManager, String parameterType) {
         if (parameters == null || parameters.isEmpty()) {

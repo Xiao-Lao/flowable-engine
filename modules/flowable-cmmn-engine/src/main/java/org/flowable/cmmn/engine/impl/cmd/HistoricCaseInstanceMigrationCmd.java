@@ -31,6 +31,7 @@ public class HistoricCaseInstanceMigrationCmd implements Command<Void> {
     protected String caseDefinitionTenantId;
     protected HistoricCaseInstanceMigrationDocument historicCaseInstanceMigrationDocument;
 
+    // 构造函数，初始化相关组件和配置
     public HistoricCaseInstanceMigrationCmd(String caseInstanceId, HistoricCaseInstanceMigrationDocument historicCaseInstanceMigrationDocument,
             CmmnEngineConfiguration cmmnEngineConfiguration) {
         
@@ -46,6 +47,7 @@ public class HistoricCaseInstanceMigrationCmd implements Command<Void> {
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 构造函数，初始化相关组件和配置
     public HistoricCaseInstanceMigrationCmd(HistoricCaseInstanceMigrationDocument historicCaseInstanceMigrationDocument, String caseDefinitionId,
             CmmnEngineConfiguration cmmnEngineConfiguration) {
         
@@ -61,6 +63,7 @@ public class HistoricCaseInstanceMigrationCmd implements Command<Void> {
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 构造函数，初始化相关组件和配置
     public HistoricCaseInstanceMigrationCmd(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId, 
             HistoricCaseInstanceMigrationDocument historicCaseInstanceMigrationDocument, CmmnEngineConfiguration cmmnEngineConfiguration) {
         
@@ -81,6 +84,7 @@ public class HistoricCaseInstanceMigrationCmd implements Command<Void> {
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         CaseInstanceMigrationManager migrationManager = cmmnEngineConfiguration.getCaseInstanceMigrationManager();

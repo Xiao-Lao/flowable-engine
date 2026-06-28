@@ -47,6 +47,7 @@ public class JobRetryCmd implements Command<Object> {
         this.exception = exception;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Object execute(CommandContext commandContext) {
         JobService jobService = CommandContextUtil.getJobService(commandContext);
@@ -91,6 +92,7 @@ public class JobRetryCmd implements Command<Object> {
         return null;
     }
 
+    // 计算到期日
     protected Date calculateDueDate(CommandContext commandContext, int waitTimeInSeconds, Date oldDate) {
         Calendar newDateCal = new GregorianCalendar();
         if (oldDate != null) {

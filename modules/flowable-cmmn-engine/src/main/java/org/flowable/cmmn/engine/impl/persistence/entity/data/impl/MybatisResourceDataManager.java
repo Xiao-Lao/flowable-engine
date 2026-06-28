@@ -41,11 +41,13 @@ public class MybatisResourceDataManager extends AbstractCmmnDataManager<CmmnReso
         return new CmmnResourceEntityImpl();
     }
 
+    // 删除资源部署ID
     @Override
     public void deleteResourcesByDeploymentId(String deploymentId) {
         getDbSqlSession().delete("deleteCmmnResourcesByDeploymentId", deploymentId, CmmnResourceEntityImpl.class);
     }
 
+    // 查找资源部署ID和资源名称
     @Override
     public CmmnResourceEntity findResourceByDeploymentIdAndResourceName(String deploymentId, String resourceName) {
         Map<String, Object> params = new HashMap<>();

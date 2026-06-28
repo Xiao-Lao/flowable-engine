@@ -36,21 +36,25 @@ public class DefaultTaskAssignmentManager implements InternalTaskAssignmentManag
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
     
+    // 变更办理人
     @Override
     public void changeAssignee(Task task, String assignee) {
         TaskHelper.changeTaskAssignee((TaskEntity) task, assignee, cmmnEngineConfiguration);
     }
 
+    // 变更所有者
     @Override
     public void changeOwner(Task task, String owner) {
         TaskHelper.changeTaskOwner((TaskEntity) task, owner, cmmnEngineConfiguration);
     }
 
+    // 添加候选用户
     @Override
     public void addCandidateUser(Task task, IdentityLink identityLink) {
         IdentityLinkUtil.handleTaskIdentityLinkAddition((TaskEntity) task, (IdentityLinkEntity) identityLink, cmmnEngineConfiguration);
     }
 
+    // 添加候选用户
     @Override
     public void addCandidateUsers(Task task, List<IdentityLink> candidateUsers) {
         List<IdentityLinkEntity> identityLinks = new ArrayList<>();
@@ -60,11 +64,13 @@ public class DefaultTaskAssignmentManager implements InternalTaskAssignmentManag
         IdentityLinkUtil.handleTaskIdentityLinkAdditions((TaskEntity) task, identityLinks, cmmnEngineConfiguration);
     }
 
+    // 添加候选组
     @Override
     public void addCandidateGroup(Task task, IdentityLink identityLink) {
         IdentityLinkUtil.handleTaskIdentityLinkAddition((TaskEntity) task, (IdentityLinkEntity) identityLink, cmmnEngineConfiguration);
     }
 
+    // 添加候选组
     @Override
     public void addCandidateGroups(Task task, List<IdentityLink> candidateGroups) {
         List<IdentityLinkEntity> identityLinks = new ArrayList<>();
@@ -74,16 +80,19 @@ public class DefaultTaskAssignmentManager implements InternalTaskAssignmentManag
         IdentityLinkUtil.handleTaskIdentityLinkAdditions((TaskEntity) task, identityLinks, cmmnEngineConfiguration);
     }
 
+    // 添加用户身份关联
     @Override
     public void addUserIdentityLink(Task task, IdentityLink identityLink) {
         IdentityLinkUtil.handleTaskIdentityLinkAddition((TaskEntity) task, (IdentityLinkEntity) identityLink, cmmnEngineConfiguration);
     }
 
+    // 添加组身份关联
     @Override
     public void addGroupIdentityLink(Task task, IdentityLink identityLink) {
         IdentityLinkUtil.handleTaskIdentityLinkAddition((TaskEntity) task, (IdentityLinkEntity) identityLink, cmmnEngineConfiguration);
     }
 
+    // 删除用户身份关联
     @Override
     public void deleteUserIdentityLink(Task task, IdentityLink identityLink) {
         List<IdentityLinkEntity> identityLinks = new ArrayList<>();
@@ -91,6 +100,7 @@ public class DefaultTaskAssignmentManager implements InternalTaskAssignmentManag
         IdentityLinkUtil.handleTaskIdentityLinkDeletions((TaskEntity) task, identityLinks, true, cmmnEngineConfiguration);
     }
 
+    // 删除组身份关联
     @Override
     public void deleteGroupIdentityLink(Task task, IdentityLink identityLink) {
         List<IdentityLinkEntity> identityLinks = new ArrayList<>();

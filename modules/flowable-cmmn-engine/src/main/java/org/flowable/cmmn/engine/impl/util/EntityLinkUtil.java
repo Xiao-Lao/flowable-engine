@@ -31,12 +31,14 @@ import org.flowable.entitylink.service.impl.persistence.entity.EntityLinkEntity;
  */
 public class EntityLinkUtil {
 
+    // 创建实体关联
     public static void createEntityLinks(String scopeId, String subScopeId, String parentElementId,
             String referenceScopeId, String referenceScopeType, CmmnEngineConfiguration cmmnEngineConfiguration) {
 
         createEntityLinks(scopeId, subScopeId, parentElementId, referenceScopeId, referenceScopeType, cmmnEngineConfiguration, true);
     }
 
+    // 创建实体关联
     public static void createEntityLinks(String scopeId, String subScopeId, String parentElementId,
             String referenceScopeId, String referenceScopeType, CmmnEngineConfiguration cmmnEngineConfiguration,
             boolean createHistoricEntityLinks) {
@@ -93,6 +95,7 @@ public class EntityLinkUtil {
                 rootScopeId, rootScopeType, entityLinkService, historyManager, createHistoricEntityLinks);
     }
 
+    // 复制和创建实体关联
     protected static EntityLinkEntity copyAndCreateEntityLink(String subScopeId, String parentElementId,
             String referenceScopeId, String referenceScopeType, String hierarchyType,
             EntityLink parentEntityLink, EntityLinkService entityLinkService, CmmnHistoryManager historyManager,
@@ -119,6 +122,7 @@ public class EntityLinkUtil {
         return newEntityLink;
     }
 
+    // 创建实体关联
     protected static EntityLinkEntity createEntityLink(String scopeId, String subScopeId, String parentElementId,
             String referenceScopeId, String referenceScopeType, String hierarchyType, String rootScopeId, String rootScopeType,
             EntityLinkService entityLinkService, CmmnHistoryManager historyManager, boolean createHistoricEntityLinks) {

@@ -29,6 +29,7 @@ public class TaskGetFunctionDelegate implements FlowableFunctionDelegate {
         return "task";
     }
 
+    // 本地名称
     @Override
     public String localName() {
         return "get";
@@ -43,6 +44,7 @@ public class TaskGetFunctionDelegate implements FlowableFunctionDelegate {
         }
     }
 
+    // 获取任务
     public static TaskInfo getTask(String taskId) {
         TaskEntity task = CommandContextUtil.getTaskService().getTask(taskId);
         if (task != null) {

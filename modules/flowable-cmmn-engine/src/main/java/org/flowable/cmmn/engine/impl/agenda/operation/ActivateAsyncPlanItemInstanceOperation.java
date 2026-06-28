@@ -49,6 +49,7 @@ public class ActivateAsyncPlanItemInstanceOperation extends AbstractChangePlanIt
         return PlanItemInstanceState.ASYNC_ACTIVE;
     }
 
+    // 内部执行
     @Override
     protected void internalExecute() {
         planItemInstanceEntity.setLastStartedTime(getCurrentTime(commandContext));
@@ -56,6 +57,7 @@ public class ActivateAsyncPlanItemInstanceOperation extends AbstractChangePlanIt
         createAsyncJob((Task) planItemInstanceEntity.getPlanItem().getPlanItemDefinition());
     }
 
+    // 创建异步作业
     protected void createAsyncJob(Task task) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
         JobService jobService = cmmnEngineConfiguration.getJobServiceConfiguration().getJobService();

@@ -63,6 +63,7 @@ public class HistoricCaseInstanceEntityImpl extends AbstractCmmnEngineEntity imp
 
     }
 
+    // 构造函数，初始化相关组件和配置
     public HistoricCaseInstanceEntityImpl(CaseInstance caseInstance) {
         this.id = caseInstance.getId();
         this.businessKey = caseInstance.getBusinessKey();
@@ -87,6 +88,7 @@ public class HistoricCaseInstanceEntityImpl extends AbstractCmmnEngineEntity imp
         }
     }
 
+    // 获取持久状态
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -127,6 +129,7 @@ public class HistoricCaseInstanceEntityImpl extends AbstractCmmnEngineEntity imp
     public void setBusinessStatus(String businessStatus) {
         this.businessStatus = businessStatus;
     }
+    // 获取名称
     @Override
     public String getName() {
         if (StringUtils.isNotBlank(localizedName)) {
@@ -275,6 +278,7 @@ public class HistoricCaseInstanceEntityImpl extends AbstractCmmnEngineEntity imp
         this.endUserId = endUserId;
     }
 
+    // 获取案例变量
     @Override
     public Map<String, Object> getCaseVariables() {
         Map<String, Object> variables = new HashMap<>();
@@ -288,6 +292,7 @@ public class HistoricCaseInstanceEntityImpl extends AbstractCmmnEngineEntity imp
         return variables;
     }
 
+    // 获取查询变量
     @Override
     public List<HistoricVariableInstanceEntity> getQueryVariables() {
         if (queryVariables == null && Context.getCommandContext() != null) {

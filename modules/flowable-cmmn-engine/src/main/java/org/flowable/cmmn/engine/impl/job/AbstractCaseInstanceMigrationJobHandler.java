@@ -30,6 +30,7 @@ public abstract class AbstractCaseInstanceMigrationJobHandler implements JobHand
     protected static final String CFG_LABEL_BATCH_ID = "batchId";
     protected static final String CFG_LABEL_BATCH_PART_ID = "batchPartId";
 
+    // 获取批量ID处理器配置
     protected static String getBatchIdFromHandlerCfg(String handlerCfg) {
         try {
             JsonNode cfgAsJson = getObjectMapper().readTree(handlerCfg);
@@ -54,6 +55,7 @@ public abstract class AbstractCaseInstanceMigrationJobHandler implements JobHand
         }
     }
 
+    // 获取处理器配置批量ID
     public static String getHandlerCfgForBatchId(String batchId) {
         ObjectNode handlerCfg = getObjectMapper().createObjectNode();
         handlerCfg.put(CFG_LABEL_BATCH_ID, batchId);

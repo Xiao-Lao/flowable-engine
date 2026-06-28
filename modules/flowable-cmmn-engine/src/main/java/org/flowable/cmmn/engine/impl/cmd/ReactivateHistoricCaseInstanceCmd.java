@@ -55,6 +55,7 @@ public class ReactivateHistoricCaseInstanceCmd implements Command<CaseInstance>,
         this.reactivationBuilder = reactivationBuilder;
     }
 
+    // 执行核心操作逻辑
     @Override
     public CaseInstance execute(CommandContext commandContext) {
         if (reactivationBuilder.getCaseInstanceId() == null) {

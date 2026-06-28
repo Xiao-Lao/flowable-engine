@@ -28,6 +28,7 @@ public class SentryPartInstanceEntityImpl extends AbstractCmmnEngineEntity imple
     protected String ifPartId;
     protected Date timeStamp;
 
+    // 获取持久状态
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();

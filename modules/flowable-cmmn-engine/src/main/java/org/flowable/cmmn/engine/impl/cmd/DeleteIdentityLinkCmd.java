@@ -38,6 +38,7 @@ public class DeleteIdentityLinkCmd extends NeedsActiveTaskCmd<Void> {
 
     protected String type;
 
+    // 构造函数，初始化相关组件和配置
     public DeleteIdentityLinkCmd(String taskId, String userId, String groupId, String type) {
         super(taskId);
         validateParams(userId, groupId, type, taskId);
@@ -47,6 +48,7 @@ public class DeleteIdentityLinkCmd extends NeedsActiveTaskCmd<Void> {
         this.type = type;
     }
 
+    // 校验参数
     protected void validateParams(String userId, String groupId, String type, String taskId) {
         if (taskId == null) {
             throw new FlowableIllegalArgumentException("taskId is null");
@@ -68,6 +70,7 @@ public class DeleteIdentityLinkCmd extends NeedsActiveTaskCmd<Void> {
         }
     }
 
+    // 执行核心操作逻辑
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);

@@ -37,19 +37,25 @@ public interface CmmnEngine extends Engine {
      */
     void startExecutors();
 
+    // 获取CMMN运行时服务
     CmmnRuntimeService getCmmnRuntimeService();
 
+    // 获取动态CMMN服务
     DynamicCmmnService getDynamicCmmnService();
     
+    // 获取CMMN任务服务
     CmmnTaskService getCmmnTaskService();
     
     CmmnManagementService getCmmnManagementService();
     
+    // 获取CMMN仓库服务
     CmmnRepositoryService getCmmnRepositoryService();
     
+    // 获取CMMN历史服务
     CmmnHistoryService getCmmnHistoryService();
     
     CmmnEngineConfiguration getCmmnEngineConfiguration();
 
+    // 获取CMMN迁移服务
     CmmnMigrationService getCmmnMigrationService();
 }

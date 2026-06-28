@@ -40,6 +40,7 @@ public class HistoricPlanItemInstanceEntityManagerImpl
         return dataManager.create(planItemInstance);
     }
 
+    // 创建历史计划项实例查询
     @Override
     public HistoricPlanItemInstanceQuery createHistoricPlanItemInstanceQuery() {
         return new HistoricPlanItemInstanceQueryImpl(engineConfiguration.getCommandExecutor());

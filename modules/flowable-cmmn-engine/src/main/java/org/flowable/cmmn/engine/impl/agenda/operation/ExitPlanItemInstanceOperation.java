@@ -55,6 +55,7 @@ public class ExitPlanItemInstanceOperation extends AbstractMovePlanItemInstanceT
         this.exitEventType = exitEventType;
     }
     
+    // 获取新状态
     @Override
     public String getNewState() {
         // depending on the exit event type, we want to leave the stage in completed state, not terminated
@@ -94,6 +95,7 @@ public class ExitPlanItemInstanceOperation extends AbstractMovePlanItemInstanceT
         );
     }
     
+    // 获取生命周期转换
     @Override
     public String getLifeCycleTransition() {
         // depending on the exit event type, we want to use the complete transition, not the exit one, so depending on-parts get triggered waiting for the
@@ -104,6 +106,7 @@ public class ExitPlanItemInstanceOperation extends AbstractMovePlanItemInstanceT
         return PlanItemTransition.EXIT;
     }
     
+    // 内部执行
     @Override
     protected void internalExecute() {
         if (isStage()) {
@@ -160,6 +163,7 @@ public class ExitPlanItemInstanceOperation extends AbstractMovePlanItemInstanceT
         return (EXIT_TYPE_ACTIVE_INSTANCES.equals(exitType) || EXIT_TYPE_ACTIVE_AND_ENABLED_INSTANCES.equals(exitType)) && TERMINATED.equals(getNewState());
     }
 
+    // 获取异步离开转换元数据
     @Override
     protected Map<String, String> getAsyncLeaveTransitionMetadata() {
         Map<String, String> metadata = new HashMap<>();
@@ -181,6 +185,7 @@ public class ExitPlanItemInstanceOperation extends AbstractMovePlanItemInstanceT
         return false;
     }
 
+    // 判断是否为阶段
     public boolean isStage() {
         if (isStage == null) {
             isStage = isStage(planItemInstanceEntity);

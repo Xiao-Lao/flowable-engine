@@ -31,6 +31,7 @@ public class PlanFragmentParseHandler extends AbstractPlanItemParseHandler<PlanF
         return Collections.singletonList(PlanFragment.class);
     }
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, PlanFragment planFragment) {
         processPlanFragment(cmmnParser, cmmnParseResult, planFragment);

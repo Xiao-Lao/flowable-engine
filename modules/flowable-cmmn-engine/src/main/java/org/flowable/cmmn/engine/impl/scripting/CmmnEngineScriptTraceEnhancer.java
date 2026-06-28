@@ -60,6 +60,7 @@ public class CmmnEngineScriptTraceEnhancer implements ScriptTraceEnhancer {
         }
     }
 
+    // 添加租户ID
     protected void addTenantId(ScriptTraceContext scriptTrace, String tenantId) {
         if (tenantId != null && !tenantId.isEmpty()) {
             scriptTrace.addTraceTag("tenantId", tenantId);

@@ -40,6 +40,7 @@ public class EventRegistryCaseStartLifecycleParseHandler extends AbstractCmmnPar
         return Collections.singletonList(Case.class);
     }
 
+    // 执行解析
     @Override
     protected void executeParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, Case caze) {
         String startEventType = caze.getStartEventType();

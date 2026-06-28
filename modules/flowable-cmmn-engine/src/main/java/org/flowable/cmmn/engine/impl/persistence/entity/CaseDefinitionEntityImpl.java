@@ -42,6 +42,7 @@ public class CaseDefinitionEntityImpl extends AbstractCmmnEngineEntity implement
     protected String localizedName;
     protected String localizedDescription;
     
+    // 获取持久状态
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -59,6 +60,7 @@ public class CaseDefinitionEntityImpl extends AbstractCmmnEngineEntity implement
         this.name = name;
     }
 
+    // 获取名称
     @Override
     public String getName() {
         if (StringUtils.isNotBlank(localizedName)) {
@@ -72,6 +74,7 @@ public class CaseDefinitionEntityImpl extends AbstractCmmnEngineEntity implement
         return key;
     }
 
+    // 获取描述
     @Override
     public String getDescription() {
         if (StringUtils.isNotBlank(localizedDescription)) {
@@ -109,6 +112,7 @@ public class CaseDefinitionEntityImpl extends AbstractCmmnEngineEntity implement
         return diagramResourceName;
     }
 
+    // 判断是否存在启动表单键
     @Override
     public boolean hasStartFormKey() {
         return hasStartFormKey;
@@ -169,6 +173,7 @@ public class CaseDefinitionEntityImpl extends AbstractCmmnEngineEntity implement
         this.tenantId = tenantId;
     }
     
+    // 获取身份关联
     @Override
     public List<IdentityLinkEntity> getIdentityLinks() {
         if (!isIdentityLinksInitialized) {

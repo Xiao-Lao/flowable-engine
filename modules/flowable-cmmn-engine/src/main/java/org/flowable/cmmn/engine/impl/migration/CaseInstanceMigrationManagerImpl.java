@@ -93,12 +93,14 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         super(cmmnEngineConfiguration);
     }
 
+    // 校验迁移案例实例案例定义
     @Override
     public CaseInstanceMigrationValidationResult validateMigrateCaseInstancesOfCaseDefinition(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId, CaseInstanceMigrationDocument document, CommandContext commandContext) {
         CaseDefinition caseDefinition = resolveCaseDefinition(caseDefinitionKey, caseDefinitionVersion, caseDefinitionTenantId, commandContext);
         return validateMigrateCaseInstancesOfCaseDefinition(caseDefinition.getId(), document, commandContext);
     }
 
+    // 校验迁移案例实例案例定义
     @Override
     public CaseInstanceMigrationValidationResult validateMigrateCaseInstancesOfCaseDefinition(String caseDefinitionId, CaseInstanceMigrationDocument document, CommandContext commandContext) {
         CaseInstanceMigrationValidationResult validationResult = new CaseInstanceMigrationValidationResult();
@@ -129,6 +131,7 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         return validationResult;
     }
 
+    // 校验迁移案例实例
     @Override
     public CaseInstanceMigrationValidationResult validateMigrateCaseInstance(String caseInstanceId, CaseInstanceMigrationDocument document, CommandContext commandContext) {
         CaseInstanceMigrationValidationResult validationResult = new CaseInstanceMigrationValidationResult();
@@ -148,6 +151,7 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         return validationResult;
     }
 
+    // 实际校验案例实例迁移
     protected void doValidateCaseInstanceMigration(String caseInstanceId, CmmnModel newModel, CaseInstanceMigrationDocument document, 
             CaseInstanceMigrationValidationResult validationResult, CommandContext commandContext) {
         
@@ -208,6 +212,7 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         }
     }
 
+    // 迁移案例实例
     @Override
     public void migrateCaseInstance(String caseInstanceId, CaseInstanceMigrationDocument document, CommandContext commandContext) {
         CaseInstanceEntityManager caseInstanceEntityManager = CommandContextUtil.getCaseInstanceEntityManager(commandContext);
@@ -220,6 +225,7 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         doMigrateCaseInstance(caseInstance, caseDefinitionToMigrateTo, document, commandContext);
     }
     
+    // 迁移历史案例实例
     @Override
     public void migrateHistoricCaseInstance(String caseInstanceId, HistoricCaseInstanceMigrationDocument document, CommandContext commandContext) {
         HistoricCaseInstanceEntityManager historicCaseInstanceEntityManager = CommandContextUtil.getHistoricCaseInstanceEntityManager(commandContext);
@@ -236,18 +242,21 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         doMigrateHistoricCaseInstance(caseInstance, caseDefinitionToMigrateTo, document, commandContext);
     }
 
+    // 迁移案例实例案例定义
     @Override
     public void migrateCaseInstancesOfCaseDefinition(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId, CaseInstanceMigrationDocument document, CommandContext commandContext) {
         CaseDefinition caseDefinition = resolveCaseDefinition(caseDefinitionKey, caseDefinitionVersion, caseDefinitionTenantId, commandContext);
         migrateCaseInstancesOfCaseDefinition(caseDefinition.getId(), document, commandContext);
     }
     
+    // 迁移历史案例实例案例定义
     @Override
     public void migrateHistoricCaseInstancesOfCaseDefinition(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId, HistoricCaseInstanceMigrationDocument document, CommandContext commandContext) {
         CaseDefinition caseDefinition = resolveCaseDefinition(caseDefinitionKey, caseDefinitionVersion, caseDefinitionTenantId, commandContext);
         migrateHistoricCaseInstancesOfCaseDefinition(caseDefinition.getId(), document, commandContext);
     }
 
+    // 迁移案例实例案例定义
     @Override
     public void migrateCaseInstancesOfCaseDefinition(String caseDefinitionId, CaseInstanceMigrationDocument document, CommandContext commandContext) {
         CaseDefinition caseDefinitionToMigrateTo = resolveCaseDefinition(document, commandContext);
@@ -268,6 +277,7 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         }
     }
     
+    // 迁移历史案例实例案例定义
     @Override
     public void migrateHistoricCaseInstancesOfCaseDefinition(String caseDefinitionId, HistoricCaseInstanceMigrationDocument document, CommandContext commandContext) {
         CaseDefinition caseDefinitionToMigrateTo = resolveCaseDefinition(document, commandContext);
@@ -284,6 +294,7 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         }
     }
 
+    // 实际迁移案例实例
     protected void doMigrateCaseInstance(CaseInstanceEntity caseInstance, CaseDefinition caseDefinitionToMigrateTo, CaseInstanceMigrationDocument document, CommandContext commandContext) {
         LOGGER.debug("Start migration of case instance with Id:'{}' to case definition identified by {}", caseInstance.getId(), printCaseDefinitionIdentifierMessage(document));
         if (document.getPreUpgradeExpression() != null && !document.getPreUpgradeExpression().isEmpty()) {
@@ -340,6 +351,7 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         }
     }
 
+    // 实际迁移历史案例实例
     protected void doMigrateHistoricCaseInstance(HistoricCaseInstanceEntity historicCaseInstance, CaseDefinition caseDefinitionToMigrateTo, HistoricCaseInstanceMigrationDocument document, CommandContext commandContext) {
         LOGGER.debug("Start migration of historic case instance with Id:'{}' to case definition identified by {}", historicCaseInstance.getId(), printCaseDefinitionIdentifierMessage(document));
         
@@ -460,6 +472,7 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         return changePlanItemStateBuilder;
     }
     
+    // 检查新计划项实例阶段
     protected void checkForNewPlanItemInstancesInStage(Stage stage, List<String> mappedPlanItemDefinitionIds, 
             Map<String, PlanItemInstance> planItemDefinitionIdsWithPlanItemInstanceMap, ChangePlanItemStateBuilderImpl changePlanItemStateBuilder) {
         
@@ -480,11 +493,13 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         }
     }
 
+    // 变更案例定义引用历史
     protected void changeCaseDefinitionReferenceOfHistory(CaseInstanceEntity caseInstance, CaseDefinition caseDefinitionToMigrateTo, CommandContext commandContext) {
         CmmnHistoryManager historyManager = CommandContextUtil.getCmmnHistoryManager(commandContext);
         historyManager.updateCaseDefinitionIdInHistory(caseDefinitionToMigrateTo, caseInstance);
     }
     
+    // 变更案例定义引用历史案例实例
     protected void changeCaseDefinitionReferenceForHistoricCaseInstance(HistoricCaseInstanceEntity historicCaseInstance, CaseDefinition caseDefinitionToMigrateTo, CommandContext commandContext) {
         if (CommandContextUtil.getCmmnEngineConfiguration(commandContext).getCmmnHistoryConfigurationSettings().isHistoryEnabled(caseDefinitionToMigrateTo.getId())) {
             HistoricTaskService historicTaskService = cmmnEngineConfiguration.getTaskServiceConfiguration().getHistoricTaskService();
@@ -526,18 +541,21 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         }
     }
 
+    // 批量迁移案例实例案例定义
     @Override
     public Batch batchMigrateCaseInstancesOfCaseDefinition(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId, CaseInstanceMigrationDocument document, CommandContext commandContext) {
         CaseDefinition caseDefinition = resolveCaseDefinition(caseDefinitionKey, caseDefinitionVersion, caseDefinitionTenantId, commandContext);
         return batchMigrateCaseInstancesOfCaseDefinition(caseDefinition.getId(), document, commandContext);
     }
     
+    // 批量迁移历史案例实例案例定义
     @Override
     public Batch batchMigrateHistoricCaseInstancesOfCaseDefinition(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId, HistoricCaseInstanceMigrationDocument document, CommandContext commandContext) {
         CaseDefinition caseDefinition = resolveCaseDefinition(caseDefinitionKey, caseDefinitionVersion, caseDefinitionTenantId, commandContext);
         return batchMigrateHistoricCaseInstancesOfCaseDefinition(caseDefinition.getId(), document, commandContext);
     }
 
+    // 批量迁移案例实例案例定义
     @Override
     public Batch batchMigrateCaseInstancesOfCaseDefinition(String caseDefinitionId, CaseInstanceMigrationDocument document, CommandContext commandContext) {
         CaseDefinition caseDefinition = resolveCaseDefinition(document, commandContext);
@@ -596,6 +614,7 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         return batch;
     }
     
+    // 批量迁移历史案例实例案例定义
     @Override
     public Batch batchMigrateHistoricCaseInstancesOfCaseDefinition(String caseDefinitionId, HistoricCaseInstanceMigrationDocument document, CommandContext commandContext) {
         CaseDefinition caseDefinition = resolveCaseDefinition(document, commandContext);
@@ -654,6 +673,7 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         return false;
     }
 
+    // 组计划项ID
     protected Map<String, PlanItemDefinitionMapping> groupByFromPlanItemId(List<? extends PlanItemDefinitionMapping> planItemDefinitionMappings, CaseInstanceMigrationValidationResult validationResult) {
         Map<String, PlanItemDefinitionMapping> lookupMap = new HashMap<>();
         for (PlanItemDefinitionMapping planItemDefinitionMapping : planItemDefinitionMappings) {
@@ -666,10 +686,12 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         return lookupMap;
     }
 
+    // 判断是否存在计划项定义
     protected boolean hasPlanItemDefinition(CmmnModel model, String elementId) {
         return model.getPrimaryCase().getAllCaseElements().containsKey(elementId);
     }
 
+    // 解析案例定义
     protected CaseDefinition resolveCaseDefinition(CaseInstanceMigrationDocument document, CommandContext commandContext) {
         if (document.getMigrateToCaseDefinitionId() != null) {
             CaseDefinitionEntityManager caseDefinitionEntityManager = CommandContextUtil.getCaseDefinitionEntityManager(commandContext);
@@ -680,6 +702,7 @@ public class CaseInstanceMigrationManagerImpl extends AbstractCmmnDynamicStateMa
         }
     }
     
+    // 解析案例定义
     protected CaseDefinition resolveCaseDefinition(HistoricCaseInstanceMigrationDocument document, CommandContext commandContext) {
         if (document.getMigrateToCaseDefinitionId() != null) {
             CaseDefinitionEntityManager caseDefinitionEntityManager = CommandContextUtil.getCaseDefinitionEntityManager(commandContext);

@@ -45,6 +45,7 @@ public class ComputeDeleteHistoricCaseInstanceStatusJobHandler implements JobHan
         return TYPE;
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(JobEntity job, String configuration, VariableScope variableScope, CommandContext commandContext) {
         CmmnEngineConfiguration engineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
@@ -116,12 +117,14 @@ public class ComputeDeleteHistoricCaseInstanceStatusJobHandler implements JobHan
 
     }
 
+    // 创建状态查询
     protected BatchPartQuery createStatusQuery(Batch batch, CmmnManagementService managementService) {
         return managementService.createBatchPartQuery()
                 .batchId(batch.getId())
                 .type(DeleteCaseInstanceBatchConstants.BATCH_PART_COMPUTE_IDS_TYPE);
     }
 
+    // 完成批量
     protected void completeBatch(Batch batch, String status, CmmnEngineConfiguration engineConfiguration) {
         engineConfiguration.getBatchServiceConfiguration()
                 .getBatchService()

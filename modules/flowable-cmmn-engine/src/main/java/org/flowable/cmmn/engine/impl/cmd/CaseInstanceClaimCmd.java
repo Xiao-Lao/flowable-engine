@@ -37,6 +37,7 @@ public class CaseInstanceClaimCmd implements Command<Void>, Serializable {
     private final String caseInstanceId;
     private final String userId;
 
+    // 构造函数，初始化相关组件和配置
     public CaseInstanceClaimCmd(String caseInstanceId, String userId) {
         if (caseInstanceId == null || caseInstanceId.length() < 1) {
             throw new FlowableIllegalArgumentException("The case instance id is mandatory, but '" + caseInstanceId + "' has not been provided.");
@@ -46,6 +47,7 @@ public class CaseInstanceClaimCmd implements Command<Void>, Serializable {
         this.userId = userId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         CaseInstanceEntityManager caseInstanceEntityManager = CommandContextUtil.getCaseInstanceEntityManager(commandContext);

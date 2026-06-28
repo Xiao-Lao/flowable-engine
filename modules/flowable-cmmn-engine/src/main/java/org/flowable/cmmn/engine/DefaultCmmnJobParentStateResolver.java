@@ -30,6 +30,7 @@ public class DefaultCmmnJobParentStateResolver implements InternalJobParentState
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 判断是否为已挂起
     @Override
     public boolean isSuspended(Job job) {
         if (!ScopeTypes.CMMN.equals(job.getScopeType()) || StringUtils.isEmpty(job.getScopeId())) {

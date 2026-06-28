@@ -31,6 +31,7 @@ public class HistoricCaseInstanceMigrationBatchCmd implements Command<Batch> {
     protected String caseDefinitionTenantId;
     protected HistoricCaseInstanceMigrationDocument historicCaseInstanceMigrationDocument;
 
+    // 构造函数，初始化相关组件和配置
     public HistoricCaseInstanceMigrationBatchCmd(HistoricCaseInstanceMigrationDocument historicCaseInstanceMigrationDocument, String caseDefinitionId,
             CmmnEngineConfiguration cmmnEngineConfiguration) {
         
@@ -45,6 +46,7 @@ public class HistoricCaseInstanceMigrationBatchCmd implements Command<Batch> {
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 构造函数，初始化相关组件和配置
     public HistoricCaseInstanceMigrationBatchCmd(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId, 
             HistoricCaseInstanceMigrationDocument historicCaseInstanceMigrationDocument, CmmnEngineConfiguration cmmnEngineConfiguration) {
         
@@ -64,6 +66,7 @@ public class HistoricCaseInstanceMigrationBatchCmd implements Command<Batch> {
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Batch execute(CommandContext commandContext) {
         CaseInstanceMigrationManager migrationManager = cmmnEngineConfiguration.getCaseInstanceMigrationManager();

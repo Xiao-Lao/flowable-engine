@@ -49,6 +49,7 @@ public class DelegateExpressionPlanItemLifecycleListener implements PlanItemInst
         return targetState;
     }
 
+    // 状态已变更
     @Override
     public void stateChanged(DelegatePlanItemInstance planItemInstance, String oldState, String newState) {
         Object delegate = DelegateExpressionUtil.resolveDelegateExpression(expression, planItemInstance, fieldExtensions);

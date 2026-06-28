@@ -38,6 +38,7 @@ public class EvaluateVariableEventListenersOperation extends AbstractEvaluationC
         super(commandContext, caseInstanceEntityId, null, null);
     }
 
+    // 运行核心逻辑
     @Override
     public void run() {
         super.run();

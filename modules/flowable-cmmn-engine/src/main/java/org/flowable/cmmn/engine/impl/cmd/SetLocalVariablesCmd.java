@@ -34,6 +34,7 @@ public class SetLocalVariablesCmd implements Command<Void> {
         this.variables = variables;
     }
     
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         if (planItemInstanceId == null) {

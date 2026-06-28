@@ -93,6 +93,7 @@ public class ExternalWorkerJobCompleteCmd extends AbstractExternalWorkerJobCmd i
         moveExternalWorkerJobToExecutableJob(externalWorkerJob, commandContext);
     }
 
+    // 添加变量
     protected void addVariable(ExternalWorkerJobEntity externalWorkerJob, VariableService variableService, String varName, Object varValue) {
         VariableInstanceEntity variableInstance = variableService.createVariableInstance(varName);
         variableInstance.setScopeId(externalWorkerJob.getScopeId());

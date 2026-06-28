@@ -50,6 +50,7 @@ public class CmmnEngineImpl implements CmmnEngine {
     protected AsyncExecutor asyncExecutor;
     protected AsyncExecutor asyncHistoryExecutor;
     
+    // 构造函数，初始化相关组件和配置
     public CmmnEngineImpl(CmmnEngineConfiguration cmmnEngineConfiguration) {
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
         this.name = cmmnEngineConfiguration.getEngineName();
@@ -106,6 +107,7 @@ public class CmmnEngineImpl implements CmmnEngine {
         this.name = name;
     }
     
+    // 关闭并释放资源
     @Override
     public void close() {
         CmmnEngines.unregister(this);

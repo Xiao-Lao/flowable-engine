@@ -73,11 +73,13 @@ public class HumanTaskActivityBehavior extends TaskActivityBehavior implements P
         this.humanTask = humanTask;
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         execute(commandContext, planItemInstanceEntity, null);
     }
     
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity, MigrationContext migrationContext) {
         if (evaluateIsBlocking(planItemInstanceEntity)) {
@@ -177,6 +179,7 @@ public class HumanTaskActivityBehavior extends TaskActivityBehavior implements P
         }
     }
 
+    // 处理任务名称
     protected void handleTaskName(PlanItemInstanceEntity planItemInstanceEntity, ExpressionManager expressionManager, 
                     TaskEntity taskEntity, CreateHumanTaskBeforeContext beforeContext, MigrationContext migrationContext) {
         
@@ -200,6 +203,7 @@ public class HumanTaskActivityBehavior extends TaskActivityBehavior implements P
         }
     }
 
+    // 处理任务描述
     protected void handleTaskDescription(PlanItemInstanceEntity planItemInstanceEntity, ExpressionManager expressionManager, 
                     TaskEntity taskEntity, CreateHumanTaskBeforeContext beforeContext) {
         
@@ -215,6 +219,7 @@ public class HumanTaskActivityBehavior extends TaskActivityBehavior implements P
         }
     }
 
+    // 处理办理人
     protected void handleAssignee(PlanItemInstanceEntity planItemInstanceEntity, TaskService taskService,
             ExpressionManager expressionManager, TaskEntity taskEntity, PlanItemInstanceEntityManager planItemInstanceEntityManager,
             CreateHumanTaskBeforeContext beforeContext, MigrationContext migrationContext) {
@@ -239,6 +244,7 @@ public class HumanTaskActivityBehavior extends TaskActivityBehavior implements P
         }
     }
 
+    // 处理所有者
     protected void handleOwner(PlanItemInstanceEntity planItemInstanceEntity, TaskService taskService,
             ExpressionManager expressionManager, TaskEntity taskEntity, CreateHumanTaskBeforeContext beforeContext, MigrationContext migrationContext) {
         
@@ -261,6 +267,7 @@ public class HumanTaskActivityBehavior extends TaskActivityBehavior implements P
         }
     }
 
+    // 处理优先级
     protected void handlePriority(PlanItemInstanceEntity planItemInstanceEntity, ExpressionManager expressionManager, 
             TaskEntity taskEntity, CreateHumanTaskBeforeContext beforeContext, MigrationContext migrationContext) {
         
@@ -290,6 +297,7 @@ public class HumanTaskActivityBehavior extends TaskActivityBehavior implements P
         }
     }
 
+    // 处理表单键
     protected void handleFormKey(PlanItemInstanceEntity planItemInstanceEntity, ExpressionManager expressionManager,
             TaskEntity taskEntity, CreateHumanTaskBeforeContext beforeContext, MigrationContext migrationContext) {
 
@@ -313,6 +321,7 @@ public class HumanTaskActivityBehavior extends TaskActivityBehavior implements P
         }
     }
 
+    // 处理到期日
     protected void handleDueDate(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity,
             ExpressionManager expressionManager, TaskEntity taskEntity, CreateHumanTaskBeforeContext beforeContext, MigrationContext migrationContext) {
         
@@ -352,6 +361,7 @@ public class HumanTaskActivityBehavior extends TaskActivityBehavior implements P
         }
     }
 
+    // 处理分类
     protected void handleCategory(PlanItemInstanceEntity planItemInstanceEntity, ExpressionManager expressionManager,
             TaskEntity taskEntity, CreateHumanTaskBeforeContext beforeContext, MigrationContext migrationContext) {
         
@@ -375,6 +385,7 @@ public class HumanTaskActivityBehavior extends TaskActivityBehavior implements P
         }
     }
 
+    // 处理候选用户
     @SuppressWarnings({ "unchecked", "rawtypes" })
     protected void handleCandidateUsers(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity,
             ExpressionManager expressionManager, TaskEntity taskEntity, CreateHumanTaskBeforeContext beforeContext, MigrationContext migrationContext) {
@@ -414,6 +425,7 @@ public class HumanTaskActivityBehavior extends TaskActivityBehavior implements P
         }
     }
 
+    // 处理候选组
     @SuppressWarnings({ "unchecked", "rawtypes" })
     protected void handleCandidateGroups(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity,
             ExpressionManager expressionManager, TaskEntity taskEntity, CreateHumanTaskBeforeContext beforeContext, MigrationContext migrationContext) {
@@ -463,6 +475,7 @@ public class HumanTaskActivityBehavior extends TaskActivityBehavior implements P
         }
     }
 
+    // 触发后续操作
     @Override
     public void trigger(CommandContext commandContext, PlanItemInstanceEntity planItemInstance) {
         if (!PlanItemInstanceState.ACTIVE.equals(planItemInstance.getState())) {
@@ -486,6 +499,7 @@ public class HumanTaskActivityBehavior extends TaskActivityBehavior implements P
         CommandContextUtil.getAgenda(commandContext).planCompletePlanItemInstanceOperation(planItemInstance);
     }
 
+    // 当状态转换时的回调处理
     @Override
     public void onStateTransition(CommandContext commandContext, DelegatePlanItemInstance planItemInstance, String transition) {
         if (PlanItemTransition.TERMINATE.equals(transition) || PlanItemTransition.EXIT.equals(transition)) {

@@ -32,6 +32,7 @@ public class SetVariablesAsyncCmd extends AbstractSetVariableAsyncCmd implements
         this.variables = variables;
     }
     
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         if (caseInstanceId == null) {

@@ -41,6 +41,7 @@ public class MybatisHistoricPlanItemInstanceDataManager extends AbstractCmmnData
         super(cmmnEngineConfiguration);
     }
 
+    // 查找条件
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricPlanItemInstance> findByCriteria(HistoricPlanItemInstanceQueryImpl query) {
@@ -48,6 +49,7 @@ public class MybatisHistoricPlanItemInstanceDataManager extends AbstractCmmnData
         return getDbSqlSession().selectList("selectHistoricPlanItemInstancesByQueryCriteria", query, getManagedEntityClass());
     }
 
+    // 查找案例定义ID
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricPlanItemInstance> findByCaseDefinitionId(String caseDefinitionId) {
@@ -55,17 +57,20 @@ public class MybatisHistoricPlanItemInstanceDataManager extends AbstractCmmnData
         return (List<HistoricPlanItemInstance>) list;
     }
 
+    // 统计条件数量
     @Override
     public long countByCriteria(HistoricPlanItemInstanceQueryImpl query) {
         setSafeInValueLists(query);
         return (Long) getDbSqlSession().selectOne("selectHistoricPlanItemInstancesCountByQueryCriteria", query);
     }
 
+    // 删除案例定义ID
     @Override
     public void deleteByCaseDefinitionId(String caseDefinitionId) {
         getDbSqlSession().delete("deleteHistoricPlanItemInstanceByCaseDefinitionId", caseDefinitionId, getManagedEntityClass());
     }
     
+    // 批量删除历史计划项实例案例实例ID列表
     @Override
     public void bulkDeleteHistoricPlanItemInstancesForCaseInstanceIds(Collection<String> caseInstanceIds) {
         getDbSqlSession().delete("bulkDeleteHistoricPlanItemInstancesByCaseInstanceIds", createSafeInValuesList(caseInstanceIds), getManagedEntityClass());
@@ -76,6 +81,7 @@ public class MybatisHistoricPlanItemInstanceDataManager extends AbstractCmmnData
         getDbSqlSession().delete("bulkDeleteHistoricPlanItemInstancesForNonExistingCaseInstances", null, getManagedEntityClass());
     }
 
+    // 查找变量条件
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricPlanItemInstance> findWithVariablesByCriteria(HistoricPlanItemInstanceQueryImpl historicPlanItemInstanceQuery) {

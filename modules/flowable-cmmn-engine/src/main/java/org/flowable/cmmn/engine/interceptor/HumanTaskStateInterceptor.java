@@ -21,10 +21,13 @@ public interface HumanTaskStateInterceptor {
 
     void handleInProgressStart(TaskEntity task, String userId);
     
+    // 处理签收
     void handleClaim(TaskEntity task, String userId);
     
+    // 处理取消签收
     void handleUnclaim(TaskEntity task, String userId);
     
+    // 处理完成
     void handleComplete(TaskEntity task, String userId);
     
     void handleCompleteWithForm(TaskEntity task, FormInfo formInfo, String userId,

@@ -35,12 +35,14 @@ public class CaseInstanceStartEventSubscriptionModificationBuilderImpl implement
         this.cmmnRuntimeService = cmmnRuntimeService;
     }
 
+    // 案例定义ID
     @Override
     public CaseInstanceStartEventSubscriptionModificationBuilder caseDefinitionId(String caseDefinitionId) {
         this.caseDefinitionId = caseDefinitionId;
         return this;
     }
     
+    // 租户ID
     @Override
     public CaseInstanceStartEventSubscriptionModificationBuilder tenantId(String tenantId) {
         this.tenantId = tenantId;
@@ -89,6 +91,7 @@ public class CaseInstanceStartEventSubscriptionModificationBuilderImpl implement
         cmmnRuntimeService.migrateCaseInstanceStartEventSubscriptionsToCaseDefinitionVersion(this);
     }
 
+    // 迁移案例定义
     @Override
     public void migrateToCaseDefinition(String caseDefinitionId) {
         this.newCaseDefinitionId = caseDefinitionId;

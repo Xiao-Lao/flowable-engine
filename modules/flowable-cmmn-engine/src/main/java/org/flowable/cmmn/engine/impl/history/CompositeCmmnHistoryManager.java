@@ -40,6 +40,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         this.historyManagers = new ArrayList<>(historyManagers);
     }
 
+    // 记录案例实例启动
     @Override
     public void recordCaseInstanceStart(CaseInstanceEntity caseInstanceEntity) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -48,6 +49,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
 
     }
 
+    // 记录案例实例结束
     @Override
     public void recordCaseInstanceEnd(CaseInstanceEntity caseInstanceEntity, String state, Date endTime) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -55,6 +57,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录历史案例实例已重新激活
     @Override
     public void recordHistoricCaseInstanceReactivated(CaseInstanceEntity caseInstanceEntity) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -62,6 +65,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录更新案例实例名称
     @Override
     public void recordUpdateCaseInstanceName(CaseInstanceEntity caseInstanceEntity, String name) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -69,6 +73,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
     
+    // 记录更新业务键
     @Override
     public void recordUpdateBusinessKey(CaseInstanceEntity caseInstanceEntity, String businessKey) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -83,6 +88,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
     
+    // 记录更新到期日
     @Override
     public void recordUpdateDueDate(CaseInstanceEntity caseInstanceEntity, Date dueDate) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -90,6 +96,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录更新签收时间
     @Override
     public void recordUpdateClaimTime(CaseInstanceEntity caseInstanceEntity, Date claimTime, String claimedBy) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -104,6 +111,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录历史案例实例已删除
     @Override
     public void recordHistoricCaseInstanceDeleted(String caseInstanceId, String tenantId) {
         // Reverse order: managers added later may need to read data (e.g. entity links)
@@ -115,6 +123,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录批量删除历史案例实例
     @Override
     public void recordBulkDeleteHistoricCaseInstances(Collection<String> caseInstanceIds) {
         // Reverse order: managers added later may need to read data (e.g. entity links)
@@ -126,6 +135,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录身份关联已创建
     @Override
     public void recordIdentityLinkCreated(IdentityLinkEntity identityLink) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -133,6 +143,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录身份关联已创建
     @Override
     public void recordIdentityLinkCreated(CaseInstanceEntity caseInstance, IdentityLinkEntity identityLink) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -140,6 +151,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录身份关联已删除
     @Override
     public void recordIdentityLinkDeleted(IdentityLinkEntity identityLink) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -147,6 +159,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录实体关联已创建
     @Override
     public void recordEntityLinkCreated(EntityLinkEntity entityLink) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -154,6 +167,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录实体关联已删除
     @Override
     public void recordEntityLinkDeleted(EntityLinkEntity entityLink) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -161,6 +175,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录变量创建
     @Override
     public void recordVariableCreate(VariableInstanceEntity variable, Date createTime) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -168,6 +183,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录变量更新
     @Override
     public void recordVariableUpdate(VariableInstanceEntity variable, Date updateTime) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -182,6 +198,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录任务已创建
     @Override
     public void recordTaskCreated(TaskEntity task) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -189,6 +206,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录任务结束
     @Override
     public void recordTaskEnd(TaskEntity task, String userId, String deleteReason, Date endTime) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -196,6 +214,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录任务信息变更
     @Override
     public void recordTaskInfoChange(TaskEntity taskEntity, Date changeTime) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -203,6 +222,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录历史任务已删除
     @Override
     public void recordHistoricTaskDeleted(HistoricTaskInstance task) {
         // Reverse order: managers added later may need to read data (e.g. entity links)
@@ -214,6 +234,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录计划项实例已创建
     @Override
     public void recordPlanItemInstanceCreated(PlanItemInstanceEntity planItemInstanceEntity) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -221,6 +242,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录计划项实例已重新激活
     @Override
     public void recordPlanItemInstanceReactivated(PlanItemInstanceEntity planItemInstanceEntity) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -228,6 +250,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录计划项实例已更新
     @Override
     public void recordPlanItemInstanceUpdated(PlanItemInstanceEntity planItemInstanceEntity) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -235,6 +258,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录计划项实例可用
     @Override
     public void recordPlanItemInstanceAvailable(PlanItemInstanceEntity planItemInstanceEntity) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -249,6 +273,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录计划项实例已启用
     @Override
     public void recordPlanItemInstanceEnabled(PlanItemInstanceEntity planItemInstanceEntity) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -256,6 +281,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录计划项实例已禁用
     @Override
     public void recordPlanItemInstanceDisabled(PlanItemInstanceEntity planItemInstanceEntity) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -270,6 +296,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录计划项实例已挂起
     @Override
     public void recordPlanItemInstanceSuspended(PlanItemInstanceEntity planItemInstanceEntity) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -277,6 +304,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录计划项实例已完成
     @Override
     public void recordPlanItemInstanceCompleted(PlanItemInstanceEntity planItemInstanceEntity) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -291,6 +319,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录计划项实例已终止
     @Override
     public void recordPlanItemInstanceTerminated(PlanItemInstanceEntity planItemInstanceEntity) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -305,6 +334,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录计划项实例退出
     @Override
     public void recordPlanItemInstanceExit(PlanItemInstanceEntity planItemInstanceEntity) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -312,6 +342,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
     
+    // 更新案例定义ID历史
     @Override
     public void updateCaseDefinitionIdInHistory(CaseDefinition caseDefinition, CaseInstanceEntity caseInstance) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -319,6 +350,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 记录历史用户任务日志进入
     @Override
     public void recordHistoricUserTaskLogEntry(HistoricTaskLogEntryBuilder taskLogEntryBuilder) {
         for (CmmnHistoryManager historyManager : historyManagers) {
@@ -326,6 +358,7 @@ public class CompositeCmmnHistoryManager implements CmmnHistoryManager {
         }
     }
 
+    // 删除历史用户任务日志进入
     @Override
     public void deleteHistoricUserTaskLogEntry(long logNumber) {
         for (CmmnHistoryManager historyManager : historyManagers) {

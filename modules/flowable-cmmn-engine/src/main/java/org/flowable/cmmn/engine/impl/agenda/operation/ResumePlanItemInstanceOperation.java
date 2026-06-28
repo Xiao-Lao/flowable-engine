@@ -44,6 +44,7 @@ public class ResumePlanItemInstanceOperation extends AbstractChangePlanItemInsta
         return PlanItemInstanceState.AVAILABLE;
     }
     
+    // 内部执行
     @Override
     protected void internalExecute() {
         planItemInstanceEntity.setLastAvailableTime(getCurrentTime(commandContext));
@@ -60,6 +61,7 @@ public class ResumePlanItemInstanceOperation extends AbstractChangePlanItemInsta
         CommandContextUtil.getCmmnHistoryManager(commandContext).recordPlanItemInstanceAvailable(planItemInstanceEntity);
     }
     
+    // 判断是否为状态非已变更
     @Override
     public boolean isStateNotChanged(String oldState, String newState) {
         if (oldState != null && !PlanItemInstanceState.SUSPENDED.equals(oldState)) {

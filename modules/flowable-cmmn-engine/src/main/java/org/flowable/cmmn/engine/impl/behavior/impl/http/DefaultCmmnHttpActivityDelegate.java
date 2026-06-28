@@ -49,6 +49,7 @@ public class DefaultCmmnHttpActivityDelegate extends BaseHttpActivityDelegate im
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DefaultCmmnHttpActivityDelegate.class);
 
+    // 构造函数，初始化相关组件和配置
     public DefaultCmmnHttpActivityDelegate() {
         this(null);
     }
@@ -57,12 +58,14 @@ public class DefaultCmmnHttpActivityDelegate extends BaseHttpActivityDelegate im
         super(httpClient);
     }
 
+    // 创建HTTP客户端
     @Override
     protected FlowableHttpClient createHttpClient() {
         HttpClientConfig config = CommandContextUtil.getCmmnEngineConfiguration().getHttpClientConfig();
         return config.determineHttpClient();
     }
 
+    // 执行核心操作逻辑
     @Override
     public CompletableFuture<ExecutionData> execute(DelegatePlanItemInstance planItemInstance, AsyncTaskInvoker taskInvoker) {
         RequestData request;
@@ -100,6 +103,7 @@ public class DefaultCmmnHttpActivityDelegate extends BaseHttpActivityDelegate im
         return prepareAndExecuteRequest(request, parallelInSameTransaction, taskInvoker);
     }
 
+    // 执行后的处理逻辑
     @Override
     public void afterExecution(DelegatePlanItemInstance planItemInstance, ExecutionData result) {
 
@@ -143,6 +147,7 @@ public class DefaultCmmnHttpActivityDelegate extends BaseHttpActivityDelegate im
         }
     }
 
+    // 创建HTTP请求处理器
     protected HttpRequestHandler createHttpRequestHandler(FlowableHttpRequestHandler handler, CmmnEngineConfiguration cmmnEngineConfiguration) {
         HttpRequestHandler requestHandler = null;
 
@@ -160,6 +165,7 @@ public class DefaultCmmnHttpActivityDelegate extends BaseHttpActivityDelegate im
         return requestHandler;
     }
 
+    // 创建HTTP响应处理器
     protected HttpResponseHandler createHttpResponseHandler(FlowableHttpResponseHandler handler, CmmnEngineConfiguration cmmnEngineConfiguration) {
         HttpResponseHandler responseHandler = null;
 
@@ -177,6 +183,7 @@ public class DefaultCmmnHttpActivityDelegate extends BaseHttpActivityDelegate im
         return responseHandler;
     }
 
+    // 传播错误
     @Override
     protected void propagateError(VariableContainer container, String code) {
         // NOP

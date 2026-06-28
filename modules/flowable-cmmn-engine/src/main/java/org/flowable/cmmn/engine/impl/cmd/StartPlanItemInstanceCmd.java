@@ -49,6 +49,7 @@ public class StartPlanItemInstanceCmd extends AbstractNeedsPlanItemInstanceCmd {
         this.childTaskFormInfo = childTaskFormInfo;
     }
 
+    // 内部执行
     @Override
     protected void internalExecute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         if (!PlanItemInstanceState.ENABLED.equals(planItemInstanceEntity.getState())) {

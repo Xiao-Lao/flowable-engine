@@ -36,6 +36,7 @@ public class GetDeploymentCaseDiagramCmd implements Command<InputStream>, Serial
 
     protected String caseDefinitionId;
 
+    // 构造函数，初始化相关组件和配置
     public GetDeploymentCaseDiagramCmd(String caseDefinitionId) {
         if (caseDefinitionId == null || caseDefinitionId.length() == 0) {
             throw new FlowableIllegalArgumentException("The case definition id is mandatory, but '" + caseDefinitionId + "' has been provided.");
@@ -43,6 +44,7 @@ public class GetDeploymentCaseDiagramCmd implements Command<InputStream>, Serial
         this.caseDefinitionId = caseDefinitionId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public InputStream execute(CommandContext commandContext) {
         CaseDefinition caseDefinition = CommandContextUtil.getCmmnEngineConfiguration(commandContext).getDeploymentManager().findDeployedCaseDefinitionById(caseDefinitionId);

@@ -80,12 +80,14 @@ public abstract class InternalFlowableCmmnExtension implements AfterTestExecutio
                         ));
     }
 
+    // 判断是否支持参数
     @Override
     public boolean supportsParameter(ParameterContext parameterContext, ExtensionContext extensionContext) throws ParameterResolutionException {
         Class<?> parameterType = parameterContext.getParameter().getType();
         return CmmnEngine.class.equals(parameterType) || parameterContext.isAnnotated(CmmnDeploymentId.class);
     }
 
+    // 解析参数
     @Override
     public Object resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext) throws ParameterResolutionException {
         if (parameterContext.isAnnotated(CmmnDeploymentId.class)) {
@@ -97,5 +99,6 @@ public abstract class InternalFlowableCmmnExtension implements AfterTestExecutio
 
     protected abstract CmmnEngine getCmmnEngine(ExtensionContext context);
 
+    // 获取存储
     protected abstract ExtensionContext.Store getStore(ExtensionContext context);
 }

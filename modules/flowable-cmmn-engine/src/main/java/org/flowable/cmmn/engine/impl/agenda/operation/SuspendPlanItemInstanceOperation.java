@@ -41,6 +41,7 @@ public class SuspendPlanItemInstanceOperation extends AbstractChangePlanItemInst
         return PlanItemTransition.SUSPEND;
     }
 
+    // 内部执行
     @Override
     protected void internalExecute() {
         planItemInstanceEntity.setLastSuspendedTime(getCurrentTime(commandContext));
@@ -58,6 +59,7 @@ public class SuspendPlanItemInstanceOperation extends AbstractChangePlanItemInst
         CommandContextUtil.getCmmnHistoryManager(commandContext).recordPlanItemInstanceSuspended(planItemInstanceEntity);
     }
     
+    // 判断是否为状态非已变更
     @Override
     public boolean isStateNotChanged(String oldState, String newState) {
         if (oldState != null && oldState.equals(newState)) {

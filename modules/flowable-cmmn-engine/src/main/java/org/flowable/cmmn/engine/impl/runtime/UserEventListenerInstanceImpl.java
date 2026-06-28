@@ -27,6 +27,7 @@ public class UserEventListenerInstanceImpl implements UserEventListenerInstance 
         this.innerPlanItemInstance = planItemInstance;
     }
 
+    // 计划项实例
     public static UserEventListenerInstance fromPlanItemInstance(PlanItemInstance planItemInstance) {
         if (planItemInstance == null) {
             return null;

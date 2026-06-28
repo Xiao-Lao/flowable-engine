@@ -56,18 +56,21 @@ public class CaseInstanceBuilderImpl implements CaseInstanceBuilder {
         this.cmmnRuntimeService = cmmnRuntimeService;
     }
 
+    // 案例定义ID
     @Override
     public CaseInstanceBuilder caseDefinitionId(String caseDefinitionId) {
         this.caseDefinitionId = caseDefinitionId;
         return this;
     }
 
+    // 案例定义键
     @Override
     public CaseInstanceBuilder caseDefinitionKey(String caseDefinitionKey) {
         this.caseDefinitionKey = caseDefinitionKey;
         return this;
     }
 
+    // 案例定义父级部署ID
     @Override
     public CaseInstanceBuilder caseDefinitionParentDeploymentId(String parentDeploymentId) {
         this.caseDefinitionParentDeploymentId = parentDeploymentId;
@@ -80,12 +83,14 @@ public class CaseInstanceBuilderImpl implements CaseInstanceBuilder {
         return this;
     }
 
+    // 名称
     @Override
     public CaseInstanceBuilder name(String name) {
         this.name = name;
         return this;
     }
     
+    // 业务键
     @Override
     public CaseInstanceBuilder businessKey(String businessKey) {
         this.businessKey = businessKey;
@@ -98,6 +103,7 @@ public class CaseInstanceBuilderImpl implements CaseInstanceBuilder {
         return this;
     }
 
+    // 变量
     @Override
     public CaseInstanceBuilder variables(Map<String, Object> variables) {
         if (this.variables == null) {
@@ -111,6 +117,7 @@ public class CaseInstanceBuilderImpl implements CaseInstanceBuilder {
         return this;
     }
 
+    // 变量
     @Override
     public CaseInstanceBuilder variable(String variableName, Object value) {
         if (this.variables == null) {
@@ -120,6 +127,7 @@ public class CaseInstanceBuilderImpl implements CaseInstanceBuilder {
         return this;
     }
 
+    // 瞬态变量
     @Override
     public CaseInstanceBuilder transientVariables(Map<String, Object> transientVariables) {
         if (this.transientVariables == null) {
@@ -129,6 +137,7 @@ public class CaseInstanceBuilderImpl implements CaseInstanceBuilder {
         return this;
     }
 
+    // 瞬态变量
     @Override
     public CaseInstanceBuilder transientVariable(String variableName, Object value) {
         if (this.transientVariables == null) {
@@ -138,24 +147,28 @@ public class CaseInstanceBuilderImpl implements CaseInstanceBuilder {
         return this;
     }
     
+    // 租户ID
     @Override
     public CaseInstanceBuilder tenantId(String tenantId) {
         this.tenantId = tenantId;
         return this;
     }
 
+    // 所有者
     @Override
     public CaseInstanceBuilder owner(String userId) {
         this.ownerId = userId;
         return this;
     }
 
+    // 办理人
     @Override
     public CaseInstanceBuilder assignee(String userId) {
         this.assigneeId = userId;
         return this;
     }
 
+    // 覆盖案例定义租户ID
     @Override
     public CaseInstanceBuilder overrideCaseDefinitionTenantId(String tenantId) {
         this.overrideDefinitionTenantId = tenantId;
@@ -175,36 +188,42 @@ public class CaseInstanceBuilderImpl implements CaseInstanceBuilder {
         return this;
     }
 
+    // 回调ID
     @Override
     public CaseInstanceBuilder callbackId(String callbackId) {
         this.callbackId = callbackId;
         return this;
     }
 
+    // 回调类型
     @Override
     public CaseInstanceBuilder callbackType(String callbackType) {
         this.callbackType = callbackType;
         return this;
     }
 
+    // 引用ID
     @Override
     public CaseInstanceBuilder referenceId(String referenceId) {
         this.referenceId = referenceId;
         return this;
     }
 
+    // 引用类型
     @Override
     public CaseInstanceBuilder referenceType(String referenceType) {
         this.referenceType = referenceType;
         return this;
     }
 
+    // 父级ID
     @Override
     public CaseInstanceBuilder parentId(String parentCaseInstanceId) {
         this.parentId = parentCaseInstanceId;
         return this;
     }
 
+    // 回退默认租户
     @Override
     public CaseInstanceBuilder fallbackToDefaultTenant() {
         this.fallbackToDefaultTenant = true;

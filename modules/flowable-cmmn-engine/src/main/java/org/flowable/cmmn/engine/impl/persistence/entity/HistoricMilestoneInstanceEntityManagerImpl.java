@@ -34,6 +34,7 @@ public class HistoricMilestoneInstanceEntityManagerImpl
         super(cmmnEngineConfiguration, historicMilestoneInstanceDataManager);
     }
     
+    // 创建历史里程碑实例查询
     @Override
     public HistoricMilestoneInstanceQuery createHistoricMilestoneInstanceQuery() {
         return new HistoricMilestoneInstanceQueryImpl(engineConfiguration.getCommandExecutor());

@@ -47,6 +47,7 @@ public class GetFormDefinitionsForCaseDefinitionCmd implements Command<List<Form
         this.caseDefinitionId = caseDefinitionId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public List<FormDefinition> execute(CommandContext commandContext) {
         CaseDefinition caseDefinition = CaseDefinitionUtil.getCaseDefinition(caseDefinitionId);

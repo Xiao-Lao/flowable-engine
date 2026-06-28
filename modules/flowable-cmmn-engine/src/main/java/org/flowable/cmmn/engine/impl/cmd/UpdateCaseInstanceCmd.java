@@ -40,6 +40,7 @@ public class UpdateCaseInstanceCmd implements Command<Void>, Serializable {
         this.builder = builder;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         String caseInstanceId = builder.getCaseInstanceId();

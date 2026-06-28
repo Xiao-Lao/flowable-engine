@@ -34,17 +34,20 @@ public class CmmnHistoricVariableInstanceQueryImpl implements HistoricVariableIn
     
     protected HistoricVariableInstanceQueryImpl wrappedHistoricVariableInstanceQuery;
     
+    // CMMN历史变量实例查询实现
     public CmmnHistoricVariableInstanceQueryImpl(CommandExecutor commandExecutor, CmmnEngineConfiguration cmmnEngineConfiguration) {
         this.wrappedHistoricVariableInstanceQuery = new HistoricVariableInstanceQueryImpl(commandExecutor, 
                 cmmnEngineConfiguration.getVariableServiceConfiguration());
     }
 
+    // ID
     @Override
     public HistoricVariableInstanceQuery id(String id) {
         wrappedHistoricVariableInstanceQuery.id(id);
         return this;
     }
 
+    // 案例实例ID
     @Override
     public HistoricVariableInstanceQuery caseInstanceId(String caseInstanceId) {
         wrappedHistoricVariableInstanceQuery.scopeId(caseInstanceId);
@@ -52,6 +55,7 @@ public class CmmnHistoricVariableInstanceQueryImpl implements HistoricVariableIn
         return this;
     }
     
+    // 案例实例ID列表
     @Override
     public HistoricVariableInstanceQuery caseInstanceIds(Collection<String> caseInstanceIds) {
         wrappedHistoricVariableInstanceQuery.scopeIds(caseInstanceIds);
@@ -59,6 +63,7 @@ public class CmmnHistoricVariableInstanceQueryImpl implements HistoricVariableIn
         return this;
     }
 
+    // 规划项实例ID
     @Override
     public HistoricVariableInstanceQuery planItemInstanceId(String planItemInstanceId) {
         wrappedHistoricVariableInstanceQuery.subScopeId(planItemInstanceId);
@@ -66,18 +71,21 @@ public class CmmnHistoricVariableInstanceQueryImpl implements HistoricVariableIn
         return this;
     }
 
+    // 任务ID
     @Override
     public HistoricVariableInstanceQuery taskId(String taskId) {
         wrappedHistoricVariableInstanceQuery.taskId(taskId);
         return this;
     }
 
+    // 任务ID列表
     @Override
     public HistoricVariableInstanceQuery taskIds(Set<String> taskIds) {
         wrappedHistoricVariableInstanceQuery.taskIds(taskIds);
         return this;
     }
 
+    // 变量名称
     @Override
     public HistoricVariableInstanceQuery variableName(String variableName) {
         wrappedHistoricVariableInstanceQuery.variableName(variableName);
@@ -132,6 +140,7 @@ public class CmmnHistoricVariableInstanceQueryImpl implements HistoricVariableIn
         return this;
     }
 
+    // 排序变量名称
     @Override
     public HistoricVariableInstanceQuery orderByVariableName() {
         wrappedHistoricVariableInstanceQuery.orderByVariableName();
@@ -150,12 +159,14 @@ public class CmmnHistoricVariableInstanceQueryImpl implements HistoricVariableIn
         return this;
     }
 
+    // 排序
     @Override
     public HistoricVariableInstanceQuery orderBy(QueryProperty property) {
         wrappedHistoricVariableInstanceQuery.orderBy(property);
         return this;
     }
 
+    // 排序
     @Override
     public HistoricVariableInstanceQuery orderBy(QueryProperty property, NullHandlingOnOrder nullHandlingOnOrder) {
         wrappedHistoricVariableInstanceQuery.orderBy(property, nullHandlingOnOrder);

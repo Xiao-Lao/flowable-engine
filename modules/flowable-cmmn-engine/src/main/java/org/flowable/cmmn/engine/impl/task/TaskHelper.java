@@ -48,6 +48,7 @@ import tools.jackson.databind.node.ObjectNode;
  */
 public class TaskHelper {
 
+    // 插入任务
     public static void insertTask(TaskEntity taskEntity, boolean fireCreateEvent, CmmnEngineConfiguration cmmnEngineConfiguration) {
         cmmnEngineConfiguration.getTaskServiceConfiguration().getTaskService().insertTask(taskEntity, fireCreateEvent);
 
@@ -62,11 +63,13 @@ public class TaskHelper {
 
     }
     
+    // 完成任务
     public static void completeTask(TaskEntity task, String userId, CmmnEngineConfiguration cmmnEngineConfiguration) {
         cmmnEngineConfiguration.getPlanItemInstanceEntityManager().updateHumanTaskPlanItemInstanceCompletedBy(task, userId);
         internalDeleteTask(task, userId, null, false, true, cmmnEngineConfiguration);
     }
 
+    // 删除任务
     public static void deleteTask(String taskId, String deleteReason, boolean cascade, CmmnEngineConfiguration cmmnEngineConfiguration) {
         TaskEntity task = cmmnEngineConfiguration.getTaskServiceConfiguration().getTaskService().getTask(taskId);
         if (task != null) {
@@ -82,12 +85,14 @@ public class TaskHelper {
         }
     }
     
+    // 删除任务
     public static void deleteTask(TaskEntity task, String deleteReason, boolean cascade, 
             boolean fireEvents, CmmnEngineConfiguration cmmnEngineConfiguration) {
         
         internalDeleteTask(task, null, deleteReason, cascade, fireEvents, cmmnEngineConfiguration);
     }
 
+    // 内部删除任务
     protected static void internalDeleteTask(TaskEntity task, String userId, String deleteReason, boolean cascade, 
             boolean fireEvents, CmmnEngineConfiguration cmmnEngineConfiguration) {
         
@@ -139,6 +144,7 @@ public class TaskHelper {
         }
     }
 
+    // 变更任务办理人
     public static void changeTaskAssignee(TaskEntity taskEntity, String assignee, CmmnEngineConfiguration cmmnEngineConfiguration) {
         if ((taskEntity.getAssignee() != null && !taskEntity.getAssignee().equals(assignee))
                 || (taskEntity.getAssignee() == null && assignee != null)) {
@@ -153,6 +159,7 @@ public class TaskHelper {
         }
     }
     
+    // 变更任务所有者
     public static void changeTaskOwner(TaskEntity taskEntity, String owner, CmmnEngineConfiguration cmmnEngineConfiguration) {
         if ((taskEntity.getOwner() != null && !taskEntity.getOwner().equals(owner))
                 || (taskEntity.getOwner() == null && owner != null)) {
@@ -165,6 +172,7 @@ public class TaskHelper {
         }
     }
     
+    // 添加办理人身份关联
     protected static void addAssigneeIdentityLinks(TaskEntity taskEntity, CmmnEngineConfiguration cmmnEngineConfiguration) {
         if (taskEntity.getAssignee() == null) {
             return;
@@ -174,6 +182,7 @@ public class TaskHelper {
         }
     }
 
+    // 添加所有者身份关联
     protected static void addOwnerIdentityLink(TaskEntity taskEntity, CmmnEngineConfiguration cmmnEngineConfiguration) {
         if (taskEntity.getOwner() == null) {
             return;
@@ -183,6 +192,7 @@ public class TaskHelper {
         }
     }
 
+    // 删除历史任务实例案例实例ID
     public static void deleteHistoricTaskInstancesByCaseInstanceId(String caseInstanceId, CmmnEngineConfiguration cmmnEngineConfiguration) {
         if (cmmnEngineConfiguration.getHistoryLevel() != HistoryLevel.NONE) {
             List<HistoricTaskInstance> taskInstances = cmmnEngineConfiguration.getCmmnHistoryService()
@@ -196,6 +206,7 @@ public class TaskHelper {
         }
     }
     
+    // 批量删除历史任务实例案例实例ID列表
     public static void bulkDeleteHistoricTaskInstancesByCaseInstanceIds(Collection<String> caseInstanceIds, CmmnEngineConfiguration cmmnEngineConfiguration) {
         if (cmmnEngineConfiguration.getHistoryLevel() != HistoryLevel.NONE) {
             List<String> taskIds = cmmnEngineConfiguration.getTaskServiceConfiguration().getHistoricTaskInstanceEntityManager()
@@ -207,6 +218,7 @@ public class TaskHelper {
         }
     }
 
+    // 删除历史任务
     public static void deleteHistoricTask(String taskId, CmmnEngineConfiguration cmmnEngineConfiguration) {
         if (cmmnEngineConfiguration.getHistoryLevel() != HistoryLevel.NONE) {
             HistoricTaskService historicTaskService = cmmnEngineConfiguration.getTaskServiceConfiguration().getHistoricTaskService();
@@ -241,6 +253,7 @@ public class TaskHelper {
         }
     }
 
+    // 记录用户任务已完成日志
     public static void logUserTaskCompleted(TaskEntity taskEntity, CmmnEngineConfiguration cmmnEngineConfiguration) {
         TaskServiceConfiguration taskServiceConfiguration = cmmnEngineConfiguration.getTaskServiceConfiguration();
         if (taskServiceConfiguration.isEnableHistoricTaskLogging()) {
@@ -277,6 +290,7 @@ public class TaskHelper {
         return true;
     }
     
+    // 批量删除历史任务实例
     protected static void bulkDeleteHistoricTaskInstances(Collection<String> taskIds, CmmnEngineConfiguration cmmnEngineConfiguration) {
         HistoricTaskService historicTaskService = cmmnEngineConfiguration.getTaskServiceConfiguration().getHistoricTaskService();
         

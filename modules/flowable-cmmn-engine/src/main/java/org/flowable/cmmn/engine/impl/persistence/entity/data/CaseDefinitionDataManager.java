@@ -28,24 +28,34 @@ public interface CaseDefinitionDataManager extends DataManager<CaseDefinitionEnt
 
     CaseDefinitionEntity findLatestCaseDefinitionByKeyAndTenantId(String caseDefinitionKey, String tenantId);
 
+    // 删除案例定义部署ID
     void deleteCaseDefinitionsByDeploymentId(String deploymentId);
 
+    // 查找案例定义部署和键
     CaseDefinitionEntity findCaseDefinitionByDeploymentAndKey(String deploymentId, String caseDefinitionKey);
 
+    // 查找案例定义部署和键和租户ID
     CaseDefinitionEntity findCaseDefinitionByDeploymentAndKeyAndTenantId(String deploymentId, String caseDefinitionKey, String tenantId);
 
+    // 查找案例定义父级部署和键
     CaseDefinitionEntity findCaseDefinitionByParentDeploymentAndKey(String parentDeploymentId, String caseDefinitionKey);
 
+    // 查找案例定义父级部署和键和租户ID
     CaseDefinitionEntity findCaseDefinitionByParentDeploymentAndKeyAndTenantId(String parentDeploymentId, String caseDefinitionKey, String tenantId);
 
+    // 查找案例定义键和版本
     CaseDefinitionEntity findCaseDefinitionByKeyAndVersion(String caseDefinitionKey, Integer caseDefinitionVersion);
 
+    // 查找案例定义键和版本和租户ID
     CaseDefinitionEntity findCaseDefinitionByKeyAndVersionAndTenantId(String caseDefinitionKey, Integer caseDefinitionVersion, String tenantId);
 
+    // 更新案例定义租户ID部署
     void updateCaseDefinitionTenantIdForDeployment(String deploymentId, String newTenantId);
     
+    // 查找案例定义查询条件
     List<CaseDefinition> findCaseDefinitionsByQueryCriteria(CaseDefinitionQueryImpl caseDefinitionQuery);
 
+    // 查找案例定义数量查询条件
     long findCaseDefinitionCountByQueryCriteria(CaseDefinitionQueryImpl caseDefinitionQuery);
 
 }

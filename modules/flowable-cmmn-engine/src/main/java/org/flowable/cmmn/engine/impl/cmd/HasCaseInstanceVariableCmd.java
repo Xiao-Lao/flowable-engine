@@ -38,6 +38,7 @@ public class HasCaseInstanceVariableCmd implements Command<Boolean>, Serializabl
         this.isLocal = isLocal;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Boolean execute(CommandContext commandContext) {
         if (caseInstanceId == null) {

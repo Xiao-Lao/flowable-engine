@@ -43,12 +43,14 @@ public class CaseInstanceMigrationBuilderImpl implements CaseInstanceMigrationBu
         this.cmmnMigrationService = cmmnMigrationService;
     }
 
+    // 案例实例ID列表迁移
     @Override
     public CaseInstanceMigrationBuilder withCaseInstanceIdsToMigrate(Set<String> caseInstanceIds) {
         this.caseInstanceMigrationDocumentDocumentBuilder.setCaseInstanceIdsToMigrate(caseInstanceIds);
         return this;
     }
 
+    // 案例实例迁移文档
     @Override
     public CaseInstanceMigrationBuilder fromCaseInstanceMigrationDocument(CaseInstanceMigrationDocument caseInstanceMigrationDocument) {
         this.caseInstanceMigrationDocumentDocumentBuilder.setCaseInstanceIdsToMigrate(caseInstanceMigrationDocument.getCaseInstanceIdsToMigrate());
@@ -70,18 +72,21 @@ public class CaseInstanceMigrationBuilderImpl implements CaseInstanceMigrationBu
         return this;
     }
 
+    // 迁移案例定义
     @Override
     public CaseInstanceMigrationBuilder migrateToCaseDefinition(String caseDefinitionId) {
         this.caseInstanceMigrationDocumentDocumentBuilder.setCaseDefinitionToMigrateTo(caseDefinitionId);
         return this;
     }
 
+    // 迁移案例定义
     @Override
     public CaseInstanceMigrationBuilder migrateToCaseDefinition(String caseDefinitionKey, int caseDefinitionVersion) {
         this.caseInstanceMigrationDocumentDocumentBuilder.setCaseDefinitionToMigrateTo(caseDefinitionKey, caseDefinitionVersion);
         return this;
     }
 
+    // 迁移案例定义
     @Override
     public CaseInstanceMigrationBuilder migrateToCaseDefinition(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId) {
         this.caseInstanceMigrationDocumentDocumentBuilder.setCaseDefinitionToMigrateTo(caseDefinitionKey, caseDefinitionVersion);
@@ -89,60 +94,70 @@ public class CaseInstanceMigrationBuilderImpl implements CaseInstanceMigrationBu
         return this;
     }
 
+    // 迁移案例定义租户ID
     @Override
     public CaseInstanceMigrationBuilder withMigrateToCaseDefinitionTenantId(String caseDefinitionTenantId) {
         this.caseInstanceMigrationDocumentDocumentBuilder.setTenantId(caseDefinitionTenantId);
         return this;
     }
 
+    // 启用自动计划项实例创建
     @Override
     public CaseInstanceMigrationBuilder enableAutomaticPlanItemInstanceCreation() {
         this.caseInstanceMigrationDocumentDocumentBuilder.setEnableAutomaticPlanItemInstanceCreation(true);
         return this;
     }
 
+    // 添加激活计划项定义映射
     @Override
     public CaseInstanceMigrationBuilder addActivatePlanItemDefinitionMapping(ActivatePlanItemDefinitionMapping mapping) {
         this.caseInstanceMigrationDocumentDocumentBuilder.addActivatePlanItemDefinitionMapping(mapping);
         return this;
     }
 
+    // 添加终止计划项定义映射
     @Override
     public CaseInstanceMigrationBuilder addTerminatePlanItemDefinitionMapping(TerminatePlanItemDefinitionMapping mapping) {
         this.caseInstanceMigrationDocumentDocumentBuilder.addTerminatePlanItemDefinitionMapping(mapping);
         return this;
     }
 
+    // 添加移动可用计划项定义映射
     @Override
     public CaseInstanceMigrationBuilder addMoveToAvailablePlanItemDefinitionMapping(MoveToAvailablePlanItemDefinitionMapping mapping) {
         this.caseInstanceMigrationDocumentDocumentBuilder.addMoveToAvailablePlanItemDefinitionMapping(mapping);
         return this;
     }
 
+    // 添加等待中重复计划项定义映射
     @Override
     public CaseInstanceMigrationBuilder addWaitingForRepetitionPlanItemDefinitionMapping(WaitingForRepetitionPlanItemDefinitionMapping mapping) {
         this.caseInstanceMigrationDocumentDocumentBuilder.addWaitingForRepetitionPlanItemDefinitionMapping(mapping);
         return this;
     }
     
+    // 移除等待中重复计划项定义映射
     @Override
     public CaseInstanceMigrationBuilder removeWaitingForRepetitionPlanItemDefinitionMapping(RemoveWaitingForRepetitionPlanItemDefinitionMapping mapping) {
         this.caseInstanceMigrationDocumentDocumentBuilder.addRemoveWaitingForRepetitionPlanItemDefinitionMapping(mapping);
         return this;
     }
     
+    // 添加变更计划项ID映射
     @Override
     public CaseInstanceMigrationBuilder addChangePlanItemIdMapping(ChangePlanItemIdMapping mapping) {
         this.caseInstanceMigrationDocumentDocumentBuilder.addChangePlanItemIdMapping(mapping);
         return this;
     }
 
+    // 添加变更计划项ID定义ID映射
     @Override
     public CaseInstanceMigrationBuilder addChangePlanItemIdWithDefinitionIdMapping(ChangePlanItemIdWithDefinitionIdMapping mapping) {
         this.caseInstanceMigrationDocumentDocumentBuilder.addChangePlanItemIdWithDefinitionIdMapping(mapping);
         return this;
     }
 
+    // 添加变更计划项定义新目标ID列表映射
     @Override
     public CaseInstanceMigrationBuilder addChangePlanItemDefinitionWithNewTargetIdsMapping(ChangePlanItemDefinitionWithNewTargetIdsMapping mapping) {
         this.caseInstanceMigrationDocumentDocumentBuilder.addChangePlanItemDefinitionWithNewTargetIdsMapping(mapping);
@@ -161,12 +176,14 @@ public class CaseInstanceMigrationBuilderImpl implements CaseInstanceMigrationBu
         return this;
     }
 
+    // 案例实例变量
     @Override
     public CaseInstanceMigrationBuilder withCaseInstanceVariable(String variableName, Object variableValue) {
         this.caseInstanceMigrationDocumentDocumentBuilder.addCaseInstanceVariable(variableName, variableValue);
         return this;
     }
 
+    // 案例实例变量
     @Override
     public CaseInstanceMigrationBuilder withCaseInstanceVariables(Map<String, Object> variables) {
         this.caseInstanceMigrationDocumentDocumentBuilder.addCaseInstanceVariables(variables);
@@ -183,41 +200,49 @@ public class CaseInstanceMigrationBuilderImpl implements CaseInstanceMigrationBu
         getCmmnMigrationService().migrateCaseInstance(caseInstanceId, getCaseInstanceMigrationDocument());
     }
 
+    // 校验迁移
     @Override
     public CaseInstanceMigrationValidationResult validateMigration(String caseInstanceId) {
         return getCmmnMigrationService().validateMigrationForCaseInstance(caseInstanceId, getCaseInstanceMigrationDocument());
     }
 
+    // 迁移案例实例
     @Override
     public void migrateCaseInstances(String caseDefinitionId) {
         getCmmnMigrationService().migrateCaseInstancesOfCaseDefinition(caseDefinitionId, getCaseInstanceMigrationDocument());
     }
 
+    // 批量迁移案例实例
     @Override
     public Batch batchMigrateCaseInstances(String caseDefinitionId) {
         return getCmmnMigrationService().batchMigrateCaseInstancesOfCaseDefinition(caseDefinitionId, getCaseInstanceMigrationDocument());
     }
 
+    // 校验迁移案例实例
     @Override
     public CaseInstanceMigrationValidationResult validateMigrationOfCaseInstances(String caseDefinitionId) {
         return getCmmnMigrationService().validateMigrationForCaseInstancesOfCaseDefinition(caseDefinitionId, getCaseInstanceMigrationDocument());
     }
 
+    // 迁移案例实例
     @Override
     public void migrateCaseInstances(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId) {
         getCmmnMigrationService().migrateCaseInstancesOfCaseDefinition(caseDefinitionKey, caseDefinitionVersion, caseDefinitionTenantId, getCaseInstanceMigrationDocument());
     }
 
+    // 批量迁移案例实例
     @Override
     public Batch batchMigrateCaseInstances(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId) {
         return getCmmnMigrationService().batchMigrateCaseInstancesOfCaseDefinition(caseDefinitionKey, caseDefinitionVersion, caseDefinitionTenantId, getCaseInstanceMigrationDocument());
     }
 
+    // 校验迁移案例实例
     @Override
     public CaseInstanceMigrationValidationResult validateMigrationOfCaseInstances(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId) {
         return getCmmnMigrationService().validateMigrationForCaseInstancesOfCaseDefinition(caseDefinitionKey, caseDefinitionVersion, caseDefinitionTenantId, getCaseInstanceMigrationDocument());
     }
 
+    // 获取CMMN迁移服务
     protected CmmnMigrationService getCmmnMigrationService() {
         if (cmmnMigrationService == null) {
             throw new FlowableException("CaseMigrationService cannot be null, Obtain your builder instance from the CaseMigrationService to access this feature");

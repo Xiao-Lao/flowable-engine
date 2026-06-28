@@ -31,6 +31,7 @@ public class DecisionTaskParseHandler extends AbstractPlanItemParseHandler<Decis
         return Collections.singletonList(DecisionTask.class);
     }
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, DecisionTask decisionTask) {
         planItem.setBehavior(cmmnParser.getActivityBehaviorFactory().createDecisionTaskActivityBehavior(planItem, decisionTask));

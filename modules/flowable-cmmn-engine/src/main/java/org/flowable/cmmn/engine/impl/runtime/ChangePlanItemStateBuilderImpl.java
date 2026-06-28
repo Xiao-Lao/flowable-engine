@@ -55,18 +55,21 @@ public class ChangePlanItemStateBuilderImpl implements ChangePlanItemStateBuilde
         this.runtimeService = runtimeService;
     }
 
+    // 案例实例ID
     @Override
     public ChangePlanItemStateBuilder caseInstanceId(String caseInstanceId) {
         this.caseInstanceId = caseInstanceId;
         return this;
     }
 
+    // 激活计划项定义ID
     @Override
     public ChangePlanItemStateBuilder activatePlanItemDefinitionId(String planItemDefinitionId) {
         activatePlanItemDefinitions.add(new ActivatePlanItemDefinitionMapping(planItemDefinitionId));
         return this;
     }
 
+    // 激活计划项定义ID列表
     @Override
     public ChangePlanItemStateBuilder activatePlanItemDefinitionIds(List<String> planItemDefinitionIds) {
         if (planItemDefinitionIds != null) {
@@ -77,24 +80,28 @@ public class ChangePlanItemStateBuilderImpl implements ChangePlanItemStateBuilde
         return this;
     }
     
+    // 激活计划项定义
     @Override
     public ChangePlanItemStateBuilder activatePlanItemDefinition(ActivatePlanItemDefinitionMapping planItemDefinitionMapping) {
         activatePlanItemDefinitions.add(planItemDefinitionMapping);
         return this;
     }
     
+    // 激活计划项定义
     @Override
     public ChangePlanItemStateBuilder activatePlanItemDefinitions(List<ActivatePlanItemDefinitionMapping> planItemDefinitionMappings) {
         activatePlanItemDefinitions.addAll(planItemDefinitionMappings);
         return this;
     }
 
+    // 变更可用状态计划项定义ID
     @Override
     public ChangePlanItemStateBuilder changeToAvailableStateByPlanItemDefinitionId(String planItemDefinitionId) {
         changeToAvailableStatePlanItemDefinitions.add(new MoveToAvailablePlanItemDefinitionMapping(planItemDefinitionId));
         return this;
     }
 
+    // 变更可用状态计划项定义ID列表
     @Override
     public ChangePlanItemStateBuilder changeToAvailableStateByPlanItemDefinitionIds(List<String> planItemDefinitionIds) {
         if (planItemDefinitionIds != null) {
@@ -105,24 +112,28 @@ public class ChangePlanItemStateBuilderImpl implements ChangePlanItemStateBuilde
         return this;
     }
     
+    // 变更可用状态计划项定义
     @Override
     public ChangePlanItemStateBuilder changeToAvailableStateByPlanItemDefinition(MoveToAvailablePlanItemDefinitionMapping planItemDefinitionMapping) {
         changeToAvailableStatePlanItemDefinitions.add(planItemDefinitionMapping);
         return this;
     }
     
+    // 终止计划项定义ID
     @Override
     public ChangePlanItemStateBuilder terminatePlanItemDefinitionId(String planItemDefinitionId) {
         terminatePlanItemDefinitions.add(new TerminatePlanItemDefinitionMapping(planItemDefinitionId));
         return this;
     }
 
+    // 终止计划项定义
     @Override
     public ChangePlanItemStateBuilder terminatePlanItemDefinition(TerminatePlanItemDefinitionMapping planItemDefinition) {
         terminatePlanItemDefinitions.add(planItemDefinition);
         return this;
     }
 
+    // 终止计划项定义ID列表
     @Override
     public ChangePlanItemStateBuilder terminatePlanItemDefinitionIds(List<String> planItemDefinitionIds) {
         if (planItemDefinitionIds != null) {
@@ -133,18 +144,21 @@ public class ChangePlanItemStateBuilderImpl implements ChangePlanItemStateBuilde
         return this;
     }
     
+    // 添加等待中重复计划项定义ID
     @Override
     public ChangePlanItemStateBuilder addWaitingForRepetitionPlanItemDefinitionId(String planItemDefinitionId) {
         waitingForRepetitionPlanItemDefinitions.add(new WaitingForRepetitionPlanItemDefinitionMapping(planItemDefinitionId));
         return this;
     }
 
+    // 添加等待中重复计划项定义
     @Override
     public ChangePlanItemStateBuilder addWaitingForRepetitionPlanItemDefinition(WaitingForRepetitionPlanItemDefinitionMapping planItemDefinitionMapping) {
         waitingForRepetitionPlanItemDefinitions.add(planItemDefinitionMapping);
         return this;
     }
 
+    // 添加等待中重复计划项定义ID列表
     @Override
     public ChangePlanItemStateBuilder addWaitingForRepetitionPlanItemDefinitionIds(List<String> planItemDefinitionIds) {
         if (planItemDefinitionIds != null) {
@@ -155,18 +169,21 @@ public class ChangePlanItemStateBuilderImpl implements ChangePlanItemStateBuilde
         return this;
     }
     
+    // 移除等待中重复计划项定义ID
     @Override
     public ChangePlanItemStateBuilder removeWaitingForRepetitionPlanItemDefinitionId(String planItemDefinitionId) {
         removeWaitingForRepetitionPlanItemDefinitions.add(new RemoveWaitingForRepetitionPlanItemDefinitionMapping(planItemDefinitionId));
         return this;
     }
 
+    // 移除等待中重复计划项定义
     @Override
     public ChangePlanItemStateBuilder removeWaitingForRepetitionPlanItemDefinition(RemoveWaitingForRepetitionPlanItemDefinitionMapping planItemDefinition) {
         removeWaitingForRepetitionPlanItemDefinitions.add(planItemDefinition);
         return this;
     }
 
+    // 移除等待中重复计划项定义ID列表
     @Override
     public ChangePlanItemStateBuilder removeWaitingForRepetitionPlanItemDefinitionIds(List<String> planItemDefinitionIds) {
         if (planItemDefinitionIds != null) {
@@ -177,12 +194,14 @@ public class ChangePlanItemStateBuilderImpl implements ChangePlanItemStateBuilde
         return this;
     }
     
+    // 变更计划项ID
     @Override
     public ChangePlanItemStateBuilder changePlanItemId(String existingPlanItemId, String newPlanItemId) {
         changePlanItemIds.add(new ChangePlanItemIdMapping(existingPlanItemId, newPlanItemId));
         return this;
     }
     
+    // 变更计划项ID列表
     @Override
     public ChangePlanItemStateBuilder changePlanItemIds(Map<String, String> changePlanItemIdMap) {
         if (changePlanItemIdMap != null) {
@@ -193,12 +212,14 @@ public class ChangePlanItemStateBuilderImpl implements ChangePlanItemStateBuilde
         return this;
     }
     
+    // 变更计划项ID定义ID
     @Override
     public ChangePlanItemStateBuilder changePlanItemIdWithDefinitionId(String existingPlanItemDefinitionId, String newPlanItemDefinitionId) {
         changePlanItemIdsWithDefinitionId.add(new ChangePlanItemIdWithDefinitionIdMapping(existingPlanItemDefinitionId, newPlanItemDefinitionId));
         return this;
     }
     
+    // 变更计划项ID列表定义ID
     @Override
     public ChangePlanItemStateBuilder changePlanItemIdsWithDefinitionId(Map<String, String> changePlanItemIdWithDefinitionIdMap) {
         if (changePlanItemIdWithDefinitionIdMap != null) {
@@ -209,24 +230,28 @@ public class ChangePlanItemStateBuilderImpl implements ChangePlanItemStateBuilde
         return this;
     }
     
+    // 变更计划项定义新目标ID列表
     @Override
     public ChangePlanItemStateBuilder changePlanItemDefinitionWithNewTargetIds(String existingPlanItemDefinitionId, String newPlanItemId, String newPlanItemDefinitionId) {
         changePlanItemDefinitionWithNewTargetIds.add(new ChangePlanItemDefinitionWithNewTargetIdsMapping(existingPlanItemDefinitionId, newPlanItemId, newPlanItemDefinitionId));
         return this;
     }
 
+    // 案例变量
     @Override
     public ChangePlanItemStateBuilder caseVariable(String caseVariableName, Object caseVariableValue) {
         this.caseVariables.put(caseVariableName, caseVariableValue);
         return this;
     }
 
+    // 案例变量
     @Override
     public ChangePlanItemStateBuilder caseVariables(Map<String, Object> caseVariables) {
         this.caseVariables.putAll(caseVariables);
         return this;
     }
 
+    // 子级实例任务变量
     @Override
     public ChangePlanItemStateBuilder childInstanceTaskVariable(String planItemDefinitionId, String name, Object value) {
         if (!this.childInstanceTaskVariables.containsKey(planItemDefinitionId)) {
@@ -236,6 +261,7 @@ public class ChangePlanItemStateBuilderImpl implements ChangePlanItemStateBuilde
         return this;
     }
 
+    // 子级实例任务变量
     @Override
     public ChangePlanItemStateBuilder childInstanceTaskVariables(String planItemDefinitionId, Map<String, Object> variables) {
         if (!this.childInstanceTaskVariables.containsKey(planItemDefinitionId)) {
@@ -245,6 +271,7 @@ public class ChangePlanItemStateBuilderImpl implements ChangePlanItemStateBuilde
         return this;
     }
 
+    // 变更状态
     @Override
     public void changeState() {
         if (runtimeService == null) {

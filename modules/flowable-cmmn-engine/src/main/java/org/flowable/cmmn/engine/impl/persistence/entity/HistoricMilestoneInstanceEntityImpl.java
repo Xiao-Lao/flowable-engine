@@ -29,6 +29,7 @@ public class HistoricMilestoneInstanceEntityImpl extends AbstractCmmnEngineEntit
     protected String elementId;
     protected String tenantId;
     
+    // 获取持久状态
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();

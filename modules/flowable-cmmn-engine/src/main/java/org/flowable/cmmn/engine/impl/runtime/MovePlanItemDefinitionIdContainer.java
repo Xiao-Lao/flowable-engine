@@ -24,6 +24,7 @@ public class MovePlanItemDefinitionIdContainer {
     protected List<String> moveToPlanItemDefinitionIds;
     protected String newAssigneeId;
 
+    // 构造函数，初始化相关组件和配置
     public MovePlanItemDefinitionIdContainer(String singlePlanItemDefinitionId, String moveToPlanItemDefinitionId) {
         this(singlePlanItemDefinitionId, moveToPlanItemDefinitionId, null);
     }
@@ -34,6 +35,7 @@ public class MovePlanItemDefinitionIdContainer {
         this.newAssigneeId = newAssigneeId;
     }
 
+    // 构造函数，初始化相关组件和配置
     public MovePlanItemDefinitionIdContainer(List<String> planItemDefinitionIds, String moveToPlanItemDefinitionId) {
         this(planItemDefinitionIds, moveToPlanItemDefinitionId, null);
     }
@@ -44,6 +46,7 @@ public class MovePlanItemDefinitionIdContainer {
         this.newAssigneeId = newAssigneeId;
     }
 
+    // 构造函数，初始化相关组件和配置
     public MovePlanItemDefinitionIdContainer(String singlePlanItemDefinitionId, List<String> moveToPlanItemDefinitionIds) {
         this(singlePlanItemDefinitionId, moveToPlanItemDefinitionIds, null);
     }

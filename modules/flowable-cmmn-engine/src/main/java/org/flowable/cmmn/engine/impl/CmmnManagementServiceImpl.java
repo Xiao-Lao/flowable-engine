@@ -103,6 +103,7 @@ public class CmmnManagementServiceImpl extends CommonEngineServiceImpl<CmmnEngin
         return commandExecutor.execute(new GetTableNamesCmd());
     }
     
+    // 执行作业
     @Override
     public void executeJob(String jobId) {
         if (jobId == null) {
@@ -120,16 +121,19 @@ public class CmmnManagementServiceImpl extends CommonEngineServiceImpl<CmmnEngin
         }
     }
     
+    // 执行历史作业
     @Override
     public void executeHistoryJob(String historyJobId) {
         commandExecutor.execute(new ExecuteHistoryJobCmd(historyJobId, configuration.getJobServiceConfiguration()));
     }
 
+    // 获取历史作业历史JSON
     @Override
     public String getHistoryJobHistoryJson(String historyJobId) {
         return commandExecutor.execute(new GetHistoryJobAdvancedConfigurationCmd(historyJobId, configuration.getJobServiceConfiguration()));
     }
 
+    // 删除历史作业
     @Override
     public void deleteHistoryJob(String jobId) {
         commandExecutor.execute(new DeleteHistoryJobCmd(jobId, configuration.getJobServiceConfiguration()));
@@ -170,16 +174,19 @@ public class CmmnManagementServiceImpl extends CommonEngineServiceImpl<CmmnEngin
         return commandExecutor.execute(new MoveSuspendedJobToExecutableJobCmd(jobId, configuration.getJobServiceConfiguration()));
     }
 
+    // 删除作业
     @Override
     public void deleteJob(String jobId) {
         commandExecutor.execute(new DeleteJobCmd(jobId, configuration.getJobServiceConfiguration()));
     }
 
+    // 删除定时器作业
     @Override
     public void deleteTimerJob(String jobId) {
         commandExecutor.execute(new DeleteTimerJobCmd(jobId, configuration.getJobServiceConfiguration()));
     }
     
+    // 删除已挂起作业
     @Override
     public void deleteSuspendedJob(String jobId) {
         commandExecutor.execute(new DeleteSuspendedJobCmd(jobId, configuration.getJobServiceConfiguration()));
@@ -220,6 +227,7 @@ public class CmmnManagementServiceImpl extends CommonEngineServiceImpl<CmmnEngin
         return commandExecutor.execute(new RescheduleTimerJobCmd(eventListenerInstanceId, null, null, timeDateValue));
     }
 
+    // 创建作业查询
     @Override
     public JobQuery createJobQuery() {
         return new JobQueryImpl(commandExecutor, configuration.getJobServiceConfiguration());
@@ -230,11 +238,13 @@ public class CmmnManagementServiceImpl extends CommonEngineServiceImpl<CmmnEngin
         return new ExternalWorkerJobQueryImpl(commandExecutor, configuration.getJobServiceConfiguration());
     }
 
+    // 创建定时器作业查询
     @Override
     public TimerJobQuery createTimerJobQuery() {
         return new TimerJobQueryImpl(commandExecutor, configuration.getJobServiceConfiguration());
     }
 
+    // 创建已挂起作业查询
     @Override
     public SuspendedJobQuery createSuspendedJobQuery() {
         return new SuspendedJobQueryImpl(commandExecutor, configuration.getJobServiceConfiguration());
@@ -270,16 +280,19 @@ public class CmmnManagementServiceImpl extends CommonEngineServiceImpl<CmmnEngin
         return commandExecutor.execute(new GetJobExceptionStacktraceCmd(jobId, JobType.EXTERNAL_WORKER, configuration.getJobServiceConfiguration()));
     }
 
+    // 处理历史清理定时器作业
     @Override
     public void handleHistoryCleanupTimerJob() {
         commandExecutor.execute(new HandleHistoryCleanupTimerJobCmd());
     }
     
+    // 创建批量查询
     @Override
     public BatchQuery createBatchQuery() {
         return new BatchQueryImpl(commandExecutor, configuration.getBatchServiceConfiguration());
     }
 
+    // 创建批量构建器
     @Override
     public BatchBuilder createBatchBuilder() {
         return new BatchBuilderImpl(commandExecutor, configuration.getBatchServiceConfiguration());
@@ -295,11 +308,13 @@ public class CmmnManagementServiceImpl extends CommonEngineServiceImpl<CmmnEngin
         return new BatchPartBuilderImpl(batch, configuration.getBatchServiceConfiguration(), commandExecutor);
     }
 
+    // 删除批量
     @Override
     public void deleteBatch(String batchId) {
         commandExecutor.execute(new DeleteBatchCmd(batchId));
     }
 
+    // 创建历史作业查询
     @Override
     public HistoryJobQuery createHistoryJobQuery() {
         return new HistoryJobQueryImpl(commandExecutor, configuration.getJobServiceConfiguration());
@@ -335,11 +350,13 @@ public class CmmnManagementServiceImpl extends CommonEngineServiceImpl<CmmnEngin
         commandExecutor.execute(new UnacquireAllExternalWorkerJobsForWorkerCmd(workerId, tenantId, configuration.getJobServiceConfiguration()));
     }
     
+    // 创建变更租户ID构建器
     @Override
     public ChangeTenantIdBuilder createChangeTenantIdBuilder(String fromTenantId, String toTenantId) {
         return new ChangeTenantIdBuilderImpl(fromTenantId, toTenantId, configuration.getChangeTenantIdManager());
     }
 
+    // 执行命令
     public <T> T executeCommand(Command<T> command) {
         if (command == null) {
             throw new FlowableIllegalArgumentException("The command is null");
@@ -347,6 +364,7 @@ public class CmmnManagementServiceImpl extends CommonEngineServiceImpl<CmmnEngin
         return commandExecutor.execute(command);
     }
 
+    // 执行命令
     public <T> T executeCommand(CommandConfig config, Command<T> command) {
         if (config == null) {
             throw new FlowableIllegalArgumentException("The config is null");
@@ -357,6 +375,7 @@ public class CmmnManagementServiceImpl extends CommonEngineServiceImpl<CmmnEngin
         return commandExecutor.execute(config, command);
     }
     
+    // 获取锁定管理器
     @Override
     public LockManager getLockManager(String lockName) {
         return new LockManagerImpl(commandExecutor, lockName, getConfiguration().getLockPollRate(), configuration.getEngineCfgKey());

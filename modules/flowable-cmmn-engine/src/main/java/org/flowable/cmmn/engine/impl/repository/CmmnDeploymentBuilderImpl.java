@@ -39,6 +39,7 @@ public class CmmnDeploymentBuilderImpl implements CmmnDeploymentBuilder {
     protected boolean isCmmn20XsdValidationEnabled = true;
     protected boolean isDuplicateFilterEnabled;
 
+    // 构造函数，初始化相关组件和配置
     public CmmnDeploymentBuilderImpl() {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration();
         this.repositoryService = (CmmnRepositoryServiceImpl) cmmnEngineConfiguration.getCmmnRepositoryService();
@@ -46,6 +47,7 @@ public class CmmnDeploymentBuilderImpl implements CmmnDeploymentBuilder {
         this.resourceEntityManager = cmmnEngineConfiguration.getCmmnResourceEntityManager();
     }
 
+    // 添加输入流
     @Override
     public CmmnDeploymentBuilder addInputStream(String resourceName, InputStream inputStream) {
         if (inputStream == null) {
@@ -70,6 +72,7 @@ public class CmmnDeploymentBuilderImpl implements CmmnDeploymentBuilder {
         return this;
     }
 
+    // 添加类路径资源
     @Override
     public CmmnDeploymentBuilder addClasspathResource(String resource) {
         try (final InputStream inputStream = this.getClass().getClassLoader().getResourceAsStream(resource)) {
@@ -142,23 +145,27 @@ public class CmmnDeploymentBuilderImpl implements CmmnDeploymentBuilder {
         return this;
     }
 
+    // 添加CMMN模型
     public CmmnDeploymentBuilder addCmmnModel(String resourceName, CmmnModel cmmnModel) {
         // TODO
         return null;
     }
 
+    // 名称
     @Override
     public CmmnDeploymentBuilder name(String name) {
         deployment.setName(name);
         return this;
     }
 
+    // 分类
     @Override
     public CmmnDeploymentBuilder category(String category) {
         deployment.setCategory(category);
         return this;
     }
     
+    // 键
     @Override
     public CmmnDeploymentBuilder key(String key) {
         deployment.setKey(key);
@@ -171,12 +178,14 @@ public class CmmnDeploymentBuilderImpl implements CmmnDeploymentBuilder {
         return this;
     }
 
+    // 租户ID
     @Override
     public CmmnDeploymentBuilder tenantId(String tenantId) {
         deployment.setTenantId(tenantId);
         return this;
     }
 
+    // 父级部署ID
     @Override
     public CmmnDeploymentBuilder parentDeploymentId(String parentDeploymentId) {
         deployment.setParentDeploymentId(parentDeploymentId);

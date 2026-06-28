@@ -28,21 +28,30 @@ public interface HistoricCaseInstanceDataManager extends DataManager<HistoricCas
 
     HistoricCaseInstanceEntity create(CaseInstance caseInstance);
     
+    // 查找历史案例实例案例定义ID
     List<HistoricCaseInstanceEntity> findHistoricCaseInstancesByCaseDefinitionId(String caseDefinitionId);
     
+    // 查找历史案例实例ID列表父级ID列表
     List<String> findHistoricCaseInstanceIdsByParentIds(Collection<String> caseInstanceIds);
     
+    // 查找条件
     List<HistoricCaseInstance> findByCriteria(HistoricCaseInstanceQueryImpl query);
     
+    // 统计条件数量
     long countByCriteria(HistoricCaseInstanceQueryImpl query);
 
+    // 查找变量查询条件
     List<HistoricCaseInstance> findWithVariablesByQueryCriteria(HistoricCaseInstanceQueryImpl historicCaseInstanceQuery);
     
+    // 查找ID列表条件
     List<HistoricCaseInstance> findIdsByCriteria(HistoricCaseInstanceQueryImpl query);
 
+    // 删除案例定义ID
     void deleteByCaseDefinitionId(String caseDefinitionId);
     
+    // 删除历史案例实例
     void deleteHistoricCaseInstances(HistoricCaseInstanceQueryImpl historicCaseInstanceQuery);
     
+    // 批量删除历史案例实例
     void bulkDeleteHistoricCaseInstances(Collection<String> caseInstanceIds);
 }

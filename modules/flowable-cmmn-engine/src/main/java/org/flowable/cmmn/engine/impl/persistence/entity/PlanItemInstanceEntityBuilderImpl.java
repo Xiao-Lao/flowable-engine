@@ -41,16 +41,19 @@ public class PlanItemInstanceEntityBuilderImpl implements PlanItemInstanceEntity
         this.planItemInstanceEntityManager = planItemInstanceEntityManager;
     }
 
+    // 规划项
     @Override
     public PlanItemInstanceEntityBuilder planItem(PlanItem planItem) {
         this.planItem = planItem;
         return this;
     }
+    // 名称
     @Override
     public PlanItemInstanceEntityBuilder name(String name) {
         this.name = name;
         return this;
     }
+    // 案例定义ID
     @Override
     public PlanItemInstanceEntityBuilder caseDefinitionId(String caseDefinitionId) {
         this.caseDefinitionId = caseDefinitionId;
@@ -61,26 +64,31 @@ public class PlanItemInstanceEntityBuilderImpl implements PlanItemInstanceEntity
         this.derivedCaseDefinitionId = derivedCaseDefinitionId;
         return this;
     }
+    // 案例实例ID
     @Override
     public PlanItemInstanceEntityBuilder caseInstanceId(String caseInstanceId) {
         this.caseInstanceId = caseInstanceId;
         return this;
     }
+    // 阶段计划项实例
     @Override
     public PlanItemInstanceEntityBuilder stagePlanItemInstance(PlanItemInstance stagePlanItemInstance) {
         this.stagePlanItemInstance = stagePlanItemInstance;
         return this;
     }
+    // 租户ID
     @Override
     public PlanItemInstanceEntityBuilder tenantId(String tenantId) {
         this.tenantId = tenantId;
         return this;
     }
+    // 本地变量
     @Override
     public PlanItemInstanceEntityBuilder localVariables(Map<String, Object> localVariables) {
         this.localVariables = localVariables;
         return this;
     }
+    // 添加父级
     @Override
     public PlanItemInstanceEntityBuilder addToParent(boolean addToParent) {
         this.addToParent = addToParent;
@@ -131,6 +139,7 @@ public class PlanItemInstanceEntityBuilderImpl implements PlanItemInstanceEntity
         return silentNameExpressionEvaluation;
     }
 
+    // 校验数据
     protected void validateData() {
         if (planItem == null) {
             throw new FlowableIllegalArgumentException("The plan item must be provided when creating a new plan item instance");

@@ -23,8 +23,10 @@ import org.flowable.common.engine.impl.callback.CallbackData;
  */
 public interface CaseInstanceHelper {
     
+    // 启动案例实例
     CaseInstanceEntity startCaseInstance(CaseInstanceBuilder caseInstanceBuilder);
 
+    // 启动案例实例异步
     CaseInstanceEntity startCaseInstanceAsync(CaseInstanceBuilder caseInstanceBuilder);
 
     /**
@@ -37,6 +39,7 @@ public interface CaseInstanceHelper {
      */
     CaseInstanceEntity copyHistoricCaseInstanceToRuntime(HistoricCaseInstance caseInstance);
 
+    // 解析案例定义
     CaseDefinition resolveCaseDefinition(String caseDefinitionKey, String tenantId,
             boolean fallbackToDefaultTenant, String parentDeploymentId);
 

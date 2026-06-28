@@ -36,6 +36,7 @@ public class CaseInstanceQueryProperty implements QueryProperty {
 
     private String name;
 
+    // 构造函数，初始化相关组件和配置
     public CaseInstanceQueryProperty(String name) {
         this.name = name;
         properties.put(name, this);

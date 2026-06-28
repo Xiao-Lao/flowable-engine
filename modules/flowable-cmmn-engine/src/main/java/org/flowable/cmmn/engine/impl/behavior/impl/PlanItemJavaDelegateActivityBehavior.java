@@ -34,6 +34,7 @@ public class PlanItemJavaDelegateActivityBehavior extends CoreCmmnActivityBehavi
         this.planItemJavaDelegate = planItemJavaDelegate;
     }
     
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);

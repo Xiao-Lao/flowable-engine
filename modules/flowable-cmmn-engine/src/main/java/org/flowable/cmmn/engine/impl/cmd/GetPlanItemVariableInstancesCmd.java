@@ -34,6 +34,7 @@ public class GetPlanItemVariableInstancesCmd implements Command<Map<String, Vari
         this.planItemInstanceId = planItemInstanceId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Map<String, VariableInstance> execute(CommandContext commandContext) {
 

@@ -278,6 +278,7 @@ public class CommandContextUtil {
         return getContentService(getCommandContext());
     }
 
+    // 获取内容服务
     public static ContentService getContentService(CommandContext commandContext) {
         ContentService contentService = null;
         ContentEngineConfigurationApi contentEngineConfiguration = getContentEngineConfiguration(commandContext);
@@ -322,6 +323,7 @@ public class CommandContextUtil {
         return getEventRegistry(getCommandContext());
     }
     
+    // 获取事件注册表
     public static EventRegistry getEventRegistry(CommandContext commandContext) {
         EventRegistry eventRegistry = null;
         EventRegistryEngineConfiguration eventRegistryEngineConfiguration = getEventRegistryEngineConfiguration(commandContext);
@@ -336,6 +338,7 @@ public class CommandContextUtil {
         return getEventRepositoryService(getCommandContext());
     }
     
+    // 获取事件仓库服务
     public static EventRepositoryService getEventRepositoryService(CommandContext commandContext) {
         EventRepositoryService eventRepositoryService = null;
         EventRegistryEngineConfiguration eventRegistryEngineConfiguration = getEventRegistryEngineConfiguration(commandContext);
@@ -350,6 +353,7 @@ public class CommandContextUtil {
         return getVariableService(getCommandContext());
     }
     
+    // 获取变量服务
     public static VariableService getVariableService(CommandContext commandContext) {
         return getCmmnEngineConfiguration(commandContext).getVariableServiceConfiguration().getVariableService();
     }
@@ -358,6 +362,7 @@ public class CommandContextUtil {
         return getHistoricVariableService(getCommandContext());
     }
     
+    // 获取历史变量服务
     public static HistoricVariableService getHistoricVariableService(CommandContext commandContext) {
         return getCmmnEngineConfiguration(commandContext).getVariableServiceConfiguration().getHistoricVariableService();
     }
@@ -366,6 +371,7 @@ public class CommandContextUtil {
         return getIdentityLinkService(getCommandContext());
     }
     
+    // 获取身份关联服务
     public static IdentityLinkService getIdentityLinkService(CommandContext commandContext) {
         return getCmmnEngineConfiguration(commandContext).getIdentityLinkServiceConfiguration().getIdentityLinkService();
     }
@@ -374,6 +380,7 @@ public class CommandContextUtil {
         return getHistoricIdentityLinkService(getCommandContext());
     }
     
+    // 获取历史身份关联服务
     public static HistoricIdentityLinkService getHistoricIdentityLinkService(CommandContext commandContext) {
         return getCmmnEngineConfiguration(commandContext).getIdentityLinkServiceConfiguration().getHistoricIdentityLinkService();
     }
@@ -382,6 +389,7 @@ public class CommandContextUtil {
         return getEntityLinkService(getCommandContext());
     }
     
+    // 获取实体关联服务
     public static EntityLinkService getEntityLinkService(CommandContext commandContext) {
         return getCmmnEngineConfiguration(commandContext).getEntityLinkServiceConfiguration().getEntityLinkService();
     }
@@ -390,6 +398,7 @@ public class CommandContextUtil {
         return getHistoricEntityLinkService(getCommandContext());
     }
     
+    // 获取历史实体关联服务
     public static HistoricEntityLinkService getHistoricEntityLinkService(CommandContext commandContext) {
         return getCmmnEngineConfiguration(commandContext).getEntityLinkServiceConfiguration().getHistoricEntityLinkService();
     }
@@ -398,6 +407,7 @@ public class CommandContextUtil {
         return getJobService(getCommandContext());
     }
     
+    // 获取作业服务
     public static JobService getJobService(CommandContext commandContext) {
         return getCmmnEngineConfiguration(commandContext).getJobServiceConfiguration().getJobService();
     }
@@ -406,6 +416,7 @@ public class CommandContextUtil {
         return getTimerJobService(getCommandContext());
     }
     
+    // 获取定时器作业服务
     public static TimerJobService getTimerJobService(CommandContext commandContext) {
         return getCmmnEngineConfiguration(commandContext).getJobServiceConfiguration().getTimerJobService();
     }
@@ -414,6 +425,7 @@ public class CommandContextUtil {
         return getTaskService(getCommandContext());
     }
     
+    // 获取任务服务
     public static TaskService getTaskService(CommandContext commandContext) {
         return getCmmnEngineConfiguration(commandContext).getTaskServiceConfiguration().getTaskService();
     }
@@ -422,6 +434,7 @@ public class CommandContextUtil {
         return getHistoricTaskService(getCommandContext());
     }
     
+    // 获取历史任务服务
     public static HistoricTaskService getHistoricTaskService(CommandContext commandContext) {
         return getCmmnEngineConfiguration(commandContext).getTaskServiceConfiguration().getHistoricTaskService();
     }
@@ -498,6 +511,7 @@ public class CommandContextUtil {
         return (DmnEngineConfigurationApi) commandContext.getEngineConfigurations().get(EngineConfigurationConstants.KEY_DMN_ENGINE_CONFIG);
     }
 
+    // 获取DMN规则服务
     public static DmnDecisionService getDmnRuleService(CommandContext commandContext) {
         DmnEngineConfigurationApi dmnEngineConfiguration = getDmnEngineConfiguration(commandContext);
         if (dmnEngineConfiguration == null) {

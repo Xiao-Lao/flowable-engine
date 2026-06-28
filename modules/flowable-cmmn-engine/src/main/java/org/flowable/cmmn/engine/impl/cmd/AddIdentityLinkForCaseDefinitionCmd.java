@@ -39,6 +39,7 @@ public class AddIdentityLinkForCaseDefinitionCmd implements Command<Void>, Seria
 
     protected String groupId;
 
+    // 构造函数，初始化相关组件和配置
     public AddIdentityLinkForCaseDefinitionCmd(String caseDefinitionId, String userId, String groupId,
             CmmnEngineConfiguration cmmnEngineConfiguration) {
         
@@ -49,6 +50,7 @@ public class AddIdentityLinkForCaseDefinitionCmd implements Command<Void>, Seria
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 校验参数
     protected void validateParams(String userId, String groupId, String caseDefinitionId) {
         if (caseDefinitionId == null) {
             throw new FlowableIllegalArgumentException("caseDefinitionId is null");
@@ -59,6 +61,7 @@ public class AddIdentityLinkForCaseDefinitionCmd implements Command<Void>, Seria
         }
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         CaseDefinitionEntity caseDefinition = cmmnEngineConfiguration.getCaseDefinitionEntityManager().findById(caseDefinitionId);

@@ -47,6 +47,7 @@ public class RescheduleTimerJobCmd implements Command<Job> {
         this.newDateValue = newDateValue;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Job execute(CommandContext commandContext) {
         String timerJobId = null;

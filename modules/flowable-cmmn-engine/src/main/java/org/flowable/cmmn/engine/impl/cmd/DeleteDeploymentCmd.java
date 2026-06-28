@@ -31,6 +31,7 @@ public class DeleteDeploymentCmd implements Command<Void> {
         this.cascade = cascade;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         if (deploymentId == null) {

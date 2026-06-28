@@ -66,6 +66,7 @@ public class BatchDeleteCaseConfig {
         return error;
     }
 
+    // 判断是否存在错误
     public boolean hasError() {
         return error != null;
     }
@@ -121,6 +122,7 @@ public class BatchDeleteCaseConfig {
         return config;
     }
 
+    // 创建查询
     protected static HistoricCaseInstanceQuery createQuery(JsonNode queryNode, CmmnEngineConfiguration engineConfiguration) {
         HistoricCaseInstanceQuery query = engineConfiguration.getCmmnHistoryService()
                 .createHistoricCaseInstanceQuery();
@@ -138,6 +140,7 @@ public class BatchDeleteCaseConfig {
         return query;
     }
 
+    // 填充查询
     protected static void populateQuery(JsonNode queryNode, HistoricCaseInstanceQuery query, CmmnEngineConfiguration engineConfiguration) {
         for (Map.Entry<String, JsonNode> propertyEntry : queryNode.properties()) {
             String property = propertyEntry.getKey();
@@ -315,6 +318,7 @@ public class BatchDeleteCaseConfig {
         }
     }
 
+    // 填充查询变量值
     protected static void populateQueryVariableValues(JsonNode variableValuesNode, HistoricCaseInstanceQuery query,
             CmmnEngineConfiguration engineConfiguration) {
         if (variableValuesNode.isArray()) {
@@ -377,6 +381,7 @@ public class BatchDeleteCaseConfig {
 
     }
 
+    // 提取变量值
     protected static Object extractVariableValue(JsonNode variableValueNode, CmmnEngineConfiguration engineConfiguration) {
         String type = variableValueNode.path("type").stringValue(null);
         if (type == null) {
@@ -412,6 +417,7 @@ public class BatchDeleteCaseConfig {
         return null;
     }
 
+    // 获取批量配置
     protected static JsonNode getBatchConfiguration(Batch batch, CmmnEngineConfiguration engineConfiguration) {
         return engineConfiguration.getObjectMapper()
                 .readTree(batch.getBatchDocumentJson(EngineConfigurationConstants.KEY_CMMN_ENGINE_CONFIG));
@@ -537,6 +543,7 @@ public class BatchDeleteCaseConfig {
             throw new UnsupportedOperationException("Not supported to set get cached value");
         }
 
+        // 设置已缓存值
         @Override
         public void setCachedValue(Object cachedValue) {
             throw new UnsupportedOperationException("Not supported to set cached value");

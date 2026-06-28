@@ -36,6 +36,7 @@ public class GetDeploymentResourceCmd implements Command<InputStream> {
         this.resourceName = resourceName;
     }
 
+    // 执行核心操作逻辑
     @Override
     public InputStream execute(CommandContext commandContext) {
         if (deploymentId == null) {

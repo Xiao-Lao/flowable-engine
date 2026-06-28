@@ -44,6 +44,7 @@ public class DeleteHistoricCaseInstanceIdsStatusJobHandler implements JobHandler
         return TYPE;
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(JobEntity job, String configuration, VariableScope variableScope, CommandContext commandContext) {
         CmmnEngineConfiguration engineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
@@ -85,18 +86,21 @@ public class DeleteHistoricCaseInstanceIdsStatusJobHandler implements JobHandler
 
     }
 
+    // 创建状态查询
     protected BatchPartQuery createStatusQuery(Batch batch, CmmnManagementService managementService) {
         return managementService.createBatchPartQuery()
                 .batchId(batch.getId())
                 .type(DeleteCaseInstanceBatchConstants.BATCH_PART_DELETE_CASE_INSTANCES_TYPE);
     }
 
+    // 完成批量
     protected void completeBatch(Batch batch, String status, CmmnEngineConfiguration engineConfiguration) {
         engineConfiguration.getBatchServiceConfiguration()
                 .getBatchService()
                 .completeBatch(batch.getId(), status);
     }
 
+    // 完成批量失败
     protected void completeBatchFail(Batch batch, List<BatchPart> failedParts, CmmnEngineConfiguration engineConfiguration) {
         completeBatch(batch, DeleteCaseInstanceBatchConstants.STATUS_FAILED, engineConfiguration);
 
@@ -116,6 +120,7 @@ public class DeleteHistoricCaseInstanceIdsStatusJobHandler implements JobHandler
         ((BatchEntity) batch).setBatchDocumentJson(batchDocument.toString(), ScopeTypes.CMMN);
     }
 
+    // 读取JSON
     protected JsonNode readJson(String json, ObjectMapper objectMapper) {
         if (json == null) {
             return null;

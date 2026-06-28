@@ -27,6 +27,7 @@ public class InitPlanModelInstanceOperation extends AbstractCaseInstanceOperatio
         super(commandContext, null, caseInstanceEntity);
     }
     
+    // 运行核心逻辑
     @Override
     public void run() {
         super.run();

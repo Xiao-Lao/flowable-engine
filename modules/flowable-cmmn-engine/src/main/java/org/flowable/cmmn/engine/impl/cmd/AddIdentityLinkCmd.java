@@ -38,6 +38,7 @@ public class AddIdentityLinkCmd extends NeedsActiveTaskCmd<Void> {
 
     protected String identityType;
 
+    // 构造函数，初始化相关组件和配置
     public AddIdentityLinkCmd(String taskId, String identityId, int identityIdType, String identityType) {
         super(taskId);
         validateParams(taskId, identityId, identityIdType, identityType);
@@ -47,6 +48,7 @@ public class AddIdentityLinkCmd extends NeedsActiveTaskCmd<Void> {
         this.identityType = identityType;
     }
 
+    // 校验参数
     protected void validateParams(String taskId, String identityId, int identityIdType, String identityType) {
         if (taskId == null) {
             throw new FlowableIllegalArgumentException("taskId is null");
@@ -67,6 +69,7 @@ public class AddIdentityLinkCmd extends NeedsActiveTaskCmd<Void> {
         }
     }
 
+    // 执行核心操作逻辑
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);

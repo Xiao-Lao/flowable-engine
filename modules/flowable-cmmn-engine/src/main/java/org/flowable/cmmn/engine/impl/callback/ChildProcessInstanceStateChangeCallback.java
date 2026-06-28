@@ -33,6 +33,7 @@ public class ChildProcessInstanceStateChangeCallback implements RuntimeInstanceS
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 状态已变更
     @Override
     public void stateChanged(CallbackData callbackData) {
         if (CaseInstanceState.COMPLETED.equals(callbackData.getNewState())) {
@@ -44,6 +45,7 @@ public class ChildProcessInstanceStateChangeCallback implements RuntimeInstanceS
         }
     }
 
+    // 当错误时的回调处理
     @Override
     public void onError(CallbackData callbackData, BusinessError error) {
         // An uncaught BusinessError from a child BPMN process propagates as a fault on the parent CMMN plan item.

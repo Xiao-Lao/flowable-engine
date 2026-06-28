@@ -43,6 +43,7 @@ public class IsStageCompletableExpressionFunction implements FlowableFunctionDel
         return "cmmn";
     }
 
+    // 本地名称
     @Override
     public String localName() {
         return "isStageCompletable";

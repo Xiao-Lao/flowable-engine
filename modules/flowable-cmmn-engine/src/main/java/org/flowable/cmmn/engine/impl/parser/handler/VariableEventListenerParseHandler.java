@@ -28,6 +28,7 @@ public class VariableEventListenerParseHandler extends AbstractPlanItemParseHand
         return Collections.singletonList(VariableEventListener.class);
     }
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, VariableEventListener variableEventListener) {
         planItem.setBehavior(cmmnParser.getActivityBehaviorFactory().createVariableEventListenerActivityBehaviour(planItem, variableEventListener));

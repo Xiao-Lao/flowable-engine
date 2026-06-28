@@ -59,44 +59,61 @@ import org.flowable.cmmn.model.VariableEventListener;
  */
 public interface CmmnActivityBehaviorFactory {
 
+    // 创建阶段活动行为
     StageActivityBehavior createStageActivityBehavior(PlanItem planItem, Stage stage);
 
+    // 创建里程碑活动行为
     MilestoneActivityBehavior createMilestoneActivityBehavior(PlanItem planItem, Milestone milestone);
 
+    // 创建任务活动行为
     TaskActivityBehavior createTaskActivityBehavior(PlanItem planItem, Task task);
 
+    // 创建人工任务活动行为
     HumanTaskActivityBehavior createHumanTaskActivityBehavior(PlanItem planItem, HumanTask humanTask);
 
+    // 创建案例任务活动行为
     CaseTaskActivityBehavior createCaseTaskActivityBehavior(PlanItem planItem, CaseTask caseTask);
 
+    // 创建流程任务活动行为
     ProcessTaskActivityBehavior createProcessTaskActivityBehavior(PlanItem planItem, ProcessTask processTask);
 
+    // 创建CMMN类委托
     CmmnClassDelegate createCmmnClassDelegate(PlanItem planItem, ServiceTask task);
 
+    // 创建计划项表达式活动行为
     PlanItemExpressionActivityBehavior createPlanItemExpressionActivityBehavior(PlanItem planItem, ServiceTask task);
 
+    // 创建计划项委托表达式活动行为
     PlanItemDelegateExpressionActivityBehavior createPlanItemDelegateExpressionActivityBehavior(PlanItem planItem, ServiceTask task);
 
+    // 创建决策任务活动行为
     DecisionTaskActivityBehavior createDecisionTaskActivityBehavior(PlanItem planItem, DecisionTask decisionTask);
 
+    // 创建HTTP活动行为
     CmmnActivityBehavior createHttpActivityBehavior(PlanItem planItem, ServiceTask task);
 
     CmmnActivityBehavior createEmailActivityBehavior(PlanItem planItem, ServiceTask task);
 
+    // 创建发送事件活动行为
     SendEventActivityBehavior createSendEventActivityBehavior(PlanItem planItem, SendEventServiceTask sendEventServiceTask);
 
     ExternalWorkerTaskActivityBehavior createExternalWorkerActivityBehaviour(PlanItem planItem, ExternalWorkerServiceTask externalWorkerServiceTask);
 
+    // 创建定时事件监听器活动行为
     TimerEventListenerActivityBehaviour createTimerEventListenerActivityBehavior(PlanItem planItem, TimerEventListener timerEventListener);
     
+    // 创建脚本任务活动行为
     ScriptTaskActivityBehavior createScriptTaskActivityBehavior(PlanItem planItem, ScriptServiceTask task);
     
     CasePageTaskActivityBehaviour createCasePageTaskActivityBehaviour(PlanItem planItem, CasePageTask task);
 
+    // 创建用户事件监听器活动行为
     UserEventListenerActivityBehaviour createUserEventListenerActivityBehavior(PlanItem planItem, UserEventListener userEventListener);
     
+    // 创建信号事件监听器活动行为
     SignalEventListenerActivityBehaviour createSignalEventListenerActivityBehavior(PlanItem planItem, SignalEventListener signalEventListener);
     
+    // 创建泛型事件监听器活动行为
     GenericEventListenerActivityBehaviour createGenericEventListenerActivityBehavior(PlanItem planItem, GenericEventListener genericEventListener);
 
     EventRegistryEventListenerActivityBehaviour createEventRegistryEventListenerActivityBehaviour(PlanItem planItem, GenericEventListener genericEventListener);

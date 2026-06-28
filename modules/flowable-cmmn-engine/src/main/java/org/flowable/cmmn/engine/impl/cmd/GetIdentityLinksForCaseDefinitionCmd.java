@@ -37,6 +37,7 @@ public class GetIdentityLinksForCaseDefinitionCmd implements Command<List<Identi
         this.caseDefinitionId = caseDefinitionId;
     }
 
+    // 执行核心操作逻辑
     @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public List<IdentityLink> execute(CommandContext commandContext) {

@@ -41,10 +41,12 @@ public class CmmnDeploymentManager {
     protected CmmnDeploymentEntityManager deploymentEntityManager;
     protected CaseDefinitionEntityManager caseDefinitionEntityManager;
 
+    // 执行部署操作
     public void deploy(EngineDeployment deployment) {
         deploy(deployment, null);
     }
 
+    // 执行部署操作
     public void deploy(EngineDeployment deployment, Map<String, Object> deploymentSettings) {
         for (EngineDeployer deployer : deployers) {
             deployer.deploy(deployment, deploymentSettings);
@@ -98,6 +100,7 @@ public class CmmnDeploymentManager {
         return caseDefinition;
     }
 
+    // 解析案例定义
     public CaseDefinitionCacheEntry resolveCaseDefinition(CaseDefinition caseDefinition) {
         String caseDefinitionId = caseDefinition.getId();
         String deploymentId = caseDefinition.getDeploymentId();
@@ -117,10 +120,12 @@ public class CmmnDeploymentManager {
         return cachedCaseDefinition;
     }
     
+    // 移除部署
     public void removeDeployment(String deploymentId) {
         removeDeployment(deploymentId, true);
     }
     
+    // 移除部署
     public void removeDeployment(String deploymentId, boolean cascade) {
         CmmnDeploymentEntity deployment = deploymentEntityManager.findById(deploymentId);
         if (deployment == null) {

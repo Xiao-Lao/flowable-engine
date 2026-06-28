@@ -57,11 +57,13 @@ public class MybatisCaseDefinitionDataManager extends AbstractCmmnDataManager<Ca
         return (CaseDefinitionEntity) getDbSqlSession().selectOne("selectLatestCaseDefinitionByKeyAndTenantId", params);
     }
 
+    // 删除案例定义部署ID
     @Override
     public void deleteCaseDefinitionsByDeploymentId(String deploymentId) {
         getDbSqlSession().delete("deleteCaseDefinitionsByDeploymentId", deploymentId, CaseDefinitionEntityImpl.class);
     }
 
+    // 查找案例定义部署和键
     @Override
     public CaseDefinitionEntity findCaseDefinitionByDeploymentAndKey(String deploymentId, String caseDefinitionKey) {
         Map<String, Object> parameters = new HashMap<>();
@@ -70,6 +72,7 @@ public class MybatisCaseDefinitionDataManager extends AbstractCmmnDataManager<Ca
         return (CaseDefinitionEntity) getDbSqlSession().selectOne("selectCaseDefinitionByDeploymentAndKey", parameters);
     }
 
+    // 查找案例定义部署和键和租户ID
     @Override
     public CaseDefinitionEntity findCaseDefinitionByDeploymentAndKeyAndTenantId(String deploymentId, String caseDefinitionKey, String tenantId) {
         Map<String, Object> parameters = new HashMap<>();
@@ -79,6 +82,7 @@ public class MybatisCaseDefinitionDataManager extends AbstractCmmnDataManager<Ca
         return (CaseDefinitionEntity) getDbSqlSession().selectOne("selectCaseDefinitionByDeploymentAndKeyAndTenantId", parameters);
     }
 
+    // 查找案例定义父级部署和键
     @Override
     public CaseDefinitionEntity findCaseDefinitionByParentDeploymentAndKey(String parentDeploymentId, String caseDefinitionKey) {
         Map<String, Object> parameters = new HashMap<>();
@@ -87,6 +91,7 @@ public class MybatisCaseDefinitionDataManager extends AbstractCmmnDataManager<Ca
         return (CaseDefinitionEntity) getDbSqlSession().selectOne("selectCaseDefinitionByParentDeploymentAndKey", parameters);
     }
 
+    // 查找案例定义父级部署和键和租户ID
     @Override
     public CaseDefinitionEntity findCaseDefinitionByParentDeploymentAndKeyAndTenantId(String parentDeploymentId, String caseDefinitionKey, String tenantId) {
         Map<String, Object> parameters = new HashMap<>();
@@ -96,6 +101,7 @@ public class MybatisCaseDefinitionDataManager extends AbstractCmmnDataManager<Ca
         return (CaseDefinitionEntity) getDbSqlSession().selectOne("selectCaseDefinitionByParentDeploymentAndKeyAndTenantId", parameters);
     }
 
+    // 查找案例定义键和版本
     @Override
     public CaseDefinitionEntity findCaseDefinitionByKeyAndVersion(String caseDefinitionKey, Integer caseDefinitionVersion) {
         Map<String, Object> params = new HashMap<>();
@@ -110,6 +116,7 @@ public class MybatisCaseDefinitionDataManager extends AbstractCmmnDataManager<Ca
         return null;
     }
 
+    // 查找案例定义键和版本和租户ID
     @Override
     @SuppressWarnings("unchecked")
     public CaseDefinitionEntity findCaseDefinitionByKeyAndVersionAndTenantId(String caseDefinitionKey, Integer caseDefinitionVersion, String tenantId) {
@@ -128,6 +135,7 @@ public class MybatisCaseDefinitionDataManager extends AbstractCmmnDataManager<Ca
         return null;
     }
 
+    // 更新案例定义租户ID部署
     @Override
     public void updateCaseDefinitionTenantIdForDeployment(String deploymentId, String newTenantId) {
         HashMap<String, Object> params = new HashMap<>();
@@ -136,6 +144,7 @@ public class MybatisCaseDefinitionDataManager extends AbstractCmmnDataManager<Ca
         getDbSqlSession().directUpdate("updateCaseDefinitionTenantIdForDeploymentId", params);
     }
 
+    // 查找案例定义查询条件
     @Override
     @SuppressWarnings("unchecked")
     public List<CaseDefinition> findCaseDefinitionsByQueryCriteria(CaseDefinitionQueryImpl caseDefinitionQuery) {
@@ -143,6 +152,7 @@ public class MybatisCaseDefinitionDataManager extends AbstractCmmnDataManager<Ca
         return getDbSqlSession().selectList("selectCaseDefinitionsByQueryCriteria", caseDefinitionQuery);
     }
 
+    // 查找案例定义数量查询条件
     @Override
     public long findCaseDefinitionCountByQueryCriteria(CaseDefinitionQueryImpl caseDefinitionQuery) {
         setSafeInValueLists(caseDefinitionQuery);

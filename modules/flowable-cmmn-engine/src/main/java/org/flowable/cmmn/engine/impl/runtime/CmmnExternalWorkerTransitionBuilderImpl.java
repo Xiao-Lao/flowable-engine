@@ -37,6 +37,7 @@ public class CmmnExternalWorkerTransitionBuilderImpl implements CmmnExternalWork
         this.workerId = workerId;
     }
 
+    // 变量
     @Override
     public CmmnExternalWorkerTransitionBuilder variables(Map<String, Object> variables) {
         if (this.variables == null) {
@@ -46,6 +47,7 @@ public class CmmnExternalWorkerTransitionBuilderImpl implements CmmnExternalWork
         return this;
     }
 
+    // 变量
     @Override
     public CmmnExternalWorkerTransitionBuilder variable(String name, Object value) {
         if (this.variables == null) {
@@ -55,11 +57,13 @@ public class CmmnExternalWorkerTransitionBuilderImpl implements CmmnExternalWork
         return this;
     }
 
+    // 执行完成逻辑
     @Override
     public void complete() {
         commandExecutor.execute(new ExternalWorkerJobCompleteCmd(externalJobId, workerId, variables));
     }
 
+    // 执行终止逻辑
     @Override
     public void terminate() {
         commandExecutor.execute(new ExternalWorkerJobTerminateCmd(externalJobId, workerId, variables));

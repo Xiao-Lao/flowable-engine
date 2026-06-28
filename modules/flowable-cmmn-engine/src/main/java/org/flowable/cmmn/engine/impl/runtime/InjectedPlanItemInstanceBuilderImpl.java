@@ -37,24 +37,28 @@ public class InjectedPlanItemInstanceBuilderImpl implements InjectedPlanItemInst
         this.commandExecutor = commandExecutor;
     }
 
+    // 名称
     @Override
     public InjectedPlanItemInstanceBuilder name(String name) {
         this.name = name;
         return this;
     }
 
+    // 案例定义ID
     @Override
     public InjectedPlanItemInstanceBuilder caseDefinitionId(String caseDefinitionId) {
         this.caseDefinitionId = caseDefinitionId;
         return this;
     }
 
+    // 元素ID
     @Override
     public InjectedPlanItemInstanceBuilder elementId(String elementId) {
         this.elementId = elementId;
         return this;
     }
 
+    // 创建阶段
     @Override
     public PlanItemInstance createInStage(String stagePlanItemInstanceId) {
         validateData();
@@ -62,6 +66,7 @@ public class InjectedPlanItemInstanceBuilderImpl implements InjectedPlanItemInst
         return commandExecutor.execute(new CreateInjectedPlanItemInstanceCmd(this));
     }
 
+    // 创建案例
     @Override
     public PlanItemInstance createInCase(String caseInstanceId) {
         validateData();
@@ -69,6 +74,7 @@ public class InjectedPlanItemInstanceBuilderImpl implements InjectedPlanItemInst
         return commandExecutor.execute(new CreateInjectedPlanItemInstanceCmd(this));
     }
 
+    // 校验数据
     protected void validateData() {
         if (caseDefinitionId == null) {
             throw new FlowableIllegalArgumentException("The case definition id must be provided for the plan item instance");
@@ -78,9 +84,11 @@ public class InjectedPlanItemInstanceBuilderImpl implements InjectedPlanItemInst
         }
     }
 
+    // 注入阶段
     public boolean injectInStage() {
         return stagePlanItemInstanceId != null;
     }
+    // 注入案例
     public boolean injectInCase() {
         return caseInstanceId != null;
     }

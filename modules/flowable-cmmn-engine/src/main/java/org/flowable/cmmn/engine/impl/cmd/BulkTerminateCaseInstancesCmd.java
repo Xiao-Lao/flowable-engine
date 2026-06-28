@@ -32,6 +32,7 @@ public class BulkTerminateCaseInstancesCmd implements Command<Void> {
         this.caseInstanceIds = caseInstanceIds;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         if (caseInstanceIds == null) {

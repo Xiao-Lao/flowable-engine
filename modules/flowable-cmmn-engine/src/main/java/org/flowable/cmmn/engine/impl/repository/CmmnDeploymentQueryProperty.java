@@ -34,6 +34,7 @@ public class CmmnDeploymentQueryProperty implements QueryProperty {
 
     private String name;
 
+    // 构造函数，初始化相关组件和配置
     public CmmnDeploymentQueryProperty(String name) {
         this.name = name;
         properties.put(name, this);

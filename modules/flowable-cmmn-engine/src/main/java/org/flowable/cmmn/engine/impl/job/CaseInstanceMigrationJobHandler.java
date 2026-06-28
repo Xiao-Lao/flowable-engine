@@ -42,6 +42,7 @@ public class CaseInstanceMigrationJobHandler extends AbstractCaseInstanceMigrati
         return TYPE;
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(JobEntity job, String configuration, VariableScope variableScope, CommandContext commandContext) {
         CmmnEngineConfiguration engineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
@@ -60,10 +61,12 @@ public class CaseInstanceMigrationJobHandler extends AbstractCaseInstanceMigrati
             String exceptionMessage = e.getMessage();
             
             engineConfiguration.getCommandExecutor().execute(new Command<>() {
+                // 执行核心操作逻辑
                 @Override
                 public Void execute(CommandContext commandContext) {
                     CommandConfig commandConfig = engineConfiguration.getCommandExecutor().getDefaultConfig().transactionRequiresNew();
                     return engineConfiguration.getCommandExecutor().execute(commandConfig, new Command<>() {
+                        // 执行核心操作逻辑
                         @Override
                         public Void execute(CommandContext commandContext2) {
                             String resultAsJsonString = prepareResultAsJsonString(exceptionMessage, e);

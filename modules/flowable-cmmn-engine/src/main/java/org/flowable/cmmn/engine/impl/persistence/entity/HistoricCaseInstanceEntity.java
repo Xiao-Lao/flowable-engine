@@ -25,30 +25,51 @@ import org.flowable.variable.service.impl.persistence.entity.HistoricVariableIns
  */
 public interface HistoricCaseInstanceEntity extends Entity, HasRevision, HistoricCaseInstance {
 
+    // 设置业务键
     void setBusinessKey(String businessKey);
     void setBusinessStatus(String businessStatus);
+    // 设置名称
     void setName(String name);
+    // 设置父级ID
     void setParentId(String parentId);
+    // 设置案例定义ID
     void setCaseDefinitionId(String caseDefinitionId);
+    // 设置案例定义键
     void setCaseDefinitionKey(String caseDefinitionKey);
+    // 设置案例定义名称
     void setCaseDefinitionName(String caseDefinitionName);
+    // 设置案例定义版本
     void setCaseDefinitionVersion(Integer caseDefinitionVersion);
+    // 设置案例定义部署ID
     void setCaseDefinitionDeploymentId(String caseDefinitionDeploymentId);
+    // 设置状态
     void setState(String state);
+    // 设置启动时间
     void setStartTime(Date startTime);
+    // 设置结束时间
     void setEndTime(Date endTime);
+    // 设置启动用户ID
     void setStartUserId(String startUserId);
     void setLastReactivationTime(Date lastReactivationTime);
     void setLastReactivationUserId(String lastReactivationUserId);
+    // 设置回调ID
     void setCallbackId(String callbackId);
+    // 设置回调类型
     void setCallbackType(String callbackType);
+    // 设置引用ID
     void setReferenceId(String referenceId);
+    // 设置引用类型
     void setReferenceType(String referenceType);
+    // 设置到期日
     void setDueDate(Date dueDate);
+    // 设置签收时间
     void setClaimTime(Date claimTime);
     void setClaimedBy(String claimedBy);
+    // 设置租户ID
     void setTenantId(String tenantId);
+    // 设置结束用户ID
     void setEndUserId(String endUserId);
 
+    // 获取查询变量
     List<HistoricVariableInstanceEntity> getQueryVariables();
 }

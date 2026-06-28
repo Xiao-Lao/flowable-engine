@@ -37,6 +37,7 @@ public class ReactivateEventListenerParseHandler extends AbstractPlanItemParseHa
         return Collections.singletonList(ReactivateEventListener.class);
     }
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, ReactivateEventListener reactivateEventListener) {
         // the behavior is the same as with the user event listener

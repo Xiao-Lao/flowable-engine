@@ -33,6 +33,7 @@ public class DelegateTaskCmd extends NeedsActiveTaskCmd<Object> {
         this.userId = userId;
     }
 
+    // 执行核心操作逻辑
     @Override
     protected Object execute(CommandContext commandContext, TaskEntity task) {
         task.setDelegationState(DelegationState.PENDING);

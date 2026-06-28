@@ -37,6 +37,7 @@ public class HistoricCaseInstanceQueryProperty implements QueryProperty {
 
     private String name;
 
+    // 构造函数，初始化相关组件和配置
     public HistoricCaseInstanceQueryProperty(String name) {
         this.name = name;
         properties.put(name, this);

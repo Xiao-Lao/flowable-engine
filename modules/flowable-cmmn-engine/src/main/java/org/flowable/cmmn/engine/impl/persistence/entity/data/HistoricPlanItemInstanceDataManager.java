@@ -28,17 +28,23 @@ public interface HistoricPlanItemInstanceDataManager extends DataManager<Histori
 
     HistoricPlanItemInstanceEntity create(PlanItemInstance planItemInstance);
 
+    // 查找条件
     List<HistoricPlanItemInstance> findByCriteria(HistoricPlanItemInstanceQueryImpl query);
 
+    // 查找案例定义ID
     List<HistoricPlanItemInstance> findByCaseDefinitionId(String caseDefinitionId);
 
+    // 统计条件数量
     long countByCriteria(HistoricPlanItemInstanceQueryImpl query);
 
+    // 删除案例定义ID
     void deleteByCaseDefinitionId(String caseDefinitionId);
     
+    // 批量删除历史计划项实例案例实例ID列表
     void bulkDeleteHistoricPlanItemInstancesForCaseInstanceIds(Collection<String> caseInstanceIds);
 
     void deleteHistoricPlanItemInstancesForNonExistingCaseInstances();
 
+    // 查找变量条件
     List<HistoricPlanItemInstance> findWithVariablesByCriteria(HistoricPlanItemInstanceQueryImpl historicPlanItemInstanceQuery);
 }

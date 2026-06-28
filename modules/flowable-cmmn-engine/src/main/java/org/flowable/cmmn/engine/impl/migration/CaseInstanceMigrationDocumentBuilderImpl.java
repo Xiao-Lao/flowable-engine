@@ -66,6 +66,7 @@ public class CaseInstanceMigrationDocumentBuilderImpl implements CaseInstanceMig
         return this;
     }
 
+    // 设置案例定义迁移
     @Override
     public CaseInstanceMigrationDocumentBuilder setCaseDefinitionToMigrateTo(String caseDefinitionKey, Integer caseDefinitionVersion) {
         this.migrateToCaseDefinitionKey = caseDefinitionKey;
@@ -92,6 +93,7 @@ public class CaseInstanceMigrationDocumentBuilderImpl implements CaseInstanceMig
         return this;
     }
 
+    // 添加激活计划项定义映射
     @Override
     public CaseInstanceMigrationDocumentBuilder addActivatePlanItemDefinitionMapping(ActivatePlanItemDefinitionMapping planItemDefinitionMapping) {
         this.activatePlanItemDefinitionMappings.add(planItemDefinitionMapping);
@@ -104,6 +106,7 @@ public class CaseInstanceMigrationDocumentBuilderImpl implements CaseInstanceMig
         return this;
     }
 
+    // 添加终止计划项定义映射
     @Override
     public CaseInstanceMigrationDocumentBuilder addTerminatePlanItemDefinitionMapping(TerminatePlanItemDefinitionMapping planItemDefinitionMapping) {
         this.terminatePlanItemDefinitionMappings.add(planItemDefinitionMapping);
@@ -116,6 +119,7 @@ public class CaseInstanceMigrationDocumentBuilderImpl implements CaseInstanceMig
         return this;
     }
 
+    // 添加移动可用计划项定义映射
     @Override
     public CaseInstanceMigrationDocumentBuilder addMoveToAvailablePlanItemDefinitionMapping(MoveToAvailablePlanItemDefinitionMapping planItemDefinitionMapping) {
         this.moveToAvailablePlanItemDefinitionMappings.add(planItemDefinitionMapping);
@@ -128,6 +132,7 @@ public class CaseInstanceMigrationDocumentBuilderImpl implements CaseInstanceMig
         return this;
     }
 
+    // 添加等待中重复计划项定义映射
     @Override
     public CaseInstanceMigrationDocumentBuilder addWaitingForRepetitionPlanItemDefinitionMapping(WaitingForRepetitionPlanItemDefinitionMapping planItemDefinitionMapping) {
         this.waitingForRepetitionPlanItemDefinitionMappings.add(planItemDefinitionMapping);
@@ -140,12 +145,14 @@ public class CaseInstanceMigrationDocumentBuilderImpl implements CaseInstanceMig
         return this;
     }
 
+    // 添加移除等待中重复计划项定义映射
     @Override
     public CaseInstanceMigrationDocumentBuilder addRemoveWaitingForRepetitionPlanItemDefinitionMapping(RemoveWaitingForRepetitionPlanItemDefinitionMapping planItemDefinitionMapping) {
         this.removeWaitingForRepetitionPlanItemDefinitionMappings.add(planItemDefinitionMapping);
         return this;
     }
     
+    // 添加变更计划项ID映射
     @Override
     public CaseInstanceMigrationDocumentBuilder addChangePlanItemIdMapping(ChangePlanItemIdMapping mapping) {
         this.changePlanItemIdMappings.add(mapping);
@@ -158,6 +165,7 @@ public class CaseInstanceMigrationDocumentBuilderImpl implements CaseInstanceMig
         return this;
     }
 
+    // 添加变更计划项ID定义ID映射
     @Override
     public CaseInstanceMigrationDocumentBuilder addChangePlanItemIdWithDefinitionIdMapping(ChangePlanItemIdWithDefinitionIdMapping mapping) {
         this.changePlanItemIdWithDefinitionIdMappings.add(mapping);
@@ -170,6 +178,7 @@ public class CaseInstanceMigrationDocumentBuilderImpl implements CaseInstanceMig
         return this;
     }
     
+    // 添加变更计划项定义新目标ID列表映射
     @Override
     public CaseInstanceMigrationDocumentBuilder addChangePlanItemDefinitionWithNewTargetIdsMapping(ChangePlanItemDefinitionWithNewTargetIdsMapping mapping) {
         this.changePlanItemDefinitionWithNewTargetIdsMappings.add(mapping);
@@ -182,12 +191,14 @@ public class CaseInstanceMigrationDocumentBuilderImpl implements CaseInstanceMig
         return this;
     }
 
+    // 添加案例实例变量
     @Override
     public CaseInstanceMigrationDocumentBuilder addCaseInstanceVariable(String variableName, Object variableValue) {
         this.caseInstanceVariables.put(variableName, variableValue);
         return this;
     }
 
+    // 添加案例实例变量
     @Override
     public CaseInstanceMigrationDocumentBuilder addCaseInstanceVariables(Map<String, Object> caseInstanceVariables) {
         this.caseInstanceVariables.putAll(caseInstanceVariables);
@@ -206,6 +217,7 @@ public class CaseInstanceMigrationDocumentBuilderImpl implements CaseInstanceMig
         return this;
     }
 
+    // 构建并返回目标对象
     @Override
     public CaseInstanceMigrationDocument build() {
         CaseInstanceMigrationDocumentImpl caseInstanceMigrationDocument = new CaseInstanceMigrationDocumentImpl();

@@ -39,6 +39,7 @@ public class DeployCmd implements Command<CmmnDeployment> {
         this.deploymentBuilder = deploymentBuilder;
     }
 
+    // 执行核心操作逻辑
     @Override
     public CmmnDeployment execute(CommandContext commandContext) {
         CmmnDeploymentEntity deployment = deploymentBuilder.getDeployment();

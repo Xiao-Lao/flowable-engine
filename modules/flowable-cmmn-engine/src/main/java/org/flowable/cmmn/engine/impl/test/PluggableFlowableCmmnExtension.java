@@ -49,6 +49,7 @@ public class PluggableFlowableCmmnExtension extends InternalFlowableCmmnExtensio
         return cmmnEngine;
     }
 
+    // 获取配置资源
     protected String getConfigurationResource(ExtensionContext context) {
         return AnnotationSupport.findAnnotation(context.getTestClass(), CmmnConfigurationResource.class)
                 .map(CmmnConfigurationResource::value)

@@ -51,6 +51,7 @@ public class SendEventActivityBehavior extends TaskActivityBehavior{
         this.serviceTask = serviceTask;
     }
 
+    // 执行核心操作逻辑
     @Override
     public void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity) {
 
@@ -77,6 +78,7 @@ public class SendEventActivityBehavior extends TaskActivityBehavior{
         CommandContextUtil.getAgenda(commandContext).planCompletePlanItemInstanceOperation(planItemInstanceEntity);
     }
 
+    // 获取事件模型
     protected EventModel getEventModel(PlanItemInstanceEntity planItemInstanceEntity, String key) {
         EventModel eventModel = null;
         if (Objects.equals(CmmnEngineConfiguration.NO_TENANT_ID, planItemInstanceEntity.getTenantId())) {
@@ -97,6 +99,7 @@ public class SendEventActivityBehavior extends TaskActivityBehavior{
         return !systemChannels.isEmpty();
     }
 
+    // 获取通道模型
     protected List<ChannelModel> getChannelModels(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity, boolean sendOnSystemChannel) {
         List<String> channelKeys = new ArrayList<>();
 
@@ -152,6 +155,7 @@ public class SendEventActivityBehavior extends TaskActivityBehavior{
         return channelModels;
     }
 
+    // 获取事件键
     protected String getEventKey(PlanItemInstanceEntity planItemInstanceEntity) {
         if (StringUtils.isNotEmpty(serviceTask.getEventType())) {
             return serviceTask.getEventType();

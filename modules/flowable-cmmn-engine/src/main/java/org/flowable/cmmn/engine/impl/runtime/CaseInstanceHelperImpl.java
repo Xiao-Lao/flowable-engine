@@ -91,18 +91,21 @@ public class CaseInstanceHelperImpl implements CaseInstanceHelper {
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 启动案例实例
     @Override
     public CaseInstanceEntity startCaseInstance(CaseInstanceBuilder caseInstanceBuilder) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
         return startCaseInstance(commandContext, getCaseDefinition(caseInstanceBuilder, commandContext), caseInstanceBuilder);
     }
 
+    // 启动案例实例异步
     @Override
     public CaseInstanceEntity startCaseInstanceAsync(CaseInstanceBuilder caseInstanceBuilder) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
         return startCaseInstanceAsync(commandContext, getCaseDefinition(caseInstanceBuilder, commandContext), caseInstanceBuilder);
     }
 
+    // 复制历史案例实例运行时
     @Override
     public CaseInstanceEntity copyHistoricCaseInstanceToRuntime(HistoricCaseInstance caseInstance) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
@@ -112,6 +115,7 @@ public class CaseInstanceHelperImpl implements CaseInstanceHelper {
         return caseInstanceEntity;
     }
 
+    // 解析案例定义
     @Override
     public CaseDefinition resolveCaseDefinition(String caseDefinitionKey, String tenantId,
             boolean fallbackToDefaultTenant, String parentDeploymentId) {
@@ -158,6 +162,7 @@ public class CaseInstanceHelperImpl implements CaseInstanceHelper {
         return caseDefinition;
     }
 
+    // 获取案例定义
     protected CaseDefinition getCaseDefinition(CaseInstanceBuilder caseInstanceBuilder, CommandContext commandContext) {
         CaseDefinition caseDefinition = null;
         if (caseInstanceBuilder.getCaseDefinitionId() != null) {
@@ -185,6 +190,7 @@ public class CaseInstanceHelperImpl implements CaseInstanceHelper {
         return caseDefinition;
     }
 
+    // 启动案例实例
     protected CaseInstanceEntity startCaseInstance(CommandContext commandContext, CaseDefinition caseDefinition, CaseInstanceBuilder caseInstanceBuilder) {
         CmmnModel cmmnModel = getCmmnModel(commandContext, caseDefinition);
         Case caseModel = getCaseModel(caseDefinition, cmmnModel);
@@ -215,6 +221,7 @@ public class CaseInstanceHelperImpl implements CaseInstanceHelper {
         return caseInstanceEntity;
     }
 
+    // 启动案例实例异步
     protected CaseInstanceEntity startCaseInstanceAsync(CommandContext commandContext, CaseDefinition caseDefinition, CaseInstanceBuilder caseInstanceBuilder) {
         CmmnModel cmmnModel = getCmmnModel(commandContext, caseDefinition);
         Case caseModel = getCaseModel(caseDefinition, cmmnModel);
@@ -254,6 +261,7 @@ public class CaseInstanceHelperImpl implements CaseInstanceHelper {
         return createCaseInstanceEntityFromHistoricCaseInstance(commandContext, caseInstance);
     }
 
+    // 创建异步初始化作业
     protected void createAsyncInitJob(CaseInstanceEntity caseInstance, CaseDefinition caseDefinition, 
             Case caseModel, JobService jobService, CommandContext commandContext) {
         
@@ -266,6 +274,7 @@ public class CaseInstanceHelperImpl implements CaseInstanceHelper {
         jobService.scheduleAsyncJob(job);
     }
     
+    // 获取CMMN模型
     protected CmmnModel getCmmnModel(CommandContext commandContext, CaseDefinition caseDefinition) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
         CmmnDeploymentManager deploymentManager = cmmnEngineConfiguration.getDeploymentManager();
@@ -276,6 +285,7 @@ public class CaseInstanceHelperImpl implements CaseInstanceHelper {
         return cmmnModel.getCaseById(caseDefinition.getKey());
     }
 
+    // 初始化案例实例实体
     protected CaseInstanceEntity initializeCaseInstanceEntity(CommandContext commandContext, CaseDefinition caseDefinition, 
             CmmnModel cmmnModel, Case caseModel, CaseInstanceBuilder caseInstanceBuilder) {
 
@@ -318,6 +328,7 @@ public class CaseInstanceHelperImpl implements CaseInstanceHelper {
         return caseInstanceEntity;
     }
 
+    // 应用案例实例构建器
     protected void applyCaseInstanceBuilder(CmmnEngineConfiguration cmmnEngineConfiguration, CaseInstanceBuilder caseInstanceBuilder, Case caseModel,
             CaseInstanceEntity caseInstanceEntity, CaseDefinition caseDefinition, StartCaseInstanceBeforeContext instanceBeforeContext, CommandContext commandContext) {
         
@@ -464,6 +475,7 @@ public class CaseInstanceHelperImpl implements CaseInstanceHelper {
         return false;
     }
 
+    // 创建案例实例实体定义
     protected CaseInstanceEntity createCaseInstanceEntityFromDefinition(CommandContext commandContext, 
                     CaseDefinition caseDefinition, StartCaseInstanceBeforeContext instanceBeforeContext) {
         

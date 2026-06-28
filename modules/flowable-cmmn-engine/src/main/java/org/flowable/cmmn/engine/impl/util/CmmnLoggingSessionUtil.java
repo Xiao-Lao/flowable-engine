@@ -224,6 +224,7 @@ public class CmmnLoggingSessionUtil {
         fillScopeDefinitionInfo(caseInstanceEntity.getCaseDefinitionId(), loggingNode);
     }
     
+    // 添加任务身份关联数据
     public static void addTaskIdentityLinkData(String type, String message, boolean isUser, List<IdentityLinkEntity> identityLinkEntities, 
                     TaskEntity task, PlanItemInstanceEntity planItemInstanceEntity, ObjectMapper objectMapper) {
         
@@ -249,6 +250,7 @@ public class CmmnLoggingSessionUtil {
         LoggingSessionUtil.addLoggingData(type, loggingNode, ScopeTypes.CMMN);
     }
     
+    // 获取活动子类型
     protected static String getActivitySubType(PlanItemDefinition planItemDefinition) {
         String activitySubType = null;
         if (planItemDefinition instanceof ServiceTask serviceTask) {

@@ -31,6 +31,7 @@ public class HttpTaskParseHandler extends AbstractPlanItemParseHandler<HttpServi
         return Collections.singletonList(HttpServiceTask.class);
     }
 
+    // 执行计划项解析
     @Override
     protected void executePlanItemParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, PlanItem planItem, HttpServiceTask serviceTask) {
         planItem.setBehavior(cmmnParser.getActivityBehaviorFactory().createHttpActivityBehavior(planItem, serviceTask));

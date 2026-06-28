@@ -34,6 +34,7 @@ public class SetCaseInstanceNameCmd implements Command<Void> {
         this.caseName = caseName;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         if (caseInstanceId == null) {

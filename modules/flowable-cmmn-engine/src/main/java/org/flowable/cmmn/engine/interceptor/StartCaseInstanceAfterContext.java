@@ -39,6 +39,7 @@ public class StartCaseInstanceAfterContext extends AbstractStartCaseInstanceAfte
         return transientVariables;
     }
 
+    // 设置瞬态变量
     public void setTransientVariables(Map<String, Object> transientVariables) {
         this.transientVariables = transientVariables;
     }

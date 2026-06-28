@@ -30,6 +30,7 @@ public class DefaultCmmnTaskVariableScopeResolver implements InternalTaskVariabl
         this.cmmnEngineConfiguration = cmmnEngineConfiguration;
     }
 
+    // 解析父级变量作用域
     @Override
     public VariableScopeImpl resolveParentVariableScope(TaskEntity taskEntity) {
         if (ScopeTypes.CMMN.equals(taskEntity.getScopeType())) {

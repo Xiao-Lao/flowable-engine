@@ -51,6 +51,7 @@ public class CmmnAggregatedVariableType implements VariableType {
         return true;
     }
 
+    // 设置值
     @Override
     public void setValue(Object value, ValueFields valueFields) {
         if (value instanceof CmmnAggregation) {
@@ -60,6 +61,7 @@ public class CmmnAggregatedVariableType implements VariableType {
         }
     }
 
+    // 获取值
     @Override
     public Object getValue(ValueFields valueFields) {
         CommandContext commandContext = Context.getCommandContext();

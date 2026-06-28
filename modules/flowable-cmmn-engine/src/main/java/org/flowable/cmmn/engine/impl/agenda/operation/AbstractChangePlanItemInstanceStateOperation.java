@@ -40,6 +40,7 @@ public abstract class AbstractChangePlanItemInstanceStateOperation extends Abstr
         this.planItemInstanceEntity.setStateChangeUnprocessed(true);
     }
 
+    // 运行核心逻辑
     @Override
     public void run() {
         String oldState = planItemInstanceEntity.getState();
@@ -62,6 +63,7 @@ public abstract class AbstractChangePlanItemInstanceStateOperation extends Abstr
 
         CmmnEngineConfiguration cmmnEngineConfiguration =CommandContextUtil.getCmmnEngineConfiguration(commandContext);
         cmmnEngineConfiguration.getListenerNotificationHelper().executeLifecycleListeners(
+                // 获取新状态
                 commandContext, planItemInstanceEntity, oldState, getNewState());
 
         CommandContextUtil.getAgenda(commandContext).planEvaluateCriteriaOperation(planItemInstanceEntity.getCaseInstanceId(), createPlanItemLifeCycleEvent());
@@ -92,14 +94,18 @@ public abstract class AbstractChangePlanItemInstanceStateOperation extends Abstr
         return oldState != null && oldState.equals(newState) && abortOperationIfNewStateEqualsOldState();
     }
 
+    // 内部执行
     protected abstract void internalExecute();
 
+    // 创建计划项生命周期事件
     protected PlanItemLifeCycleEvent createPlanItemLifeCycleEvent() {
         return new PlanItemLifeCycleEvent(planItemInstanceEntity, getLifeCycleTransition());
     }
 
+    // 获取新状态
     public abstract String getNewState();
 
+    // 获取生命周期转换
     public abstract String getLifeCycleTransition();
 
     /**
@@ -112,6 +118,7 @@ public abstract class AbstractChangePlanItemInstanceStateOperation extends Abstr
         return false;
     }
 
+    // 获取操作名称
     public abstract String getOperationName();
 
     @Override

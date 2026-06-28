@@ -29,6 +29,7 @@ public class GetHistoricEntityLinkChildrenForTaskCmd implements Command<List<His
     private static final long serialVersionUID = 1L;
     protected String taskId;
 
+    // 构造函数，初始化相关组件和配置
     public GetHistoricEntityLinkChildrenForTaskCmd(String taskId) {
         if (taskId == null) {
             throw new FlowableIllegalArgumentException("taskId is required");
@@ -36,6 +37,7 @@ public class GetHistoricEntityLinkChildrenForTaskCmd implements Command<List<His
         this.taskId = taskId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public List<HistoricEntityLink> execute(CommandContext commandContext) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);

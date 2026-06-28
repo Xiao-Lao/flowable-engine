@@ -32,65 +32,76 @@ public class IntentEventListenerInstanceQueryImpl implements IntentEventListener
 
     protected PlanItemInstanceQuery innerQuery;
 
+    // 构造函数，初始化相关组件和配置
     public IntentEventListenerInstanceQueryImpl(CommandExecutor commandExecutor, CmmnEngineConfiguration cmmnEngineConfiguration) {
         innerQuery = new PlanItemInstanceQueryImpl(commandExecutor, cmmnEngineConfiguration)
                 .planItemDefinitionType(PlanItemDefinitionType.INTENT_EVENT_LISTENER);
     }
 
+    // ID
     @Override
     public IntentEventListenerInstanceQuery id(String id) {
         innerQuery.planItemInstanceId(id);
         return this;
     }
 
+    // 案例实例ID
     @Override
     public IntentEventListenerInstanceQuery caseInstanceId(String caseInstanceId) {
         innerQuery.caseInstanceId(caseInstanceId);
         return this;
     }
 
+    // 案例定义ID
     @Override
     public IntentEventListenerInstanceQuery caseDefinitionId(String caseDefinitionId) {
         innerQuery.caseDefinitionId(caseDefinitionId);
         return this;
     }
 
+    // 元素ID
     @Override
     public IntentEventListenerInstanceQuery elementId(String elementId) {
         innerQuery.planItemInstanceElementId(elementId);
         return this;
     }
 
+    // 规划项定义ID
     @Override
     public IntentEventListenerInstanceQuery planItemDefinitionId(String planItemDefinitionId) {
         innerQuery.planItemDefinitionId(planItemDefinitionId);
         return this;
     }
 
+    // 名称
     @Override
     public IntentEventListenerInstanceQuery name(String name) {
         innerQuery.planItemInstanceName(name);
         return this;
     }
 
+    // 阶段实例ID
     @Override
     public IntentEventListenerInstanceQuery stageInstanceId(String stageInstanceId) {
         innerQuery.stageInstanceId(stageInstanceId);
         return this;
     }
 
+    // 状态可用
     @Override
     public IntentEventListenerInstanceQuery stateAvailable() {
         innerQuery.planItemInstanceStateAvailable();
         return this;
     }
 
+    // 状态已挂起
     @Override
     public IntentEventListenerInstanceQuery stateSuspended() {
         innerQuery.planItemInstanceState(PlanItemInstanceState.SUSPENDED);
         return this;
     }
 
+    // 排序名称
     @Override
     public IntentEventListenerInstanceQuery orderByName() {
         innerQuery.orderByName();
@@ -109,12 +120,14 @@ public class IntentEventListenerInstanceQueryImpl implements IntentEventListener
         return this;
     }
 
+    // 排序
     @Override
     public IntentEventListenerInstanceQuery orderBy(QueryProperty property) {
         innerQuery.orderBy(property);
         return this;
     }
 
+    // 排序
     @Override
     public IntentEventListenerInstanceQuery orderBy(QueryProperty property, NullHandlingOnOrder nullHandlingOnOrder) {
         innerQuery.orderBy(property, nullHandlingOnOrder);
@@ -142,6 +155,7 @@ public class IntentEventListenerInstanceQueryImpl implements IntentEventListener
         return convertPlanItemInstances(innerQuery.listPage(firstResult, maxResults));
     }
 
+    // 转换计划项实例
     protected List<IntentEventListenerInstance> convertPlanItemInstances(List<PlanItemInstance> instances) {
         if (instances == null) {
             return null;

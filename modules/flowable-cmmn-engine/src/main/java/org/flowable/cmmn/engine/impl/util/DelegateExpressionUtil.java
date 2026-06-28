@@ -28,6 +28,7 @@ import org.flowable.common.engine.impl.util.ReflectUtil;
  */
 public class DelegateExpressionUtil {
 
+    // 解析委托表达式
     public static Object resolveDelegateExpression(Expression expression,
                                                    VariableContainer variableContainer, List<FieldExtension> fieldExtensions) {
 

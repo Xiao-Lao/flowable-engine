@@ -28,6 +28,7 @@ public class HistoricCaseInstanceMigrationBuilderImpl implements HistoricCaseIns
         this.cmmnMigrationService = cmmnMigrationService;
     }
 
+    // 历史案例实例迁移文档
     @Override
     public HistoricCaseInstanceMigrationBuilder fromHistoricCaseInstanceMigrationDocument(HistoricCaseInstanceMigrationDocument caseInstanceMigrationDocument) {
         this.historicCaseInstanceMigrationDocumentDocumentBuilder.setCaseDefinitionToMigrateTo(caseInstanceMigrationDocument.getMigrateToCaseDefinitionId());
@@ -36,18 +37,21 @@ public class HistoricCaseInstanceMigrationBuilderImpl implements HistoricCaseIns
         return this;
     }
 
+    // 迁移案例定义
     @Override
     public HistoricCaseInstanceMigrationBuilder migrateToCaseDefinition(String caseDefinitionId) {
         this.historicCaseInstanceMigrationDocumentDocumentBuilder.setCaseDefinitionToMigrateTo(caseDefinitionId);
         return this;
     }
 
+    // 迁移案例定义
     @Override
     public HistoricCaseInstanceMigrationBuilder migrateToCaseDefinition(String caseDefinitionKey, int caseDefinitionVersion) {
         this.historicCaseInstanceMigrationDocumentDocumentBuilder.setCaseDefinitionToMigrateTo(caseDefinitionKey, caseDefinitionVersion);
         return this;
     }
 
+    // 迁移案例定义
     @Override
     public HistoricCaseInstanceMigrationBuilder migrateToCaseDefinition(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId) {
         this.historicCaseInstanceMigrationDocumentDocumentBuilder.setCaseDefinitionToMigrateTo(caseDefinitionKey, caseDefinitionVersion);
@@ -55,6 +59,7 @@ public class HistoricCaseInstanceMigrationBuilderImpl implements HistoricCaseIns
         return this;
     }
 
+    // 迁移案例定义租户ID
     @Override
     public HistoricCaseInstanceMigrationBuilder withMigrateToCaseDefinitionTenantId(String caseDefinitionTenantId) {
         this.historicCaseInstanceMigrationDocumentDocumentBuilder.setTenantId(caseDefinitionTenantId);
@@ -71,26 +76,31 @@ public class HistoricCaseInstanceMigrationBuilderImpl implements HistoricCaseIns
         getCmmnMigrationService().migrateHistoricCaseInstance(caseInstanceId, getHistoricCaseInstanceMigrationDocument());
     }
 
+    // 迁移历史案例实例
     @Override
     public void migrateHistoricCaseInstances(String caseDefinitionId) {
         getCmmnMigrationService().migrateHistoricCaseInstancesOfCaseDefinition(caseDefinitionId, getHistoricCaseInstanceMigrationDocument());
     }
 
+    // 批量迁移历史案例实例
     @Override
     public Batch batchMigrateHistoricCaseInstances(String caseDefinitionId) {
         return getCmmnMigrationService().batchMigrateHistoricCaseInstancesOfCaseDefinition(caseDefinitionId, getHistoricCaseInstanceMigrationDocument());
     }
 
+    // 迁移历史案例实例
     @Override
     public void migrateHistoricCaseInstances(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId) {
         getCmmnMigrationService().migrateHistoricCaseInstancesOfCaseDefinition(caseDefinitionKey, caseDefinitionVersion, caseDefinitionTenantId, getHistoricCaseInstanceMigrationDocument());
     }
 
+    // 批量迁移历史案例实例
     @Override
     public Batch batchMigrateHistoricCaseInstances(String caseDefinitionKey, int caseDefinitionVersion, String caseDefinitionTenantId) {
         return getCmmnMigrationService().batchMigrateHistoricCaseInstancesOfCaseDefinition(caseDefinitionKey, caseDefinitionVersion, caseDefinitionTenantId, getHistoricCaseInstanceMigrationDocument());
     }
 
+    // 获取CMMN迁移服务
     protected CmmnMigrationService getCmmnMigrationService() {
         if (cmmnMigrationService == null) {
             throw new FlowableException("CaseMigrationService cannot be null, Obtain your builder instance from the CaseMigrationService to access this feature");

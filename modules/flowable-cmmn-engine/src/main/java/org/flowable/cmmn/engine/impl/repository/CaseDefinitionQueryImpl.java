@@ -73,12 +73,14 @@ public class CaseDefinitionQueryImpl extends AbstractQuery<CaseDefinitionQuery, 
         super(commandExecutor);
     }
 
+    // 案例定义ID
     @Override
     public CaseDefinitionQueryImpl caseDefinitionId(String caseDefinitionId) {
         this.id = caseDefinitionId;
         return this;
     }
 
+    // 案例定义ID列表
     @Override
     public CaseDefinitionQuery caseDefinitionIds(Set<String> caseDefinitionIds) {
         if (caseDefinitionIds == null) {
@@ -90,6 +92,7 @@ public class CaseDefinitionQueryImpl extends AbstractQuery<CaseDefinitionQuery, 
         return this;
     }
 
+    // 案例定义分类
     @Override
     public CaseDefinitionQueryImpl caseDefinitionCategory(String category) {
         if (category == null) {
@@ -117,6 +120,7 @@ public class CaseDefinitionQueryImpl extends AbstractQuery<CaseDefinitionQuery, 
         return this;
     }
 
+    // 案例定义名称
     @Override
     public CaseDefinitionQueryImpl caseDefinitionName(String name) {
         if (name == null) {
@@ -144,6 +148,7 @@ public class CaseDefinitionQueryImpl extends AbstractQuery<CaseDefinitionQuery, 
         return this;
     }
 
+    // 部署ID
     @Override
     public CaseDefinitionQueryImpl deploymentId(String deploymentId) {
         if (deploymentId == null) {
@@ -153,6 +158,7 @@ public class CaseDefinitionQueryImpl extends AbstractQuery<CaseDefinitionQuery, 
         return this;
     }
 
+    // 部署ID列表
     @Override
     public CaseDefinitionQueryImpl deploymentIds(Set<String> deploymentIds) {
         if (deploymentIds == null) {
@@ -164,6 +170,7 @@ public class CaseDefinitionQueryImpl extends AbstractQuery<CaseDefinitionQuery, 
         return this;
     }
 
+    // 父级部署ID
     @Override
     public CaseDefinitionQuery parentDeploymentId(String parentDeploymentId) {
         if (parentDeploymentId == null) {
@@ -173,6 +180,7 @@ public class CaseDefinitionQueryImpl extends AbstractQuery<CaseDefinitionQuery, 
         return this;
     }
 
+    // 案例定义键
     @Override
     public CaseDefinitionQueryImpl caseDefinitionKey(String key) {
         if (key == null) {
@@ -191,6 +199,7 @@ public class CaseDefinitionQueryImpl extends AbstractQuery<CaseDefinitionQuery, 
         return this;
     }
 
+    // 案例定义资源名称
     @Override
     public CaseDefinitionQueryImpl caseDefinitionResourceName(String resourceName) {
         if (resourceName == null) {
@@ -209,6 +218,7 @@ public class CaseDefinitionQueryImpl extends AbstractQuery<CaseDefinitionQuery, 
         return this;
     }
 
+    // 案例定义版本
     @Override
     public CaseDefinitionQueryImpl caseDefinitionVersion(Integer version) {
         checkVersion(version);
@@ -244,6 +254,7 @@ public class CaseDefinitionQueryImpl extends AbstractQuery<CaseDefinitionQuery, 
         return this;
     }
 
+    // 检查版本
     protected void checkVersion(Integer version) {
         if (version == null) {
             throw new FlowableIllegalArgumentException("version is null");
@@ -258,6 +269,7 @@ public class CaseDefinitionQueryImpl extends AbstractQuery<CaseDefinitionQuery, 
         return this;
     }
 
+    // 案例定义租户ID
     @Override
     public CaseDefinitionQuery caseDefinitionTenantId(String tenantId) {
         if (tenantId == null) {
@@ -276,18 +288,21 @@ public class CaseDefinitionQueryImpl extends AbstractQuery<CaseDefinitionQuery, 
         return this;
     }
 
+    // 案例定义无租户ID
     @Override
     public CaseDefinitionQuery caseDefinitionWithoutTenantId() {
         this.withoutTenantId = true;
         return this;
     }
 
+    // 区域设置
     @Override
     public CaseDefinitionQuery locale(String locale) {
         this.locale = locale;
         return this;
     }
 
+    // 本地化回退
     @Override
     public CaseDefinitionQuery withLocalizationFallback() {
         this.withLocalizationFallback = true;
@@ -369,6 +384,7 @@ public class CaseDefinitionQueryImpl extends AbstractQuery<CaseDefinitionQuery, 
         return CommandContextUtil.getCaseDefinitionEntityManager(commandContext).findCaseDefinitionCountByQueryCriteria(this);
     }
 
+    // 执行列表
     @Override
     public List<CaseDefinition> executeList(CommandContext commandContext) {
         List<CaseDefinition> caseDefinitionList = CommandContextUtil.getCaseDefinitionEntityManager(commandContext).findCaseDefinitionsByQueryCriteria(this);

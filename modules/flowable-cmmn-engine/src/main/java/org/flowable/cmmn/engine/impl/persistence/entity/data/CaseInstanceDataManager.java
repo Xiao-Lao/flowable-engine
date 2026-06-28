@@ -30,18 +30,24 @@ public interface CaseInstanceDataManager extends DataManager<CaseInstanceEntity>
 
     CaseInstanceEntity create(HistoricCaseInstance historicCaseInstance, Map<String, VariableInstanceEntity> variables);
 
+    // 查找案例实例案例定义ID
     List<CaseInstanceEntity> findCaseInstancesByCaseDefinitionId(String caseDefinitionId);
 
     CaseInstanceEntity findCaseInstanceEntityEagerFetchPlanItemInstances(String caseInstanceId, String planItemInstanceId);
 
+    // 查找条件
     List<CaseInstance> findByCriteria(CaseInstanceQueryImpl query);
 
+    // 查找变量条件
     List<CaseInstance> findWithVariablesByCriteria(CaseInstanceQueryImpl query);
 
+    // 统计条件数量
     long countByCriteria(CaseInstanceQueryImpl query);
 
+    // 更新锁定时间
     void updateLockTime(String caseInstanceId, Date lockDate, String lockOwner, Date expirationTime);
 
+    // 清除锁定时间
     void clearLockTime(String caseInstanceId);
 
     void clearAllLockTimes(String lockOwner);

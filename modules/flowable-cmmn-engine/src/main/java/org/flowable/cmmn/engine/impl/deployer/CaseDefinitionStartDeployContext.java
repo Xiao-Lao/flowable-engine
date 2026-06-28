@@ -30,6 +30,7 @@ public class CaseDefinitionStartDeployContext {
     protected final CommandContext commandContext;
     protected final boolean restoringPreviousVersion;
 
+    // 构造函数，初始化相关组件和配置
     public CaseDefinitionStartDeployContext(CaseDefinitionEntity caseDefinition, Case caseModel,
             CmmnEngineConfiguration cmmnEngineConfiguration, CommandContext commandContext) {
         this(caseDefinition, caseModel, cmmnEngineConfiguration, commandContext, false);

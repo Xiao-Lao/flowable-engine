@@ -43,6 +43,7 @@ public class ExpressionCaseLifecycleListener implements CaseInstanceLifecycleLis
         return targetState;
     }
 
+    // 状态已变更
     @Override
     public void stateChanged(CaseInstance caseInstance, String oldState, String newState) {
         expression.getValue((CaseInstanceEntity) caseInstance);

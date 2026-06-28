@@ -32,6 +32,7 @@ public class RemoveCaseInstanceOwnerCmd extends AbstractCaseInstanceIdentityLink
         this.caseInstanceId = caseInstanceId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         // remove ALL owner identity links (there should only be one of course)

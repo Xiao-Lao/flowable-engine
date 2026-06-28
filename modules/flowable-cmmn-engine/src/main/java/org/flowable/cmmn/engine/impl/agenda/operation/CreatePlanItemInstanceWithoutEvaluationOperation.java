@@ -36,6 +36,7 @@ public class CreatePlanItemInstanceWithoutEvaluationOperation extends AbstractPl
         super(commandContext, planItemInstanceEntity);
     }
 
+    // 运行核心逻辑
     @Override
     public void run() {
         planItemInstanceEntity.setState(PlanItemInstanceState.AVAILABLE);

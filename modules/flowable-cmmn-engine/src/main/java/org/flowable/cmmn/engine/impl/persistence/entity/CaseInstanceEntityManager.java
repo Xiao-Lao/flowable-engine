@@ -27,30 +27,41 @@ import org.flowable.variable.service.impl.persistence.entity.VariableInstanceEnt
  */
 public interface CaseInstanceEntityManager extends EntityManager<CaseInstanceEntity> {
 
+    // 创建案例实例查询
     CaseInstanceQuery createCaseInstanceQuery();
 
     CaseInstanceEntity create(HistoricCaseInstance historicCaseInstanceEntity, Map<String, VariableInstanceEntity> variables);
 
+    // 查找案例实例案例定义ID
     List<CaseInstanceEntity> findCaseInstancesByCaseDefinitionId(String caseDefinitionId);
 
+    // 查找条件
     List<CaseInstance> findByCriteria(CaseInstanceQuery query);
 
+    // 查找变量条件
     List<CaseInstance> findWithVariablesByCriteria(CaseInstanceQuery query);
 
+    // 统计条件数量
     long countByCriteria(CaseInstanceQuery query);
 
+    // 执行删除操作
     void delete(String caseInstanceId, boolean cascade, String deleteReason);
     
+    // 更新案例实例业务键
     void updateCaseInstanceBusinessKey(CaseInstanceEntity caseInstanceEntity, String businessKey);
     
     void updateCaseInstanceBusinessStatus(CaseInstanceEntity caseInstanceEntity, String businessStatus);
 
+    // 更新案例实例到期日
     void updateCaseInstanceDueDate(CaseInstanceEntity caseInstanceEntity, Date dueDate);
 
+    // 更新案例实例签收时间
     void updateCaseInstanceClaimTime(CaseInstanceEntity caseInstanceEntity, Date claimTime, String claimedBy);
 
+    // 更新锁定时间
     void updateLockTime(String caseInstanceId, String lockOwner, Date lockTime);
 
+    // 清除锁定时间
     void clearLockTime(String caseInstanceId);
 
     void clearAllLockTimes(String lockOwner);

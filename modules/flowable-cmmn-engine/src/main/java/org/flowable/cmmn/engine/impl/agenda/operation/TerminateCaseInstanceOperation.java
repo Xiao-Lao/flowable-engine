@@ -86,6 +86,7 @@ public class TerminateCaseInstanceOperation extends AbstractDeleteCaseInstanceOp
         }
     }
 
+    // 获取新状态
     @Override
     public String getNewState() {
         // depending on the exit event type, we will end up in the complete state, even though the case was actually terminated / exited
@@ -95,6 +96,7 @@ public class TerminateCaseInstanceOperation extends AbstractDeleteCaseInstanceOp
         return CaseInstanceState.TERMINATED;
     }
     
+    // 变更状态子级计划项实例
     @Override
     public void changeStateForChildPlanItemInstance(PlanItemInstanceEntity planItemInstanceEntity) {
         // if the plan item implements the specific behavior interface for ending, invoke it, otherwise use the default one which is terminate, regardless,
@@ -143,6 +145,7 @@ public class TerminateCaseInstanceOperation extends AbstractDeleteCaseInstanceOp
         callbackData.getAdditionalData().put(CallbackConstants.MANUAL_TERMINATION, manualTermination);
     }
 
+    // 获取案例实例实体
     @Override
     public CaseInstanceEntity getCaseInstanceEntity() {
         if (caseInstanceEntity == null) {

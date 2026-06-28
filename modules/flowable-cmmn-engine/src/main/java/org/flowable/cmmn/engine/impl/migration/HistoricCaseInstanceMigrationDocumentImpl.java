@@ -30,11 +30,13 @@ public class HistoricCaseInstanceMigrationDocumentImpl implements HistoricCaseIn
         this.migrateToCaseDefinitionId = caseDefinitionId;
     }
 
+    // 设置迁移案例定义
     public void setMigrateToCaseDefinition(String caseDefinitionKey, Integer caseDefinitionVersion) {
         this.migrateToCaseDefinitionKey = caseDefinitionKey;
         this.migrateToCaseDefinitionVersion = caseDefinitionVersion;
     }
 
+    // 设置迁移案例定义
     public void setMigrateToCaseDefinition(String caseDefinitionKey, Integer caseDefinitionVersion, String caseDefinitionTenantId) {
         this.migrateToCaseDefinitionKey = caseDefinitionKey;
         this.migrateToCaseDefinitionVersion = caseDefinitionVersion;

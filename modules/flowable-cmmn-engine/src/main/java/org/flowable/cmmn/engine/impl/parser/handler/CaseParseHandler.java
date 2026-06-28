@@ -32,6 +32,7 @@ public class CaseParseHandler extends AbstractCmmnParseHandler<Case> {
         return Collections.singletonList(Case.class);
     }
 
+    // 执行解析
     @Override
     protected void executeParse(CmmnParserImpl cmmnParser, CmmnParseResult cmmnParseResult, Case caze) {
 

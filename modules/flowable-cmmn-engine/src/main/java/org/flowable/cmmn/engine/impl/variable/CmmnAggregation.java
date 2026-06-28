@@ -238,6 +238,7 @@ public class CmmnAggregation {
         return variableInstance;
     }
 
+    // 组变量实例名称
     public static Map<String, List<VariableInstance>> groupVariableInstancesByName(List<? extends VariableInstance> instances) {
         return instances.stream().collect(Collectors.groupingBy(VariableInstance::getName));
     }
@@ -288,6 +289,7 @@ public class CmmnAggregation {
         return aggregationsByTarget;
     }
 
+    // 获取聚合目标变量名称
     public static String getAggregationTargetVarName(VariableAggregationDefinition aggregation, VariableScope parentScope,
             CmmnEngineConfiguration cmmnEngineConfiguration) {
         String targetVarName = null;

@@ -35,10 +35,12 @@ public abstract class NeedsActiveTaskCmd<T> implements Command<T>, Serializable 
 
     protected String taskId;
 
+    // 判断是否需要活跃任务命令
     public NeedsActiveTaskCmd(String taskId) {
         this.taskId = taskId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public T execute(CommandContext commandContext) {
 

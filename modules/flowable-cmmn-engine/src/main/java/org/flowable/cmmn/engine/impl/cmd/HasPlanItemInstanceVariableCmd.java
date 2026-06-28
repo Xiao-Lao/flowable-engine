@@ -33,6 +33,7 @@ public class HasPlanItemInstanceVariableCmd implements Command<Boolean> {
         this.variableName = variableName;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Boolean execute(CommandContext commandContext) {
         if (planItemInstanceId == null) {

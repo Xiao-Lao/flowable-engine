@@ -16,7 +16,9 @@ import org.flowable.cmmn.engine.impl.persistence.entity.CaseInstanceEntity;
 
 public interface EndCaseInstanceInterceptor {
 
+    // 结束案例实例前的处理逻辑
     void beforeEndCaseInstance(CaseInstanceEntity caseInstance, String state);
 
+    // 结束案例实例后的处理逻辑
     void afterEndCaseInstance(String caseInstanceId, String state);
 }

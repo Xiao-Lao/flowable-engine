@@ -62,6 +62,7 @@ public class CmmnVariableScopeResolver implements Resolver {
     protected VariableContainer scopeContainer;
     protected VariableContainer inputVariableContainer;
 
+    // 构造函数，初始化相关组件和配置
     public CmmnVariableScopeResolver(CmmnEngineConfiguration engineConfiguration, VariableContainer scopeContainer,
             VariableContainer inputVariableContainer) {
         if (scopeContainer == null) {
@@ -72,6 +73,7 @@ public class CmmnVariableScopeResolver implements Resolver {
         this.engineConfiguration = engineConfiguration;
     }
 
+    // 判断是否包含键
     @Override
     public boolean containsKey(Object key) {
         return inputVariableContainer.hasVariable((String) key) || KEYS.contains(key)

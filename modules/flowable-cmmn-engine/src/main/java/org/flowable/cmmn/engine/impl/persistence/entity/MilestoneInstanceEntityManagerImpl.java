@@ -33,6 +33,7 @@ public class MilestoneInstanceEntityManagerImpl
         super(cmmnEngineConfiguration, milestoneInstanceDataManager);
     }
 
+    // 创建里程碑实例查询
     @Override
     public MilestoneInstanceQuery createMilestoneInstanceQuery() {
         return new MilestoneInstanceQueryImpl(engineConfiguration.getCommandExecutor());
@@ -48,6 +49,7 @@ public class MilestoneInstanceEntityManagerImpl
         return dataManager.findMilestoneInstancesCountByQueryCriteria((MilestoneInstanceQueryImpl) query);
     }
     
+    // 更新里程碑实例案例定义ID
     @Override
     public void updateMilestoneInstancesCaseDefinitionId(String caseInstanceId, String caseDefinitionId) {
         MilestoneInstanceQuery milestoneQuery = new MilestoneInstanceQueryImpl()

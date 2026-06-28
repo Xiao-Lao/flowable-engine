@@ -37,6 +37,7 @@ public class ChangePlanItemInstanceToAvailableOperation extends AbstractChangePl
         return PlanItemInstanceState.AVAILABLE;
     }
     
+    // 内部执行
     @Override
     protected void internalExecute() {
         planItemInstanceEntity.setLastAvailableTime(getCurrentTime(commandContext));

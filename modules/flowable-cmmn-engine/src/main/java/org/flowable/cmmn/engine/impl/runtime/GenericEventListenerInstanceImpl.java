@@ -27,6 +27,7 @@ public class GenericEventListenerInstanceImpl implements GenericEventListenerIns
         this.innerPlanItemInstance = planItemInstance;
     }
 
+    // 计划项实例
     public static GenericEventListenerInstance fromPlanItemInstance(PlanItemInstance planItemInstance) {
         if (planItemInstance == null) {
             return null;

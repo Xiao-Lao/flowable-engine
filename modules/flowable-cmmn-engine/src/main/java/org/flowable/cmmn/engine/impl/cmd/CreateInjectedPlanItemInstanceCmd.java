@@ -41,6 +41,7 @@ public class CreateInjectedPlanItemInstanceCmd implements Command<PlanItemInstan
         this.planItemInstanceBuilder = planItemInstanceBuilder;
     }
 
+    // 执行核心操作逻辑
     @Override
     public PlanItemInstance execute(CommandContext commandContext) {
 
@@ -97,6 +98,7 @@ public class CreateInjectedPlanItemInstanceCmd implements Command<PlanItemInstan
         return planItemInstanceEntity;
     }
 
+    // 获取阶段实例实体
     protected PlanItemInstanceEntity getStageInstanceEntity(CommandContext commandContext) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
         PlanItemInstanceEntity planItemInstanceEntity = cmmnEngineConfiguration.getPlanItemInstanceEntityManager()
@@ -112,6 +114,7 @@ public class CreateInjectedPlanItemInstanceCmd implements Command<PlanItemInstan
         return planItemInstanceEntity;
     }
 
+    // 获取案例实例实体
     protected CaseInstanceEntity getCaseInstanceEntity(CommandContext commandContext) {
         CmmnEngineConfiguration cmmnEngineConfiguration = CommandContextUtil.getCmmnEngineConfiguration(commandContext);
         CaseInstanceEntity caseInstanceEntity = cmmnEngineConfiguration.getCaseInstanceEntityManager().findById(planItemInstanceBuilder.getCaseInstanceId());

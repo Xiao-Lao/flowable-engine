@@ -36,6 +36,7 @@ public class SetDeploymentParentDeploymentIdCmd implements Command<Void>, Serial
         this.newParentDeploymentId = newParentDeploymentId;
     }
 
+    // 执行核心操作逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         if (deploymentId == null) {

@@ -25,6 +25,7 @@ public class CompletionEvaluationResult {
     protected final boolean shouldBeCompleted;
     protected final PlanItemInstanceEntity planItemInstance;
 
+    // 完成评估结果
     public CompletionEvaluationResult(boolean isCompletable, boolean shouldBeCompleted,
         PlanItemInstanceEntity planItemInstance) {
         this.isCompletable = isCompletable;

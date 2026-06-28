@@ -30,11 +30,13 @@ import org.flowable.common.engine.impl.interceptor.CommandContext;
  */
 public abstract class CoreCmmnActivityBehavior implements CmmnActivityBehavior {
 
+    // 执行核心操作逻辑
     @Override
     public void execute(DelegatePlanItemInstance delegatePlanItemInstance) {
         execute(CommandContextUtil.getCommandContext(), (PlanItemInstanceEntity) delegatePlanItemInstance);
     }
     
+    // 执行核心操作逻辑
     public abstract void execute(CommandContext commandContext, PlanItemInstanceEntity planItemInstanceEntity);
     
 }
