@@ -61,6 +61,7 @@ public class ScriptBindings implements Bindings {
         this.storeScriptVariables = storeScriptVariables;
     }
 
+    // 依次在解析器链和默认绑定中查找变量是否存在
     @Override
     public boolean containsKey(Object key) {
         for (Resolver scriptResolver : scriptResolvers) {
@@ -71,6 +72,7 @@ public class ScriptBindings implements Bindings {
         return defaultBindings.containsKey(key);
     }
 
+    // 通过解析器链获取变量值，按优先级返回第一个匹配
     @Override
     public Object get(Object key) {
         for (Resolver scriptResolver : scriptResolvers) {
@@ -81,6 +83,7 @@ public class ScriptBindings implements Bindings {
         return defaultBindings.get(key);
     }
 
+    // 设置变量值，若启用存储则同步写入流程变量中
     @Override
     public Object put(String name, Object value) {
         if (storeScriptVariables) {

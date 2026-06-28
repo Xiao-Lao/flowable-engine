@@ -62,6 +62,7 @@ public class JSR223FlowableScriptEngine implements FlowableScriptEngine {
         return new JavaScriptingFlowableScriptEvaluationRequest();
     }
 
+    // 按语言名获取脚本引擎，支持线程安全的引擎缓存
     protected ScriptEngine getEngineByName(String language) {
         ScriptEngine scriptEngine = null;
 
