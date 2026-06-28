@@ -380,6 +380,7 @@ public class DbSqlSession implements Session {
     // flush
     // ////////////////////////////////////////////////////////////////////
 
+    // 将内存中的实体变更同步到数据库：先检测变更、清理冗余操作，再按顺序执行插入/更新/删除
     @Override
     public void flush() {
         determineUpdatedObjects(); // Needs to be done before the removeUnnecessaryOperations, as removeUnnecessaryOperations will remove stuff from the cache
@@ -394,11 +395,7 @@ public class DbSqlSession implements Session {
         flushDeletes();
     }
 
-    /**
-     * Clears all deleted and inserted objects from the cache, and removes inserts and deletes that cancel each other.
-     *
-     * Also removes deletes with duplicate ids.
-     */
+    // 清理互相抵消的插入+删除操作和重复删除，避免无效的数据库操作
     protected void removeUnnecessaryOperations() {
 
         for (Class<? extends Entity> entityClass : deletedObjects.keySet()) {

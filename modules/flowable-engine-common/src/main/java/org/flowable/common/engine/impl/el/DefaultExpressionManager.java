@@ -124,6 +124,7 @@ public class DefaultExpressionManager implements ExpressionManager {
         return staticElResolver;
     }
 
+    // 构建EL解析器链：变量解析器->数组/列表/Map解析器->JSON解析器->Bean解析器
     protected List<ELResolver> createDefaultElResolvers() {
         List<ELResolver> elResolvers = new ArrayList<>();
         elResolvers.add(createVariableElResolver());
