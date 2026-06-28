@@ -50,6 +50,7 @@ public class MessageEventDefinition extends EventDefinition {
     public void setMessageExpression(String messageExpression) {
         this.messageExpression = messageExpression;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public MessageEventDefinition clone() {
@@ -57,6 +58,7 @@ public class MessageEventDefinition extends EventDefinition {
         clone.setValues(this);
         return clone;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(MessageEventDefinition otherDefinition) {
         super.setValues(otherDefinition);

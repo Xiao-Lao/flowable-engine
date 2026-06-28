@@ -37,6 +37,7 @@ public class SendTaskXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_TASK_SEND;
     }
+    // 解析发送任务的XML属性和子元素，构建对应的模型对象
 
     @Override
     protected BaseElement convertXMLToElement(XMLStreamReader xtr, BpmnModel model) throws Exception {
@@ -53,6 +54,7 @@ public class SendTaskXMLConverter extends BaseBpmnXMLConverter {
 
         return sendTask;
     }
+    // 输出发送任务特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
@@ -63,6 +65,7 @@ public class SendTaskXMLConverter extends BaseBpmnXMLConverter {
             writeQualifiedAttribute(ATTRIBUTE_TYPE, sendTask.getType(), xtw);
         }
     }
+    // 将扩展子元素写入XML
 
     @Override
     protected boolean writeExtensionChildElements(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
@@ -70,10 +73,12 @@ public class SendTaskXMLConverter extends BaseBpmnXMLConverter {
         didWriteExtensionStartElement = FieldExtensionExport.writeFieldExtensions(sendTask.getFieldExtensions(), didWriteExtensionStartElement, xtw);
         return didWriteExtensionStartElement;
     }
+    // 输出发送任务特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
     }
+    // 从XML中解析操作Ref的值
 
     protected String parseOperationRef(String operationRef, BpmnModel model) {
         String result = null;

@@ -31,6 +31,7 @@ public class TerminateEventDefinitionParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_EVENT_TERMINATEDEFINITION;
     }
+    // 解析终止事件定义内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
@@ -48,6 +49,7 @@ public class TerminateEventDefinitionParser extends BaseChildElementParser {
 
         ((Event) parentElement).getEventDefinitions().add(eventDefinition);
     }
+    // 从XML中解析TerminateAll属性的值
 
     protected void parseTerminateAllAttribute(XMLStreamReader xtr, TerminateEventDefinition eventDefinition) {
         String terminateAllValue = BpmnXMLUtil.getAttributeValue(ATTRIBUTE_TERMINATE_ALL, xtr);
@@ -57,6 +59,7 @@ public class TerminateEventDefinitionParser extends BaseChildElementParser {
             eventDefinition.setTerminateAll(false);
         }
     }
+    // 从XML中解析Terminate多实例属性的值
 
     protected void parseTerminateMultiInstanceAttribute(XMLStreamReader xtr, TerminateEventDefinition eventDefinition) {
         String terminateMiValue = BpmnXMLUtil.getAttributeValue(ATTRIBUTE_TERMINATE_MULTI_INSTANCE, xtr);

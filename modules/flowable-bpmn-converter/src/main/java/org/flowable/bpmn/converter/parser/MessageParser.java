@@ -24,6 +24,7 @@ import org.flowable.bpmn.model.Message;
  * @author Tijs Rademakers
  */
 public class MessageParser implements BpmnXMLConstants {
+    // 解析消息的XML内容并设置到模型对象
 
     public void parse(XMLStreamReader xtr, BpmnModel model) throws Exception {
         if (StringUtils.isNotEmpty(xtr.getAttributeValue(null, ATTRIBUTE_ID))) {
@@ -36,6 +37,7 @@ public class MessageParser implements BpmnXMLConstants {
             model.addMessage(message);
         }
     }
+    // 从XML中解析ItemRef的值
 
     protected String parseItemRef(String itemRef, BpmnModel model) {
         String result = null;

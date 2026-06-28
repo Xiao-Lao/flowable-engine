@@ -29,6 +29,7 @@ public class ErrorEventDefinitionParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_EVENT_ERRORDEFINITION;
     }
+    // 解析错误事件定义内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

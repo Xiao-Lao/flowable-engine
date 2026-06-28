@@ -60,6 +60,7 @@ public class BoundaryEventXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_EVENT_BOUNDARY;
     }
+    // 解析边界事件的XML属性和子元素，构建对应的模型对象
 
     @Override
     @SuppressWarnings("unchecked")
@@ -92,6 +93,7 @@ public class BoundaryEventXMLConverter extends BaseBpmnXMLConverter {
 
         return boundaryEvent;
     }
+    // 输出边界事件特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
@@ -108,6 +110,7 @@ public class BoundaryEventXMLConverter extends BaseBpmnXMLConverter {
             }
         }
     }
+    // 将扩展子元素写入XML
     
     @Override
     protected boolean writeExtensionChildElements(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
@@ -116,6 +119,7 @@ public class BoundaryEventXMLConverter extends BaseBpmnXMLConverter {
         didWriteExtensionStartElement = BpmnXMLUtil.writeCustomEventDefinitionExtensionElements(boundaryEvent, didWriteExtensionStartElement, xtw);
         return didWriteExtensionStartElement;
     }
+    // 输出边界事件特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {

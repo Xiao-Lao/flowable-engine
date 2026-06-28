@@ -31,6 +31,7 @@ import org.flowable.bpmn.model.SubProcess;
  * @author Tijs Rademakers
  */
 public class ExtensionElementsParser implements BpmnXMLConstants {
+    // 解析扩展元素的XML内容并设置到模型对象
 
     public void parse(XMLStreamReader xtr, List<SubProcess> activeSubProcessList, Process activeProcess, BpmnModel model) throws Exception {
         BaseElement parentElement = null;

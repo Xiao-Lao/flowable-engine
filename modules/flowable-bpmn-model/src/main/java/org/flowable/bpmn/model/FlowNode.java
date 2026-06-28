@@ -110,6 +110,7 @@ public abstract class FlowNode extends FlowElement {
     public void setOutgoingFlows(List<SequenceFlow> outgoingFlows) {
         this.outgoingFlows = outgoingFlows;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(FlowNode otherNode) {
         super.setValues(otherNode);

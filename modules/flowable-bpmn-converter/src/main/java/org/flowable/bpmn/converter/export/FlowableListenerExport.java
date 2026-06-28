@@ -28,6 +28,7 @@ import org.flowable.bpmn.model.Process;
 import org.flowable.bpmn.model.UserTask;
 
 public class FlowableListenerExport implements BpmnXMLConstants {
+    // 将监听器写入XML输出流
 
     public static boolean writeListeners(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         if (element instanceof HasExecutionListeners) {
@@ -45,6 +46,7 @@ public class FlowableListenerExport implements BpmnXMLConstants {
 
         return didWriteExtensionStartElement;
     }
+    // 将事件监听器写入XML输出流
 
     protected static boolean writeEventListeners(List<EventListener> eventListeners, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
 
@@ -92,6 +94,7 @@ public class FlowableListenerExport implements BpmnXMLConstants {
 
         return didWriteExtensionStartElement;
     }
+    // 将监听器写入XML输出流
 
     private static boolean writeListeners(String xmlElementName, List<FlowableListener> listenerList, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         if (listenerList != null) {

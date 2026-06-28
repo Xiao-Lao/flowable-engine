@@ -154,6 +154,7 @@ public class UserTask extends Task implements HasValidateFormFields {
     public void setTaskListeners(List<FlowableListener> taskListeners) {
         this.taskListeners = taskListeners;
     }
+    // 添加元素并注册
 
     public void addCustomUserIdentityLink(String userId, String type) {
         Set<String> userIdentitySet = customUserIdentityLinks.get(type);
@@ -165,6 +166,7 @@ public class UserTask extends Task implements HasValidateFormFields {
 
         userIdentitySet.add(userId);
     }
+    // 添加元素并注册
 
     public void addCustomGroupIdentityLink(String groupId, String type) {
         Set<String> groupIdentitySet = customGroupIdentityLinks.get(type);
@@ -233,6 +235,7 @@ public class UserTask extends Task implements HasValidateFormFields {
     public void setTaskCompleterVariableName(String taskCompleterVariableName) {
         this.taskCompleterVariableName = taskCompleterVariableName;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public UserTask clone() {
@@ -240,6 +243,7 @@ public class UserTask extends Task implements HasValidateFormFields {
         clone.setValues(this);
         return clone;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(UserTask otherElement) {
         super.setValues(otherElement);

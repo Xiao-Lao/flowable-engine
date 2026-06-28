@@ -82,6 +82,7 @@ public class ScriptTask extends Task implements HasInParameters {
     public List<IOParameter> getInParameters() {
         return inParameters;
     }
+    // 添加输入参数
 
     @Override
     public void addInParameter(IOParameter inParameter) {
@@ -95,6 +96,7 @@ public class ScriptTask extends Task implements HasInParameters {
     public void setInParameters(List<IOParameter> inParameters) {
         this.inParameters = inParameters;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public ScriptTask clone() {
@@ -102,6 +104,7 @@ public class ScriptTask extends Task implements HasInParameters {
         clone.setValues(this);
         return clone;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(ScriptTask otherElement) {
         super.setValues(otherElement);

@@ -29,6 +29,7 @@ public class CancelEventDefinition extends EventDefinition {
     public Set<EventDefinitionLocation> getSupportedLocations() {
         return SUPPORTED_LOCATIONS;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public CancelEventDefinition clone() {

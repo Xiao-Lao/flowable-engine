@@ -46,6 +46,7 @@ public class SubProcess extends Activity implements FlowElementsContainer {
     public Collection<FlowElement> getFlowElements() {
         return flowElementList;
     }
+    // 添加流程元素到子流程并注册到映射表
 
     @Override
     public void addFlowElement(FlowElement element) {
@@ -53,6 +54,7 @@ public class SubProcess extends Activity implements FlowElementsContainer {
         element.setParentContainer(this);
         addFlowElementToMap(element);
     }
+    // 添加元素并注册
 
     @Override
     public void addFlowElementToMap(FlowElement element) {
@@ -63,6 +65,7 @@ public class SubProcess extends Activity implements FlowElementsContainer {
             }
         }
     }
+    // 从子流程中移除指定流程元素
 
     @Override
     public void removeFlowElement(String elementId) {
@@ -75,6 +78,7 @@ public class SubProcess extends Activity implements FlowElementsContainer {
             }
         }
     }
+    // 移除指定元素
 
     @Override
     public void removeFlowElementFromMap(String elementId) {
@@ -95,6 +99,7 @@ public class SubProcess extends Activity implements FlowElementsContainer {
     public boolean containsFlowElementId(String id) {
         return flowElementMap.containsKey(id);
     }
+    // 遍历查找匹配的元素
 
     public <T extends FlowElement> T findFirstSubFlowElementInFlowMapOfType(Class<T> clazz) {
         Optional<FlowElement> first = flowElementMap.values().stream()
@@ -102,6 +107,7 @@ public class SubProcess extends Activity implements FlowElementsContainer {
             .findFirst();
         return (T) first.orElse(null);
     }
+    // 遍历查找匹配的元素
 
     public <T extends FlowElement> List<T> findAllSubFlowElementInFlowMapOfType(Class<T> clazz) {
         return flowElementMap.values().stream()
@@ -109,6 +115,7 @@ public class SubProcess extends Activity implements FlowElementsContainer {
             .map(subFlowElement -> (T) subFlowElement)
             .collect(Collectors.toList());
     }
+    // 按条件查找工件
 
     @Override
     public Artifact getArtifact(String id) {
@@ -131,12 +138,14 @@ public class SubProcess extends Activity implements FlowElementsContainer {
     public Map<String, Artifact> getArtifactMap() {
         return artifactMap;
     }
+    // 添加工件到子流程
 
     @Override
     public void addArtifact(Artifact artifact) {
         artifactList.add(artifact);
         addArtifactToMap(artifact);
     }
+    // 添加元素并注册
     
     @Override
     public void addArtifactToMap(Artifact artifact) {
@@ -147,6 +156,7 @@ public class SubProcess extends Activity implements FlowElementsContainer {
             }
         }
     }
+    // 移除指定的工件
 
     @Override
     public void removeArtifact(String artifactId) {
@@ -155,6 +165,7 @@ public class SubProcess extends Activity implements FlowElementsContainer {
             artifactList.remove(artifact);
         }
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public SubProcess clone() {
@@ -162,6 +173,7 @@ public class SubProcess extends Activity implements FlowElementsContainer {
         clone.setValues(this);
         return clone;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(SubProcess otherElement) {
         super.setValues(otherElement);

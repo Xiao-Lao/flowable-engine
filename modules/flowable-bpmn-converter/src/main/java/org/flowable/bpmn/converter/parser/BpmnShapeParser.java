@@ -25,6 +25,7 @@ import org.flowable.bpmn.model.GraphicInfo;
  * @author Joram Barrez
  */
 public class BpmnShapeParser implements BpmnXMLConstants {
+    // 解析BPMN图形的XML内容并设置到模型对象
 
     public void parse(XMLStreamReader xtr, BpmnModel model) throws Exception {
 
@@ -56,6 +57,7 @@ public class BpmnShapeParser implements BpmnXMLConstants {
             }
         }
     }
+    // 从XML中解析元素的值
 
     public BaseElement parseElement() {
         return null;

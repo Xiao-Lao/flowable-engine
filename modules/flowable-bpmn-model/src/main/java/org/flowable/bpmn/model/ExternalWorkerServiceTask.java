@@ -70,6 +70,7 @@ public class ExternalWorkerServiceTask extends ServiceTask implements HasOutPara
     public void addOutParameter(IOParameter outParameter) {
         this.outParameters.add(outParameter);
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public ExternalWorkerServiceTask clone() {
@@ -77,6 +78,7 @@ public class ExternalWorkerServiceTask extends ServiceTask implements HasOutPara
         clone.setValues(this);
         return clone;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(ExternalWorkerServiceTask otherElement) {
         super.setValues(otherElement);

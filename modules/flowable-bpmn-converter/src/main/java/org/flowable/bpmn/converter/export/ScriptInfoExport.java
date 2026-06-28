@@ -22,6 +22,7 @@ import org.flowable.bpmn.model.ScriptInfo;
  * @author Arthur Hupka-Merle
  */
 public class ScriptInfoExport implements BpmnXMLConstants {
+    // 将脚本信息写入XML输出流
 
     public static void writeScriptInfo(XMLStreamWriter xtw, ScriptInfo scriptInfo) throws Exception {
         if (scriptInfo == null) {

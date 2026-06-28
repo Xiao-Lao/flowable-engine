@@ -24,6 +24,7 @@ public class FlowableFailedjobRetryParser extends BaseChildElementParser {
     public String getElementName() {
         return FAILED_JOB_RETRY_TIME_CYCLE;
     }
+    // 解析FlowableFailedjobRetry内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

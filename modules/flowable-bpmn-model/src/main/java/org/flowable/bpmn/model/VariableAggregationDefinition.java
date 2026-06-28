@@ -70,6 +70,7 @@ public class VariableAggregationDefinition {
     public void setDefinitions(List<Variable> definitions) {
         this.definitions = definitions;
     }
+    // 添加定义
 
     public void addDefinition(Variable definition) {
         if (definitions == null) {
@@ -94,6 +95,7 @@ public class VariableAggregationDefinition {
     public void setCreateOverviewVariable(boolean createOverviewVariable) {
         this.createOverviewVariable = createOverviewVariable;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public VariableAggregationDefinition clone() {
@@ -101,6 +103,7 @@ public class VariableAggregationDefinition {
         aggregation.setValues(this);
         return aggregation;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(VariableAggregationDefinition otherVariableDefinitionAggregation) {
         setImplementationType(otherVariableDefinitionAggregation.getImplementationType());
@@ -158,6 +161,7 @@ public class VariableAggregationDefinition {
         public void setSourceExpression(String sourceExpression) {
             this.sourceExpression = sourceExpression;
         }
+        // 深拷贝当前对象，确保修改副本不影响原始定义
 
         @Override
         public Variable clone() {
@@ -165,6 +169,7 @@ public class VariableAggregationDefinition {
             definition.setValues(this);
             return definition;
         }
+        // 从另一个同类型对象复制所有属性值到当前对象
 
         public void setValues(Variable otherDefinition) {
             setSource(otherDefinition.getSource());

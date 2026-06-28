@@ -44,6 +44,7 @@ public class InParameterParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_IN_PARAMETERS;
     }
+    // 解析输入参数内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

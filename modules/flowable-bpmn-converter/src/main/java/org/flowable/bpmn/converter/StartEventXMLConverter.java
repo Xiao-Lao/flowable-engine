@@ -62,6 +62,7 @@ public class StartEventXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_EVENT_START;
     }
+    // 解析开始事件的XML属性和子元素，构建对应的模型对象
 
     @Override
     @SuppressWarnings("unchecked")
@@ -104,6 +105,7 @@ public class StartEventXMLConverter extends BaseBpmnXMLConverter {
 
         return startEvent;
     }
+    // 输出开始事件特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
@@ -121,6 +123,7 @@ public class StartEventXMLConverter extends BaseBpmnXMLConverter {
             writeDefaultAttribute(ATTRIBUTE_EVENT_START_INTERRUPTING, String.valueOf(startEvent.isInterrupting()), xtw);
         }
     }
+    // 将扩展子元素写入XML
 
     @Override
     protected boolean writeExtensionChildElements(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
@@ -130,6 +133,7 @@ public class StartEventXMLConverter extends BaseBpmnXMLConverter {
         didWriteExtensionStartElement = writeFormProperties(startEvent, didWriteExtensionStartElement, xtw);
         return didWriteExtensionStartElement;
     }
+    // 输出开始事件特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {

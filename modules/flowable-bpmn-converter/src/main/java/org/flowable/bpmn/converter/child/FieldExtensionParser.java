@@ -33,11 +33,13 @@ public class FieldExtensionParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_FIELD;
     }
+    // 判断是否接受处理指定的XML元素
 
     @Override
     public boolean accepts(BaseElement element) {
         return ((element instanceof FlowableListener) || (element instanceof ServiceTask) || (element instanceof SendTask) || (element instanceof AbstractFlowableHttpHandler));
     }
+    // 解析字段扩展内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

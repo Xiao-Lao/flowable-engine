@@ -24,6 +24,7 @@ import org.slf4j.LoggerFactory;
 public class XMLStreamReaderUtil {
 
     protected static final Logger LOGGER = LoggerFactory.getLogger(XMLStreamReaderUtil.class);
+    // 遍历处理集合元素
 
     public static String moveDown(XMLStreamReader xtr) {
         try {
@@ -45,6 +46,7 @@ public class XMLStreamReaderUtil {
         }
         return null;
     }
+    // 遍历处理集合元素
 
     public static boolean moveToEndOfElement(XMLStreamReader xtr, String elementName) {
         try {

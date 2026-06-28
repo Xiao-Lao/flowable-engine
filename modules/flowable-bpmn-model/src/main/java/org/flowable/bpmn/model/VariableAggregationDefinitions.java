@@ -26,6 +26,7 @@ public class VariableAggregationDefinitions {
     public Collection<VariableAggregationDefinition> getAggregations() {
         return aggregations;
     }
+    // 按条件查找匹配的元素
 
     public Collection<VariableAggregationDefinition> getOverviewAggregations() {
         return aggregations.stream()
@@ -37,6 +38,7 @@ public class VariableAggregationDefinitions {
     public void setAggregations(Collection<VariableAggregationDefinition> aggregations) {
         this.aggregations = aggregations;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public VariableAggregationDefinitions clone() {
@@ -45,6 +47,7 @@ public class VariableAggregationDefinitions {
 
         return aggregations;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(VariableAggregationDefinitions otherAggregations) {
         for (VariableAggregationDefinition otherAggregation : otherAggregations.getAggregations()) {

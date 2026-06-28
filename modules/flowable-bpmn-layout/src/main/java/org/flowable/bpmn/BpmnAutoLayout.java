@@ -88,6 +88,7 @@ public class BpmnAutoLayout {
     public BpmnAutoLayout(BpmnModel bpmnModel) {
         this.bpmnModel = bpmnModel;
     }
+    // 执行BPMN流程图的自动布局算法，计算所有元素的坐标位置
 
     public void execute() {
         // Reset any previous DI information
@@ -102,6 +103,7 @@ public class BpmnAutoLayout {
             translateNestedSubprocesses(process);
         }
     }
+    // 对流程图执行自动布局
 
     protected void layout(FlowElementsContainer flowElementsContainer) {
         graph = new mxGraph();
@@ -172,6 +174,7 @@ public class BpmnAutoLayout {
 
         generateDiagramInterchangeElements();
     }
+    // 处理文本注解的布局
 
     private void handleTextAnnotation(TextAnnotation artifact) {
         ensureArtifactIdSet(artifact);
@@ -194,16 +197,19 @@ public class BpmnAutoLayout {
             artifact.setId("artifact-" + UUID.randomUUID());
         }
     }
+    // 处理关联的布局
 
     protected void handleAssociation(Association association) {
         ensureArtifactIdSet(association);
         associations.put(association.getId(), association);
     }
+    // 处理顺序流的布局
 
     protected void handleSequenceFlow(SequenceFlow sequenceFlow) {
         ensureSequenceFlowIdSet(sequenceFlow);
         sequenceFlows.put(sequenceFlow.getId(), sequenceFlow);
     }
+    // 处理事件的布局
 
     protected void handleEvent(FlowElement flowElement) {
         // Boundary events are an exception to the general way of drawing an event
@@ -213,11 +219,13 @@ public class BpmnAutoLayout {
             createEventVertex(flowElement);
         }
     }
+    // 处理活动的布局
 
     protected void handleActivity(FlowElement flowElement) {
         Object activityVertex = graph.insertVertex(cellParent, flowElement.getId(), "", 0, 0, taskWidth, taskHeight);
         generatedVertices.put(flowElement.getId(), activityVertex);
     }
+    // 处理子流程的布局
 
     protected void handleSubProcess(FlowElement flowElement) {
         BpmnAutoLayout bpmnAutoLayout = new BpmnAutoLayout(bpmnModel);
@@ -228,6 +236,7 @@ public class BpmnAutoLayout {
         Object subProcessVertex = graph.insertVertex(cellParent, flowElement.getId(), "", 0, 0, subProcessWidth + 2 * subProcessMargin, subProcessHeight + 2 * subProcessMargin);
         generatedVertices.put(flowElement.getId(), subProcessVertex);
     }
+    // 处理边界事件的布局
 
     protected void handleBoundaryEvents() {
         for (BoundaryEvent boundaryEvent : boundaryEvents) {
@@ -251,6 +260,7 @@ public class BpmnAutoLayout {
             generatedVertices.put(boundaryEvent.getId(), boundaryPort);
         }
     }
+    // 处理顺序流的布局
 
     protected void handleSequenceFlow() {
 
@@ -289,6 +299,7 @@ public class BpmnAutoLayout {
             generatedSequenceFlowEdges.put(sequenceFlow.getId(), sequenceFlowEdge);
         }
     }
+    // 处理关联的布局
 
     protected void handleAssociations() {
 
@@ -340,6 +351,7 @@ public class BpmnAutoLayout {
         Object eventVertex = graph.insertVertex(cellParent, flowElement.getId(), "", 0, 0, eventSize, eventSize, STYLE_EVENT);
         generatedVertices.put(flowElement.getId(), eventVertex);
     }
+    // 创建实例
 
     protected void createGatewayVertex(FlowElement flowElement) {
         // Add styling for gateways if needed
@@ -361,6 +373,7 @@ public class BpmnAutoLayout {
         generateSequenceFlowDiagramInterchangeElements();
         generateAssociationDiagramInterchangeElements();
     }
+    // 遍历处理集合元素
 
     protected void generateActivityDiagramInterchangeElements() {
         for (String flowElementId : generatedVertices.keySet()) {
@@ -378,6 +391,7 @@ public class BpmnAutoLayout {
             }
         }
     }
+    // 遍历处理集合元素
 
     protected void generateSequenceFlowDiagramInterchangeElements() {
         for (String sequenceFlowId : generatedSequenceFlowEdges.keySet()) {
@@ -423,6 +437,7 @@ public class BpmnAutoLayout {
             createDiagramInterchangeInformation(handledFlowElements.get(sequenceFlowId), optimizeEdgePoints(points));
         }
     }
+    // 遍历处理集合元素
 
     protected void generateAssociationDiagramInterchangeElements() {
         for (String associationId : generatedAssociationEdges.keySet()) {
@@ -471,6 +486,7 @@ public class BpmnAutoLayout {
 
         return optimizedPointsList;
     }
+    // 创建实例
 
     protected GraphicInfo createDiagramInterchangeInformation(FlowElement flowElement, int x, int y, int width, int height) {
         GraphicInfo graphicInfo = new GraphicInfo();
@@ -483,6 +499,7 @@ public class BpmnAutoLayout {
 
         return graphicInfo;
     }
+    // 创建实例
 
     protected void createDiagramInterchangeInformation(BaseElement element, List<mxPoint> waypoints) {
         List<GraphicInfo> graphicInfoForWaypoints = new ArrayList<>();
@@ -509,6 +526,7 @@ public class BpmnAutoLayout {
             }
         }
     }
+    // 递归执行处理
 
     protected void translateNestedSubprocessElements(SubProcess subProcess) {
 

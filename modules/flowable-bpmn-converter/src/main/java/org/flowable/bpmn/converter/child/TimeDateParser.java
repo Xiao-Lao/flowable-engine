@@ -27,6 +27,7 @@ public class TimeDateParser extends BaseChildElementParser {
     public String getElementName() {
         return ATTRIBUTE_TIMER_DATE;
     }
+    // 解析时间日期内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

@@ -47,6 +47,7 @@ public class TextAnnotationXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_TEXT_ANNOTATION;
     }
+    // 解析文本注解的XML属性和子元素，构建对应的模型对象
 
     @Override
     protected BaseElement convertXMLToElement(XMLStreamReader xtr, BpmnModel model) throws Exception {
@@ -56,12 +57,14 @@ public class TextAnnotationXMLConverter extends BaseBpmnXMLConverter {
         parseChildElements(getXMLElementName(), textAnnotation, childParserMap, model, xtr);
         return textAnnotation;
     }
+    // 输出文本注解特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
         TextAnnotation textAnnotation = (TextAnnotation) element;
         writeDefaultAttribute(ATTRIBUTE_TEXTFORMAT, textAnnotation.getTextFormat(), xtw);
     }
+    // 输出文本注解特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {

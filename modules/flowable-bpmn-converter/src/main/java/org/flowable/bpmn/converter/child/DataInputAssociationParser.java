@@ -29,6 +29,7 @@ public class DataInputAssociationParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_INPUT_ASSOCIATION;
     }
+    // 解析DataInput关联内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

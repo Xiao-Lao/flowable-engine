@@ -20,6 +20,7 @@ import org.flowable.bpmn.model.BpmnModel;
 import org.flowable.bpmn.model.DataStore;
 
 public class DataStoreExport implements BpmnXMLConstants {
+    // 将数据存储写入XML输出流
 
     public static void writeDataStores(BpmnModel model, XMLStreamWriter xtw) throws Exception {
 

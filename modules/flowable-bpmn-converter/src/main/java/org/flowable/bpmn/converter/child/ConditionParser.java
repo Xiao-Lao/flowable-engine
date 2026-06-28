@@ -27,6 +27,7 @@ public class ConditionParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_CONDITION;
     }
+    // 解析条件内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
@@ -37,6 +38,7 @@ public class ConditionParser extends BaseChildElementParser {
         conditionalEventDefinition.setConditionLanguage(xtr.getAttributeValue(null, ATTRIBUTE_SCRIPT_LANGUAGE));
         conditionalEventDefinition.setConditionExpression(xtr.getElementText().trim());
     }
+    // 判断是否接受处理指定的XML元素
 
     @Override
     public boolean accepts(BaseElement element) {

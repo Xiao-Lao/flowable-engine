@@ -36,6 +36,7 @@ public class SequenceFlowXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_SEQUENCE_FLOW;
     }
+    // 解析顺序流的XML属性和子元素，构建对应的模型对象
 
     @Override
     protected BaseElement convertXMLToElement(XMLStreamReader xtr, BpmnModel model) throws Exception {
@@ -49,6 +50,7 @@ public class SequenceFlowXMLConverter extends BaseBpmnXMLConverter {
 
         return sequenceFlow;
     }
+    // 输出顺序流特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
@@ -59,6 +61,7 @@ public class SequenceFlowXMLConverter extends BaseBpmnXMLConverter {
             writeDefaultAttribute(ATTRIBUTE_FLOW_SKIP_EXPRESSION, sequenceFlow.getSkipExpression(), xtw);
         }
     }
+    // 输出顺序流特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {

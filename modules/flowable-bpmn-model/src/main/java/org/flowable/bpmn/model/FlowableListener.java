@@ -129,6 +129,7 @@ public class FlowableListener extends BaseElement implements HasScriptInfo {
     public void setScriptInfo(ScriptInfo scriptInfo) {
         this.scriptInfo = scriptInfo;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public FlowableListener clone() {
@@ -136,6 +137,7 @@ public class FlowableListener extends BaseElement implements HasScriptInfo {
         clone.setValues(this);
         return clone;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(FlowableListener otherListener) {
         super.setValues(otherListener);

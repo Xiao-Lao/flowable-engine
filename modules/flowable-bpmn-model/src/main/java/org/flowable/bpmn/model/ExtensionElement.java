@@ -62,6 +62,7 @@ public class ExtensionElement extends BaseElement {
     public Map<String, List<ExtensionElement>> getChildElements() {
         return childElements;
     }
+    // 添加子元素并注册到映射表
 
     public void addChildElement(ExtensionElement childElement) {
         if (childElement != null && StringUtils.isNotEmpty(childElement.getName())) {
@@ -77,6 +78,7 @@ public class ExtensionElement extends BaseElement {
     public void setChildElements(Map<String, List<ExtensionElement>> childElements) {
         this.childElements = childElements;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public ExtensionElement clone() {
@@ -84,6 +86,7 @@ public class ExtensionElement extends BaseElement {
         clone.setValues(this);
         return clone;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(ExtensionElement otherElement) {
         super.setValues(otherElement);

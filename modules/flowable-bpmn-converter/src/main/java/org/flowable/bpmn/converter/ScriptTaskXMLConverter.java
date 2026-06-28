@@ -62,6 +62,7 @@ public class ScriptTaskXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_TASK_SCRIPT;
     }
+    // 解析脚本任务的XML属性和子元素，构建对应的模型对象
 
     @Override
     @SuppressWarnings("unchecked")
@@ -90,6 +91,7 @@ public class ScriptTaskXMLConverter extends BaseBpmnXMLConverter {
 
         return scriptTask;
     }
+    // 输出脚本任务特有的XML属性
 
     @Override
     @SuppressWarnings("unchecked")
@@ -106,6 +108,7 @@ public class ScriptTaskXMLConverter extends BaseBpmnXMLConverter {
         BpmnXMLUtil.writeCustomAttributes(scriptTask.getAttributes().values(), xtw, defaultElementAttributes,
                 defaultActivityAttributes, defaultScriptTaskAttributes);
     }
+    // 将扩展子元素写入XML
 
     @Override
     protected boolean writeExtensionChildElements(BaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
@@ -115,6 +118,7 @@ public class ScriptTaskXMLConverter extends BaseBpmnXMLConverter {
                 scriptTask.getInParameters(), didWriteExtensionStartElement, xtw);
         return didWriteExtensionStartElement;
     }
+    // 输出脚本任务特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {

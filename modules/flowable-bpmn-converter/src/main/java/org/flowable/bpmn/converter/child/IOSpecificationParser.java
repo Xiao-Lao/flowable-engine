@@ -32,6 +32,7 @@ public class IOSpecificationParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_IOSPECIFICATION;
     }
+    // 解析IO规范内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
@@ -88,6 +89,7 @@ public class IOSpecificationParser extends BaseChildElementParser {
             ((Activity) parentElement).setIoSpecification(ioSpecification);
         }
     }
+    // 从XML中解析ItemSubjectRef的值
 
     protected String parseItemSubjectRef(String itemSubjectRef, BpmnModel model) {
         String result = null;

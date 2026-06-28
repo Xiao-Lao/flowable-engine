@@ -28,6 +28,7 @@ import org.slf4j.LoggerFactory;
 public class ParticipantParser implements BpmnXMLConstants {
 
     protected static final Logger LOGGER = LoggerFactory.getLogger(ParticipantParser.class.getName());
+    // 解析参与者的XML内容并设置到模型对象
 
     public void parse(XMLStreamReader xtr, BpmnModel model) throws Exception {
 

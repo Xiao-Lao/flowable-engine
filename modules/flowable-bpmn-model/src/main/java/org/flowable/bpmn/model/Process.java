@@ -130,10 +130,12 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
             return findFlowElementInList(flowElementId);
         }
     }
+    // 查找以指定元素为源端的所有关联
 
     public List<Association> findAssociationsWithSourceRefRecursive(String sourceRef) {
         return findAssociationsWithSourceRefRecursive(this, sourceRef);
     }
+    // 递归查找以指定元素为源端的所有关联（含子流程内的）
 
     protected List<Association> findAssociationsWithSourceRefRecursive(FlowElementsContainer flowElementsContainer, String sourceRef) {
         List<Association> associations = new ArrayList<>();
@@ -152,10 +154,12 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
         }
         return associations;
     }
+    // 查找以指定元素为目标端的所有关联
 
     public List<Association> findAssociationsWithTargetRefRecursive(String targetRef) {
         return findAssociationsWithTargetRefRecursive(this, targetRef);
     }
+    // 递归查找以指定元素为目标端的所有关联（含子流程内的）
 
     protected List<Association> findAssociationsWithTargetRefRecursive(FlowElementsContainer flowElementsContainer, String targetRef) {
         List<Association> associations = new ArrayList<>();
@@ -181,6 +185,7 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
     public FlowElementsContainer getFlowElementsContainer(String flowElementId) {
         return getFlowElementsContainer(this, flowElementId);
     }
+    // 递归查找指定元素所属的直接父容器
 
     protected FlowElementsContainer getFlowElementsContainer(FlowElementsContainer flowElementsContainer, String flowElementId) {
         for (FlowElement flowElement : flowElementsContainer.getFlowElements()) {
@@ -195,6 +200,7 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
         }
         return null;
     }
+    // 在当前层级元素列表中按ID线性查找
 
     protected FlowElement findFlowElementInList(String flowElementId) {
         for (FlowElement f : flowElementList) {
@@ -209,6 +215,7 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
     public Collection<FlowElement> getFlowElements() {
         return flowElementList;
     }
+    // 添加流程元素到当前容器，同时设置父容器引用并注册到映射表
 
     @Override
     public void addFlowElement(FlowElement element) {
@@ -216,6 +223,7 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
         element.setParentContainer(this);
         addFlowElementToMap(element);
     }
+    // 将流程元素按ID注册到快速查找映射表
 
     @Override
     public void addFlowElementToMap(FlowElement element) {
@@ -223,6 +231,7 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
             flowElementMap.put(element.getId(), element);
         }
     }
+    // 从容器中移除指定流程元素并清理映射表
 
     @Override
     public void removeFlowElement(String elementId) {
@@ -232,6 +241,7 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
             flowElementMap.remove(element.getId());
         }
     }
+    // 仅从映射表中移除元素引用（不删除元素本身）
 
     @Override
     public void removeFlowElementFromMap(String elementId) {
@@ -239,6 +249,7 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
             flowElementMap.remove(elementId);
         }
     }
+    // 按条件查找工件
 
     @Override
     public Artifact getArtifact(String id) {
@@ -261,12 +272,14 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
     public Map<String, Artifact> getArtifactMap() {
         return artifactMap;
     }
+    // 添加工件并注册到映射表
 
     @Override
     public void addArtifact(Artifact artifact) {
         artifactList.add(artifact);
         addArtifactToMap(artifact);
     }
+    // 将工件按ID注册到映射表
     
     @Override
     public void addArtifactToMap(Artifact artifact) {
@@ -274,6 +287,7 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
             artifactMap.put(artifact.getId(), artifact);
         }
     }
+    // 从容器中移除指定工件
 
     @Override
     public void removeArtifact(String artifactId) {
@@ -306,10 +320,12 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
     public void setEventListeners(List<EventListener> eventListeners) {
         this.eventListeners = eventListeners;
     }
+    // 在当前容器中查找指定类型的所有流程元素
 
     public <FlowElementType extends FlowElement> List<FlowElementType> findFlowElementsOfType(Class<FlowElementType> type) {
         return findFlowElementsOfType(type, true);
     }
+    // 在当前容器中查找指定类型的所有流程元素
 
     @SuppressWarnings("unchecked")
     public <FlowElementType extends FlowElement> List<FlowElementType> findFlowElementsOfType(Class<FlowElementType> type, boolean goIntoSubprocesses) {
@@ -327,10 +343,12 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
         }
         return foundFlowElements;
     }
+    // 递归查找匹配的元素
 
     public <FlowElementType extends FlowElement> List<FlowElementType> findFlowElementsInSubProcessOfType(SubProcess subProcess, Class<FlowElementType> type) {
         return findFlowElementsInSubProcessOfType(subProcess, type, true);
     }
+    // 递归查找匹配的元素
 
     @SuppressWarnings("unchecked")
     public <FlowElementType extends FlowElement> List<FlowElementType> findFlowElementsInSubProcessOfType(SubProcess subProcess, Class<FlowElementType> type, boolean goIntoSubprocesses) {
@@ -348,10 +366,12 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
         }
         return foundFlowElements;
     }
+    // 递归查找匹配的元素
 
     public FlowElementsContainer findParent(FlowElement childElement) {
         return findParent(childElement, this);
     }
+    // 递归查找匹配的元素
 
     public FlowElementsContainer findParent(FlowElement childElement, FlowElementsContainer flowElementsContainer) {
         for (FlowElement flowElement : flowElementsContainer.getFlowElements()) {
@@ -367,6 +387,7 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
         }
         return null;
     }
+    // 深拷贝当前对象，确保修改副本不影响原始定义
 
     @Override
     public Process clone() {
@@ -374,6 +395,7 @@ public class Process extends BaseElement implements FlowElementsContainer, HasEx
         clone.setValues(this);
         return clone;
     }
+    // 从另一个同类型对象复制所有属性值到当前对象
 
     public void setValues(Process otherElement) {
         super.setValues(otherElement);

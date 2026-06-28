@@ -29,6 +29,7 @@ import org.slf4j.LoggerFactory;
 public class InterfaceParser implements BpmnXMLConstants {
 
     protected static final Logger LOGGER = LoggerFactory.getLogger(InterfaceParser.class.getName());
+    // 解析接口的XML内容并设置到模型对象
 
     public void parse(XMLStreamReader xtr, BpmnModel model) throws Exception {
 
@@ -77,6 +78,7 @@ public class InterfaceParser implements BpmnXMLConstants {
 
         model.getInterfaces().add(interfaceObject);
     }
+    // 从XML中解析消息Ref的值
 
     protected String parseMessageRef(String messageRef, BpmnModel model) {
         String result = null;

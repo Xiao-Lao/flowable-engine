@@ -26,6 +26,7 @@ import org.flowable.bpmn.model.Process;
  * @author Frederik Heremans
  */
 public class FlowableEventListenerParser extends BaseChildElementParser {
+    // 解析Flowable事件监听器内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

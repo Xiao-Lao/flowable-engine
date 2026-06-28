@@ -32,11 +32,13 @@ public class FormPropertyParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_FORMPROPERTY;
     }
+    // 判断是否接受处理指定的XML元素
 
     @Override
     public boolean accepts(BaseElement element) {
         return ((element instanceof UserTask) || (element instanceof StartEvent));
     }
+    // 解析表单属性内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

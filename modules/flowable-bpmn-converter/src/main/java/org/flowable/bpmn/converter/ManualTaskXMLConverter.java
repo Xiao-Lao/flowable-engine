@@ -34,6 +34,7 @@ public class ManualTaskXMLConverter extends BaseBpmnXMLConverter {
     protected String getXMLElementName() {
         return ELEMENT_TASK_MANUAL;
     }
+    // 解析手动任务的XML属性和子元素，构建对应的模型对象
 
     @Override
     @SuppressWarnings("unchecked")
@@ -46,10 +47,12 @@ public class ManualTaskXMLConverter extends BaseBpmnXMLConverter {
         parseChildElements(getXMLElementName(), manualTask, model, xtr);
         return manualTask;
     }
+    // 输出手动任务特有的XML属性
 
     @Override
     protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
     }
+    // 输出手动任务特有的XML子元素
 
     @Override
     protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {

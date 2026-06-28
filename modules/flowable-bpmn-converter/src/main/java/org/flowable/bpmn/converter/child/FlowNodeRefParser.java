@@ -27,6 +27,7 @@ public class FlowNodeRefParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_FLOWNODE_REF;
     }
+    // 解析流程节点Ref内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {

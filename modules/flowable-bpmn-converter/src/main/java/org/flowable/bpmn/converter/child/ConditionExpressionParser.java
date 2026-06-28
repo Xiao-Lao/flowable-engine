@@ -27,6 +27,7 @@ public class ConditionExpressionParser extends BaseChildElementParser {
     public String getElementName() {
         return ELEMENT_FLOW_CONDITION;
     }
+    // 解析条件表达式内的子元素
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
