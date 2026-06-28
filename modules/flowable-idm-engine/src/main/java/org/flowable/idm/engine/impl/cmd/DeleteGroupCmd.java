@@ -31,6 +31,7 @@ public class DeleteGroupCmd implements Command<Void>, Serializable {
         this.groupId = groupId;
     }
 
+    // 执行删除组命令
     @Override
     public Void execute(CommandContext commandContext) {
         if (groupId == null) {

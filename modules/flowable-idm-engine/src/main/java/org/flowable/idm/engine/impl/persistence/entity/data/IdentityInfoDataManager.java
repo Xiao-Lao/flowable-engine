@@ -22,12 +22,16 @@ import org.flowable.idm.engine.impl.persistence.entity.IdentityInfoEntity;
  */
 public interface IdentityInfoDataManager extends DataManager<IdentityInfoEntity> {
 
+    // 查询身份信息详情
     List<IdentityInfoEntity> findIdentityInfoDetails(String identityInfoId);
 
+    // 查询身份信息
     List<IdentityInfoEntity> findIdentityInfoByUserId(String userId);
 
+    // 查询身份信息
     IdentityInfoEntity findUserInfoByUserIdAndKey(String userId, String key);
 
+    // 查询身份信息
     List<String> findUserInfoKeysByUserIdAndType(String userId, String type);
 
 }

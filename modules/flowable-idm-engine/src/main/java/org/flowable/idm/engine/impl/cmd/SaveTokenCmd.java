@@ -39,6 +39,7 @@ public class SaveTokenCmd implements Command<Void>, Serializable {
         this.idmEngineConfiguration = idmEngineConfiguration;
     }
 
+    // 执行保存令牌命令，持久化令牌信息
     @Override
     public Void execute(CommandContext commandContext) {
         if (token == null) {

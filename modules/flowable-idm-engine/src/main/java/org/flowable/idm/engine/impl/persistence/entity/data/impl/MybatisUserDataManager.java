@@ -37,22 +37,26 @@ public class MybatisUserDataManager extends AbstractIdmDataManager<UserEntity> i
         return UserEntityImpl.class;
     }
 
+    // 创建新的用户实例
     @Override
     public UserEntity create() {
         return new UserEntityImpl();
     }
 
     @SuppressWarnings("unchecked")
+    // 查询用户
     @Override
     public List<User> findUserByQueryCriteria(UserQueryImpl query) {
         return getDbSqlSession().selectList("selectUserByQueryCriteria", query, getManagedEntityClass());
     }
 
+    // 查询用户
     @Override
     public long findUserCountByQueryCriteria(UserQueryImpl query) {
         return (Long) getDbSqlSession().selectOne("selectUserCountByQueryCriteria", query);
     }
 
+    // 按权限ID查询用户
     @Override
     @SuppressWarnings("unchecked")
     public List<User> findUsersByPrivilegeId(String privilegeId) {
@@ -60,11 +64,13 @@ public class MybatisUserDataManager extends AbstractIdmDataManager<UserEntity> i
     }
 
     @SuppressWarnings("unchecked")
+    // 查询用户
     @Override
     public List<User> findUsersByNativeQuery(Map<String, Object> parameterMap) {
         return getDbSqlSession().selectListWithRawParameter("selectUserByNativeQuery", parameterMap);
     }
 
+    // 查询用户
     @Override
     public long findUserCountByNativeQuery(Map<String, Object> parameterMap) {
         return (Long) getDbSqlSession().selectOne("selectUserCountByNativeQuery", parameterMap);

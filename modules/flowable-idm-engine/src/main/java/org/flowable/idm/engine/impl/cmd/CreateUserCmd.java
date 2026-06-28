@@ -30,6 +30,7 @@ public class CreateUserCmd implements Command<User>, Serializable {
 
     protected String userId;
 
+    // 构造并初始化CreateUserCmd
     public CreateUserCmd(String userId) {
         if (userId == null) {
             throw new FlowableIllegalArgumentException("userId is null");
@@ -37,6 +38,7 @@ public class CreateUserCmd implements Command<User>, Serializable {
         this.userId = userId;
     }
 
+    // 执行创建用户命令，返回新用户实例
     @Override
     public User execute(CommandContext commandContext) {
         return CommandContextUtil.getUserEntityManager(commandContext).createNewUser(userId);

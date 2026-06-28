@@ -29,6 +29,7 @@ public class MembershipEntityManagerImpl
         super(idmEngineConfiguration, membershipDataManager);
     }
 
+    // 创建用户与组的成员关系
     @Override
     public void createMembership(String userId, String groupId) {
         MembershipEntity membershipEntity = create();
@@ -42,6 +43,7 @@ public class MembershipEntityManagerImpl
         }
     }
 
+    // 删除用户与组的成员关系
     @Override
     public void deleteMembership(String userId, String groupId) {
         dataManager.deleteMembership(userId, groupId);
@@ -51,11 +53,13 @@ public class MembershipEntityManagerImpl
         }
     }
 
+    // 按组ID删除所有成员关系
     @Override
     public void deleteMembershipByGroupId(String groupId) {
         dataManager.deleteMembershipByGroupId(groupId);
     }
 
+    // 按用户ID删除所有成员关系
     @Override
     public void deleteMembershipByUserId(String userId) {
         dataManager.deleteMembershipByUserId(userId);

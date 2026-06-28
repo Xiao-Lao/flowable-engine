@@ -35,6 +35,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 @ExtendWith(PluggableFlowableIdmExtension.class)
 public abstract class PluggableFlowableIdmTestCase extends AbstractFlowableIdmTestCase {
 
+    // 创建测试用组
     protected Group createGroup(String id, String name, String type) {
         Group group = idmIdentityService.newGroup(id);
         group.setName(name);

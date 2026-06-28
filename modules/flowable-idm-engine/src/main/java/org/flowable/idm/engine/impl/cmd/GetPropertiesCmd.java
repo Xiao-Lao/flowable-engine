@@ -30,6 +30,7 @@ public class GetPropertiesCmd implements Command<Map<String, String>>, Serializa
 
     private static final long serialVersionUID = 1L;
 
+    // 执行获取引擎属性命令
     @Override
     public Map<String, String> execute(CommandContext commandContext) {
         List<IdmPropertyEntity> propertyEntities = CommandContextUtil.getPropertyEntityManager(commandContext).findAll();

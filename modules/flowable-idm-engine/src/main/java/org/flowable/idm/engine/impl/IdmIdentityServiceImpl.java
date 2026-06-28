@@ -72,66 +72,79 @@ public class IdmIdentityServiceImpl extends CommonEngineServiceImpl<IdmEngineCon
         super(idmEngineConfiguration);
     }
     
+    // 创建新组实例
     @Override
     public Group newGroup(String groupId) {
         return commandExecutor.execute(new CreateGroupCmd(groupId));
     }
 
+    // 创建新用户实例
     @Override
     public User newUser(String userId) {
         return commandExecutor.execute(new CreateUserCmd(userId));
     }
 
+    // 保存组信息
     @Override
     public void saveGroup(Group group) {
         commandExecutor.execute(new SaveGroupCmd(group, configuration));
     }
 
+    // 保存用户信息
     @Override
     public void saveUser(User user) {
         commandExecutor.execute(new SaveUserCmd(user, configuration));
     }
 
+    // 更新用户密码
     @Override
     public void updateUserPassword(User user) {
         commandExecutor.execute(new UpdateUserPasswordCmd(user));
     }
 
+    // 创建用户查询对象
     @Override
     public UserQuery createUserQuery() {
         return commandExecutor.execute(new CreateUserQueryCmd());
     }
 
+    // 创建原生SQL用户查询对象
     @Override
     public NativeUserQuery createNativeUserQuery() {
         return new NativeUserQueryImpl(commandExecutor);
     }
 
+    // 创建组查询对象
     @Override
     public GroupQuery createGroupQuery() {
         return commandExecutor.execute(new CreateGroupQueryCmd());
     }
 
+    // 创建原生SQL组查询对象
     @Override
     public NativeGroupQuery createNativeGroupQuery() {
         return new NativeGroupQueryImpl(commandExecutor);
     }
 
+    // 创建用户与组的成员关系
     @Override
     public void createMembership(String userId, String groupId) {
         commandExecutor.execute(new CreateMembershipCmd(userId, groupId));
     }
 
+    // 删除组
     @Override
     public void deleteGroup(String groupId) {
         commandExecutor.execute(new DeleteGroupCmd(groupId));
     }
 
+    // 删除用户与组的成员关系
     @Override
     public void deleteMembership(String userId, String groupId) {
         commandExecutor.execute(new DeleteMembershipCmd(userId, groupId));
     }
 
+    // 验证用户密码是否正确
     @Override
     public boolean checkPassword(String userId, String password) {
         return commandExecutor.execute(new CheckPassword(userId, password));
@@ -142,31 +155,37 @@ public class IdmIdentityServiceImpl extends CommonEngineServiceImpl<IdmEngineCon
         Authentication.setAuthenticatedUserId(authenticatedUserId);
     }
 
+    // 删除用户
     @Override
     public void deleteUser(String userId) {
         commandExecutor.execute(new DeleteUserCmd(userId));
     }
 
+    // 创建新令牌实例
     @Override
     public Token newToken(String tokenId) {
         return commandExecutor.execute(new CreateTokenCmd(tokenId));
     }
 
+    // 保存令牌信息
     @Override
     public void saveToken(Token token) {
         commandExecutor.execute(new SaveTokenCmd(token, configuration));
     }
 
+    // 删除令牌
     @Override
     public void deleteToken(String tokenId) {
         commandExecutor.execute(new DeleteTokenCmd(tokenId));
     }
 
+    // 创建令牌查询对象
     @Override
     public TokenQuery createTokenQuery() {
         return commandExecutor.execute(new CreateTokenQueryCmd());
     }
 
+    // 创建原生SQL令牌查询对象
     @Override
     public NativeTokenQuery createNativeTokenQuery() {
         return new NativeTokenQueryImpl(commandExecutor);
@@ -197,31 +216,37 @@ public class IdmIdentityServiceImpl extends CommonEngineServiceImpl<IdmEngineCon
         commandExecutor.execute(new SetUserInfoCmd(userId, key, value));
     }
 
+    // 删除用户扩展信息
     @Override
     public void deleteUserInfo(String userId, String key) {
         commandExecutor.execute(new DeleteUserInfoCmd(userId, key));
     }
 
+    // 创建新权限
     @Override
     public Privilege createPrivilege(String name) {
         return commandExecutor.execute(new CreatePrivilegeCmd(name, configuration));
     }
 
+    // 添加用户权限映射
     @Override
     public void addUserPrivilegeMapping(String privilegeId, String userId) {
         commandExecutor.execute(new AddPrivilegeMappingCmd(privilegeId, userId, null, configuration));
     }
 
+    // 删除用户权限映射
     @Override
     public void deleteUserPrivilegeMapping(String privilegeId, String userId) {
         commandExecutor.execute(new DeletePrivilegeMappingCmd(privilegeId, userId, null));
     }
 
+    // 添加组权限映射
     @Override
     public void addGroupPrivilegeMapping(String privilegeId, String groupId) {
         commandExecutor.execute(new AddPrivilegeMappingCmd(privilegeId, null, groupId, configuration));
     }
 
+    // 删除组权限映射
     @Override
     public void deleteGroupPrivilegeMapping(String privilegeId, String groupId) {
         commandExecutor.execute(new DeletePrivilegeMappingCmd(privilegeId, null, groupId));
@@ -232,11 +257,13 @@ public class IdmIdentityServiceImpl extends CommonEngineServiceImpl<IdmEngineCon
         return commandExecutor.execute(new GetPrivilegeMappingsByPrivilegeIdCmd(privilegeId));
     }
 
+    // 删除权限
     @Override
     public void deletePrivilege(String id) {
         commandExecutor.execute(new DeletePrivilegeCmd(id));
     }
 
+    // 创建权限查询对象
     @Override
     public PrivilegeQuery createPrivilegeQuery() {
         return commandExecutor.execute(new CreatePrivilegeQueryCmd());

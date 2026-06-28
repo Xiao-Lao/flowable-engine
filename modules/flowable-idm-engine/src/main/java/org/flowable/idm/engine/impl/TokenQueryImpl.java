@@ -204,6 +204,7 @@ public class TokenQueryImpl extends AbstractQuery<TokenQuery, Token> implements 
         return CommandContextUtil.getTokenEntityManager(commandContext).findTokenCountByQueryCriteria(this);
     }
 
+    // 执行列表查询
     @Override
     public List<Token> executeList(CommandContext commandContext) {
         return CommandContextUtil.getTokenEntityManager(commandContext).findTokenByQueryCriteria(this);

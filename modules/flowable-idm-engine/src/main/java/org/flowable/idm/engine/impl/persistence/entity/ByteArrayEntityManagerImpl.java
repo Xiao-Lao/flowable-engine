@@ -30,11 +30,13 @@ public class ByteArrayEntityManagerImpl
         super(idmEngineConfiguration, byteArrayDataManager);
     }
 
+    // 查询所有记录
     @Override
     public List<IdmByteArrayEntity> findAll() {
         return dataManager.findAll();
     }
 
+    // 删除字节数组
     @Override
     public void deleteByteArrayById(String byteArrayEntityId) {
         dataManager.deleteByteArrayNoRevisionCheck(byteArrayEntityId);

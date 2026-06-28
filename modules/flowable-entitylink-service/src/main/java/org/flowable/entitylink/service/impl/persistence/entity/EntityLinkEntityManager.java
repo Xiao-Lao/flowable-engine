@@ -23,12 +23,16 @@ import org.flowable.entitylink.api.InternalEntityLinkQuery;
  */
 public interface EntityLinkEntityManager extends EntityManager<EntityLinkEntity> {
 
+    // 查询与指定实体共享相同根作用域的实体关联
     List<EntityLink> findEntityLinksWithSameRootScopeForScopeIdAndScopeType(String scopeId, String scopeType, String linkType);
     
+    // 创建实体关联实例
     InternalEntityLinkQuery<EntityLinkEntity> createInternalEntityLinkQuery();
 
+    // 删除实体关联
     void deleteEntityLinksByScopeIdAndScopeType(String scopeId, String scopeType);
 
+    // 按根作用域ID和类型删除实体关联
     void deleteEntityLinksByRootScopeIdAndType(String scopeId, String scopeType);
     
 }

@@ -25,19 +25,25 @@ import org.flowable.idm.engine.impl.TokenQueryImpl;
  */
 public interface TokenEntityManager extends EntityManager<TokenEntity> {
 
+    // 创建令牌实例
     Token createNewToken(String tokenId);
 
     void updateToken(Token updatedToken);
 
     boolean isNewToken(Token token);
 
+    // 查询令牌
     List<Token> findTokenByQueryCriteria(TokenQueryImpl query);
 
+    // 查询令牌
     long findTokenCountByQueryCriteria(TokenQueryImpl query);
 
+    // 创建令牌实例
     TokenQuery createNewTokenQuery();
 
+    // 查询令牌
     List<Token> findTokensByNativeQuery(Map<String, Object> parameterMap);
 
+    // 查询令牌
     long findTokenCountByNativeQuery(Map<String, Object> parameterMap);
 }

@@ -22,8 +22,10 @@ import org.flowable.idm.engine.impl.persistence.entity.IdmByteArrayEntity;
  */
 public interface ByteArrayDataManager extends DataManager<IdmByteArrayEntity> {
 
+    // 查询所有记录
     List<IdmByteArrayEntity> findAll();
 
+    // 删除字节数组（不检查版本号）
     void deleteByteArrayNoRevisionCheck(String byteArrayEntityId);
 
 }

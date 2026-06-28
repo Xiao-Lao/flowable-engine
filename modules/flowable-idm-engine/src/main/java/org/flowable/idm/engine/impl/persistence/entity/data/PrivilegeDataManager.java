@@ -25,12 +25,16 @@ import org.flowable.idm.engine.impl.persistence.entity.PrivilegeEntity;
  */
 public interface PrivilegeDataManager extends DataManager<PrivilegeEntity> {
 
+    // 查询权限
     List<Privilege> findPrivilegeByQueryCriteria(PrivilegeQueryImpl query);
 
+    // 查询权限
     long findPrivilegeCountByQueryCriteria(PrivilegeQueryImpl query);
 
+    // 查询权限
     List<Privilege> findPrivilegeByNativeQuery(Map<String, Object> parameterMap);
 
+    // 查询权限
     long findPrivilegeCountByNativeQuery(Map<String, Object> parameterMap);
 
 }

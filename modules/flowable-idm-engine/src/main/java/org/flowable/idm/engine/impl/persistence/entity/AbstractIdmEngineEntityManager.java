@@ -31,6 +31,7 @@ public abstract class AbstractIdmEngineEntityManager<EntityImpl extends Entity, 
         super(idmEngineConfiguration, dataManager);
     }
 
+    // 创建实例
     @Override
     protected FlowableEntityEvent createEntityEvent(FlowableEngineEventType eventType, Entity entity) {
         FlowableIdmEventType idmEventType = switch (eventType) {

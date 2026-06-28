@@ -25,14 +25,19 @@ import org.flowable.idm.engine.impl.persistence.entity.UserEntity;
  */
 public interface UserDataManager extends DataManager<UserEntity> {
 
+    // 查询用户
     List<User> findUserByQueryCriteria(UserQueryImpl query);
 
+    // 查询用户
     long findUserCountByQueryCriteria(UserQueryImpl query);
 
+    // 按权限ID查询用户
     List<User> findUsersByPrivilegeId(String privilegeId);
 
+    // 查询用户
     List<User> findUsersByNativeQuery(Map<String, Object> parameterMap);
 
+    // 查询用户
     long findUserCountByNativeQuery(Map<String, Object> parameterMap);
 
 }

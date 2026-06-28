@@ -29,6 +29,7 @@ public final class ClearTextPasswordEncoder implements PasswordEncoder {
         return INSTANCE;
     }
 
+    // 明文编码（不加密，直接返回原始密码）
     @Override
     public String encode(CharSequence rawPassword, PasswordSalt passwordSalt) {
         return (null == rawPassword) ? null : rawPassword.toString();

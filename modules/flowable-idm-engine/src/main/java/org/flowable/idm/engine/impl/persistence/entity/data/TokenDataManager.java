@@ -25,11 +25,15 @@ import org.flowable.idm.engine.impl.persistence.entity.TokenEntity;
  */
 public interface TokenDataManager extends DataManager<TokenEntity> {
 
+    // 查询令牌
     List<Token> findTokenByQueryCriteria(TokenQueryImpl query);
 
+    // 查询令牌
     long findTokenCountByQueryCriteria(TokenQueryImpl query);
 
+    // 查询令牌
     List<Token> findTokensByNativeQuery(Map<String, Object> parameterMap);
 
+    // 查询令牌
     long findTokenCountByNativeQuery(Map<String, Object> parameterMap);
 }

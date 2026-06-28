@@ -56,6 +56,7 @@ public class IdmManagementServiceImpl extends CommonEngineServiceImpl<IdmEngineC
         return commandExecutor.execute(new GetTableMetaDataCmd(tableName, configuration.getEngineCfgKey()));
     }
 
+    // 创建分页表查询对象
     @Override
     public TablePageQuery createTablePageQuery() {
         return new TablePageQueryImpl(commandExecutor, configuration);
@@ -77,6 +78,7 @@ public class IdmManagementServiceImpl extends CommonEngineServiceImpl<IdmEngineC
         });
     }
 
+    // 执行自定义SQL
     public <MapperType, ResultType> ResultType executeCustomSql(CustomSqlExecution<MapperType, ResultType> customSqlExecution) {
         Class<MapperType> mapperClass = customSqlExecution.getMapperClass();
         return commandExecutor.execute(new ExecuteCustomSqlCmd<>(mapperClass, customSqlExecution));

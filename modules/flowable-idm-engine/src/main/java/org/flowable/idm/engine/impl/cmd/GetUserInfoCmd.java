@@ -34,6 +34,7 @@ public class GetUserInfoCmd implements Command<String>, Serializable {
         this.key = key;
     }
 
+    // 执行获取用户信息命令
     @Override
     public String execute(CommandContext commandContext) {
         IdentityInfoEntity identityInfo = CommandContextUtil.getIdentityInfoEntityManager(commandContext).findUserInfoByUserIdAndKey(userId, key);

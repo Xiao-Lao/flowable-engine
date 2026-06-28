@@ -22,14 +22,18 @@ import org.flowable.common.engine.impl.persistence.entity.EntityManager;
  */
 public interface IdentityInfoEntityManager extends EntityManager<IdentityInfoEntity> {
 
+    // 查询身份信息
     IdentityInfoEntity findUserInfoByUserIdAndKey(String userId, String key);
 
+    // 查询身份信息
     List<String> findUserInfoKeysByUserIdAndType(String userId, String type);
 
+    // 查询身份信息
     List<IdentityInfoEntity> findIdentityInfoByUserId(String userId);
 
     void updateUserInfo(String userId, String userPassword, String type, String key, String value, String accountPassword, Map<String, String> accountDetails);
 
+    // 删除身份信息
     void deleteUserInfoByUserIdAndKey(String userId, String key);
 
 }

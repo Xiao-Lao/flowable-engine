@@ -26,16 +26,19 @@ public class PrivilegeMappingEntityManagerImpl
         super(idmEngineConfiguration, privilegeMappingDataManager);
     }
 
+    // 按权限ID删除所有权限映射
     @Override
     public void deleteByPrivilegeId(String privilegeId) {
         dataManager.deleteByPrivilegeId(privilegeId);
     }
 
+    // 按权限ID和用户ID删除权限映射
     @Override
     public void deleteByPrivilegeIdAndUserId(String privilegeId, String userId) {
         dataManager.deleteByPrivilegeIdAndUserId(privilegeId, userId);
     }
 
+    // 按权限ID和组ID删除权限映射
     @Override
     public void deleteByPrivilegeIdAndGroupId(String privilegeId, String groupId) {
         dataManager.deleteByPrivilegeIdAndGroupId(privilegeId, groupId);

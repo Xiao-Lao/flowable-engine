@@ -41,6 +41,7 @@ public class SaveUserCmd implements Command<Void>, Serializable {
         this.idmEngineConfiguration = idmEngineConfiguration;
     }
 
+    // 执行保存用户命令，持久化用户信息并处理密码加密
     @Override
     public Void execute(CommandContext commandContext) {
         if (user == null) {

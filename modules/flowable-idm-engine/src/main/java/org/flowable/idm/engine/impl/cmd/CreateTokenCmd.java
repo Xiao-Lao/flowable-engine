@@ -30,6 +30,7 @@ public class CreateTokenCmd implements Command<Token>, Serializable {
 
     protected String tokenId;
 
+    // 构造并初始化CreateTokenCmd
     public CreateTokenCmd(String tokenId) {
         if (tokenId == null) {
             throw new FlowableIllegalArgumentException("tokenId is null");
@@ -37,6 +38,7 @@ public class CreateTokenCmd implements Command<Token>, Serializable {
         this.tokenId = tokenId;
     }
 
+    // 执行创建令牌命令，返回新令牌实例
     @Override
     public Token execute(CommandContext commandContext) {
         return CommandContextUtil.getTokenEntityManager(commandContext).createNewToken(tokenId);

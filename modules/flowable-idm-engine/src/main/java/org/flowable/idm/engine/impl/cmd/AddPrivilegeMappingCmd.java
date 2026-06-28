@@ -38,6 +38,7 @@ public class AddPrivilegeMappingCmd implements Command<Void>, Serializable {
         this.idmEngineConfiguration = idmEngineConfiguration;
     }
 
+    // 执行添加权限映射命令，将权限分配给用户或组
     @Override
     public Void execute(CommandContext commandContext) {
         PrivilegeMappingEntityManager privilegeMappingEntityManager = idmEngineConfiguration.getPrivilegeMappingEntityManager();

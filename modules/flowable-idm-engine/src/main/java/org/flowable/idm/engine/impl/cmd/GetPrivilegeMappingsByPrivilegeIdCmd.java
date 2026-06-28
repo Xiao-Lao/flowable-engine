@@ -31,6 +31,7 @@ public class GetPrivilegeMappingsByPrivilegeIdCmd implements Command<List<Privil
 
     protected String privilegeId;
 
+    // 构造并初始化GetPrivilegeMappingsByPrivilegeIdCmd
     public GetPrivilegeMappingsByPrivilegeIdCmd(String privilegeId) {
         if (privilegeId == null) {
             throw new FlowableIllegalArgumentException("privilegeId is null");
@@ -38,6 +39,7 @@ public class GetPrivilegeMappingsByPrivilegeIdCmd implements Command<List<Privil
         this.privilegeId = privilegeId;
     }
 
+    // 执行按权限ID查询权限映射命令
     @Override
     public List<PrivilegeMapping> execute(CommandContext commandContext) {
         return CommandContextUtil.getPrivilegeMappingEntityManager(commandContext).getPrivilegeMappingsByPrivilegeId(privilegeId);

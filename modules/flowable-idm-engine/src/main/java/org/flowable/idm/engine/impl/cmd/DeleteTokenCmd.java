@@ -31,6 +31,7 @@ public class DeleteTokenCmd implements Command<Void>, Serializable {
         this.tokenId = tokenId;
     }
 
+    // 执行删除令牌命令
     @Override
     public Void execute(CommandContext commandContext) {
         if (tokenId == null) {

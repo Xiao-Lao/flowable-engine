@@ -36,6 +36,7 @@ public class GroupEntityManagerImpl
         super(idmEngineConfiguration, groupDataManager);
     }
 
+    // 创建组实例
     @Override
     public Group createNewGroup(String groupId) {
         GroupEntity groupEntity = dataManager.create();
@@ -44,6 +45,7 @@ public class GroupEntityManagerImpl
         return groupEntity;
     }
 
+    // 删除实体并触发事件通知
     @Override
     public void delete(String groupId) {
         GroupEntity group = dataManager.findById(groupId);
@@ -60,31 +62,37 @@ public class GroupEntityManagerImpl
         }
     }
 
+    // 创建组实例
     @Override
     public GroupQuery createNewGroupQuery() {
         return new GroupQueryImpl(getCommandExecutor());
     }
 
+    // 查询组
     @Override
     public List<Group> findGroupByQueryCriteria(GroupQueryImpl query) {
         return dataManager.findGroupByQueryCriteria(query);
     }
 
+    // 查询组
     @Override
     public long findGroupCountByQueryCriteria(GroupQueryImpl query) {
         return dataManager.findGroupCountByQueryCriteria(query);
     }
 
+    // 查询组
     @Override
     public List<Group> findGroupsByUser(String userId) {
         return dataManager.findGroupsByUser(userId);
     }
 
+    // 查询组
     @Override
     public List<Group> findGroupsByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findGroupsByNativeQuery(parameterMap);
     }
 
+    // 查询组
     @Override
     public long findGroupCountByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findGroupCountByNativeQuery(parameterMap);
@@ -95,6 +103,7 @@ public class GroupEntityManagerImpl
         return ((GroupEntity) group).getRevision() == 0;
     }
 
+    // 按权限ID查询组
     @Override
     public List<Group> findGroupsByPrivilegeId(String privilegeId) {
         return dataManager.findGroupsByPrivilegeId(privilegeId);

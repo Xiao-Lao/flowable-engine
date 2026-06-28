@@ -42,6 +42,7 @@ public class SetUserInfoCmd implements Command<Object>, Serializable {
         this.value = value;
     }
 
+    // 执行设置用户信息命令
     @Override
     public Object execute(CommandContext commandContext) {
         CommandContextUtil.getIdentityInfoEntityManager(commandContext).updateUserInfo(userId, userPassword, type, key, value, accountPassword, accountDetails);

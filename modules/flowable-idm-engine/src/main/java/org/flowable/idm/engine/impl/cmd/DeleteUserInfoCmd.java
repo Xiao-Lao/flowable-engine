@@ -33,6 +33,7 @@ public class DeleteUserInfoCmd implements Command<Object>, Serializable {
         this.key = key;
     }
 
+    // 执行删除用户信息命令
     @Override
     public String execute(CommandContext commandContext) {
         CommandContextUtil.getIdentityInfoEntityManager(commandContext).deleteUserInfoByUserIdAndKey(userId, key);

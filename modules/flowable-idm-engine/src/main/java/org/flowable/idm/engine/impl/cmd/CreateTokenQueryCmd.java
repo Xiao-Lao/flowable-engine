@@ -27,6 +27,7 @@ public class CreateTokenQueryCmd implements Command<TokenQuery>, Serializable {
 
     private static final long serialVersionUID = 1L;
 
+    // 执行创建令牌查询对象命令
     @Override
     public TokenQuery execute(CommandContext commandContext) {
         return CommandContextUtil.getTokenEntityManager(commandContext).createNewTokenQuery();

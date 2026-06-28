@@ -30,6 +30,7 @@ public class ExecuteCustomSqlCmd<Mapper, ResultType> implements Command<ResultTy
         this.customSqlExecution = customSqlExecution;
     }
 
+    // 执行自定义SQL命令
     @Override
     public ResultType execute(CommandContext commandContext) {
         Mapper mapper = CommandContextUtil.getDbSqlSession(commandContext).getSqlSession().getMapper(mapperClass);

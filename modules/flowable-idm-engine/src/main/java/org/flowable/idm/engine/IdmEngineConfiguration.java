@@ -127,30 +127,37 @@ public class IdmEngineConfiguration extends AbstractBuildableEngineConfiguration
     protected PasswordEncoder passwordEncoder;
     protected PasswordSalt passwordSalt;
 
+    // 使用默认资源路径创建IDM引擎配置
     public static IdmEngineConfiguration createIdmEngineConfigurationFromResourceDefault() {
         return createIdmEngineConfigurationFromResource("flowable.idm.cfg.xml", "idmEngineConfiguration");
     }
 
+    // 从指定资源路径创建IDM引擎配置
     public static IdmEngineConfiguration createIdmEngineConfigurationFromResource(String resource) {
         return createIdmEngineConfigurationFromResource(resource, "idmEngineConfiguration");
     }
 
+    // 从指定资源路径创建IDM引擎配置
     public static IdmEngineConfiguration createIdmEngineConfigurationFromResource(String resource, String beanName) {
         return (IdmEngineConfiguration) BeansConfigurationHelper.parseEngineConfigurationFromResource(resource, beanName);
     }
 
+    // 从输入流创建IDM引擎配置
     public static IdmEngineConfiguration createIdmEngineConfigurationFromInputStream(InputStream inputStream) {
         return createIdmEngineConfigurationFromInputStream(inputStream, "idmEngineConfiguration");
     }
 
+    // 从输入流创建IDM引擎配置
     public static IdmEngineConfiguration createIdmEngineConfigurationFromInputStream(InputStream inputStream, String beanName) {
         return (IdmEngineConfiguration) BeansConfigurationHelper.parseEngineConfigurationFromInputStream(inputStream, beanName);
     }
 
+    // 创建独立模式的IDM引擎配置
     public static IdmEngineConfiguration createStandaloneIdmEngineConfiguration() {
         return new StandaloneIdmEngineConfiguration();
     }
 
+    // 创建独立内存模式的IDM引擎配置
     public static IdmEngineConfiguration createStandaloneInMemIdmEngineConfiguration() {
         return new StandaloneInMemIdmEngineConfiguration();
     }
@@ -166,6 +173,7 @@ public class IdmEngineConfiguration extends AbstractBuildableEngineConfiguration
         return new IdmEngineImpl(this);
     }
 
+    // 创建引擎构建后的回调处理器
     @Override
     protected Consumer<IdmEngine> createPostEngineBuildConsumer() {
         return new IdmEnginePostEngineBuildConsumer();
@@ -212,6 +220,7 @@ public class IdmEngineConfiguration extends AbstractBuildableEngineConfiguration
         initEventDispatcher();
     }
 
+    // 创建数据库Schema管理器
     @Override
     protected SchemaManager createEngineSchemaManager() {
         return new IdmDbSchemaManager();
@@ -260,6 +269,7 @@ public class IdmEngineConfiguration extends AbstractBuildableEngineConfiguration
         }
     }
 
+    // 初始化实体管理器
     @Override
     public void initEntityManagers() {
         super.initEntityManagers();
@@ -314,11 +324,13 @@ public class IdmEngineConfiguration extends AbstractBuildableEngineConfiguration
         return new DbSqlSessionFactory(usePrefixId);
     }
 
+    // 初始化数据库实体表映射配置
     @Override
     protected void initDbSqlSessionFactoryEntitySettings() {
         defaultInitDbSqlSessionFactoryEntitySettings(EntityDependencyOrder.INSERT_ORDER, EntityDependencyOrder.DELETE_ORDER, EntityDependencyOrder.IMMUTABLE_ENTITIES);
     }
 
+    // 初始化密码编码器
     public void initPasswordEncoder() {
         if (passwordEncoder == null) {
             passwordEncoder = ClearTextPasswordEncoder.getInstance();
@@ -341,6 +353,7 @@ public class IdmEngineConfiguration extends AbstractBuildableEngineConfiguration
         initCommandExecutor();
     }
 
+    // 初始化命令拦截器链
     @Override
     public void initCommandInterceptors() {
         if (commandInterceptors == null) {
@@ -380,6 +393,7 @@ public class IdmEngineConfiguration extends AbstractBuildableEngineConfiguration
         return getResourceAsStream(DEFAULT_MYBATIS_MAPPING_FILE);
     }
 
+    // 初始化事件分发器
     @Override
     public void initEventDispatcher() {
         if (this.eventDispatcher == null) {

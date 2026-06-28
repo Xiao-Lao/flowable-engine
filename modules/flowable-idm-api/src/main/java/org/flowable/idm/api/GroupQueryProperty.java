@@ -35,6 +35,7 @@ public class GroupQueryProperty implements QueryProperty {
 
     private String name;
 
+    // 构造并初始化GroupQueryProperty
     public GroupQueryProperty(String name) {
         this.name = name;
         properties.put(name, this);

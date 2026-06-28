@@ -45,6 +45,7 @@ public abstract class IdmTestHelper {
         return idmEngine;
     }
 
+    // 关闭所有IDM引擎实例
     public static void closeIdmEngines() {
         for (IdmEngine idmEngine : idmEngines.values()) {
             idmEngine.close();
