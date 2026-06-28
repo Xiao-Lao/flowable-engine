@@ -30,6 +30,7 @@ import org.flowable.task.service.impl.persistence.entity.TaskEntity;
  */
 public class FormHandlerHelper {
 
+    // 获取表单处理器
     public StartFormHandler getStartFormHandler(CommandContext commandContext, ProcessDefinition processDefinition) {
         StartFormHandler startFormHandler = new DefaultStartFormHandler();
         org.flowable.bpmn.model.Process process = ProcessDefinitionUtil.getProcess(processDefinition.getId());
@@ -49,6 +50,7 @@ public class FormHandlerHelper {
 
     }
 
+    // 获取任务表单
     public TaskFormHandler getTaskFormHandlder(String processDefinitionId, String taskId) {
         org.flowable.bpmn.model.Process process = ProcessDefinitionUtil.getProcess(processDefinitionId);
         FlowElement flowElement = process.getFlowElement(taskId, true);

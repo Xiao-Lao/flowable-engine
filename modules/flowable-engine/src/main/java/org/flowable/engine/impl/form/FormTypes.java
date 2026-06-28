@@ -31,10 +31,12 @@ public class FormTypes {
     protected Map<String, AbstractFormType> formTypes = new HashMap<>();
     protected boolean lenientDateParsing;
 
+    // 添加表单
     public void addFormType(AbstractFormType formType) {
         formTypes.put(formType.getName(), formType);
     }
 
+    // 解析表单属性
     public AbstractFormType parseFormPropertyType(FormProperty formProperty) {
         AbstractFormType formType = null;
 

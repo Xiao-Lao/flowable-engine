@@ -40,6 +40,7 @@ public class FormPropertyHandler implements Serializable {
     protected Expression variableExpression;
     protected Expression defaultExpression;
 
+    // 创建表单属性
     public FormProperty createFormProperty(ExecutionEntity execution) {
         FormPropertyImpl formProperty = new FormPropertyImpl(this);
         Object modelValue = null;
@@ -75,6 +76,7 @@ public class FormPropertyHandler implements Serializable {
         return formProperty;
     }
 
+    // 提交表单属性
     public void submitFormProperty(ExecutionEntity execution, Map<String, String> properties) {
         if (!isWritable && properties.containsKey(id)) {
             throw new FlowableException("form property '" + id + "' is not writable");
