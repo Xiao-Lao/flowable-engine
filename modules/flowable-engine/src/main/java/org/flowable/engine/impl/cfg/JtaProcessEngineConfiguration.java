@@ -30,6 +30,7 @@ public class JtaProcessEngineConfiguration extends ProcessEngineConfigurationImp
         this.transactionsExternallyManaged = true;
     }
 
+    // 创建拦截器
     @Override
     public CommandInterceptor createTransactionInterceptor() {
         if (transactionManager == null) {
@@ -39,6 +40,7 @@ public class JtaProcessEngineConfiguration extends ProcessEngineConfigurationImp
         return new JtaTransactionInterceptor(transactionManager);
     }
 
+    // 初始化工厂
     @Override
     public void initTransactionContextFactory() {
         if (transactionContextFactory == null) {
