@@ -60,6 +60,7 @@ public class AsyncLeaveJobHandler implements JobHandler {
         return TYPE;
     }
 
+    // 执行核心处理逻辑
     @Override
     public void execute(JobEntity job, String configuration, VariableScope variableScope, CommandContext commandContext) {
         ExecutionEntity executionEntity = (ExecutionEntity) variableScope;
@@ -89,6 +90,7 @@ public class AsyncLeaveJobHandler implements JobHandler {
 
     }
 
+    // 判断是否顺序流
     protected boolean isAsyncLeaveWithSpecificSequenceFlow( JsonNode jobConfigurationJson ) {
         return jobConfigurationJson.size() > 1; // a leave through a flow node has only one entry in the JSON. The leave through a sequence flow has more.
     }
@@ -144,6 +146,7 @@ public class AsyncLeaveJobHandler implements JobHandler {
         return sequenceFlow;
     }
 
+    // 创建配置
     public static String createJobConfiguration(ProcessEngineConfiguration processEngineConfiguration, boolean evaluateConditions) {
         ObjectMapper objectMapper = processEngineConfiguration.getObjectMapper();
         ObjectNode objectNode = objectMapper.createObjectNode();

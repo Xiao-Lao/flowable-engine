@@ -25,12 +25,14 @@ public abstract class TimerChangeProcessDefinitionSuspensionStateJobHandler impl
 
     private static final String JOB_HANDLER_CFG_INCLUDE_PROCESS_INSTANCES = "includeProcessInstances";
 
+    // 创建配置
     public static String createJobHandlerConfiguration(boolean includeProcessInstances) {
         ObjectNode jsonNode = CommandContextUtil.getProcessEngineConfiguration().getObjectMapper().createObjectNode();
         jsonNode.put(JOB_HANDLER_CFG_INCLUDE_PROCESS_INSTANCES, includeProcessInstances);
         return jsonNode.toString();
     }
 
+    // 获取流程实例
     public static boolean getIncludeProcessInstances(JsonNode configNode) {
         if (configNode.has(JOB_HANDLER_CFG_INCLUDE_PROCESS_INSTANCES)) {
             return configNode.get(JOB_HANDLER_CFG_INCLUDE_PROCESS_INSTANCES).asBoolean();
