@@ -25,6 +25,7 @@ package org.flowable.engine.delegate;
  */
 public interface JavaDelegate {
 
+    // 执行委托逻辑 - 引擎在流程执行到此节点时回调
     void execute(DelegateExecution execution);
 
 }

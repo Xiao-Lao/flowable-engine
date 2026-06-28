@@ -17,5 +17,6 @@ package org.flowable.engine.repository;
  */
 public interface InternalProcessDefinitionLocalizationManager {
 
+    // 对流程定义执行本地化处理，填充对应语言的名称和描述
     void localize(ProcessDefinition processDefinition, String locale, boolean withLocalizationFallback);
 }

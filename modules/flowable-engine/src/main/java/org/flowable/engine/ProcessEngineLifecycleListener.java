@@ -25,11 +25,13 @@ public interface ProcessEngineLifecycleListener extends EngineLifecycleListener 
 
     @Override
     default void onEngineBuilt(Engine engine) {
+        // 流程引擎构建完成时的回调
         onProcessEngineBuilt((ProcessEngine) engine);
     }
 
     @Override
     default void onEngineClosed(Engine engine) {
+        // 流程引擎关闭时的回调
         onProcessEngineClosed((ProcessEngine) engine);
     }
 
@@ -39,6 +41,7 @@ public interface ProcessEngineLifecycleListener extends EngineLifecycleListener 
      * @param processEngine
      *            engine that was built
      */
+    // 流程引擎构建完成时的回调
     void onProcessEngineBuilt(ProcessEngine processEngine);
 
     /**
@@ -47,6 +50,7 @@ public interface ProcessEngineLifecycleListener extends EngineLifecycleListener 
      * @param processEngine
      *            engine that was closed
      */
+    // 流程引擎关闭时的回调
     void onProcessEngineClosed(ProcessEngine processEngine);
 
 }

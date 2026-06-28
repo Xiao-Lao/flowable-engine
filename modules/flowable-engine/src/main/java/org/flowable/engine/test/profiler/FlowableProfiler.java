@@ -34,6 +34,7 @@ public class FlowableProfiler implements EngineConfigurator {
         return INSTANCE;
     }
 
+    // 在引擎初始化前注入性能分析拦截器和自定义SQL会话工厂
     @Override
     public void beforeInit(AbstractEngineConfiguration engineConfiguration) {
 
@@ -56,6 +57,7 @@ public class FlowableProfiler implements EngineConfigurator {
         return 0;
     }
 
+    // 重置性能分析器状态
     public void reset() {
         if (currentProfileSession != null) {
             stopCurrentProfileSession();
@@ -64,11 +66,13 @@ public class FlowableProfiler implements EngineConfigurator {
         this.profileSessions.clear();
     }
 
+    // 开始一个新的性能分析会话
     public void startProfileSession(String name) {
         currentProfileSession = new ProfileSession(name);
         profileSessions.add(currentProfileSession);
     }
 
+    // 停止当前性能分析会话并记录结束时间
     public void stopCurrentProfileSession() {
         currentProfileSession.setEndTime(new Date());
         currentProfileSession = null;

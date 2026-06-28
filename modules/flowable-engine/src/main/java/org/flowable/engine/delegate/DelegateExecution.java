@@ -173,6 +173,7 @@ public interface DelegateExecution extends VariableScope {
     /**
      * Inactivates this execution. This is useful for example in a join: the execution still exists, but it is not longer active.
      */
+    // 将当前执行实例标记为非活跃状态（用于并行网关合并等场景）
     void inactivate();
 
     /**

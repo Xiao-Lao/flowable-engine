@@ -66,6 +66,7 @@ public abstract class ProcessEngines {
      * Initializes all process engines that can be found on the classpath for resources <code>flowable.cfg.xml</code> (plain Flowable style configuration) and for resources
      * <code>flowable-context.xml</code> (Spring style configuration).
      */
+    // 初始化所有流程引擎 - 扫描classpath中的配置文件并构建引擎实例
     public static synchronized void init() {
         if (!isInitialized()) {
             if (processEngines == null) {
@@ -89,6 +90,7 @@ public abstract class ProcessEngines {
             }
             for (URL resource : configUrls) {
                 LOGGER.info("Initializing process engine using configuration '{}'", resource);
+                // 从指定资源URL初始化流程引擎
                 initProcessEngineFromResource(resource);
             }
 
@@ -129,6 +131,7 @@ public abstract class ProcessEngines {
      * Registers the given process engine. No {@link EngineInfo} will be available for this process engine. An engine that is registered will be closed when the {@link ProcessEngines#destroy()} is
      * called.
      */
+    // 注册一个流程引擎实例到全局注册表
     public static void registerProcessEngine(ProcessEngine processEngine) {
         processEngines.put(processEngine.getName(), processEngine);
     }
@@ -136,10 +139,12 @@ public abstract class ProcessEngines {
     /**
      * Unregisters the given process engine.
      */
+    // 从全局注册表中注销指定的流程引擎实例
     public static void unregister(ProcessEngine processEngine) {
         processEngines.remove(processEngine.getName());
     }
 
+    // 从指定资源URL初始化流程引擎
     private static EngineInfo initProcessEngineFromResource(URL resourceUrl) {
         EngineInfo processEngineInfo = processEngineInfosByResourceUrl.get(resourceUrl.toString());
         // if there is an existing process engine info
@@ -209,8 +214,10 @@ public abstract class ProcessEngines {
      * @param processEngineName
      *            is the name of the process engine or null for the default process engine.
      */
+    // 根据名称获取指定的流程引擎实例
     public static ProcessEngine getProcessEngine(String processEngineName) {
         if (!isInitialized()) {
+            // 初始化所有流程引擎 - 扫描classpath中的配置文件并构建引擎实例
             init();
         }
         return processEngines.get(processEngineName);
@@ -219,6 +226,7 @@ public abstract class ProcessEngines {
     /**
      * retries to initialize a process engine that previously failed.
      */
+    // 重试初始化之前失败的流程引擎
     public static EngineInfo retry(String resourceUrl) {
         LOGGER.debug("retying initializing of resource {}", resourceUrl);
         try {
@@ -238,6 +246,7 @@ public abstract class ProcessEngines {
     /**
      * closes all process engines. This method should be called when the server shuts down.
      */
+    // 销毁所有已注册的流程引擎实例，释放资源
     public static synchronized void destroy() {
         if (isInitialized()) {
             Map<String, ProcessEngine> engines = new HashMap<>(processEngines);

@@ -50,9 +50,11 @@ public interface TaskService {
      * 
      * The returned task is transient and must be saved with {@link #saveTask(Task)} 'manually'.
      */
+    // 创建一个不关联流程实例的独立任务，需调用saveTask手动持久化
     Task newTask();
 
     /** create a new task with a user defined task id */
+    // 创建一个不关联流程实例的独立任务，需调用saveTask手动持久化
     Task newTask(String taskId);
 
     /**
@@ -60,6 +62,7 @@ public interface TaskService {
      * 
      * @return task builder
      */
+    // 创建任务构建器，用于灵活配置和创建任务
     TaskBuilder createTaskBuilder();
 
     /**
@@ -67,6 +70,7 @@ public interface TaskService {
      *
      * @return task completion builder
      */
+    // 创建任务完成构建器，用于灵活配置任务完成参数
     TaskCompletionBuilder createTaskCompletionBuilder();
     
     /**
@@ -76,6 +80,7 @@ public interface TaskService {
      * @param task
      *            the task, cannot be null.
      */
+    // 保存或更新任务到持久化存储
     void saveTask(Task task);
 
     /**
@@ -84,6 +89,7 @@ public interface TaskService {
      *
      * @param taskList the list of task instances, cannot be null.
      */
+    // 批量保存或更新任务到持久化存储
     void bulkSaveTasks(Collection<Task> taskList);
 
     /**
@@ -96,6 +102,7 @@ public interface TaskService {
      * @throws FlowableException
      *             when an error occurs while deleting the task or in case the task is part of a running process.
      */
+    // 删除指定任务，可选是否级联删除历史数据
     void deleteTask(String taskId);
 
     /**
@@ -108,6 +115,7 @@ public interface TaskService {
      * @throws FlowableException
      *             when an error occurs while deleting the tasks or in case one of the tasks is part of a running process.
      */
+    // 批量删除任务，可选是否级联删除历史数据
     void deleteTasks(Collection<String> taskIds);
 
     /**
@@ -122,6 +130,7 @@ public interface TaskService {
      * @throws FlowableException
      *             when an error occurs while deleting the task or in case the task is part of a running process.
      */
+    // 删除指定任务，可选是否级联删除历史数据
     void deleteTask(String taskId, boolean cascade);
 
     /**
@@ -136,6 +145,7 @@ public interface TaskService {
      * @throws FlowableException
      *             when an error occurs while deleting the tasks or in case one of the tasks is part of a running process.
      */
+    // 批量删除任务，可选是否级联删除历史数据
     void deleteTasks(Collection<String> taskIds, boolean cascade);
 
     /**
@@ -150,6 +160,7 @@ public interface TaskService {
      * @throws FlowableException
      *             when an error occurs while deleting the task or in case the task is part of a running process
      */
+    // 删除指定任务，可选是否级联删除历史数据
     void deleteTask(String taskId, String deleteReason);
 
     /**
@@ -164,6 +175,7 @@ public interface TaskService {
      * @throws FlowableException
      *             when an error occurs while deleting the tasks or in case one of the tasks is part of a running process.
      */
+    // 批量删除任务，可选是否级联删除历史数据
     void deleteTasks(Collection<String> taskIds, String deleteReason);
 
     /**
@@ -179,6 +191,7 @@ public interface TaskService {
      * @throws org.flowable.common.engine.api.FlowableTaskAlreadyClaimedException
      *             when the task is already claimed by another user
      */
+    // 认领任务 - 将指定用户设为任务办理人，已被他人认领时抛异常
     void claim(String taskId, String userId);
 
     /**
@@ -189,6 +202,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task doesn't exist.
      */
+    // 取消认领任务 - 将任务恢复为未认领状态
     void unclaim(String taskId);
     
     /**
@@ -201,6 +215,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task doesn't exist.
      */
+    // 将任务状态变更为进行中
     void startProgress(String taskId, String userId);
     
     /**
@@ -213,6 +228,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task doesn't exist.
      */
+    // 挂起任务，暂停任务的处理
     void suspendTask(String taskId, String userId);
     
     /**
@@ -225,6 +241,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task doesn't exist.
      */
+    // 激活已挂起的任务，恢复任务处理
     void activateTask(String taskId, String userId);
 
     /**
@@ -238,6 +255,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task exists with the given id.
      */
+    // 委派任务给另一个用户，设置委派状态为PENDING
     void delegateTask(String taskId, String userId);
 
     /**
@@ -249,6 +267,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task exists with the given id.
      */
+    // 完成委派任务的处理 - 将委派状态从PENDING变为RESOLVED
     void resolveTask(String taskId);
 
     /**
@@ -260,11 +279,13 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             When no task exists with the given id.
      */
+    // 完成委派任务的处理 - 将委派状态从PENDING变为RESOLVED
     void resolveTask(String taskId, Map<String, Object> variables);
 
     /**
      * Similar to {@link #resolveTask(String, Map)}, but allows to set transient variables too.
      */
+    // 完成委派任务的处理 - 将委派状态从PENDING变为RESOLVED
     void resolveTask(String taskId, Map<String, Object> variables, Map<String, Object> transientVariables);
 
     /**
@@ -277,6 +298,7 @@ public interface TaskService {
      * @throws FlowableException
      *             when this task is {@link DelegationState#PENDING} delegation.
      */
+    // 完成任务 - 标记任务执行成功并推进流程
     void complete(String taskId);
     
     /**
@@ -291,6 +313,7 @@ public interface TaskService {
      * @throws FlowableException
      *             when this task is {@link DelegationState#PENDING} delegation.
      */
+    // 完成任务 - 标记任务执行成功并推进流程
     void complete(String taskId, String userId);
     
     /**
@@ -303,6 +326,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task exists with the given id.
      */
+    // 完成任务 - 标记任务执行成功并推进流程
     void complete(String taskId, Map<String, Object> variables);
     
     /**
@@ -317,16 +341,19 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task exists with the given id.
      */
+    // 完成任务 - 标记任务执行成功并推进流程
     void complete(String taskId, String userId, Map<String, Object> variables);
 
     /**
      * Similar to {@link #complete(String, Map)}, but allows to set transient variables too.
      */
+    // 完成任务 - 标记任务执行成功并推进流程
     void complete(String taskId, Map<String, Object> variables, Map<String, Object> transientVariables);
     
     /**
      * Similar to {@link #complete(String, String, Map)}, but allows to set transient variables too.
      */
+    // 完成任务 - 标记任务执行成功并推进流程
     void complete(String taskId, String userId, Map<String, Object> variables, Map<String, Object> transientVariables);
 
     /**
@@ -341,6 +368,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task exists with the given id.
      */
+    // 完成任务 - 标记任务执行成功并推进流程
     void complete(String taskId, Map<String, Object> variables, boolean localScope);
     
     /**
@@ -357,6 +385,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task exists with the given id.
      */
+    // 完成任务 - 标记任务执行成功并推进流程
     void complete(String taskId, String userId, Map<String, Object> variables, boolean localScope);
 
     /**
@@ -373,6 +402,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task exists with the given id.
      */
+    // 通过表单提交完成任务，同时保存表单数据并推进流程
     void completeTaskWithForm(String taskId, String formDefinitionId, String outcome, Map<String, Object> variables);
     
     /**
@@ -482,6 +512,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task or form definition doesn't exist.
      */
+    // 获取任务关联的表单模型
     FormInfo getTaskFormModel(String taskId);
     
     /**
@@ -494,6 +525,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task or form definition doesn't exist.
      */
+    // 获取任务关联的表单模型
     FormInfo getTaskFormModel(String taskId, boolean ignoreVariables);
 
     /**
@@ -506,6 +538,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task or user doesn't exist.
      */
+    // 直接设置任务办理人，不做认领检查
     void setAssignee(String taskId, String userId);
 
     /**
@@ -518,12 +551,14 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task or user doesn't exist.
      */
+    // 设置任务的拥有者（通常是委派任务的原始办理人）
     void setOwner(String taskId, String userId);
 
     /**
      * Retrieves the {@link IdentityLink}s associated with the given task. Such an {@link IdentityLink} informs how a certain identity (eg. group or user) is associated with a certain task (eg. as
      * candidate, assignee, etc.)
      */
+    // 获取任务关联的所有身份关系（办理人、候选人等）
     List<IdentityLink> getIdentityLinksForTask(String taskId);
 
     /**
@@ -536,6 +571,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task or user doesn't exist.
      */
+    // 添加候选办理用户 - 该用户可以认领此任务
     void addCandidateUser(String taskId, String userId);
 
     /**
@@ -548,6 +584,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task or group doesn't exist.
      */
+    // 添加候选办理组 - 该组成员可以认领此任务
     void addCandidateGroup(String taskId, String groupId);
 
     /**
@@ -562,6 +599,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task or user doesn't exist.
      */
+    // 为任务添加用户身份关联（如候选人、参与者等）
     void addUserIdentityLink(String taskId, String userId, String identityLinkType);
 
     /**
@@ -576,6 +614,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task or group doesn't exist.
      */
+    // 为任务添加用户组身份关联
     void addGroupIdentityLink(String taskId, String groupId, String identityLinkType);
 
     /**
@@ -588,6 +627,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task or user doesn't exist.
      */
+    // 移除任务的候选办理用户
     void deleteCandidateUser(String taskId, String userId);
 
     /**
@@ -600,6 +640,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task or group doesn't exist.
      */
+    // 移除任务的候选办理组
     void deleteCandidateGroup(String taskId, String groupId);
 
     /**
@@ -614,6 +655,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task or user doesn't exist.
      */
+    // 删除任务上指定类型的用户身份关联
     void deleteUserIdentityLink(String taskId, String userId, String identityLinkType);
 
     /**
@@ -628,6 +670,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task or group doesn't exist.
      */
+    // 删除任务上指定类型的用户组身份关联
     void deleteGroupIdentityLink(String taskId, String groupId, String identityLinkType);
 
     /**
@@ -642,6 +685,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when the task doesn't exist.
      */
+    // 设置任务的优先级
     void setPriority(String taskId, int priority);
 
     /**
@@ -654,46 +698,55 @@ public interface TaskService {
      * @throws FlowableException
      *             when the task doesn't exist.
      */
+    // 设置任务的截止日期
     void setDueDate(String taskId, Date dueDate);
 
     /**
      * Returns a new {@link TaskQuery} that can be used to dynamically query tasks.
      */
+    // 创建任务查询对象，支持按各种条件检索任务
     TaskQuery createTaskQuery();
 
     /**
      * Returns a new {@link NativeQuery} for tasks.
      */
+    // 创建原生SQL查询对象，用于自定义SQL查询任务
     NativeTaskQuery createNativeTaskQuery();
 
     /**
      * set variable on a task. If the variable is not already existing, it will be created in the most outer scope. This means the process instance in case this task is related to an execution.
      */
+    // 设置任务所属流程实例级别的变量
     void setVariable(String taskId, String variableName, Object value);
 
     /**
      * set variables on a task. If the variable is not already existing, it will be created in the most outer scope. This means the process instance in case this task is related to an execution.
      */
+    // 批量设置任务所属流程实例级别的变量
     void setVariables(String taskId, Map<String, ? extends Object> variables);
 
     /**
      * set variable on a task. If the variable is not already existing, it will be created in the task.
      */
+    // 设置任务级别的本地变量，仅在当前任务范围可见
     void setVariableLocal(String taskId, String variableName, Object value);
 
     /**
      * set variables on a task. If the variable is not already existing, it will be created in the task.
      */
+    // 批量设置任务级别的本地变量
     void setVariablesLocal(String taskId, Map<String, ? extends Object> variables);
 
     /**
      * get a variables and search in the task scope and if available also the execution scopes.
      */
+    // 获取任务所属流程实例中指定名称的变量值
     Object getVariable(String taskId, String variableName);
 
     /**
      * get a variables and search in the task scope and if available also the execution scopes.
      */
+    // 获取任务所属流程实例中指定名称的变量值
     <T> T getVariable(String taskId, String variableName, Class<T> variableClass);
 
     /**
@@ -707,21 +760,25 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no execution is found for the given taskId.
      */
+    // 获取任务所属流程实例中指定名称的变量实例
     VariableInstance getVariableInstance(String taskId, String variableName);
 
     /**
      * checks whether or not the task has a variable defined with the given name, in the task scope and if available also the execution scopes.
      */
+    // 检查任务所属流程实例中是否存在指定名称的变量
     boolean hasVariable(String taskId, String variableName);
 
     /**
      * checks whether or not the task has a variable defined with the given name.
      */
+    // 获取任务本地范围内指定名称的变量值
     Object getVariableLocal(String taskId, String variableName);
 
     /**
      * checks whether or not the task has a variable defined with the given name.
      */
+    // 获取任务本地范围内指定名称的变量值
     <T> T getVariableLocal(String taskId, String variableName, Class<T> variableClass);
 
     /**
@@ -735,17 +792,20 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task is found for the given taskId.
      */
+    // 获取任务本地范围内的变量实例
     VariableInstance getVariableInstanceLocal(String taskId, String variableName);
 
     /**
      * checks whether or not the task has a variable defined with the given name, local task scope only.
      */
+    // 检查任务本地范围内是否存在指定名称的变量
     boolean hasVariableLocal(String taskId, String variableName);
 
     /**
      * get all variables and search in the task scope and if available also the execution scopes. If you have many variables and you only need a few, consider using
      * {@link #getVariables(String, Collection)} for better performance.
      */
+    // 获取任务所属流程实例中的所有变量
     Map<String, Object> getVariables(String taskId);
 
     /**
@@ -757,6 +817,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task is found for the given taskId.
      */
+    // 获取任务所属流程实例中的所有变量实例
     Map<String, VariableInstance> getVariableInstances(String taskId);
 
     /**
@@ -770,20 +831,24 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no taskId is found for the given taskId.
      */
+    // 获取任务所属流程实例中的所有变量实例
     Map<String, VariableInstance> getVariableInstances(String taskId, Collection<String> variableNames);
 
     /**
      * get all variables and search only in the task scope. If you have many task local variables and you only need a few, consider using {@link #getVariablesLocal(String, Collection)} for better
      * performance.
      */
+    // 获取任务本地范围内的所有变量
     Map<String, Object> getVariablesLocal(String taskId);
 
     /**
      * get values for all given variableNames and search only in the task scope.
      */
+    // 获取任务所属流程实例中的所有变量
     Map<String, Object> getVariables(String taskId, Collection<String> variableNames);
 
     /** get a variable on a task */
+    // 获取任务本地范围内的所有变量
     Map<String, Object> getVariablesLocal(String taskId, Collection<String> variableNames);
 
     /** get all variables and search only in the task scope. */
@@ -799,6 +864,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task is found for the given taskId.
      */
+    // 获取任务本地范围内的所有变量实例
     Map<String, VariableInstance> getVariableInstancesLocal(String taskId);
 
     /**
@@ -812,26 +878,31 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no taskId is found for the given taskId.
      */
+    // 获取任务本地范围内的所有变量实例
     Map<String, VariableInstance> getVariableInstancesLocal(String taskId, Collection<String> variableNames);
 
     /**
      * Removes the variable from the task. When the variable does not exist, nothing happens.
      */
+    // 移除任务所属流程实例中指定名称的变量
     void removeVariable(String taskId, String variableName);
 
     /**
      * Removes the variable from the task (not considering parent scopes). When the variable does not exist, nothing happens.
      */
+    // 移除任务本地范围内指定名称的变量
     void removeVariableLocal(String taskId, String variableName);
 
     /**
      * Removes all variables in the given collection from the task. Non existing variable names are simply ignored.
      */
+    // 批量移除任务所属流程实例中的变量
     void removeVariables(String taskId, Collection<String> variableNames);
 
     /**
      * Removes all variables in the given collection from the task (not considering parent scopes). Non existing variable names are simply ignored.
      */
+    // 批量移除任务本地范围内的变量
     void removeVariablesLocal(String taskId, Collection<String> variableNames);
 
     /**
@@ -843,6 +914,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task is found for the given taskId.
      */
+    // 获取任务所属流程中的所有数据对象
     Map<String, DataObject> getDataObjects(String taskId);
 
     /**
@@ -858,6 +930,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task is found for the given task.
      */
+    // 获取任务所属流程中的所有数据对象
     Map<String, DataObject> getDataObjects(String taskId, String locale, boolean withLocalizationFallback);
 
     /**
@@ -871,6 +944,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task is found for the given taskId.
      */
+    // 获取任务所属流程中的所有数据对象
     Map<String, DataObject> getDataObjects(String taskId, Collection<String> dataObjectNames);
 
     /**
@@ -888,6 +962,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task is found for the given task.
      */
+    // 获取任务所属流程中的所有数据对象
     Map<String, DataObject> getDataObjects(String taskId, Collection<String> dataObjectNames, String locale, boolean withLocalizationFallback);
 
     /**
@@ -902,6 +977,7 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task is found for the given taskId.
      */
+    // 获取指定名称的数据对象
     DataObject getDataObject(String taskId, String dataObject);
 
     /**
@@ -920,23 +996,29 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no task is found for the given taskId.
      */
+    // 获取指定名称的数据对象
     DataObject getDataObject(String taskId, String dataObjectName, String locale, boolean withLocalizationFallback);
 
     /** Add a comment to a task and/or process instance. */
+    // 为任务或流程实例添加评论
     Comment addComment(String taskId, String processInstanceId, String message);
 
     /** Add a comment to a task and/or process instance with a custom type. */
+    // 为任务或流程实例添加评论
     Comment addComment(String taskId, String processInstanceId, String type, String message);
     
     /** Update a comment to a task and/or process instance. */
+    // 保存或更新评论
     void saveComment(Comment comment);
 
     /**
      * Returns an individual comment with the given id. Returns null if no comment exists with the given id.
      */
+    // 获取指定ID的评论
     Comment getComment(String commentId);
 
     /** Removes all comments from the provided task and/or process instance */
+    // 删除任务或流程实例的所有评论
     void deleteComments(String taskId, String processInstanceId);
 
     /**
@@ -945,59 +1027,75 @@ public interface TaskService {
      * @throws FlowableObjectNotFoundException
      *             when no comment exists with the given id.
      */
+    // 删除指定评论
     void deleteComment(String commentId);
 
     /** The comments related to the given task. */
+    // 获取任务的所有评论
     List<Comment> getTaskComments(String taskId);
 
     /** The comments related to the given task of the given type. */
+    // 获取任务的所有评论
     List<Comment> getTaskComments(String taskId, String type);
 
     /** All comments of a given type. */
     List<Comment> getCommentsByType(String type);
 
     /** The all events related to the given task. */
+    // 获取任务的所有事件日志
     List<Event> getTaskEvents(String taskId);
 
     /**
      * Returns an individual event with the given id. Returns null if no event exists with the given id.
      */
+    // 获取指定ID的事件
     Event getEvent(String eventId);
 
     /** The comments related to the given process instance. */
+    // 获取流程实例的所有评论
     List<Comment> getProcessInstanceComments(String processInstanceId);
 
     /** The comments related to the given process instance. */
+    // 获取流程实例的所有评论
     List<Comment> getProcessInstanceComments(String processInstanceId, String type);
 
     /**
      * Add a new attachment to a task and/or a process instance and use an input stream to provide the content
      */
+    // 创建任务或流程实例的附件
     Attachment createAttachment(String attachmentType, String taskId, String processInstanceId, String attachmentName, String attachmentDescription, InputStream content);
 
     /**
      * Add a new attachment to a task and/or a process instance and use an url as the content
      */
+    // 创建任务或流程实例的附件
     Attachment createAttachment(String attachmentType, String taskId, String processInstanceId, String attachmentName, String attachmentDescription, String url);
 
     /** Update the name and description of an attachment */
+    // 更新附件的名称和描述信息
     void saveAttachment(Attachment attachment);
 
     /** Retrieve a particular attachment */
+    // 获取指定ID的附件对象
     Attachment getAttachment(String attachmentId);
 
     /** Retrieve stream content of a particular attachment */
+    // 获取附件的二进制内容
     InputStream getAttachmentContent(String attachmentId);
 
     /** The list of attachments associated to a task */
+    // 获取任务关联的所有附件
     List<Attachment> getTaskAttachments(String taskId);
 
     /** The list of attachments associated to a process instance */
+    // 获取流程实例关联的所有附件
     List<Attachment> getProcessInstanceAttachments(String processInstanceId);
 
     /** Delete an attachment */
+    // 删除指定附件
     void deleteAttachment(String attachmentId);
 
     /** The list of subtasks for this parent task */
+    // 获取指定父任务的所有子任务
     List<Task> getSubTasks(String parentTaskId);
 }

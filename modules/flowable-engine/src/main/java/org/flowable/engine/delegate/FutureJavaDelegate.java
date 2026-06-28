@@ -54,6 +54,7 @@ public interface FutureJavaDelegate<Output> {
      * @param taskInvoker the task invoker that can be used to execute expensive operation on another thread
      * @return the output data of the execution
      */
+    // 异步执行委托逻辑 - 返回CompletableFuture表示异步结果
     CompletableFuture<Output> execute(DelegateExecution execution, AsyncTaskInvoker taskInvoker);
 
     /**
@@ -64,6 +65,7 @@ public interface FutureJavaDelegate<Output> {
      * @param execution the execution to which data can be set
      * @param executionData the execution data
      */
+    // 异步执行完成后的回调 - 在流程引擎线程中处理结果并设置变量
     void afterExecution(DelegateExecution execution, Output executionData);
 
 }

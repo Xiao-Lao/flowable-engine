@@ -16,6 +16,7 @@ import java.util.List;
 
 public interface CandidateManager {
 
+    // 根据候选用户ID获取其所属的所有用户组
     List<String> getGroupsForCandidateUser(String candidateUser);
 
 }

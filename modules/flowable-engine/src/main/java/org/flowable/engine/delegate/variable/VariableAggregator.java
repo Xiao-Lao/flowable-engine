@@ -33,6 +33,7 @@ public interface VariableAggregator {
      * @param context the aggregation context
      * @return the value for the aggregated variable
      */
+    // 聚合单个子实例的变量到最终结果
     Object aggregateSingleVariable(DelegateExecution execution, VariableAggregatorContext context);
 
     /**
@@ -45,6 +46,7 @@ public interface VariableAggregator {
      * @param context the aggregation context
      * @return the aggregated value
      */
+    // 聚合所有子实例变量到最终的总览变量
     Object aggregateMultiVariables(DelegateExecution execution, List<? extends VariableInstance> instances, VariableAggregatorContext context);
 
 }

@@ -51,6 +51,7 @@ public class Mocks {
      * @param value
      *            the mock object
      */
+    // 注册Mock对象到全局注册表
     public static void register(String key, Object value) {
         getMocks().put(key, value);
     }
@@ -62,6 +63,7 @@ public class Mocks {
      *            the key of the requested object
      * @return the mock object registered under the provided key or null if there is no object for the provided key
      */
+    // 从全局注册表获取Mock对象
     public static Object get(Object key) {
         return getMocks().get(key);
     }
@@ -69,6 +71,7 @@ public class Mocks {
     /**
      * This method resets the internal map of mock objects.
      */
+    // 清空全局Mock注册表
     public static void reset() {
         if (getMocks() != null) {
             getMocks().clear();

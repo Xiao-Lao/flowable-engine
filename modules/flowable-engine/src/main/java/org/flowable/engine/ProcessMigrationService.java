@@ -23,26 +23,37 @@ import org.flowable.engine.migration.ProcessInstanceMigrationValidationResult;
  */
 public interface ProcessMigrationService {
 
+    // 创建流程实例迁移构建器，用于配置迁移方案
     ProcessInstanceMigrationBuilder createProcessInstanceMigrationBuilder();
 
+    // 从迁移文档创建流程实例迁移构建器
     ProcessInstanceMigrationBuilder createProcessInstanceMigrationBuilderFromProcessInstanceMigrationDocument(ProcessInstanceMigrationDocument document);
 
+    // 校验单个流程实例的迁移方案是否可行
     ProcessInstanceMigrationValidationResult validateMigrationForProcessInstance(String processInstanceId, ProcessInstanceMigrationDocument processInstanceMigrationDocument);
 
+    // 校验流程定义下所有实例的迁移方案是否可行
     ProcessInstanceMigrationValidationResult validateMigrationForProcessInstancesOfProcessDefinition(String processDefinitionId, ProcessInstanceMigrationDocument processInstanceMigrationDocument);
 
+    // 校验流程定义下所有实例的迁移方案是否可行
     ProcessInstanceMigrationValidationResult validateMigrationForProcessInstancesOfProcessDefinition(String processDefinitionKey, int processDefinitionVersion, String processDefinitionTenantId, ProcessInstanceMigrationDocument processInstanceMigrationDocument);
 
+    // 执行单个流程实例的迁移
     void migrateProcessInstance(String processInstanceId, ProcessInstanceMigrationDocument processInstanceMigrationDocument);
 
+    // 迁移指定流程定义下的所有流程实例
     void migrateProcessInstancesOfProcessDefinition(String processDefinitionId, ProcessInstanceMigrationDocument processInstanceMigrationDocument);
 
+    // 迁移指定流程定义下的所有流程实例
     void migrateProcessInstancesOfProcessDefinition(String processDefinitionKey, int processDefinitionVersion, String processDefinitionTenantId, ProcessInstanceMigrationDocument processInstanceMigrationDocument);
 
+    // 以批处理方式迁移指定流程定义下的所有流程实例
     Batch batchMigrateProcessInstancesOfProcessDefinition(String processDefinitionId, ProcessInstanceMigrationDocument processInstanceMigrationDocument);
 
+    // 以批处理方式迁移指定流程定义下的所有流程实例
     Batch batchMigrateProcessInstancesOfProcessDefinition(String processDefinitionKey, int processDefinitionVersion, String processDefinitionTenantId, ProcessInstanceMigrationDocument processInstanceMigrationDocument);
 
+    // 获取批量迁移的执行结果
     ProcessInstanceBatchMigrationResult getResultsOfBatchProcessInstanceMigration(String migrationBatchId);
 }
 

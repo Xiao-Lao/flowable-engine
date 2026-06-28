@@ -64,6 +64,7 @@ public interface RuntimeService {
     /**
      * Create a {@link ProcessInstanceBuilder}, that allows to set various options for starting a process instance, as an alternative to the various startProcessInstanceByXX methods.
      */
+    // 创建流程实例构建器，提供灵活的流程启动选项配置
     ProcessInstanceBuilder createProcessInstanceBuilder();
 
     /**
@@ -72,6 +73,7 @@ public interface RuntimeService {
      * @param processInstanceId
      *     id of the process instance to update, cannot be null
      */
+    // 创建流程实例更新构建器，用于修改流程实例的各种属性
     ProcessInstanceUpdateBuilder createProcessInstanceUpdateBuilder(String processInstanceId);
 
     /**
@@ -82,6 +84,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no process definition is deployed with the given key.
      */
+    // 根据流程定义key启动最新版本的流程实例
     ProcessInstance startProcessInstanceByKey(String processDefinitionKey);
 
     /**
@@ -98,6 +101,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no process definition is deployed with the given key.
      */
+    // 根据流程定义key启动最新版本的流程实例
     ProcessInstance startProcessInstanceByKey(String processDefinitionKey, String businessKey);
 
     /**
@@ -110,6 +114,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no process definition is deployed with the given key.
      */
+    // 根据流程定义key启动最新版本的流程实例
     ProcessInstance startProcessInstanceByKey(String processDefinitionKey, Map<String, Object> variables);
 
     /**
@@ -128,26 +133,31 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no process definition is deployed with the given key.
      */
+    // 根据流程定义key启动最新版本的流程实例
     ProcessInstance startProcessInstanceByKey(String processDefinitionKey, String businessKey, Map<String, Object> variables);
 
     /**
      * Similar to {@link #startProcessInstanceByKey(String)}, but using a specific tenant identifier.
      */
+    // 在指定租户下根据流程定义key启动最新版本的流程实例
     ProcessInstance startProcessInstanceByKeyAndTenantId(String processDefinitionKey, String tenantId);
 
     /**
      * Similar to {@link #startProcessInstanceByKey(String, String)}, but using a specific tenant identifier.
      */
+    // 在指定租户下根据流程定义key启动最新版本的流程实例
     ProcessInstance startProcessInstanceByKeyAndTenantId(String processDefinitionKey, String businessKey, String tenantId);
 
     /**
      * Similar to {@link #startProcessInstanceByKey(String, Map)}, but using a specific tenant identifier.
      */
+    // 在指定租户下根据流程定义key启动最新版本的流程实例
     ProcessInstance startProcessInstanceByKeyAndTenantId(String processDefinitionKey, Map<String, Object> variables, String tenantId);
 
     /**
      * Similar to {@link #startProcessInstanceByKey(String, String, Map)}, but using a specific tenant identifier.
      */
+    // 在指定租户下根据流程定义key启动最新版本的流程实例
     ProcessInstance startProcessInstanceByKeyAndTenantId(String processDefinitionKey, String businessKey, Map<String, Object> variables, String tenantId);
 
     /**
@@ -158,6 +168,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no process definition is deployed with the given key.
      */
+    // 根据流程定义ID启动指定版本的流程实例
     ProcessInstance startProcessInstanceById(String processDefinitionId);
 
     /**
@@ -174,6 +185,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no process definition is deployed with the given key.
      */
+    // 根据流程定义ID启动指定版本的流程实例
     ProcessInstance startProcessInstanceById(String processDefinitionId, String businessKey);
 
     /**
@@ -186,6 +198,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no process definition is deployed with the given key.
      */
+    // 根据流程定义ID启动指定版本的流程实例
     ProcessInstance startProcessInstanceById(String processDefinitionId, Map<String, Object> variables);
 
     /**
@@ -202,6 +215,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no process definition is deployed with the given key.
      */
+    // 根据流程定义ID启动指定版本的流程实例
     ProcessInstance startProcessInstanceById(String processDefinitionId, String businessKey, Map<String, Object> variables);
 
     /**
@@ -225,6 +239,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no process definition is deployed with the given id.
      */
+    // 通过表单提交启动流程实例，需启用表单引擎
     ProcessInstance startProcessInstanceWithForm(String processDefinitionId, String outcome, Map<String, Object> variables, String processInstanceName);
 
     /**
@@ -246,11 +261,13 @@ public interface RuntimeService {
      *     if no subscription to a message with the given name exists
      * @since 5.9
      */
+    // 通过接收消息事件启动新的流程实例
     ProcessInstance startProcessInstanceByMessage(String messageName);
 
     /**
      * Similar to {@link RuntimeService#startProcessInstanceByMessage(String)}, but with tenant context.
      */
+    // 在指定租户下通过接收消息事件启动新的流程实例
     ProcessInstance startProcessInstanceByMessageAndTenantId(String messageName, String tenantId);
 
     /**
@@ -268,11 +285,13 @@ public interface RuntimeService {
      *     if no subscription to a message with the given name exists
      * @since 5.10
      */
+    // 通过接收消息事件启动新的流程实例
     ProcessInstance startProcessInstanceByMessage(String messageName, String businessKey);
 
     /**
      * Similar to {@link RuntimeService#startProcessInstanceByMessage(String, String)}, but with tenant context.
      */
+    // 在指定租户下通过接收消息事件启动新的流程实例
     ProcessInstance startProcessInstanceByMessageAndTenantId(String messageName, String businessKey, String tenantId);
 
     /**
@@ -291,11 +310,13 @@ public interface RuntimeService {
      *     if no subscription to a message with the given name exists
      * @since 5.9
      */
+    // 通过接收消息事件启动新的流程实例
     ProcessInstance startProcessInstanceByMessage(String messageName, Map<String, Object> processVariables);
 
     /**
      * Similar to {@link #startProcessInstanceByMessage(String, Map)}, but with tenant context.
      */
+    // 在指定租户下通过接收消息事件启动新的流程实例
     ProcessInstance startProcessInstanceByMessageAndTenantId(String messageName, Map<String, Object> processVariables, String tenantId);
 
     /**
@@ -316,11 +337,13 @@ public interface RuntimeService {
      *     if no subscription to a message with the given name exists
      * @since 5.9
      */
+    // 通过接收消息事件启动新的流程实例
     ProcessInstance startProcessInstanceByMessage(String messageName, String businessKey, Map<String, Object> processVariables);
 
     /**
      * Similar to {@link #startProcessInstanceByMessage(String, String, Map)}, but with tenant context.
      */
+    // 在指定租户下通过接收消息事件启动新的流程实例
     ProcessInstance startProcessInstanceByMessageAndTenantId(String messageName, String businessKey, Map<String, Object> processVariables, String tenantId);
 
     /**
@@ -331,6 +354,7 @@ public interface RuntimeService {
      * @param processInstanceId
      *     id of process instance for which the start form should be retrieved.
      */
+    // 获取流程定义或流程实例的启动表单模型
     FormInfo getStartFormModel(String processDefinitionId, String processInstanceId);
 
     /**
@@ -343,6 +367,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no process instance is found with the given id.
      */
+    // 删除运行中的流程实例及其关联的执行数据
     void deleteProcessInstance(String processInstanceId, String deleteReason);
 
     /**
@@ -352,6 +377,7 @@ public interface RuntimeService {
      * @param deleteReason reason for deleting, can be null.
      * @throws FlowableObjectNotFoundException when no process instance is found with the given id.
      */
+    // 批量删除运行中的流程实例
     void bulkDeleteProcessInstances(Collection<String> processInstanceIds, String deleteReason);
 
     /**
@@ -362,6 +388,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution exists with the given executionId.
      */
+    // 获取指定执行实例中所有当前活跃的活动节点ID列表
     List<String> getActiveActivityIds(String executionId);
 
     /**
@@ -372,6 +399,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 向等待中的活动实例发送外部触发信号，使其继续执行
     void trigger(String executionId);
 
     /**
@@ -383,6 +411,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 异步地向等待中的活动实例发送外部触发信号
     void triggerAsync(String executionId);
 
     /**
@@ -395,6 +424,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 向等待中的活动实例发送外部触发信号，使其继续执行
     void trigger(String executionId, Map<String, Object> processVariables);
 
     /**
@@ -408,11 +438,13 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 异步地向等待中的活动实例发送外部触发信号
     void triggerAsync(String executionId, Map<String, Object> processVariables);
 
     /**
      * Similar to {@link #trigger(String, Map)}, but with an extra parameter that allows to pass transient variables.
      */
+    // 向等待中的活动实例发送外部触发信号，使其继续执行
     void trigger(String executionId, Map<String, Object> processVariables, Map<String, Object> transientVariables);
 
     /**
@@ -447,6 +479,7 @@ public interface RuntimeService {
      * @param businessKey
      *     new businessKey value
      */
+    // 更新流程实例的业务标识键
     void updateBusinessKey(String processInstanceId, String businessKey);
     
     /**
@@ -457,6 +490,7 @@ public interface RuntimeService {
      * @param businessStatus
      *     new business status value
      */
+    // 更新流程实例的业务状态
     void updateBusinessStatus(String processInstanceId, String businessStatus);
 
     /**
@@ -533,6 +567,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when the process instance doesn't exist.
      */
+    // 为流程实例添加用户身份关联（如参与者、候选人等）
     void addUserIdentityLink(String processInstanceId, String userId, String identityLinkType);
 
     /**
@@ -547,6 +582,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when the process instance or group doesn't exist.
      */
+    // 为流程实例添加用户组身份关联
     void addGroupIdentityLink(String processInstanceId, String groupId, String identityLinkType);
 
     /**
@@ -559,6 +595,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when the task or user doesn't exist.
      */
+    // 添加用户作为流程实例的参与者
     void addParticipantUser(String processInstanceId, String userId);
 
     /**
@@ -571,6 +608,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when the task or group doesn't exist.
      */
+    // 添加用户组作为流程实例的参与者
     void addParticipantGroup(String processInstanceId, String groupId);
 
     /**
@@ -583,6 +621,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when the task or user doesn't exist.
      */
+    // 移除流程实例中的指定参与用户
     void deleteParticipantUser(String processInstanceId, String userId);
 
     /**
@@ -595,6 +634,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when the task or group doesn't exist.
      */
+    // 移除流程实例中的指定参与用户组
     void deleteParticipantGroup(String processInstanceId, String groupId);
 
     /**
@@ -609,6 +649,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when the task or user doesn't exist.
      */
+    // 删除流程实例上的用户身份关联
     void deleteUserIdentityLink(String processInstanceId, String userId, String identityLinkType);
 
     /**
@@ -623,36 +664,43 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when the task or group doesn't exist.
      */
+    // 删除流程实例上的用户组身份关联
     void deleteGroupIdentityLink(String processInstanceId, String groupId, String identityLinkType);
 
     /**
      * Retrieves the {@link IdentityLink}s associated with the given process instance. Such an {@link IdentityLink} informs how a certain user is involved with a process instance.
      */
+    // 获取流程实例关联的所有身份关系（参与人、候选人等）
     List<IdentityLink> getIdentityLinksForProcessInstance(String instanceId);
 
     /**
      * Retrieves the {@link EntityLink}s associated with the given process instance.
      */
+    // 获取流程实例的子实体关联列表
     List<EntityLink> getEntityLinkChildrenForProcessInstance(String instanceId);
 
     /**
      * Retrieves all the {@link EntityLink}s associated with the same root as the given process instance.
      */
+    // 获取与流程实例共享同一根实体的所有子实体关联
     List<EntityLink> getEntityLinkChildrenWithSameRootAsProcessInstance(String instanceId);
 
     /**
      * Retrieves the {@link EntityLink}s associated with the given task.
      */
+    // 获取任务的子实体关联列表
     List<EntityLink> getEntityLinkChildrenForTask(String taskId);
 
     /**
      * Retrieves the {@link EntityLink}s where the given process instance is referenced.
      */
+    // 获取流程实例的父实体关联列表
     List<EntityLink> getEntityLinkParentsForProcessInstance(String instanceId);
 
     /**
      * Retrieves the {@link EntityLink}s where the given task is referenced.
      */
+    // 获取任务的父实体关联列表
     List<EntityLink> getEntityLinkParentsForTask(String taskId);
 
     // Variables
@@ -667,6 +715,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取流程实例中的所有变量
     Map<String, Object> getVariables(String executionId);
 
     /**
@@ -678,6 +727,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取流程实例中的所有变量实例
     Map<String, VariableInstance> getVariableInstances(String executionId);
 
     /**
@@ -699,6 +749,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取执行实例本地范围内的所有变量
     Map<String, Object> getVariablesLocal(String executionId);
 
     /**
@@ -711,6 +762,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取执行实例本地范围内的所有变量实例
     Map<String, VariableInstance> getVariableInstancesLocal(String executionId);
 
     /**
@@ -724,6 +776,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取流程实例中的所有变量
     Map<String, Object> getVariables(String executionId, Collection<String> variableNames);
 
     /**
@@ -737,6 +790,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取流程实例中的所有变量实例
     Map<String, VariableInstance> getVariableInstances(String executionId, Collection<String> variableNames);
 
     /**
@@ -750,6 +804,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取执行实例本地范围内的所有变量
     Map<String, Object> getVariablesLocal(String executionId, Collection<String> variableNames);
 
     /**
@@ -763,6 +818,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取执行实例本地范围内的所有变量实例
     Map<String, VariableInstance> getVariableInstancesLocal(String executionId, Collection<String> variableNames);
 
     /**
@@ -777,6 +833,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取流程实例中指定名称的变量值
     Object getVariable(String executionId, String variableName);
 
     /**
@@ -791,6 +848,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取流程实例中指定名称的变量实例（包含元数据）
     VariableInstance getVariableInstance(String executionId, String variableName);
 
     /**
@@ -807,17 +865,20 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取流程实例中指定名称的变量值
     <T> T getVariable(String executionId, String variableName, Class<T> variableClass);
 
     /**
      * Check whether or not this execution has variable set with the given name, Searching for the variable is done in all scopes that are visible to the given execution (including parent scopes).
      */
+    // 检查流程实例中是否存在指定名称的变量
     boolean hasVariable(String executionId, String variableName);
 
     /**
      * The variable value for an execution. Returns the value when the variable is set for the execution (and not searching parent scopes). Returns null when no variable value is found with the given
      * name or when the value is set to null.
      */
+    // 获取执行实例本地范围内指定名称的变量值
     Object getVariableLocal(String executionId, String variableName);
 
     /**
@@ -832,17 +893,20 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取执行实例本地范围内的变量实例
     VariableInstance getVariableInstanceLocal(String executionId, String variableName);
 
     /**
      * The variable value for an execution. Returns the value casted to given class when the variable is set for the execution (and not searching parent scopes). Returns null when no variable value is
      * found with the given name or when the value is set to null.
      */
+    // 获取执行实例本地范围内指定名称的变量值
     <T> T getVariableLocal(String executionId, String variableName, Class<T> variableClass);
 
     /**
      * Check whether or not this execution has a local variable set with the given name.
      */
+    // 检查执行实例本地范围内是否存在指定名称的变量
     boolean hasVariableLocal(String executionId, String variableName);
 
     /**
@@ -861,6 +925,7 @@ public interface RuntimeService {
      *     when no execution is found for the given executionId.
      * @see VariableScope#setVariable(String, Object) {@link VariableScope#setVariable(String, Object)}
      */
+    // 设置流程实例级别的变量
     void setVariable(String executionId, String variableName, Object value);
 
     /**
@@ -875,6 +940,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 设置执行实例级别的本地变量，仅在当前执行范围内可见
     void setVariableLocal(String executionId, String variableName, Object value);
 
     /**
@@ -890,6 +956,7 @@ public interface RuntimeService {
      *     when no execution is found for the given executionId.
      * @see VariableScope#setVariables(Map) {@link VariableScope#setVariables(Map)}
      */
+    // 批量设置流程实例级别的变量
     void setVariables(String executionId, Map<String, ? extends Object> variables);
 
     /**
@@ -902,6 +969,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 批量设置执行实例级别的本地变量
     void setVariablesLocal(String executionId, Map<String, ? extends Object> variables);
     
     /**
@@ -965,6 +1033,7 @@ public interface RuntimeService {
      * @param variableName
      *     name of variable to remove.
      */
+    // 移除流程实例中指定名称的变量
     void removeVariable(String executionId, String variableName);
 
     /**
@@ -975,6 +1044,7 @@ public interface RuntimeService {
      * @param variableName
      *     name of variable to remove.
      */
+    // 移除执行实例本地范围内指定名称的变量
     void removeVariableLocal(String executionId, String variableName);
 
     /**
@@ -985,6 +1055,7 @@ public interface RuntimeService {
      * @param variableNames
      *     collection containing name of variables to remove.
      */
+    // 批量移除流程实例中指定名称的变量
     void removeVariables(String executionId, Collection<String> variableNames);
 
     /**
@@ -995,16 +1066,19 @@ public interface RuntimeService {
      * @param variableNames
      *     collection containing name of variables to remove.
      */
+    // 批量移除执行实例本地范围内指定名称的变量
     void removeVariablesLocal(String executionId, Collection<String> variableNames);
     
     /**
      * Creates a new programmatic query to search for {@link VariableInstance}s.
      */
+    // 创建变量实例查询对象，用于查询流程和任务变量
     VariableInstanceQuery createVariableInstanceQuery();
 
     /**
      * Returns a new {@link org.flowable.common.engine.api.query.NativeQuery} for variable instances.
      */
+    // 创建原生SQL查询对象，用于自定义SQL查询变量实例
     NativeVariableInstanceQuery createNativeVariableInstanceQuery();
 
     /**
@@ -1016,6 +1090,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取指定执行实例范围内的所有数据对象
     Map<String, DataObject> getDataObjects(String executionId);
 
     /**
@@ -1031,6 +1106,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取指定执行实例范围内的所有数据对象
     Map<String, DataObject> getDataObjects(String executionId, String locale, boolean withLocalizationFallback);
 
     /**
@@ -1043,6 +1119,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取执行实例本地范围内的所有数据对象
     Map<String, DataObject> getDataObjectsLocal(String executionId);
 
     /**
@@ -1059,6 +1136,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取执行实例本地范围内的所有数据对象
     Map<String, DataObject> getDataObjectsLocal(String executionId, String locale, boolean withLocalizationFallback);
 
     /**
@@ -1072,6 +1150,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取指定执行实例范围内的所有数据对象
     Map<String, DataObject> getDataObjects(String executionId, Collection<String> dataObjectNames);
 
     /**
@@ -1089,6 +1168,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取指定执行实例范围内的所有数据对象
     Map<String, DataObject> getDataObjects(String executionId, Collection<String> dataObjectNames, String locale, boolean withLocalizationFallback);
 
     /**
@@ -1102,6 +1182,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取执行实例本地范围内的所有数据对象
     Map<String, DataObject> getDataObjectsLocal(String executionId, Collection<String> dataObjects);
 
     /**
@@ -1119,6 +1200,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取执行实例本地范围内的所有数据对象
     Map<String, DataObject> getDataObjectsLocal(String executionId, Collection<String> dataObjectNames, String locale, boolean withLocalizationFallback);
 
     /**
@@ -1133,6 +1215,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取指定名称的数据对象
     DataObject getDataObject(String executionId, String dataObject);
 
     /**
@@ -1151,6 +1234,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取指定名称的数据对象
     DataObject getDataObject(String executionId, String dataObjectName, String locale, boolean withLocalizationFallback);
 
     /**
@@ -1164,6 +1248,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取执行实例本地范围内指定名称的数据对象
     DataObject getDataObjectLocal(String executionId, String dataObjectName);
 
     /**
@@ -1181,6 +1266,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when no execution is found for the given executionId.
      */
+    // 获取执行实例本地范围内指定名称的数据对象
     DataObject getDataObjectLocal(String executionId, String dataObjectName, String locale, boolean withLocalizationFallback);
 
     // Queries ////////////////////////////////////////////////////////
@@ -1188,38 +1274,45 @@ public interface RuntimeService {
     /**
      * Creates a new {@link ExecutionQuery} instance, that can be used to query the executions and process instances.
      */
+    // 创建执行实例查询对象，支持按各种条件检索执行实例
     ExecutionQuery createExecutionQuery();
 
     /**
      * creates a new {@link NativeExecutionQuery} to query {@link Execution}s by SQL directly
      */
+    // 创建原生SQL查询对象，用于自定义SQL查询执行实例
     NativeExecutionQuery createNativeExecutionQuery();
 
     /**
      * Creates a new {@link ProcessInstanceQuery} instance, that can be used to query process instances.
      */
+    // 创建流程实例查询对象，支持按各种条件检索流程实例
     ProcessInstanceQuery createProcessInstanceQuery();
 
     /**
      * creates a new {@link NativeProcessInstanceQuery} to query {@link ProcessInstance}s by SQL directly
      */
+    // 创建原生SQL查询对象，用于自定义SQL查询流程实例
     NativeProcessInstanceQuery createNativeProcessInstanceQuery();
 
     /**
      * Creates a new {@link ActivityInstanceQuery} instance, that can be used to query activities in the currently running
      * process instances.
      */
+    // 创建活动实例查询对象，支持按各种条件检索活动实例
     ActivityInstanceQuery createActivityInstanceQuery();
 
     /**
      * creates a new {@link NativeActivityInstanceQuery} to query {@link ActivityInstance}s which are included
      * in the cuby SQL directly.
      */
+    // 创建原生SQL查询对象，用于自定义SQL查询活动实例
     NativeActivityInstanceQuery createNativeActivityInstanceQuery();
 
     /**
      * Creates a new {@link EventSubscriptionQuery} instance, that can be used to query the event subscriptions.
      */
+    // 创建事件订阅查询对象，查询消息/信号等事件的订阅记录
     EventSubscriptionQuery createEventSubscriptionQuery();
 
     // Process instance state //////////////////////////////////////////
@@ -1236,6 +1329,7 @@ public interface RuntimeService {
      * @throws FlowableException
      *     the process instance is already in state suspended.
      */
+    // 挂起指定流程实例，暂停其执行（不能继续推进、触发或完成任务）
     void suspendProcessInstanceById(String processInstanceId);
 
     /**
@@ -1248,6 +1342,7 @@ public interface RuntimeService {
      * @throws FlowableException
      *     if the process instance is already in state active.
      */
+    // 激活已挂起的流程实例，恢复其正常执行
     void activateProcessInstanceById(String processInstanceId);
 
     // Events
@@ -1263,11 +1358,13 @@ public interface RuntimeService {
      * @param signalName
      *     the name of the signal event
      */
+    // 通知引擎接收到指定名称的信号事件，触发所有相关订阅
     void signalEventReceived(String signalName);
 
     /**
      * Similar to {@link #signalEventReceived(String)}, but within the context of one tenant.
      */
+    // 在指定租户范围内通知引擎接收到信号事件
     void signalEventReceivedWithTenantId(String signalName, String tenantId);
 
     /**
@@ -1278,6 +1375,7 @@ public interface RuntimeService {
      * @param signalName
      *     the name of the signal event
      */
+    // 异步通知引擎接收到信号事件
     void signalEventReceivedAsync(String signalName);
 
     /**
@@ -1297,11 +1395,13 @@ public interface RuntimeService {
      * @param processVariables
      *     a map of variables added to the execution(s)
      */
+    // 通知引擎接收到指定名称的信号事件，触发所有相关订阅
     void signalEventReceived(String signalName, Map<String, Object> processVariables);
 
     /**
      * Similar to {@link #signalEventReceived(String, Map)}, but within the context of one tenant.
      */
+    // 在指定租户范围内通知引擎接收到信号事件
     void signalEventReceivedWithTenantId(String signalName, Map<String, Object> processVariables, String tenantId);
 
     /**
@@ -1317,6 +1417,7 @@ public interface RuntimeService {
      * @throws FlowableException
      *     if the execution has not subscribed to the signal.
      */
+    // 通知引擎接收到指定名称的信号事件，触发所有相关订阅
     void signalEventReceived(String signalName, String executionId);
 
     /**
@@ -1334,6 +1435,7 @@ public interface RuntimeService {
      * @throws FlowableException
      *     if the execution has not subscribed to the signal
      */
+    // 通知引擎接收到指定名称的信号事件，触发所有相关订阅
     void signalEventReceived(String signalName, String executionId, Map<String, Object> processVariables);
 
     /**
@@ -1349,6 +1451,7 @@ public interface RuntimeService {
      * @throws FlowableException
      *     if the execution has not subscribed to the signal.
      */
+    // 异步通知引擎接收到信号事件
     void signalEventReceivedAsync(String signalName, String executionId);
 
     /**
@@ -1365,6 +1468,7 @@ public interface RuntimeService {
      * @throws FlowableException
      *     if the execution has not subscribed to the signal
      */
+    // 通知引擎接收到指定名称的消息事件，投递给指定执行实例
     void messageEventReceived(String messageName, String executionId);
 
     /**
@@ -1393,6 +1497,7 @@ public interface RuntimeService {
      *     if the execution has not subscribed to the signal
      * @see VariableScope#setVariables(Map) {@link VariableScope#setVariables(Map)}
      */
+    // 通知引擎接收到指定名称的消息事件，投递给指定执行实例
     void messageEventReceived(String messageName, String executionId, Map<String, Object> processVariables);
 
     /**
@@ -1409,6 +1514,7 @@ public interface RuntimeService {
      * @throws FlowableException
      *     if the execution has not subscribed to the signal
      */
+    // 异步通知引擎接收到消息事件
     void messageEventReceivedAsync(String messageName, String executionId);
 
     /**
@@ -1417,6 +1523,7 @@ public interface RuntimeService {
      * @param listenerToAdd
      *     the listener to add
      */
+    // 注册全局事件监听器，监听引擎运行时事件
     void addEventListener(FlowableEventListener listenerToAdd);
 
     /**
@@ -1427,6 +1534,7 @@ public interface RuntimeService {
      * @param types
      *     types of events the listener should be notified for
      */
+    // 注册全局事件监听器，监听引擎运行时事件
     void addEventListener(FlowableEventListener listenerToAdd, FlowableEngineEventType... types);
 
     /**
@@ -1435,6 +1543,7 @@ public interface RuntimeService {
      * @param listenerToRemove
      *     listener to remove
      */
+    // 移除已注册的全局事件监听器
     void removeEventListener(FlowableEventListener listenerToRemove);
 
     /**
@@ -1447,10 +1556,13 @@ public interface RuntimeService {
      * @throws FlowableIllegalArgumentException
      *     when the given event is not suitable for dispatching.
      */
+    // 手动分发一个事件，触发所有注册的监听器
     void dispatchEvent(FlowableEvent event);
     
+    // 注册事件注册表消费者，用于接收外部事件注册表的事件
     void addEventRegistryConsumer(EventRegistryEventConsumer eventConsumer);
     
+    // 移除已注册的事件注册表消费者
     void removeEventRegistryConsumer(EventRegistryEventConsumer eventConsumer);
 
     /**
@@ -1463,6 +1575,7 @@ public interface RuntimeService {
      *
      * @return the subscription builder
      */
+    // 创建流程实例启动事件订阅构建器
     ProcessInstanceStartEventSubscriptionBuilder createProcessInstanceStartEventSubscriptionBuilder();
 
     /**
@@ -1471,6 +1584,7 @@ public interface RuntimeService {
      *
      * @return the subscription modification builder
      */
+    // 创建流程实例启动事件订阅修改构建器
     ProcessInstanceStartEventSubscriptionModificationBuilder createProcessInstanceStartEventSubscriptionModificationBuilder();
 
     /**
@@ -1479,6 +1593,7 @@ public interface RuntimeService {
      *
      * @return the subscription deletion builder
      */
+    // 创建流程实例启动事件订阅删除构建器
     ProcessInstanceStartEventSubscriptionDeletionBuilder createProcessInstanceStartEventSubscriptionDeletionBuilder();
 
     /**
@@ -1491,6 +1606,7 @@ public interface RuntimeService {
      * @throws FlowableObjectNotFoundException
      *     when the given process instance does not exist.
      */
+    // 设置流程实例的显示名称
     void setProcessInstanceName(String processInstanceId, String name);
 
     /**
@@ -1509,6 +1625,7 @@ public interface RuntimeService {
      *     id of the execution that has an ad-hoc sub process as current flow element
      * @return a list of enabled activities
      */
+    // 获取临时子流程中所有已启用的可执行活动节点
     List<FlowNode> getEnabledActivitiesFromAdhocSubProcess(String executionId);
 
     /**
@@ -1520,6 +1637,7 @@ public interface RuntimeService {
      *     id of the activity id to enable
      * @return the newly created execution of the enabled activity
      */
+    // 在临时子流程中执行指定的活动节点
     Execution executeActivityInAdhocSubProcess(String executionId, String activityId);
 
     /**
@@ -1528,11 +1646,13 @@ public interface RuntimeService {
      * @param executionId
      *     id of the execution that has an ad-hoc sub process as current flow element
      */
+    // 完成临时子流程，结束该子流程的执行
     void completeAdhocSubProcess(String executionId);
 
     /**
      * Create a {@link ChangeActivityStateBuilder}, that allows to set various options for changing the state of a process instance.
      */
+    // 创建活动状态变更构建器，用于动态迁移流程实例的当前活动节点
     ChangeActivityStateBuilder createChangeActivityStateBuilder();
 
     /**
@@ -1562,6 +1682,7 @@ public interface RuntimeService {
     /**
      * The all events related to the given Process Instance.
      */
+    // 获取流程实例的所有事件日志
     List<Event> getProcessInstanceEvents(String processInstanceId);
 
 }

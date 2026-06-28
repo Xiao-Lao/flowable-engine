@@ -40,6 +40,7 @@ public interface ProcessInstanceStartEventSubscriptionModificationBuilder {
      * @param tenantId the id of the tenant the subscription is created for
      * @return the builder to be used for method chaining
      */
+    // 设置租户ID
     ProcessInstanceStartEventSubscriptionModificationBuilder tenantId(String tenantId);
 
     /**
@@ -52,6 +53,7 @@ public interface ProcessInstanceStartEventSubscriptionModificationBuilder {
      * @param parameterValue the value of the correlation parameter
      * @return the builder to be used for method chaining
      */
+    // 添加新的事件关联参数
     ProcessInstanceStartEventSubscriptionModificationBuilder addCorrelationParameterValue(String parameterName, Object parameterValue);
 
     /**
@@ -60,12 +62,14 @@ public interface ProcessInstanceStartEventSubscriptionModificationBuilder {
      * @param parameters the map of correlation parameter values to be registered for the subscription
      * @return the builder to be used for method chaining
      */
+    // 批量添加新的事件关联参数
     ProcessInstanceStartEventSubscriptionModificationBuilder addCorrelationParameterValues(Map<String, Object> parameters);
 
     /**
      * Migrate all the matching event subscriptions to the latest process definition, which should be done if you want to manually upgrade the subscriptions
      * to the latest version of the process definition.
      */
+    // 将订阅迁移到最新版本的流程定义
     void migrateToLatestProcessDefinition();
 
     /**

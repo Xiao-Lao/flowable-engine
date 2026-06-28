@@ -35,51 +35,60 @@ public interface ChangeActivityStateBuilder {
     /**
      * Set the id of the execution for which the activity should be changed
      **/
+    // 将执行实例迁移到指定活动节点
     ChangeActivityStateBuilder moveExecutionToActivityId(String executionId, String activityId);
 
     /**
      * Set the ids of the executions which should be changed to a single execution with the provided activity id.
      * This can be used for parallel execution like parallel/inclusive gateways, multiinstance, event sub processes etc.
      **/
+    // 将多个执行实例合并迁移到单个目标活动节点
     ChangeActivityStateBuilder moveExecutionsToSingleActivityId(List<String> executionIds, String activityId);
 
     /**
      * Set the id of an execution which should be changed to multiple executions with the provided activity ids.
      * This can be used for parallel execution like parallel/inclusive gateways, multiinstance, event sub processes etc.
      **/
+    // 将单个执行实例迁移到多个目标活动节点
     ChangeActivityStateBuilder moveSingleExecutionToActivityIds(String executionId, List<String> activityId);
 
     /**
      * Moves the execution with the current activity id to the provided new activity id
      */
+    // 将当前活动节点迁移到目标活动节点
     ChangeActivityStateBuilder moveActivityIdTo(String currentActivityId, String newActivityId);
 
     /**
      * Set the activity ids that should be changed to a single activity id.
      * This can be used for parallel execution like parallel/inclusive gateways, multiinstance, event sub processes etc.
      */
+    // 将多个活动节点合并迁移到单个目标活动节点
     ChangeActivityStateBuilder moveActivityIdsToSingleActivityId(List<String> currentActivityIds, String newActivityId);
 
     /**
      * Set the activity id that should be changed to multiple activity ids.
      * This can be used for parallel execution like parallel/inclusive gateways, multiinstance, event sub processes etc.
      */
+    // 将单个活动节点迁移到多个目标活动节点（并行分支）
     ChangeActivityStateBuilder moveSingleActivityIdToActivityIds(String currentActivityId, List<String> newActivityIds);
 
     /**
      * Moves the execution with the current activity id to an activity id in the parent process instance.
      * The sub process instance will be terminated, so all sub process instance executions need to be moved.
      */
+    // 将活动节点迁移到父流程的指定活动节点
     ChangeActivityStateBuilder moveActivityIdToParentActivityId(String currentActivityId, String newActivityId);
 
     /**
      * Moves the execution with the current activity id to an activity id in a new sub process instance for the provided call activity id.
      */
+    // 将活动节点迁移到子流程实例中的指定活动节点
     ChangeActivityStateBuilder moveActivityIdToSubProcessInstanceActivityId(String currentActivityId, String newActivityId, String callActivityId);
 
     /**
      * Moves the execution with the current activity id to an activity id in a new sub process instance of the specific definition version for the provided call activity id.
      */
+    // 将活动节点迁移到子流程实例中的指定活动节点
     ChangeActivityStateBuilder moveActivityIdToSubProcessInstanceActivityId(String currentActivityId, String newActivityId, String callActivityId, Integer subProcessDefinitionVersion);
     
     /**
@@ -90,21 +99,25 @@ public interface ChangeActivityStateBuilder {
     /**
      * Sets a process scope variable
      */
+    // 设置迁移过程中要添加的流程变量
     ChangeActivityStateBuilder processVariable(String processVariableName, Object processVariableValue);
 
     /**
      * Sets multiple process scope variables
      */
+    // 批量设置迁移过程中要添加的流程变量
     ChangeActivityStateBuilder processVariables(Map<String, Object> processVariables);
 
     /**
      * Sets a local scope variable for a start activity id
      */
+    // 设置迁移过程中要添加的本地变量
     ChangeActivityStateBuilder localVariable(String startActivityId, String localVariableName, Object localVariableValue);
 
     /**
      * Sets multiple local scope variables for a start activity id
      */
+    // 批量设置迁移过程中要添加的本地变量
     ChangeActivityStateBuilder localVariables(String startActivityId, Map<String, Object> localVariables);
 
     /**
@@ -115,6 +128,7 @@ public interface ChangeActivityStateBuilder {
      * @throws FlowableException
      *             activity could not be canceled or started
      **/
+    // 执行活动状态变更
     void changeState();
 
 }

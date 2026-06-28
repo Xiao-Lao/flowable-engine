@@ -19,6 +19,7 @@ import org.flowable.engine.history.HistoricProcessInstanceQuery;
 
 public interface HistoricProcessInstanceQueryInterceptor {
 
+    // 在历史流程实例查询执行前的拦截处理
     void beforeHistoricProcessInstanceQueryExecute(HistoricProcessInstanceQuery processInstanceQuery);
     
     void afterHistoricProcessInstanceQueryExecute(HistoricProcessInstanceQuery processInstanceQuery, List<HistoricProcessInstance> processInstances);

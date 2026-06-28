@@ -25,6 +25,7 @@ public interface ProcessDebugger {
      * @return true in the case when breakpoint was reached in the execution, false in the case when not
      * @throws RuntimeException in the case when it was not possible to decide
      */
+    // 判断指定活动节点是否设置了调试断点
     boolean isBreakpoint(Execution execution);
 
 }

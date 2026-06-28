@@ -16,5 +16,6 @@ import org.flowable.common.engine.impl.interceptor.CommandContext;
 
 public interface FlowableEngineAgendaFactory {
 
+    // 创建引擎议程实例，议程负责调度和编排流程执行操作
     FlowableEngineAgenda createAgenda(CommandContext commandContext);
 }

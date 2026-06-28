@@ -21,10 +21,13 @@ import java.util.Date;
  */
 public interface ProcessInstanceUpdateBuilder {
 
+    // 更新流程实例的业务标识键
     ProcessInstanceUpdateBuilder businessKey(String businessKey);
 
+    // 更新流程实例的业务状态
     ProcessInstanceUpdateBuilder businessStatus(String businessStatus);
 
+    // 设置流程实例的新名称
     ProcessInstanceUpdateBuilder name(String name);
 
     ProcessInstanceUpdateBuilder dueDate(Date dueDate);

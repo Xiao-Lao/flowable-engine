@@ -64,61 +64,73 @@ public interface ManagementService {
     /**
      * Get the mapping containing {table name, row count} entries of the database schema.
      */
+    // 获取引擎数据库中所有表的记录数统计
     Map<String, Long> getTableCount();
 
     /**
      * Gets the table name (including any configured prefix) for an entity like Task, Execution or the like.
      */
+    // 获取实体类对应的数据库表名
     String getTableName(Class<?> entityClass);
 
     /**
      * Gets the table name for an entity like Task, Execution or the like.
      */
+    // 获取实体类对应的数据库表名
     String getTableName(Class<?> entityClass, boolean includePrefix);
 
     /**
      * Gets the metadata (column names, column types, etc.) of a certain table. Returns null when no table exists with the given name.
      */
+    // 获取指定数据库表的元数据（列名、类型等）
     TableMetaData getTableMetaData(String tableName);
 
     /**
      * Creates a {@link TablePageQuery} that can be used to fetch {@link TablePage} containing specific sections of table row data.
      */
+    // 创建数据库表分页查询对象
     TablePageQuery createTablePageQuery();
 
     /**
      * Returns a new JobQuery implementation, that can be used to dynamically query the jobs.
      */
+    // 创建作业查询对象，用于检索待执行的作业
     JobQuery createJobQuery();
 
     /**
      * Returns a new ExternalWorkerJobQuery implementation, that can be used to dynamically query the external worker jobs.
      */
+    // 创建外部工作者作业查询对象
     ExternalWorkerJobQuery createExternalWorkerJobQuery();
 
     /**
      * Returns a new TimerJobQuery implementation, that can be used to dynamically query the timer jobs.
      */
+    // 创建定时作业查询对象
     TimerJobQuery createTimerJobQuery();
 
     /**
      * Returns a new SuspendedJobQuery implementation, that can be used to dynamically query the suspended jobs.
      */
+    // 创建已挂起作业查询对象
     SuspendedJobQuery createSuspendedJobQuery();
 
     /**
      * Returns a new DeadLetterJobQuery implementation, that can be used to dynamically query the dead letter jobs.
      */
+    // 创建死信作业查询对象，查询重试耗尽的失败作业
     DeadLetterJobQuery createDeadLetterJobQuery();
     
     /**
      * Returns a new HistoryJobQuery implementation, that can be used to dynamically query the history jobs.
      */
+    // 创建历史作业查询对象
     HistoryJobQuery createHistoryJobQuery();
 
     /**
      * Find a job by a correlation id.
      */
+    // 根据关联ID查找作业
     Job findJobByCorrelationId(String jobCorrelationId);
 
     /**
@@ -130,6 +142,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException
      *             when there is no job with the given id.
      */
+    // 强制同步执行指定作业，即使流程定义或实例已挂起
     void executeJob(String jobId);
     
     /**
@@ -140,6 +153,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException
      *             when there is no historyJob with the given id.
      */
+    // 强制同步执行指定的历史作业
     void executeHistoryJob(String historyJobId);
 
     /**
@@ -151,6 +165,7 @@ public interface ManagementService {
      *             when there is no historyJob with the given id.
      *
      */
+    // 获取历史作业存储的历史JSON数据
     String getHistoryJobHistoryJson(String historyJobId);
 
     /**
@@ -161,6 +176,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException
      *             when there is no job with the given id.
      */
+    // 将定时作业移动到可执行作业表，使其立即可被执行
     Job moveTimerToExecutableJob(String jobId);
 
     /**
@@ -171,6 +187,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException
      *             when there is no job with the given id.
      */
+    // 将作业移入死信队列，不再自动重试
     Job moveJobToDeadLetterJob(String jobId);
 
     /**
@@ -186,6 +203,7 @@ public interface ManagementService {
      * @throws FlowableIllegalArgumentException
      *              when the job cannot be moved to be an executable job (e.g. because it's a history job)
      */
+    // 将死信作业恢复为可执行作业并重置重试次数
     Job moveDeadLetterJobToExecutableJob(String jobId, int retries);
 
     /**
@@ -201,6 +219,7 @@ public interface ManagementService {
      * @throws FlowableIllegalArgumentException
      *              when the job cannot be moved to be a history job (e.g. because it's not history job)
      */
+    // 将死信作业恢复为历史作业并重置重试次数
     HistoryJob moveDeadLetterJobToHistoryJob(String jobId, int retries);
 
     /**
@@ -212,6 +231,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException when there is no job with the given id.
      * @throws FlowableIllegalArgumentException when the job cannot be moved to be a history job (e.g. because it's not history job)
      */
+    // 批量将死信作业恢复为可执行作业
     void bulkMoveDeadLetterJobs(Collection<String> jobIds, int retries);
 
     /**
@@ -223,6 +243,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException when one job with of the given ids is not found.
      * @throws FlowableIllegalArgumentException when the job cannot be moved to be a history job (e.g. because it's not history job)
      */
+    // 批量将死信作业恢复为历史作业
     void bulkMoveDeadLetterJobsToHistoryJobs(Collection<String> jobIds, int retries);
 
     /**
@@ -233,6 +254,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException
      *             when there is no job with the given id.
      */
+    // 将已挂起的作业恢复为可执行作业
     Job moveSuspendedJobToExecutableJob(String jobId);
 
     /**
@@ -243,6 +265,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException
      *             when there is no job with the given id.
      */
+    // 删除指定的可执行作业
     void deleteJob(String jobId);
 
     /**
@@ -253,6 +276,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException
      *             when there is no job with the given id.
      */
+    // 删除指定的定时作业
     void deleteTimerJob(String jobId);
     
     /**
@@ -263,6 +287,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException
      *             when there is no job with the given id.
      */
+    // 删除指定的已挂起作业
     void deleteSuspendedJob(String jobId);
 
     /**
@@ -273,6 +298,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException
      *             when there is no job with the given id.
      */
+    // 删除指定的死信作业
     void deleteDeadLetterJob(String jobId);
     
     /**
@@ -281,6 +307,7 @@ public interface ManagementService {
      * @param jobId id of the external worker job to delete, cannot be null.
      * @throws FlowableObjectNotFoundException when there is no job with the given id.
      */
+    // 删除指定的外部工作者作业
     void deleteExternalWorkerJob(String jobId);
 
     /**
@@ -291,6 +318,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException
      *             when there is no job with the given id.
      */
+    // 删除指定的历史作业
     void deleteHistoryJob(String jobId);
 
     /**
@@ -304,6 +332,7 @@ public interface ManagementService {
      * @param retries
      *            number of retries.
      */
+    // 设置作业的剩余重试次数，用于失败作业的人工干预
     void setJobRetries(String jobId, int retries);
 
     /**
@@ -317,6 +346,7 @@ public interface ManagementService {
      * @param retries
      *            number of retries.
      */
+    // 设置定时作业的剩余重试次数
     void setTimerJobRetries(String jobId, int retries);
 
     /**
@@ -327,6 +357,7 @@ public interface ManagementService {
      * @param timeDate
      *            A fixed date in ISO 8601 format, when job will be fired
      */
+    // 重新调度定时作业，指定固定触发时间
     Job rescheduleTimeDateJob(String jobId, String timeDate);
 
     /**
@@ -337,6 +368,7 @@ public interface ManagementService {
      * @param timeDuration
      *            How long the timer should run before it is fired in ISO 8601 format. For example, PT10D means the timer will run for 10 days before it fires.
      */
+    // 重新调度定时作业，指定延迟时长
     Job rescheduleTimeDurationJob(String jobId, String timeDuration);
 
     /**
@@ -347,6 +379,7 @@ public interface ManagementService {
      * @param timeCycle
      *            Specifies a repeating interval at which the timer will fire in ISO 8601 format. For example R3/PT10H means the timer will fire three timers in intervals of 10 hours.
      */
+    // 重新调度定时作业，指定重复周期
     Job rescheduleTimeCycleJob(String jobId, String timeCycle);
 
     /**
@@ -365,6 +398,7 @@ public interface ManagementService {
      * @param calendarName
      *            The name of a business calendar defined in the process engine configuration. If null the default business calendars is used.
      */
+    // 重新调度定时作业，支持固定时间/延迟/周期多种模式
     Job rescheduleTimerJob(String jobId, String timeDate, String timeDuration, String timeCycle, String endDate, String calendarName);
 
     /**
@@ -375,6 +409,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException
      *             when no job exists with the given id.
      */
+    // 获取作业最近一次执行失败的异常堆栈信息
     String getJobExceptionStacktrace(String jobId);
 
     /**
@@ -385,6 +420,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException
      *             when no job exists with the given id.
      */
+    // 获取定时作业最近一次执行失败的异常堆栈信息
     String getTimerJobExceptionStacktrace(String jobId);
 
     /**
@@ -395,6 +431,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException
      *             when no job exists with the given id.
      */
+    // 获取已挂起作业的异常堆栈信息
     String getSuspendedJobExceptionStacktrace(String jobId);
 
     /**
@@ -405,6 +442,7 @@ public interface ManagementService {
      * @throws FlowableObjectNotFoundException
      *             when no job exists with the given id.
      */
+    // 获取死信作业的异常堆栈信息
     String getDeadLetterJobExceptionStacktrace(String jobId);
     
     /**
@@ -413,40 +451,55 @@ public interface ManagementService {
      * @param jobId id of the job, cannot be null.
      * @throws FlowableObjectNotFoundException when no job exists with the given id.
      */
+    // 获取外部工作者作业的错误详情
     String getExternalWorkerJobErrorDetails(String jobId);
 
+    // 触发或重新安排历史数据清理定时作业
     void handleHistoryCleanupTimerJob();
     
+    // 获取所有批处理记录
     List<Batch> getAllBatches();
     
+    // 根据搜索键查找批处理记录
     List<Batch> findBatchesBySearchKey(String searchKey);
     
+    // 获取批处理的文档数据
     String getBatchDocument(String batchId);
     
+    // 获取批处理分片对象
     BatchPart getBatchPart(String batchPartId);
     
+    // 获取指定批处理的所有分片
     List<BatchPart> findBatchPartsByBatchId(String batchId);
     
+    // 根据状态获取指定批处理的分片
     List<BatchPart> findBatchPartsByBatchIdAndStatus(String batchId, String status);
     
+    // 获取批处理分片的文档数据
     String getBatchPartDocument(String batchPartId);
     
     /**
      * Returns a new BatchQuery implementation, that can be used to dynamically query the batches.
      */
+    // 创建批处理查询对象
     BatchQuery createBatchQuery();
     
+    // 创建批处理构建器
     BatchBuilder createBatchBuilder();
     
     /**
      * Returns a new BatchPartQuery implementation, that can be used to dynamically query the batch parts.
      */
+    // 创建批处理分片查询对象
     BatchPartQuery createBatchPartQuery();
 
+    // 创建批处理分片构建器
     BatchPartBuilder createBatchPartBuilder(Batch batch);
 
+    // 删除指定的批处理记录
     void deleteBatch(String batchId);
 
+    // 获取批处理的执行摘要信息
     BatchSummary getBatchSummary(String batchId);
 
     /** get the list of properties. */
@@ -455,6 +508,7 @@ public interface ManagementService {
     /**
      * programmatic schema update on a given connection returning feedback about what happened
      */
+    // 执行数据库结构升级
     String databaseSchemaUpgrade(Connection connection, String catalog, String schema);
 
     /**
@@ -464,6 +518,7 @@ public interface ManagementService {
      *            the command, cannot be null.
      * @return the result of command execution
      */
+    // 直接执行引擎命令，绕过拦截器链
     <T> T executeCommand(Command<T> command);
 
     /**
@@ -475,6 +530,7 @@ public interface ManagementService {
      *            the command, cannot be null.
      * @return the result of command execution
      */
+    // 直接执行引擎命令，绕过拦截器链
     <T> T executeCommand(CommandConfig config, Command<T> command);
 
     /**
@@ -487,11 +543,13 @@ public interface ManagementService {
      *
      * @return the lock manager for the given lock
      */
+    // 获取指定名称的分布式锁管理器
     LockManager getLockManager(String lockName);
 
     /**
      * Executes the sql contained in the {@link CustomSqlExecution} parameter.
      */
+    // 执行自定义SQL查询
     <MapperType, ResultType> ResultType executeCustomSql(CustomSqlExecution<MapperType, ResultType> customSqlExecution);
 
     /**
@@ -499,6 +557,7 @@ public interface ManagementService {
      * 
      * Passing null as arguments will effectively fetch ALL event log entries. Be careful, as this list might be huge!
      */
+    // 获取事件日志条目列表
     List<EventLogEntry> getEventLogEntries(Long startLogNr, Long pageSize);
 
     /**
@@ -506,11 +565,13 @@ public interface ManagementService {
      * 
      * Passing null as arguments will effectively fetch ALL event log entries. Be careful, as this list might be huge!
      */
+    // 获取指定流程实例的事件日志条目
     List<EventLogEntry> getEventLogEntriesByProcessInstanceId(String processInstanceId);
 
     /**
      * Delete a EventLogEntry. Typically only used in testing, as deleting log entries defeats the whole purpose of keeping a log.
      */
+    // 删除指定事件日志条目
     void deleteEventLogEntry(long logNr);
 
     // External Worker
@@ -518,6 +579,7 @@ public interface ManagementService {
     /**
      * Create an {@link ExternalWorkerJobAcquireBuilder} that can be used to acquire jobs for an external worker.
      */
+    // 创建外部工作者作业获取构建器，用于拉取待处理的外部作业
     ExternalWorkerJobAcquireBuilder createExternalWorkerJobAcquireBuilder();
 
     /**
@@ -526,26 +588,31 @@ public interface ManagementService {
      * @param externalJobId the id of the external worker job
      * @param workerId the id of the worker doing the action
      */
+    // 创建外部工作者作业失败构建器，用于报告作业执行失败
     ExternalWorkerJobFailureBuilder createExternalWorkerJobFailureBuilder(String externalJobId, String workerId);
 
     /**
      * Create an {@link ExternalWorkerCompletionBuilder} that can be used to transition the status of the external worker job.
      */
+    // 创建外部工作者作业完成构建器，用于报告作业执行结果
     ExternalWorkerCompletionBuilder createExternalWorkerCompletionBuilder(String externalJobId, String workerId);
 
     /**
      * Unaquire a locked external worker job.
      */
+    // 释放已获取的外部工作者作业锁定
     void unacquireExternalWorkerJob(String jobId, String workerId);
     
     /**
      * Unaquire all locked external worker jobs for worker.
      */
+    // 释放指定工作者已获取的所有外部作业锁定
     void unacquireAllExternalWorkerJobsForWorker(String workerId);
     
     /**
      * Unaquire all locked external worker jobs for worker and tenant.
      */
+    // 释放指定工作者在指定租户下已获取的所有外部作业锁定
     void unacquireAllExternalWorkerJobsForWorker(String workerId, String tenantId);
     
     /**
@@ -555,6 +622,7 @@ public interface ManagementService {
      * You must provide the source tenant id and the destination tenant id. All instances from the source tenant id in the BPMN scope
      * will be changed to the target tenant id.
      */
+    // 创建租户ID变更构建器，用于将BPMN相关实例从一个租户迁移到另一个
     ChangeTenantIdBuilder createChangeTenantIdBuilder(String fromTenantId, String toTenantId);
 
 }

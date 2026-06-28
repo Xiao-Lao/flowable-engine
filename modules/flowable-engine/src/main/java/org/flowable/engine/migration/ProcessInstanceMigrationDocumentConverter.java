@@ -59,6 +59,7 @@ public class ProcessInstanceMigrationDocumentConverter {
         });
     }
 
+    // 将迁移文档转换为JSON格式
     public static JsonNode convertToJson(ProcessInstanceMigrationDocument processInstanceMigrationDocument) {
 
         ObjectNode documentNode = objectMapper.createObjectNode();
@@ -132,7 +133,9 @@ public class ProcessInstanceMigrationDocumentConverter {
         return documentNode;
     }
 
+    // 将迁移文档序列化为JSON字符串
     public static String convertToJsonString(ProcessInstanceMigrationDocument processInstanceMigrationDocument) {
+        // 将迁移文档转换为JSON格式
         JsonNode jsonNode = convertToJson(processInstanceMigrationDocument);
         ObjectWriter objectWriter = objectMapper.writerWithDefaultPrettyPrinter();
         try {
@@ -168,6 +171,7 @@ public class ProcessInstanceMigrationDocumentConverter {
         return mappingsArray;
     }
 
+    // 从JSON解析迁移文档
     public static ProcessInstanceMigrationDocument convertFromJson(String jsonProcessInstanceMigrationDocument) {
 
         try {
@@ -287,6 +291,7 @@ public class ProcessInstanceMigrationDocumentConverter {
 
     public abstract static class BaseActivityMigrationMappingConverter<T extends ActivityMigrationMapping> {
 
+        // 将迁移文档转换为JSON格式
         public ObjectNode convertToJson(T mapping, ObjectMapper objectMapper) {
             ObjectNode mappingNode = convertMappingInfoToJson(mapping, objectMapper);
             
@@ -377,6 +382,7 @@ public class ProcessInstanceMigrationDocumentConverter {
         
         protected abstract JsonNode convertNewCandidateGroupsToJson(T mapping, ObjectMapper objectMapper);
 
+        // 从JSON解析迁移文档
         public abstract T convertFromJson(JsonNode jsonNode, ObjectMapper objectMapper);
 
         protected <M extends ActivityMigrationMappingOptions<T>> void convertAdditionalMappingInfoFromJson(M mapping, JsonNode jsonNode) {
@@ -527,6 +533,7 @@ public class ProcessInstanceMigrationDocumentConverter {
         }
 
         @Override
+        // 从JSON解析迁移文档
         public ActivityMigrationMapping.OneToOneMapping convertFromJson(JsonNode jsonNode, ObjectMapper objectMapper) {
             String fromActivityId = jsonNode.get(ProcessInstanceMigrationDocumentConstants.FROM_ACTIVITY_ID_JSON_PROPERTY).stringValue();
             String toActivityId = jsonNode.get(ProcessInstanceMigrationDocumentConstants.TO_ACTIVITY_ID_JSON_PROPERTY).stringValue();
@@ -621,6 +628,7 @@ public class ProcessInstanceMigrationDocumentConverter {
         }
 
         @Override
+        // 从JSON解析迁移文档
         public ActivityMigrationMapping.ManyToOneMapping convertFromJson(JsonNode jsonNode, ObjectMapper objectMapper) {
             JsonNode fromActivityIdsNode = jsonNode.get(ProcessInstanceMigrationDocumentConstants.FROM_ACTIVITY_IDS_JSON_PROPERTY);
             List<String> fromActivityIds = objectMapper.convertValue(fromActivityIdsNode, new TypeReference<>() {
@@ -717,6 +725,7 @@ public class ProcessInstanceMigrationDocumentConverter {
         }
 
         @Override
+        // 从JSON解析迁移文档
         public ActivityMigrationMapping.OneToManyMapping convertFromJson(JsonNode jsonNode, ObjectMapper objectMapper) {
             String fromActivityId = jsonNode.get(ProcessInstanceMigrationDocumentConstants.FROM_ACTIVITY_ID_JSON_PROPERTY).stringValue();
             JsonNode toActivityIdsNode = jsonNode.get(ProcessInstanceMigrationDocumentConstants.TO_ACTIVITY_IDS_JSON_PROPERTY);

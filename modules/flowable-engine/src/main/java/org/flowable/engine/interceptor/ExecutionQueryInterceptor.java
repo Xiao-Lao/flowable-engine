@@ -19,6 +19,7 @@ import org.flowable.engine.runtime.ExecutionQuery;
 
 public interface ExecutionQueryInterceptor {
 
+    // 在执行实例查询执行前的拦截处理 - 可修改查询条件
     void beforeExecutionQueryExecute(ExecutionQuery executionQuery);
     
     void afterExecutionQueryExecute(ExecutionQuery executionQuery, List<Execution> executions);

@@ -21,6 +21,7 @@ import tools.jackson.databind.ObjectMapper;
 
 public interface DecisionTableVariableManager {
 
+    // 将决策表输出变量设置到执行实例上
     void setVariablesOnExecution(List<Map<String, Object>> executionResult, String decisionKey, DelegateExecution execution, ObjectMapper objectMapper, boolean multipleResults);
 
     void setDecisionServiceVariablesOnExecution(Map<String, List<Map<String, Object>>> executionResult, String decisionKey, DelegateExecution execution, ObjectMapper objectMapper, boolean multipleResults);

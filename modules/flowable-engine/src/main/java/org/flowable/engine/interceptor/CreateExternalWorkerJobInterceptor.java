@@ -17,8 +17,10 @@ package org.flowable.engine.interceptor;
  */
 public interface CreateExternalWorkerJobInterceptor {
 
+    // 在创建外部工作者作业之前的拦截处理
     void beforeCreateExternalWorkerJob(CreateExternalWorkerJobBeforeContext beforeContext);
 
+    // 在创建外部工作者作业之后的拦截处理
     void afterCreateExternalWorkerJob(CreateExternalWorkerJobAfterContext createExternalWorkerJobAfterContext);
 
 }
