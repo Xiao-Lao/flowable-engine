@@ -47,6 +47,7 @@ public class TableDataManagerImpl implements TableDataManager {
         this.engineConfiguration = engineConfiguration;
     }
 
+    // 通过JDBC元数据获取所有引擎表的记录数
     @Override
     public Map<String, Long> getTableCount() {
         Map<String, Long> tableCount = new HashMap<>();
@@ -61,6 +62,7 @@ public class TableDataManagerImpl implements TableDataManager {
         return tableCount;
     }
 
+    // 通过JDBC元数据查询数据库中存在的ACT_/FLW_前缀表
     @Override
     public List<String> getTablesPresentInDatabase() {
         List<String> tableNames = new ArrayList<>();
