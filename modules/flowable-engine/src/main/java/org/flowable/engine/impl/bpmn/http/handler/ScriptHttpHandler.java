@@ -39,6 +39,7 @@ public class ScriptHttpHandler extends AbstractScriptEvaluator implements HttpRe
         return CommandContextUtil.getProcessEngineConfiguration().getScriptingEngines();
     }
 
+    // 处理HttpRequest逻辑
     @Override
     public void handleHttpRequest(VariableContainer execution, HttpRequest httpRequest, FlowableHttpClient client) {
         if (execution instanceof VariableScope) {
@@ -50,6 +51,7 @@ public class ScriptHttpHandler extends AbstractScriptEvaluator implements HttpRe
         }
     }
 
+    // 处理HttpResponse逻辑
     @Override
     public void handleHttpResponse(VariableContainer execution, HttpResponse httpResponse) {
         if (execution instanceof VariableScope) {

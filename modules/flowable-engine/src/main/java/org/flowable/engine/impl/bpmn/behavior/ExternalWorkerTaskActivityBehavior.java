@@ -54,6 +54,7 @@ public class ExternalWorkerTaskActivityBehavior extends TaskActivityBehavior {
         this.exclusive = externalWorkerServiceTask.isExclusive();
     }
 
+    // 执行外部工作者任务的运行时行为
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
@@ -142,6 +143,7 @@ public class ExternalWorkerTaskActivityBehavior extends TaskActivityBehavior {
         leave(execution);
     }
 
+    // 获取作业 - 包含查找或计算逻辑
     protected String getJobCategory(FlowElement flowElement) {
         List<ExtensionElement> jobCategoryElements = flowElement.getExtensionElements().get("jobCategory");
         if (jobCategoryElements != null && jobCategoryElements.size() > 0) {

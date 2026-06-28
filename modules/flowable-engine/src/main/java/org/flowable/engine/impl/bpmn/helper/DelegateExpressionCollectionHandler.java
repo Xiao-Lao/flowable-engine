@@ -34,12 +34,14 @@ public class DelegateExpressionCollectionHandler implements FlowableCollectionHa
         this.expression = expression;
     }
 
+	// 解析 - 获取运行时实际值
 	@Override
 	@SuppressWarnings("rawtypes")
 	public Collection resolveCollection(Object collectionValue, DelegateExecution execution) {
 		return getCollectionHandlerInstance(execution).resolveCollection(collectionValue, execution);
 	}
 
+    // 获取实例 - 包含查找或计算逻辑
     protected FlowableCollectionHandler getCollectionHandlerInstance(DelegateExecution execution) {
         Object delegateInstance = DelegateExpressionUtil.resolveDelegateExpression(expression, execution);
         if (delegateInstance instanceof FlowableCollectionHandler) {

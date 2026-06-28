@@ -65,6 +65,7 @@ public class AbstractBpmnActivityBehavior extends FlowNodeActivityBehavior {
         }
     }
 
+    // 执行事件
     protected void executeCompensateBoundaryEvents(Collection<BoundaryEvent> boundaryEvents, DelegateExecution execution) {
 
         // The parent execution becomes a scope, and a child execution is created for each of the boundary events
@@ -89,6 +90,7 @@ public class AbstractBpmnActivityBehavior extends FlowNodeActivityBehavior {
 
     }
 
+    // 查找事件
     protected Collection<BoundaryEvent> findBoundaryEventsForFlowNode(final String processDefinitionId, final FlowElement flowElement) {
         Process process = getProcessDefinition(processDefinitionId);
 

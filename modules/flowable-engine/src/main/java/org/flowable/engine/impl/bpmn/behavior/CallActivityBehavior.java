@@ -88,6 +88,7 @@ public class CallActivityBehavior extends AbstractBpmnActivityBehavior implement
         this.fallbackToDefaultTenant = callActivity.getFallbackToDefaultTenant();
     }
 
+    // 执行调用活动的运行时行为 - 创建子流程实例、发布引擎事件、调度后续节点执行
     @Override
     public void execute(DelegateExecution execution) {
 
@@ -239,6 +240,7 @@ public class CallActivityBehavior extends AbstractBpmnActivityBehavior implement
         
     }
 
+    // 获取流程定义 - 根据调用配置解析目标流程定义实例
     protected ProcessDefinition getProcessDefinition(DelegateExecution execution, CallActivity callActivity, ProcessEngineConfigurationImpl processEngineConfiguration) {
         ProcessDefinition processDefinition = switch (StringUtils.isNotEmpty(calledElementType) ? calledElementType : CALLED_ELEMENT_TYPE_KEY) {
             case CALLED_ELEMENT_TYPE_ID -> getProcessDefinitionById(execution, processEngineConfiguration);
@@ -248,6 +250,7 @@ public class CallActivityBehavior extends AbstractBpmnActivityBehavior implement
         return processDefinition;
     }
 
+    // 子流程完成回调 - 将子流程输出变量按配置映射回父流程执行
     @Override
     public void completing(DelegateExecution execution, DelegateExecution subProcessInstance) throws Exception {
         // only data. no control flow available on this execution.
@@ -272,6 +275,7 @@ public class CallActivityBehavior extends AbstractBpmnActivityBehavior implement
         }
     }
 
+    // 子流程完成后处理 - 校验父流程状态并继续父流程后续执行
     @Override
     public void completed(DelegateExecution execution) throws Exception {
         // only control flow. no sub process instance data available
@@ -289,6 +293,7 @@ public class CallActivityBehavior extends AbstractBpmnActivityBehavior implement
             .findDeployedProcessDefinitionById(getCalledElementValue(execution, processEngineConfiguration));
     }
 
+    // 获取流程定义 - 根据调用配置解析目标流程定义实例
     protected ProcessDefinition getProcessDefinitionByKey(DelegateExecution execution, boolean isSameDeployment, ProcessEngineConfigurationImpl processEngineConfiguration) {
         String processDefinitionKey = getCalledElementValue(execution, processEngineConfiguration);
         String tenantId = execution.getTenantId();
@@ -332,6 +337,7 @@ public class CallActivityBehavior extends AbstractBpmnActivityBehavior implement
         return processDefinition;
     }
 
+    // 获取被调用元素值 - 解析可能包含表达式的calledElement属性
     protected String getCalledElementValue(DelegateExecution execution, ProcessEngineConfigurationImpl processEngineConfiguration) {
         String calledElementValue = callActivity.getCalledElement();
         if (Context.getProcessEngineConfiguration().isEnableProcessDefinitionInfoCache()){
@@ -345,6 +351,7 @@ public class CallActivityBehavior extends AbstractBpmnActivityBehavior implement
         return calledElementValue;
     }
 
+    // 处理数据对象 - 将BPMN数据对象转换为流程变量
     protected Map<String, Object> processDataObjects(Collection<ValuedDataObject> dataObjects) {
         Map<String, Object> variablesMap = new HashMap<>();
         // convert data objects to process variables

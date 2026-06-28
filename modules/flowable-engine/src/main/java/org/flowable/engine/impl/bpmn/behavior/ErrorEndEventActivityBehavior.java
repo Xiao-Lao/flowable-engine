@@ -40,6 +40,7 @@ public class ErrorEndEventActivityBehavior extends FlowNodeActivityBehavior {
         this.outParameters = outParameters;
     }
 
+    // 执行错误结束事件的运行时行为 - 传播错误事件、处理输入输出参数映射
     @Override
     public void execute(DelegateExecution execution) {
         ExpressionManager expressionManager = CommandContextUtil.getProcessEngineConfiguration().getExpressionManager();

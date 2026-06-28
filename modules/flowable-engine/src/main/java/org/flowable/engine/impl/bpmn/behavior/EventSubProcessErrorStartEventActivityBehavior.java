@@ -26,6 +26,7 @@ public class EventSubProcessErrorStartEventActivityBehavior extends FlowNodeActi
 
     private static final long serialVersionUID = 1L;
     
+    // 触发回调 - 子流程等待条件满足后继续流程执行
     @Override
     public void trigger(DelegateExecution execution, String signalName, Object signalData) {
         CommandContextUtil.getActivityInstanceEntityManager().recordActivityStart((ExecutionEntity) execution);

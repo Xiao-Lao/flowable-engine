@@ -84,27 +84,32 @@ public class DefaultListenerFactory extends AbstractBehaviorFactory implements L
         ENTITY_MAPPING.put("task", Task.class);
     }
 
+    // 根据解析结果创建任务对象
     @Override
     public TaskListener createClassDelegateTaskListener(FlowableListener listener) {
         return classDelegateFactory.create(listener.getImplementation(),
                 createFieldDeclarations(listener.getFieldExtensions()));
     }
 
+    // 根据解析结果创建任务对象
     @Override
     public TaskListener createExpressionTaskListener(FlowableListener listener) {
         return new ExpressionTaskListener(expressionManager.createExpression(listener.getImplementation()));
     }
 
+    // 根据解析结果创建任务对象
     @Override
     public TaskListener createDelegateExpressionTaskListener(FlowableListener listener) {
         return new DelegateExpressionTaskListener(expressionManager.createExpression(listener.getImplementation()), createFieldDeclarations(listener.getFieldExtensions()));
     }
 
+    // 根据解析结果创建任务对象
     @Override
     public TransactionDependentTaskListener createTransactionDependentDelegateExpressionTaskListener(FlowableListener listener) {
         return new DelegateExpressionTransactionDependentTaskListener(expressionManager.createExpression(listener.getImplementation()));
     }
 
+    // 根据解析结果创建任务对象
     @Override
     public TaskListener createScriptTypeTaskListener(FlowableListener listener) {
         if (listener.getScriptInfo() != null) {
@@ -119,26 +124,31 @@ public class DefaultListenerFactory extends AbstractBehaviorFactory implements L
         }
     }
 
+    // 根据解析结果创建模型对象
     protected Expression createExpression(Object value) {
         return value instanceof String ? expressionManager.createExpression((String) value) : new FixedValue(value);
     }
 
+    // 根据解析结果创建执行实例对象
     @Override
     public ExecutionListener createClassDelegateExecutionListener(FlowableListener listener) {
         return classDelegateFactory.create(listener.getImplementation(), createFieldDeclarations(listener.getFieldExtensions()));
     }
 
+    // 根据解析结果创建执行实例对象
     @Override
     public ExecutionListener createExpressionExecutionListener(FlowableListener listener) {
         return new ExpressionExecutionListener(expressionManager.createExpression(listener.getImplementation()));
     }
 
+    // 根据解析结果创建执行实例对象
     @Override
     public ExecutionListener createDelegateExpressionExecutionListener(FlowableListener listener) {
         return new DelegateExpressionExecutionListener(expressionManager.createExpression(listener.getImplementation()),
                 createFieldDeclarations(listener.getFieldExtensions()));
     }
 
+    // 根据解析结果创建执行实例对象
     @Override
     public ExecutionListener createScriptTypeExecutionListener(FlowableListener listener) {
         if (listener.getScriptInfo() != null) {
@@ -153,21 +163,25 @@ public class DefaultListenerFactory extends AbstractBehaviorFactory implements L
         }
     }
 
+    // 根据解析结果创建执行实例对象
     @Override
     public DelegateExpressionTransactionDependentExecutionListener createTransactionDependentDelegateExpressionExecutionListener(FlowableListener listener) {
         return new DelegateExpressionTransactionDependentExecutionListener(expressionManager.createExpression(listener.getImplementation()));
     }
 
+    // 根据解析结果创建事件对象
     @Override
     public FlowableEventListener createClassDelegateEventListener(EventListener eventListener) {
         return new DelegateFlowableEventListener(eventListener.getImplementation(), getEntityType(eventListener.getEntityType()));
     }
 
+    // 根据解析结果创建事件对象
     @Override
     public FlowableEventListener createDelegateExpressionEventListener(EventListener eventListener) {
         return new DelegateExpressionFlowableEventListener(expressionManager.createExpression(eventListener.getImplementation()), getEntityType(eventListener.getEntityType()));
     }
 
+    // 根据解析结果创建事件对象
     @Override
     public FlowableEventListener createEventThrowingEventListener(EventListener eventListener) {
         BaseDelegateEventListener result = null;
@@ -195,16 +209,19 @@ public class DefaultListenerFactory extends AbstractBehaviorFactory implements L
         return result;
     }
 
+    // 根据解析结果创建模型对象
     @Override
     public CustomPropertiesResolver createClassDelegateCustomPropertiesResolver(FlowableListener listener) {
         return classDelegateFactory.create(listener.getCustomPropertiesResolverImplementation(), null);
     }
 
+    // 根据解析结果创建模型对象
     @Override
     public CustomPropertiesResolver createExpressionCustomPropertiesResolver(FlowableListener listener) {
         return new ExpressionCustomPropertiesResolver(expressionManager.createExpression(listener.getCustomPropertiesResolverImplementation()));
     }
 
+    // 根据解析结果创建模型对象
     @Override
     public CustomPropertiesResolver createDelegateExpressionCustomPropertiesResolver(FlowableListener listener) {
         return new DelegateExpressionCustomPropertiesResolver(expressionManager.createExpression(listener.getCustomPropertiesResolverImplementation()));

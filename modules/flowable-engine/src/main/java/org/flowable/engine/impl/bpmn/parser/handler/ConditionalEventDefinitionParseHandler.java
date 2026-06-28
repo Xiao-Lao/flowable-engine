@@ -28,6 +28,7 @@ public class ConditionalEventDefinitionParseHandler extends AbstractBpmnParseHan
         return ConditionalEventDefinition.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, ConditionalEventDefinition eventDefinition) {
         if (bpmnParse.getCurrentFlowElement() instanceof IntermediateCatchEvent intermediateCatchEvent) {

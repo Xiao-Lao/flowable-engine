@@ -61,6 +61,7 @@ public class ServiceTaskFutureJavaDelegateActivityBehavior extends TaskActivityB
         this.mapExceptions = mapExceptions;
     }
 
+    // 触发回调 - 服务任务等待条件满足后继续流程执行
     @Override
     public void trigger(DelegateExecution execution, String signalName, Object signalData) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
@@ -105,6 +106,7 @@ public class ServiceTaskFutureJavaDelegateActivityBehavior extends TaskActivityB
         }
     }
 
+    // 执行服务任务的运行时行为
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
@@ -162,6 +164,7 @@ public class ServiceTaskFutureJavaDelegateActivityBehavior extends TaskActivityB
         }
     }
 
+    // 触发回调 - 服务任务等待条件满足后继续流程执行
     @Override
     public void trigger(Context context) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
@@ -205,6 +208,7 @@ public class ServiceTaskFutureJavaDelegateActivityBehavior extends TaskActivityB
         }
     }
 
+    // 处理执行异常 - 记录日志并决定异常传播策略
     protected void handleException(Throwable throwable, DelegateExecution execution, boolean loggingSessionEnabled) {
         if (loggingSessionEnabled) {
             BpmnLoggingSessionUtil.addErrorLoggingData(LoggingSessionConstants.TYPE_SERVICE_TASK_EXCEPTION,
@@ -235,6 +239,7 @@ public class ServiceTaskFutureJavaDelegateActivityBehavior extends TaskActivityB
             this.loggingSessionEnabled = loggingSessionEnabled;
         }
 
+        // 根据不同条件分支执行相应的处理逻辑
         @Override
         public void accept(Object value, Throwable throwable) {
             if (throwable == null) {

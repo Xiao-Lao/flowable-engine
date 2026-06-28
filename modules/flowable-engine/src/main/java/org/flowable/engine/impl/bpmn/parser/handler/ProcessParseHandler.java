@@ -41,6 +41,7 @@ public class ProcessParseHandler extends AbstractBpmnParseHandler<Process> {
         return Process.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, Process process) {
         if (!process.isExecutable()) {
@@ -50,6 +51,7 @@ public class ProcessParseHandler extends AbstractBpmnParseHandler<Process> {
         }
     }
 
+    // transform流程
     protected ProcessDefinitionEntity transformProcess(BpmnParse bpmnParse, Process process) {
         ProcessDefinitionEntity currentProcessDefinition = CommandContextUtil.getProcessDefinitionEntityManager().create();
         bpmnParse.setCurrentProcessDefinition(currentProcessDefinition);
@@ -82,6 +84,7 @@ public class ProcessParseHandler extends AbstractBpmnParseHandler<Process> {
         return currentProcessDefinition;
     }
 
+    // 根据解析结果创建事件对象
     protected void createEventListeners(BpmnParse bpmnParse, List<EventListener> eventListeners) {
 
         if (eventListeners != null && !eventListeners.isEmpty()) {

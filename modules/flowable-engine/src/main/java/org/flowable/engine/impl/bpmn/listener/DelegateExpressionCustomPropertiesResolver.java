@@ -30,6 +30,7 @@ public class DelegateExpressionCustomPropertiesResolver implements CustomPropert
         this.expression = expression;
     }
 
+    // 获取CustomPropertiesMap
     @Override
     public Map<String, Object> getCustomPropertiesMap(DelegateExecution execution) {
         // Note: we can't cache the result of the expression, because the

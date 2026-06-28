@@ -38,6 +38,7 @@ public class ItemDefinition {
         this.structure = structure;
     }
 
+    // 创建结构体实例 - 根据结构定义创建运行时数据实例
     public ItemInstance createInstance() {
         return new ItemInstance(this, this.structure.createInstance());
     }

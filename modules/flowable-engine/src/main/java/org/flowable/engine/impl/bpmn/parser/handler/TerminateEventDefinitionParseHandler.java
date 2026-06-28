@@ -24,6 +24,7 @@ public class TerminateEventDefinitionParseHandler extends AbstractBpmnParseHandl
         return TerminateEventDefinition.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, TerminateEventDefinition eventDefinition) {
         if (bpmnParse.getCurrentFlowElement() instanceof EndEvent endEvent) {

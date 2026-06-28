@@ -34,6 +34,7 @@ public class EscalationEndEventActivityBehavior extends FlowNodeActivityBehavior
         this.escalation = escalation;
     }
 
+    // 执行升级结束事件的运行时行为 - 触发出口顺序流、传播升级事件
     @Override
     public void execute(DelegateExecution execution) {
         if (escalation != null) {

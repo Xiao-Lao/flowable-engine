@@ -48,6 +48,7 @@ public class IntermediateCatchEventRegistryEventActivityBehavior extends Interme
         this.eventDefinitionKey = eventDefinitionKey;
     }
 
+    // 执行中间事件注册表捕获的运行时行为 - 注册事件订阅等待触发
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = Context.getCommandContext();
@@ -71,6 +72,7 @@ public class IntermediateCatchEventRegistryEventActivityBehavior extends Interme
         executionEntity.getEventSubscriptions().add(eventSubscription);
     }
 
+    // 获取事件 - 包含查找或计算逻辑
     protected String getEventDefinitionKey(CommandContext commandContext, ExecutionEntity executionEntity) {
         Object key = null;
 
@@ -88,12 +90,14 @@ public class IntermediateCatchEventRegistryEventActivityBehavior extends Interme
         return key.toString();
     }
 
+    // 事件触发回调 - 当中间事件注册表捕获收到外部事件通知后继续执行
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
         ExecutionEntity executionEntity = deleteEventSubscription(execution);
         leaveIntermediateCatchEvent(executionEntity);
     }
 
+    // 事件
     @Override
     public void eventCancelledByEventGateway(DelegateExecution execution) {
         deleteEventSubscription(execution);
@@ -101,6 +105,7 @@ public class IntermediateCatchEventRegistryEventActivityBehavior extends Interme
                 DeleteReason.EVENT_BASED_GATEWAY_CANCEL, false);
     }
 
+    // 删除事件订阅 - 节点完成或中断时清理已注册的事件监听
     protected ExecutionEntity deleteEventSubscription(DelegateExecution execution) {
         ExecutionEntity executionEntity = (ExecutionEntity) execution;
         CommandContext commandContext = Context.getCommandContext();

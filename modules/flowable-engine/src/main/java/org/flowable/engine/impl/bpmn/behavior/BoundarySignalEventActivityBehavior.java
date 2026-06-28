@@ -50,6 +50,7 @@ public class BoundarySignalEventActivityBehavior extends BoundaryEventActivityBe
         this.signal = signal;
     }
 
+    // 执行边界信号的运行时行为 - 发布引擎事件、注册事件订阅等待触发
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = Context.getCommandContext();
@@ -82,6 +83,7 @@ public class BoundarySignalEventActivityBehavior extends BoundaryEventActivityBe
         }
     }
 
+    // 事件触发回调 - 当边界信号收到外部事件通知后继续执行
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
         ExecutionEntity executionEntity = (ExecutionEntity) execution;

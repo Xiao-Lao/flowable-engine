@@ -37,6 +37,7 @@ public class EscalationEventDefinitionParseHandler extends AbstractBpmnParseHand
         return EscalationEventDefinition.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, EscalationEventDefinition eventDefinition) {
         if (bpmnParse.getCurrentFlowElement() instanceof BoundaryEvent boundaryEvent) {

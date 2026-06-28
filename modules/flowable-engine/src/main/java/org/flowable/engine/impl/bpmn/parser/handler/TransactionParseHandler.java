@@ -27,6 +27,7 @@ public class TransactionParseHandler extends AbstractActivityBpmnParseHandler<Tr
         return Transaction.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, Transaction transaction) {
 

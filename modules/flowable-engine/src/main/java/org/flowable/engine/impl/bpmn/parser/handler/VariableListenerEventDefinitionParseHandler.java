@@ -31,6 +31,7 @@ public class VariableListenerEventDefinitionParseHandler extends AbstractBpmnPar
         return VariableListenerEventDefinition.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, VariableListenerEventDefinition variableListenerEventDefinition) {
 

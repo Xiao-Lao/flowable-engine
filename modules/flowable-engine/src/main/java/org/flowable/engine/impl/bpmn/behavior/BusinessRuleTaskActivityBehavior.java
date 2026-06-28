@@ -46,6 +46,7 @@ public class BusinessRuleTaskActivityBehavior extends TaskActivityBehavior imple
     public BusinessRuleTaskActivityBehavior() {
     }
 
+    // 执行业务规则任务的运行时行为
     @Override
     public void execute(DelegateExecution execution) {
         ProcessDefinition processDefinition = ProcessDefinitionUtil.getProcessDefinition(execution.getProcessDefinitionId());

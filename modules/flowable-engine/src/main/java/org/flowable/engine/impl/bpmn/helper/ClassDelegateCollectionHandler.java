@@ -40,12 +40,14 @@ public class ClassDelegateCollectionHandler extends AbstractClassDelegate implem
         super(clazz, fieldDeclarations);
     }
 
+	// 解析 - 获取运行时实际值
 	@Override
 	@SuppressWarnings("rawtypes")
 	public Collection resolveCollection(Object collectionValue, DelegateExecution execution) {
 		return getCollectionHandlerInstance().resolveCollection(collectionValue, execution);
 	}
 
+    // 获取实例 - 包含查找或计算逻辑
     protected FlowableCollectionHandler getCollectionHandlerInstance() {
         Object delegateInstance = instantiateDelegate(className, fieldDeclarations);
         if (delegateInstance instanceof FlowableCollectionHandler) {

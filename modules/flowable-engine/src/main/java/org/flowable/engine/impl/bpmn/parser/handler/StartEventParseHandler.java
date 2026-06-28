@@ -35,6 +35,7 @@ public class StartEventParseHandler extends AbstractActivityBpmnParseHandler<Sta
         return StartEvent.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, StartEvent element) {
         if (element.getSubProcess() instanceof EventSubProcess) {

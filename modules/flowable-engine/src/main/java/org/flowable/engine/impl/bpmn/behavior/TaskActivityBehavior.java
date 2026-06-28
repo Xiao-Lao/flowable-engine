@@ -29,6 +29,7 @@ public class TaskActivityBehavior extends AbstractBpmnActivityBehavior {
 
     private static final long serialVersionUID = 1L;
 
+    // 获取ActiveValueList
     protected List<String> getActiveValueList(List<String> originalValues, String propertyName, ObjectNode taskElementProperties) {
         List<String> activeValues = originalValues;
         if (taskElementProperties != null) {

@@ -45,6 +45,7 @@ public class BoundaryMessageEventActivityBehavior extends BoundaryEventActivityB
         this.messageEventDefinition = messageEventDefinition;
     }
 
+    // 执行边界消息的运行时行为 - 发布引擎事件、注册事件订阅等待触发
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = Context.getCommandContext();
@@ -74,6 +75,7 @@ public class BoundaryMessageEventActivityBehavior extends BoundaryEventActivityB
         }
     }
 
+    // 事件触发回调 - 当边界消息收到外部事件通知后继续执行
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
         ExecutionEntity executionEntity = (ExecutionEntity) execution;

@@ -39,6 +39,7 @@ public class MessageStartEventActivityBehavior extends FlowNodeActivityBehavior 
         this.messageEventDefinition = messageEventDefinition;
     }
 
+    // 遍历并删除关联的子执行和数据
     @Override
     public void deploy(ProcessLevelStartEventDeployContext context) {
         CommandContext commandContext = context.getCommandContext();

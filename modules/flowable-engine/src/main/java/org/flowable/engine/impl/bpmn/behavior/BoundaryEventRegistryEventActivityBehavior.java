@@ -49,6 +49,7 @@ public class BoundaryEventRegistryEventActivityBehavior extends BoundaryEventAct
         this.eventDefinitionKey = eventDefinitionKey;
     }
 
+    // 执行边界事件注册表的运行时行为 - 注册事件订阅等待触发
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = Context.getCommandContext();
@@ -72,6 +73,7 @@ public class BoundaryEventRegistryEventActivityBehavior extends BoundaryEventAct
         executionEntity.getEventSubscriptions().add(eventSubscription);
     }
 
+    // 事件触发回调 - 当边界事件注册表收到外部事件通知后继续执行
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
         ExecutionEntity executionEntity = (ExecutionEntity) execution;
@@ -100,6 +102,7 @@ public class BoundaryEventRegistryEventActivityBehavior extends BoundaryEventAct
         super.trigger(executionEntity, triggerName, triggerData);
     }
 
+    // 获取事件 - 包含查找或计算逻辑
     protected String getEventDefinitionKey(ExecutionEntity executionEntity, ProcessEngineConfigurationImpl processEngineConfiguration) {
         Object key = null;
 

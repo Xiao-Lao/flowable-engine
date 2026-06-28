@@ -103,6 +103,7 @@ public class SequentialMultiInstanceBehavior extends MultiInstanceActivityBehavi
         }
     }
     
+    // 实例
     public void continueSequentialMultiInstance(DelegateExecution execution, int loopCounter, ExecutionEntity multiInstanceRootExecution) {
         try {
             

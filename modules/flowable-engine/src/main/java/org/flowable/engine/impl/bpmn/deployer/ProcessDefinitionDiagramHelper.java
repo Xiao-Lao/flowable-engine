@@ -70,6 +70,7 @@ public class ProcessDefinitionDiagramHelper {
         return resource;
     }
 
+    // 创建资源实例
     protected ResourceEntity createResourceEntity() {
         return CommandContextUtil.getProcessEngineConfiguration().getResourceEntityManager().create();
     }

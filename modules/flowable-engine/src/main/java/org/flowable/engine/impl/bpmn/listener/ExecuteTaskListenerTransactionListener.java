@@ -39,10 +39,12 @@ public class ExecuteTaskListenerTransactionListener implements TransactionListen
         this.commandExecutor = commandExecutor;
     }
 
+    // 事务提交后执行监听器 - 确保在数据库事务成功后才触发通知
     @Override
     public void execute(CommandContext commandContext) {
         CommandConfig commandConfig = new CommandConfig(false, TransactionPropagation.REQUIRES_NEW);
         commandExecutor.execute(commandConfig, new Command<Void>() {
+            // 事务提交后执行监听器 - 确保在数据库事务成功后才触发通知
             @Override
             public Void execute(CommandContext commandContext) {
                 listener.notify(scope.getProcessInstanceId(), scope.getExecutionId(), scope.getTask(),

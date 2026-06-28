@@ -32,11 +32,13 @@ public class DelegateFlowableEventListener extends BaseDelegateEventListener {
     protected FlowableEventListener delegateInstance;
     protected boolean failOnException;
 
+    // 事件
     public DelegateFlowableEventListener(String className, Class<?> entityClass) {
         this.className = className;
         setEntityClass(entityClass);
     }
 
+    // 接收引擎事件 - 过滤事件类型后委托给具体处理逻辑
     @Override
     public void onEvent(FlowableEvent event) {
         if (isValidEvent(event)) {
@@ -44,6 +46,7 @@ public class DelegateFlowableEventListener extends BaseDelegateEventListener {
         }
     }
 
+    // 判断
     @Override
     public boolean isFailOnException() {
         if (delegateInstance != null) {
@@ -52,6 +55,7 @@ public class DelegateFlowableEventListener extends BaseDelegateEventListener {
         return failOnException;
     }
 
+    // 获取实例 - 包含查找或计算逻辑
     protected FlowableEventListener getDelegateInstance() {
         if (delegateInstance == null) {
             Object instance = ReflectUtil.instantiate(className);

@@ -63,6 +63,7 @@ public class IntermediateCatchEventActivityBehavior extends AbstractBpmnActivity
                 DeleteReason.EVENT_BASED_GATEWAY_CANCEL, false);
     }
 
+    // 获取事件 - 包含查找或计算逻辑
     protected EventGateway getPrecedingEventBasedGateway(DelegateExecution execution) {
         FlowElement currentFlowElement = execution.getCurrentFlowElement();
         if (currentFlowElement instanceof IntermediateCatchEvent intermediateCatchEvent) {
@@ -81,6 +82,7 @@ public class IntermediateCatchEventActivityBehavior extends AbstractBpmnActivity
         return null;
     }
 
+    // 删除事件
     protected void deleteOtherEventsRelatedToEventBasedGateway(DelegateExecution execution, EventGateway eventGateway) {
 
         // To clean up the other events behind the event based gateway, we must gather the

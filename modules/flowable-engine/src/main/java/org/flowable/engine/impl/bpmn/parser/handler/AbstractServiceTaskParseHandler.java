@@ -27,6 +27,7 @@ public abstract class AbstractServiceTaskParseHandler<T extends ServiceTask> ext
 
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractServiceTaskParseHandler.class);
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, T serviceTask) {
 

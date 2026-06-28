@@ -42,6 +42,7 @@ public class BoundaryConditionalEventActivityBehavior extends BoundaryEventActiv
         this.conditionLanguage = conditionLanguage;
     }
 
+    // 执行边界条件的运行时行为 - 发布引擎事件
     @Override
     public void execute(DelegateExecution execution) {
         ExecutionEntity executionEntity = (ExecutionEntity) execution;
@@ -55,6 +56,7 @@ public class BoundaryConditionalEventActivityBehavior extends BoundaryEventActiv
         }
     }
     
+    // 触发回调 - 边界条件等待条件满足后继续流程执行
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
         CommandContext commandContext = Context.getCommandContext();

@@ -42,6 +42,7 @@ public class Bpmn20NamespaceContext implements NamespaceContext {
      */
     protected Map<String, String> namespaceUris = new HashMap<>();
 
+    // 名称
     public Bpmn20NamespaceContext() {
         namespaceUris.put(BPMN, "http://www.omg.org/spec/BPMN/20100524/MODEL");
         namespaceUris.put(BPMNDI, "http://www.omg.org/spec/BPMN/20100524/DI");
@@ -64,6 +65,7 @@ public class Bpmn20NamespaceContext implements NamespaceContext {
         return getKeysByValue(namespaceUris, namespaceURI).iterator();
     }
 
+    // 获取KeysByValue
     private static <T, E> Set<T> getKeysByValue(Map<T, E> map, E value) {
         Set<T> keys = new HashSet<>();
         for (Entry<T, E> entry : map.entrySet()) {
@@ -74,6 +76,7 @@ public class Bpmn20NamespaceContext implements NamespaceContext {
         return keys;
     }
 
+    // 获取KeyByValue
     private static <T, E> T getKeyByValue(Map<T, E> map, E value) {
         for (Entry<T, E> entry : map.entrySet()) {
             if (value.equals(entry.getValue())) {

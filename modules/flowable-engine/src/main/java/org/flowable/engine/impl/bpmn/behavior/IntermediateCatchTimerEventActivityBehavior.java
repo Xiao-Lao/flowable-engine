@@ -37,6 +37,7 @@ public class IntermediateCatchTimerEventActivityBehavior extends IntermediateCat
         this.timerEventDefinition = timerEventDefinition;
     }
 
+    // 执行中间定时器捕获的运行时行为 - 创建定时器作业
     @Override
     public void execute(DelegateExecution execution) {
         // end date should be ignored for intermediate timer events.
@@ -50,6 +51,7 @@ public class IntermediateCatchTimerEventActivityBehavior extends IntermediateCat
         }
     }
 
+    // 事件 - 遍历并清理关联数据
     @Override
     public void eventCancelledByEventGateway(DelegateExecution execution) {
         JobService jobService = CommandContextUtil.getJobService();

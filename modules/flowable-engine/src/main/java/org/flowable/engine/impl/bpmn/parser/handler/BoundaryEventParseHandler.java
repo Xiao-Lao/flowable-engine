@@ -33,6 +33,7 @@ public class BoundaryEventParseHandler extends AbstractFlowNodeBpmnParseHandler<
         return BoundaryEvent.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, BoundaryEvent boundaryEvent) {
 

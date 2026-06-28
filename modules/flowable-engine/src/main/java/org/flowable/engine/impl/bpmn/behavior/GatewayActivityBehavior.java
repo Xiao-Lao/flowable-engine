@@ -26,6 +26,7 @@ public abstract class GatewayActivityBehavior extends FlowNodeActivityBehavior {
 
     private static final long serialVersionUID = 1L;
 
+    // 加锁保证并发安全 - 防止多个分支同时修改共享状态
     protected void lockFirstParentScope(DelegateExecution execution) {
 
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager();

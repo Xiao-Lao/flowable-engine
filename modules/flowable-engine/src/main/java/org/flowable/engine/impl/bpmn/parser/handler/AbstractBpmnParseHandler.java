@@ -41,6 +41,7 @@ public abstract class AbstractBpmnParseHandler<T extends BaseElement> implements
 
     public static final String PROPERTYNAME_TIMER_DECLARATION = "timerDeclarations";
 
+    // 获取HandledTypes
     @Override
     public Set<Class<? extends BaseElement>> getHandledTypes() {
         Set<Class<? extends BaseElement>> types = new HashSet<>();
@@ -48,8 +49,10 @@ public abstract class AbstractBpmnParseHandler<T extends BaseElement> implements
         return types;
     }
 
+    // 获取HandledType
     protected abstract Class<? extends BaseElement> getHandledType();
 
+    // 解析BPMN XML元素 - 将XML定义转换为引擎内部模型对象
     @SuppressWarnings("unchecked")
     @Override
     public void parse(BpmnParse bpmnParse, BaseElement element) {
@@ -57,8 +60,10 @@ public abstract class AbstractBpmnParseHandler<T extends BaseElement> implements
         executeParse(bpmnParse, baseElement);
     }
 
+    // 执行Parse
     protected abstract void executeParse(BpmnParse bpmnParse, T element);
 
+    // 根据解析结果创建执行实例对象
     protected ExecutionListener createExecutionListener(BpmnParse bpmnParse, FlowableListener listener) {
         ExecutionListener executionListener = null;
 
@@ -72,6 +77,7 @@ public abstract class AbstractBpmnParseHandler<T extends BaseElement> implements
         return executionListener;
     }
 
+    // 获取事件 - 包含查找或计算逻辑
     protected String getPrecedingEventBasedGateway(BpmnParse bpmnParse, IntermediateCatchEvent event) {
         String eventBasedGatewayId = null;
         for (SequenceFlow sequenceFlow : event.getIncomingFlows()) {
@@ -84,6 +90,7 @@ public abstract class AbstractBpmnParseHandler<T extends BaseElement> implements
         return eventBasedGatewayId;
     }
 
+    // 处理
     protected void processArtifacts(BpmnParse bpmnParse, Collection<Artifact> artifacts) {
         // associations
         for (Artifact artifact : artifacts) {
@@ -93,6 +100,7 @@ public abstract class AbstractBpmnParseHandler<T extends BaseElement> implements
         }
     }
 
+    // 根据解析结果创建模型对象
     protected void createAssociation(BpmnParse bpmnParse, Association association) {
         BpmnModel bpmnModel = bpmnParse.getBpmnModel();
         if (bpmnModel.getArtifact(association.getSourceRef()) != null || bpmnModel.getArtifact(association.getTargetRef()) != null) {

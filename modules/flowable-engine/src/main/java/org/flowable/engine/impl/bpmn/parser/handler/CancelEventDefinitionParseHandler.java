@@ -29,6 +29,7 @@ public class CancelEventDefinitionParseHandler extends AbstractBpmnParseHandler<
         return CancelEventDefinition.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, CancelEventDefinition cancelEventDefinition) {
         if (bpmnParse.getCurrentFlowElement() instanceof BoundaryEvent boundaryEvent) {

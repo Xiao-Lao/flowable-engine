@@ -38,6 +38,7 @@ public class EventSubProcessConditionalStartEventActivityBehavior extends FlowNo
         this.conditionExpression = conditionExpression;
     }
     
+    // 触发回调 - 子流程等待条件满足后继续流程执行
     @Override
     public void trigger(DelegateExecution execution, String signalName, Object signalData) {
         CommandContext commandContext = Context.getCommandContext();

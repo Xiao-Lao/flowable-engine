@@ -33,6 +33,7 @@ public class IntermediateCatchEventParseHandler extends AbstractFlowNodeBpmnPars
         return IntermediateCatchEvent.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, IntermediateCatchEvent intermediateCatchEvent) {
         if (intermediateCatchEvent.getEventDefinitions().isEmpty()) {

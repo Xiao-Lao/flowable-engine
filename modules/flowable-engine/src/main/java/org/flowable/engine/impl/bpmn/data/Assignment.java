@@ -32,6 +32,7 @@ public class Assignment {
         this.toExpression = toExpression;
     }
 
+    // 评估数据关联表达式 - 执行赋值将源数据映射到目标
     public void evaluate(DelegateExecution execution) {
         VariableScope variableScope = (VariableScope) execution;
         Object value = this.fromExpression.getValue(variableScope);

@@ -26,6 +26,7 @@ public class EventSubProcessParseHandler extends AbstractActivityBpmnParseHandle
         return EventSubProcess.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, EventSubProcess eventSubProcess) {
         eventSubProcess.setBehavior(bpmnParse.getActivityBehaviorFactory().createEventSubprocessActivityBehavior(eventSubProcess));

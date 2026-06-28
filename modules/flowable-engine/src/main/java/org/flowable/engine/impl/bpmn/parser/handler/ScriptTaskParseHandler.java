@@ -31,6 +31,7 @@ public class ScriptTaskParseHandler extends AbstractActivityBpmnParseHandler<Scr
         return ScriptTask.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, ScriptTask scriptTask) {
 

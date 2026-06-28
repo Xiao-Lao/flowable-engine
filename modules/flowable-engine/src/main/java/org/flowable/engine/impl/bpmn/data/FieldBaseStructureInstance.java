@@ -71,6 +71,7 @@ public class FieldBaseStructureInstance implements StructureInstance {
         return arguments;
     }
 
+    // 获取FieldValue
     private Object getFieldValue(int index) {
         final String fieldName = this.getFieldNameAt(index);
         final Object fieldValueObject = this.getFieldValue(fieldName);

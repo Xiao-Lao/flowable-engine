@@ -29,6 +29,7 @@ public class CompensateEventDefinitionParseHandler extends AbstractBpmnParseHand
         return CompensateEventDefinition.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, CompensateEventDefinition eventDefinition) {
 
