@@ -502,12 +502,19 @@ public interface HistoricCaseInstanceQuery extends Query<HistoricCaseInstanceQue
      */
     HistoricCaseInstanceQuery returnIdsOnly();
 
+    // 按案例实例Id排序
     HistoricCaseInstanceQuery orderByCaseInstanceId();
+    // 按案例实例Name排序
     HistoricCaseInstanceQuery orderByCaseInstanceName();
+    // 按案例定义Key排序
     HistoricCaseInstanceQuery orderByCaseDefinitionKey();
+    // 按案例定义Id排序
     HistoricCaseInstanceQuery orderByCaseDefinitionId();
+    // 按启动时间排序
     HistoricCaseInstanceQuery orderByStartTime();
+    // 按EndTime排序
     HistoricCaseInstanceQuery orderByEndTime();
+    // 按租户ID排序
     HistoricCaseInstanceQuery orderByTenantId();
     
 }

@@ -28,6 +28,7 @@ public class CaseTaskXmlConverter extends TaskXmlConverter {
         return CmmnXmlConstants.ELEMENT_CASE_TASK;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         CaseTask caseTask = new CaseTask();

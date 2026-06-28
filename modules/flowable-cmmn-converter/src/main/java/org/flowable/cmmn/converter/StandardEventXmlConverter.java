@@ -29,11 +29,13 @@ public class StandardEventXmlConverter extends CaseElementXmlConverter {
         return CmmnXmlConstants.ELEMENT_STANDARD_EVENT;
     }
     
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return false;
     }
 
+    // 转换
     @Override
     protected BaseElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         try {

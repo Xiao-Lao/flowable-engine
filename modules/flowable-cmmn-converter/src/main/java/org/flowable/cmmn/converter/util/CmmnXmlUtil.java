@@ -36,18 +36,21 @@ import org.flowable.cmmn.model.IOParameter;
 
 public class CmmnXmlUtil implements CmmnXmlConstants {
 
+    // 添加XMLLocation
     public static void addXMLLocation(BaseElement element, XMLStreamReader xtr) {
         Location location = xtr.getLocation();
         element.setXmlRowNumber(location.getLineNumber());
         element.setXmlColumnNumber(location.getColumnNumber());
     }
 
+    // 添加XMLLocation
     public static void addXMLLocation(GraphicInfo graphicInfo, XMLStreamReader xtr) {
         Location location = xtr.getLocation();
         graphicInfo.setXmlRowNumber(location.getLineNumber());
         graphicInfo.setXmlColumnNumber(location.getColumnNumber());
     }
     
+    // 解析扩展元素
     public static ExtensionElement parseExtensionElement(XMLStreamReader xtr) throws Exception {
         ExtensionElement extensionElement = new ExtensionElement();
         extensionElement.setName(xtr.getLocalName());
@@ -96,12 +99,14 @@ public class CmmnXmlUtil implements CmmnXmlConstants {
         return extensionElement;
     }
     
+    // 根据命名空间和名称获取属性值
     public static String getAttributeValue(String attributeName, XMLStreamReader xtr) {
         String attributeValue = xtr.getAttributeValue(FLOWABLE_EXTENSIONS_NAMESPACE, attributeName);
 
         return attributeValue;
     }
     
+    // 解析DelimitedList
     public static List<String> parseDelimitedList(String s) {
         List<String> result = new ArrayList<>();
         if (StringUtils.isNotEmpty(s)) {
@@ -137,22 +142,26 @@ public class CmmnXmlUtil implements CmmnXmlConstants {
         return result;
     }
 
+    // 将默认属性写入XML输出
     public static void writeDefaultAttribute(String attributeName, String value, XMLStreamWriter xtw) throws XMLStreamException {
         if (StringUtils.isNotEmpty(value) && !"null".equalsIgnoreCase(value)) {
             xtw.writeAttribute(attributeName, value);
         }
     }
 
+    // 写入QualifiedAttribute
     public static void writeQualifiedAttribute(String attributeName, String value, XMLStreamWriter xtw) throws Exception {
         if (StringUtils.isNotEmpty(value)) {
             xtw.writeAttribute(FLOWABLE_EXTENSIONS_PREFIX, FLOWABLE_EXTENSIONS_NAMESPACE, attributeName, value);
         }
     }
 
+    // 将扩展元素写入XML输出
     public static boolean writeExtensionElements(BaseElement baseElement, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         return writeExtensionElements(baseElement, didWriteExtensionStartElement, null, xtw);
     }
 
+    // 将扩展元素写入XML输出
     public static boolean writeExtensionElements(BaseElement baseElement, boolean didWriteExtensionStartElement, Map<String, String> namespaceMap, XMLStreamWriter xtw) throws Exception {
         if (!baseElement.getExtensionElements().isEmpty()) {
             if (!didWriteExtensionStartElement) {
@@ -173,6 +182,7 @@ public class CmmnXmlUtil implements CmmnXmlConstants {
         return didWriteExtensionStartElement;
     }
 
+    // 写入扩展元素
     protected static void writeExtensionElement(ExtensionElement extensionElement, Map<String, String> namespaceMap, XMLStreamWriter xtw) throws Exception {
         if (StringUtils.isNotEmpty(extensionElement.getName())) {
             Map<String, String> localNamespaceMap = new HashMap<>();
@@ -234,6 +244,7 @@ public class CmmnXmlUtil implements CmmnXmlConstants {
         }
     }
 
+    // 判断是否写入ElementName扩展元素
     public static boolean writeElementNameExtensionElement(CaseElement element, boolean didWriteExtensionStartElement, XMLStreamWriter xtw) throws Exception {
         String name = element.getName();
         if (containsNewLine(name)) {
@@ -250,6 +261,7 @@ public class CmmnXmlUtil implements CmmnXmlConstants {
         return didWriteExtensionStartElement;
     }
 
+    // 写入CustomAttributes
     public static void writeCustomAttributes(Collection<List<ExtensionAttribute>> attributes, XMLStreamWriter xtw, List<ExtensionAttribute>... blackLists) throws XMLStreamException {
         writeCustomAttributes(attributes, xtw, new LinkedHashMap<>(), blackLists);
     }
@@ -288,6 +300,7 @@ public class CmmnXmlUtil implements CmmnXmlConstants {
         }
     }
     
+    // 获取转换ToDelimitedString的字符串值
     public static String convertToDelimitedString(List<String> stringList) {
         StringBuilder resultString = new StringBuilder();
 
@@ -302,6 +315,7 @@ public class CmmnXmlUtil implements CmmnXmlConstants {
         return resultString.toString();
     }
 
+    // 判断是否Blacklisted
     public static boolean isBlacklisted(ExtensionAttribute attribute, List<ExtensionAttribute>... blackLists) {
         if (blackLists != null) {
             for (List<ExtensionAttribute> blackList : blackLists) {
@@ -322,10 +336,12 @@ public class CmmnXmlUtil implements CmmnXmlConstants {
         return false;
     }
 
+    // 判断是否containsNewLine
     public static boolean containsNewLine(String str) {
         return str != null && str.contains("\n");
     }
 
+    // 判断是否写入输入输出参数s
     public static boolean writeIOParameters(String elementName, List<IOParameter> parameterList, boolean didWriteParameterStartElement, XMLStreamWriter xtw) throws Exception {
 
         if (parameterList == null || parameterList.isEmpty()) {

@@ -17,7 +17,9 @@ import org.flowable.cmmn.api.history.HistoricCaseInstanceQuery;
 
 public interface CmmnHistoryCleaningManager {
 
+    // 创建用于历史案例实例清理的查询对象，定义哪些已完成的案例实例需要被清理
     HistoricCaseInstanceQuery createHistoricCaseInstanceCleaningQuery();
 
+    // 创建用于批处理清理的查询对象，定义哪些批处理记录需要被清理
     BatchQuery createBatchCleaningQuery();
 }

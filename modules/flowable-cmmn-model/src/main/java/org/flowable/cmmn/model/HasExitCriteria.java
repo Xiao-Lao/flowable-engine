@@ -21,6 +21,7 @@ public interface HasExitCriteria {
 
     String getId();
     
+    // 添加准则
     void addExitCriterion(Criterion exitCriterion);
     
     List<Criterion> getExitCriteria();

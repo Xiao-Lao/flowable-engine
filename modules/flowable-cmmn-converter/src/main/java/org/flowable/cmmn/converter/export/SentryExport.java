@@ -24,6 +24,7 @@ import org.flowable.cmmn.model.SentryOnPart;
 
 public class SentryExport implements CmmnXmlConstants {
     
+    // 将哨兵信息写入XML输出流
     public static void writeSentry(CmmnModel model, Sentry sentry, XMLStreamWriter xtw) throws Exception {
         // start sentry element
         xtw.writeStartElement(ELEMENT_SENTRY);

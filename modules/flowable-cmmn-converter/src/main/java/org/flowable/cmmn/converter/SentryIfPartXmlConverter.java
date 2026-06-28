@@ -27,11 +27,13 @@ public class SentryIfPartXmlConverter extends BaseCmmnXmlConverter {
         return CmmnXmlConstants.ELEMENT_IF_PART;
     }
 
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return true;
     }
 
+    // 转换
     @Override
     protected BaseElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         SentryIfPart ifPart = new SentryIfPart();

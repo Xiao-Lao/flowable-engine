@@ -68,6 +68,7 @@ public class GenericEventListenerXmlConverter extends PlanItemDefinitionXmlConve
         LISTENER_TYPE_FACTORIES.put("reactivate", xtr -> new ReactivateEventListener());
     }
 
+    // 添加自定义监听器类型工厂
     public static void addCustomListenerTypeFactory(String listenerType, CustomEventListenerXmlFactory factory) {
         if (BUILT_IN_LISTENER_TYPES.contains(listenerType)) {
             throw new FlowableIllegalArgumentException("Cannot override built-in eventListenerType '" + listenerType + "'");
@@ -75,6 +76,7 @@ public class GenericEventListenerXmlConverter extends PlanItemDefinitionXmlConve
         LISTENER_TYPE_FACTORIES.put(listenerType, factory);
     }
 
+    // 移除CustomListenerTypeFactory
     public static void removeCustomListenerTypeFactory(String listenerType) {
         if (BUILT_IN_LISTENER_TYPES.contains(listenerType)) {
             return;
@@ -82,6 +84,7 @@ public class GenericEventListenerXmlConverter extends PlanItemDefinitionXmlConve
         LISTENER_TYPE_FACTORIES.remove(listenerType);
     }
 
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return true;
@@ -92,6 +95,7 @@ public class GenericEventListenerXmlConverter extends PlanItemDefinitionXmlConve
         return CmmnXmlConstants.ELEMENT_GENERIC_EVENT_LISTENER;
     }
 
+    // 转换
     @Override
     protected BaseElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         String listenerType = xtr.getAttributeValue(null, CmmnXmlConstants.ATTRIBUTE_EVENT_LISTENER_TYPE);
@@ -111,6 +115,7 @@ public class GenericEventListenerXmlConverter extends PlanItemDefinitionXmlConve
         return convertCommonAttributes(xtr, new GenericEventListener());
     }
 
+    // 转换CommonAttributes
     protected EventListener convertCommonAttributes(XMLStreamReader xtr, EventListener listener) {
         listener.setName(xtr.getAttributeValue(null, CmmnXmlConstants.ATTRIBUTE_NAME));
         listener.setAvailableConditionExpression(xtr.getAttributeValue(CmmnXmlConstants.FLOWABLE_EXTENSIONS_NAMESPACE,

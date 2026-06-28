@@ -36,6 +36,7 @@ public class PlanItemDependencyUtil {
         return getSourcePlanItems(planItem.getExitCriteria());
     }
 
+    // 获取Source计划项s
     protected static List<PlanItem> getSourcePlanItems(List<Criterion> criteria) {
         List<PlanItem> planItems = new ArrayList<>();
         if (!criteria.isEmpty()) {
@@ -51,6 +52,7 @@ public class PlanItemDependencyUtil {
         return planItems;
     }
 
+    // 判断是否EntryDependency
     public static boolean isEntryDependency(PlanItem planItem, PlanItem dependency) {
         for (PlanItem entryDependency : planItem.getEntryDependencies()) {
             if (entryDependency.getId().equals(dependency.getId())) {
@@ -60,6 +62,7 @@ public class PlanItemDependencyUtil {
         return false;
     }
 
+    // 判断是否ExitDependency
     public static boolean isExitDependency(PlanItem planItem, PlanItem dependency) {
         for (PlanItem exitDependency : planItem.getExitDependencies()) {
             if (exitDependency.getId().equals(dependency.getId())) {

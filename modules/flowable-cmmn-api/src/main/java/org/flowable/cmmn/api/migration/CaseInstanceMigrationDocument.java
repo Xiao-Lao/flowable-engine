@@ -58,6 +58,7 @@ public interface CaseInstanceMigrationDocument {
 
     Map<String, Object> getCaseInstanceVariables();
 
+    // 获取asJsonString的字符串值
     String asJsonString();
 
 }

@@ -28,11 +28,13 @@ public class StageXmlConverter extends PlanItemDefinitionXmlConverter {
         return CmmnXmlConstants.ELEMENT_STAGE;
     }
     
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return true;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         Stage stage = new Stage();
@@ -68,6 +70,7 @@ public class StageXmlConverter extends PlanItemDefinitionXmlConverter {
         return stage;
     }
     
+    // 处理XML元素结束标签的逻辑
     @Override
     protected void elementEnd(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         super.elementEnd(xtr, conversionHelper);

@@ -22,6 +22,7 @@ import org.flowable.cmmn.model.TimerEventListener;
  */
 public class TimerEventListenerXmlConverter extends PlanItemDefinitionXmlConverter {
 
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return true;
@@ -32,6 +33,7 @@ public class TimerEventListenerXmlConverter extends PlanItemDefinitionXmlConvert
         return CmmnXmlConstants.ELEMENT_TIMER_EVENT_LISTENER;
     }
 
+    // 转换
     @Override
     protected BaseElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         TimerEventListener timerEventListener = new TimerEventListener();

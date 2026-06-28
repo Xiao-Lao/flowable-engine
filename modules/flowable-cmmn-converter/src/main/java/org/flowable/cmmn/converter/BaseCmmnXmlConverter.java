@@ -36,6 +36,7 @@ public abstract class BaseCmmnXmlConverter {
      */
     public abstract boolean hasChildElements();
 
+    // 将XML流解析为CMMN模型对象
     public BaseElement convertToCmmnModel(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         BaseElement baseElement = convert(xtr, conversionHelper);
         if (baseElement != null) {
@@ -64,8 +65,10 @@ public abstract class BaseCmmnXmlConverter {
         return baseElement;
     }
 
+    // 转换
     protected abstract BaseElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper);
 
+    // 处理XML元素结束标签的逻辑
     protected void elementEnd(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         if (hasChildElements()) {
             conversionHelper.removeCurrentCmmnElement();

@@ -27,16 +27,19 @@ import org.flowable.cmmn.model.ReactivationRule;
  */
 public class ReactivationEventListenerExport extends AbstractPlanItemDefinitionExport<ReactivateEventListener> {
 
+    // 获取导出able计划项定义Class
     @Override
     protected Class<? extends ReactivateEventListener> getExportablePlanItemDefinitionClass() {
         return ReactivateEventListener.class;
     }
 
+    // 获取获取计划项定义XMLElementValue的字符串值
     @Override
     protected String getPlanItemDefinitionXmlElementValue(ReactivateEventListener reactivationEventListener) {
         return ELEMENT_GENERIC_EVENT_LISTENER;
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionSpecificAttributes(ReactivateEventListener reactivationEventListener, XMLStreamWriter xtw) throws Exception {
         super.writePlanItemDefinitionSpecificAttributes(reactivationEventListener, xtw);
@@ -50,6 +53,7 @@ public class ReactivationEventListenerExport extends AbstractPlanItemDefinitionE
         }
     }
     
+    // 将计划项信息写入XML输出流
     @Override
     protected boolean writePlanItemDefinitionExtensionElements(CmmnModel model, ReactivateEventListener reactivationEventListener, boolean didWriteExtensionElement, XMLStreamWriter xtw) throws Exception {
         boolean extensionElementsWritten = super.writePlanItemDefinitionExtensionElements(model, reactivationEventListener, didWriteExtensionElement, xtw);

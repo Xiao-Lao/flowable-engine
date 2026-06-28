@@ -38,6 +38,7 @@ public class StageExport extends AbstractPlanItemDefinitionExport<Stage> {
         return Stage.class;
     }
 
+    // 获取获取计划项定义XMLElementValue的字符串值
     @Override
     protected String getPlanItemDefinitionXmlElementValue(Stage stage) {
         // start plan model or stage element
@@ -48,6 +49,7 @@ public class StageExport extends AbstractPlanItemDefinitionExport<Stage> {
         }
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionSpecificAttributes(Stage stage, XMLStreamWriter xtw) throws Exception {
         super.writePlanItemDefinitionSpecificAttributes(stage, xtw);
@@ -81,6 +83,7 @@ public class StageExport extends AbstractPlanItemDefinitionExport<Stage> {
         }
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionBody(CmmnModel model, Stage stage, XMLStreamWriter xtw, CmmnXmlConverterOptions options) throws Exception {
         super.writePlanItemDefinitionBody(model, stage, xtw, options);

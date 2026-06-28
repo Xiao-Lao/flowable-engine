@@ -20,6 +20,7 @@ import org.flowable.cmmn.model.UserEventListener;
 
 public class UserEventListenerXmlConverter extends PlanItemDefinitionXmlConverter {
 
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return true;
@@ -30,11 +31,13 @@ public class UserEventListenerXmlConverter extends PlanItemDefinitionXmlConverte
         return CmmnXmlConstants.ELEMENT_USER_EVENT_LISTENER;
     }
 
+    // 转换
     @Override
     protected BaseElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         return convertCommonAttributes(xtr, new UserEventListener());
     }
 
+    // 转换CommonAttributes
     protected UserEventListener convertCommonAttributes(XMLStreamReader xtr, UserEventListener listener) {
         listener.setName(xtr.getAttributeValue(null, CmmnXmlConstants.ATTRIBUTE_NAME));
         listener.setAvailableConditionExpression(xtr.getAttributeValue(CmmnXmlConstants.FLOWABLE_EXTENSIONS_NAMESPACE,

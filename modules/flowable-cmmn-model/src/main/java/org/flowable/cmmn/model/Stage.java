@@ -37,17 +37,20 @@ public class Stage extends PlanFragment implements HasExitCriteria {
     protected Map<String, PlanItemDefinition> planItemDefinitionMap = new LinkedHashMap<>();
     protected String businessStatus;
 
+    // 添加计划项
     public void addPlanItemDefinition(PlanItemDefinition planItemDefinition) {
         planItemDefinitionList.add(planItemDefinition);
         addPlanItemDefinitionToMap(planItemDefinition);
     }
 
+    // 添加计划项
     protected void addPlanItemDefinitionToMap(PlanItemDefinition planItemDefinition) {
         if (planItemDefinition != null && StringUtils.isNotEmpty(planItemDefinition.getId())) {
             planItemDefinitionMap.put(planItemDefinition.getId(), planItemDefinition);
         }
     }
 
+    // 查找计划项
     public PlanItemDefinition findPlanItemDefinitionInStageOrUpwards(String planItemDefinitionId) {
         if (id != null && id.equals(planItemDefinitionId)) {
             return this;
@@ -65,6 +68,7 @@ public class Stage extends PlanFragment implements HasExitCriteria {
         return null;
     }
 
+    // 查找计划项
     public PlanItemDefinition findPlanItemDefinitionInStageOrDownwards(String planItemDefinitionId) {
         if (id != null && id.equals(planItemDefinitionId)) {
             return this;
@@ -87,12 +91,14 @@ public class Stage extends PlanFragment implements HasExitCriteria {
         return null;
     }
 
+    // 查找计划项
     public <T extends PlanItemDefinition> List<T> findPlanItemDefinitionsOfType(Class<T> clazz, boolean recursive) {
         List<T> planItemDefinitions = new ArrayList<>();
         internalFindPlanItemDefinitionsOfType(clazz, this, planItemDefinitions, recursive);
         return planItemDefinitions;
     }
 
+    // 在阶段内递归查找指定类型的计划项定义
     @SuppressWarnings("unchecked")
     private <T extends PlanItemDefinition> void internalFindPlanItemDefinitionsOfType(Class<T> clazz, Stage stage, List<T> planItemDefinitions, boolean recursive) {
         for (PlanItemDefinition planItemDefinition : stage.getPlanItemDefinitions()) {
@@ -113,6 +119,7 @@ public class Stage extends PlanFragment implements HasExitCriteria {
         return planItemDefinitionMap;
     }
 
+    // 设置计划项定义Map
     public void setPlanItemDefinitionMap(Map<String, PlanItemDefinition> planItemDefinitionMap) {
         this.planItemDefinitionMap = planItemDefinitionMap;
     }
@@ -165,6 +172,7 @@ public class Stage extends PlanFragment implements HasExitCriteria {
         this.validateFormFields = validateFormFields;
     }
 
+    // 添加准则
     @Override
     public void addExitCriterion(Criterion exitCriterion) {
         exitCriteria.add(exitCriterion);

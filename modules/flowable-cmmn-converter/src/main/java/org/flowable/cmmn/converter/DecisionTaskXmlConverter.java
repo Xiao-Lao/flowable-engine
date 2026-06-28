@@ -27,6 +27,7 @@ public class DecisionTaskXmlConverter extends TaskXmlConverter {
         return CmmnXmlConstants.ELEMENT_DECISION_TASK;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         DecisionTask decisionTask = new DecisionTask();

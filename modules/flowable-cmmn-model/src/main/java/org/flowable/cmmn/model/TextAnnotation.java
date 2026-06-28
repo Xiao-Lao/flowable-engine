@@ -36,6 +36,7 @@ public class TextAnnotation extends CmmnElement {
         this.textFormat = textFormat;
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public TextAnnotation clone() {
         TextAnnotation clone = new TextAnnotation();

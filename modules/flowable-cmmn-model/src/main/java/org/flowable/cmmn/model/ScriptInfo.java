@@ -66,6 +66,7 @@ public class ScriptInfo extends BaseElement {
         this.script = script;
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public ScriptInfo clone() {
         ScriptInfo clone = new ScriptInfo();

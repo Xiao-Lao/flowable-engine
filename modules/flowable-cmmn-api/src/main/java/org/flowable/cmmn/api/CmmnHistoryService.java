@@ -36,14 +36,19 @@ import org.flowable.task.api.history.NativeHistoricTaskLogEntryQuery;
  */
 public interface CmmnHistoryService {
     
+    // 创建历史案例实例查询对象，用于按条件检索已完成或已归档的案例实例
     HistoricCaseInstanceQuery createHistoricCaseInstanceQuery();
 
+    // 创建历史里程碑实例查询对象，用于查询案例执行过程中达到的里程碑
     HistoricMilestoneInstanceQuery createHistoricMilestoneInstanceQuery();
     
+    // 创建历史变量实例查询对象，用于查询案例执行中产生的变量快照
     HistoricVariableInstanceQuery createHistoricVariableInstanceQuery();
     
+    // 创建历史任务实例查询对象，用于查询已完成的人工任务
     HistoricTaskInstanceQuery createHistoricTaskInstanceQuery();
 
+    // 创建历史计划项实例查询对象，用于查询案例中各计划项的历史执行记录
     HistoricPlanItemInstanceQuery createHistoricPlanItemInstanceQuery();
     
     /**
@@ -57,8 +62,10 @@ public interface CmmnHistoryService {
      */
     List<StageResponse> getStageOverview(String caseInstanceId);
 
+    // 根据案例实例ID删除对应的历史记录
     void deleteHistoricCaseInstance(String caseInstanceId);
     
+    // 批量删除多个历史案例实例记录
     void bulkDeleteHistoricCaseInstances(Collection<String> caseInstanceIds);
 
     /**

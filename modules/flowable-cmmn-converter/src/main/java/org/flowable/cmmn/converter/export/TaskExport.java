@@ -24,10 +24,12 @@ import org.flowable.cmmn.model.TaskWithFieldExtensions;
 public class TaskExport extends AbstractPlanItemDefinitionExport<Task> {
 
 
+    // 将任务信息写入XML输出流
     protected static <T extends TaskWithFieldExtensions> boolean writeTaskFieldExtensions(T task, boolean didWriteExtensionElement, XMLStreamWriter xtw) throws XMLStreamException {
         return FieldExport.writeFieldExtensions(task.getFieldExtensions(), didWriteExtensionElement, xtw);
     }
 
+    // 将任务信息写入XML输出流
     protected static <T extends Task> void writeCommonTaskAttributes(T task, XMLStreamWriter xtw) throws Exception {
         // Blocking
         if (StringUtils.isEmpty(task.getBlockingExpression())) {
@@ -72,11 +74,13 @@ public class TaskExport extends AbstractPlanItemDefinitionExport<Task> {
         return Task.class;
     }
 
+    // 获取获取计划项定义XMLElementValue的字符串值
     @Override
     protected String getPlanItemDefinitionXmlElementValue(Task planItemDefinition) {
         return ELEMENT_TASK;
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionSpecificAttributes(Task task, XMLStreamWriter xtw) throws Exception {
         super.writePlanItemDefinitionSpecificAttributes(task, xtw);

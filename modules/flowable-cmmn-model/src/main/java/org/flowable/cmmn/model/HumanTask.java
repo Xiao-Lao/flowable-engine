@@ -140,6 +140,7 @@ public class HumanTask extends Task implements HasValidateFormFields {
         this.taskListeners = taskListeners;
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public HumanTask clone() {
         HumanTask clone = new HumanTask();

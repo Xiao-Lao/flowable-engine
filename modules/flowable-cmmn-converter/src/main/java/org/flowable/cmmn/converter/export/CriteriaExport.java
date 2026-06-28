@@ -24,6 +24,7 @@ import org.flowable.cmmn.model.TimerEventListener;
 
 public class CriteriaExport implements CmmnXmlConstants {
 
+    // 将CriteriaElements信息写入XML输出流
     public static void writeCriteriaElements(PlanItem planItem, XMLStreamWriter xtw) throws Exception {
         if (!(planItem.getPlanItemDefinition() instanceof TimerEventListener)) {
             // Timer event listeners are not allowed to have criteria.
@@ -34,15 +35,18 @@ public class CriteriaExport implements CmmnXmlConstants {
         writeExitCriteriaElements(planItem.getExitCriteria(), xtw);
     }
 
+    // 将EntryCriteriaElements信息写入XML输出流
     public static void writeEntryCriteriaElements(List<Criterion> criterionList, XMLStreamWriter xtw) throws Exception {
         writeCriteriaElements(ELEMENT_ENTRY_CRITERION, criterionList, xtw);
     }
 
+    // 将ExitCriteriaElements信息写入XML输出流
     public static void writeExitCriteriaElements(List<Criterion> criterionList, XMLStreamWriter xtw) throws Exception {
         writeCriteriaElements(ELEMENT_EXIT_CRITERION, criterionList, xtw);
 
     }
 
+    // 将CriteriaElements信息写入XML输出流
     public static void writeCriteriaElements(String criteriaElementLabel, List<Criterion> criterionList, XMLStreamWriter xtw) throws Exception {
         for (Criterion criterion : criterionList) {
             // start entry criterion element

@@ -27,6 +27,7 @@ public class PlanFragmentXmlConverter extends TaskXmlConverter {
         return CmmnXmlConstants.ELEMENT_PLAN_FRAGMENT;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
 
@@ -52,6 +53,7 @@ public class PlanFragmentXmlConverter extends TaskXmlConverter {
         return planFragment;
     }
 
+    // 处理XML元素结束标签的逻辑
     @Override
     protected void elementEnd(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         super.elementEnd(xtr, conversionHelper);

@@ -31,11 +31,13 @@ public class CaseXmlConverter extends BaseCmmnXmlConverter {
         return CmmnXmlConstants.ELEMENT_CASE;
     }
     
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return true;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         Case caze = new Case();

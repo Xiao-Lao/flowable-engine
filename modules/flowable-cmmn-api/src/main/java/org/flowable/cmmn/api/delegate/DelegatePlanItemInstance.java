@@ -68,6 +68,7 @@ public interface DelegatePlanItemInstance extends PlanItemInstance, VariableScop
 
     PlanItemInstanceLifecycleListener getCurrentLifecycleListener();
     FlowableListener getCurrentFlowableListener();
+    // 设置当前正在执行的生命周期监听器，用于跟踪监听器执行上下文
     void setCurrentLifecycleListener(PlanItemInstanceLifecycleListener lifecycleListener, FlowableListener flowableListener);
 
     PlanItem getPlanItem();

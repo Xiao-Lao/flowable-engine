@@ -38,6 +38,7 @@ public class PlanFragment extends PlanItemDefinition {
     protected Map<String, PlanItem> planItemDefinitionToItemMap = new LinkedHashMap<>();
     protected List<Sentry> sentries = new ArrayList<>();
 
+    // 查找计划项
     public PlanItem findPlanItemInPlanFragmentOrDownwards(String planItemId) {
         for (PlanItem planItem : planItemMap.values()) {
             if (planItem.getId().equals(planItemId)) {
@@ -53,6 +54,7 @@ public class PlanFragment extends PlanItemDefinition {
         return null;
     }
     
+    // 查找计划项
     public PlanItem findPlanItemInPlanFragmentOrUpwards(String planItemId) {
         if (planItemMap.containsKey(planItemId)) {
             return planItemMap.get(planItemId);
@@ -69,6 +71,7 @@ public class PlanFragment extends PlanItemDefinition {
         return null;
     }
 
+    // 查找计划项
     public PlanItem findPlanItemForPlanItemDefinitionInPlanFragmentOrUpwards(String planItemDefinitionId) {
         if (planItemDefinitionToItemMap.containsKey(planItemDefinitionId)) {
             return planItemDefinitionToItemMap.get(planItemDefinitionId);
@@ -85,6 +88,7 @@ public class PlanFragment extends PlanItemDefinition {
         return null;
     }
 
+    // 查找计划项
     public PlanItem findPlanItemForPlanItemDefinitionInPlanFragmentOrDownwards(String planItemDefinitionId) {
         if (planItemDefinitionToItemMap.containsKey(planItemDefinitionId)) {
             return planItemDefinitionToItemMap.get(planItemDefinitionId);
@@ -102,6 +106,7 @@ public class PlanFragment extends PlanItemDefinition {
         return null;
     }
 
+    // 查找哨兵
     public Sentry findSentry(String sentryId) {
         for (Sentry sentry : sentries) {
             if (sentry.getId().equals(sentryId)) {
@@ -117,11 +122,13 @@ public class PlanFragment extends PlanItemDefinition {
         return null;
     }
 
+    // 添加计划项
     public void addPlanItem(PlanItem planItem) {
         planItemMap.put(planItem.getId(), planItem);
         planItemDefinitionToItemMap.put(planItem.getDefinitionRef(), planItem);
     }
 
+    // 移除指定的计划项
     public void removePlanItem(PlanItem planItem) {
         planItemMap.remove(planItem.getId());
         planItemDefinitionToItemMap.get(planItem.getId());
@@ -147,6 +154,7 @@ public class PlanFragment extends PlanItemDefinition {
         return childPlanItems;
     }
 
+    // 添加哨兵
     public void addSentry(Sentry sentry) {
         sentries.add(sentry);
     }
@@ -171,10 +179,12 @@ public class PlanFragment extends PlanItemDefinition {
         return new ArrayList<>(planItemMap.values());
     }
 
+    // 设置计划项Map
     public void setPlanItemMap(Map<String, PlanItem> planItemMap) {
         this.planItemMap = planItemMap;
     }
 
+    // 获取计划项
     public PlanItem getPlanItem(String planItemId) {
         return planItemMap.get(planItemId);
     }

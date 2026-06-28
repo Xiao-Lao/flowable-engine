@@ -58,6 +58,7 @@ public class RepetitionRule extends PlanItemRule {
         return collectionVariableName;
     }
 
+    // 判断是否设置了集合变量
     public boolean hasCollectionVariable() {
         return StringUtils.isNotEmpty(collectionVariableName);
     }
@@ -70,6 +71,7 @@ public class RepetitionRule extends PlanItemRule {
         return elementVariableName;
     }
 
+    // 判断是否设置了元素变量
     public boolean hasElementVariable() {
         return StringUtils.isNotEmpty(elementVariableName);
     }
@@ -82,6 +84,7 @@ public class RepetitionRule extends PlanItemRule {
         return elementIndexVariableName;
     }
 
+    // 判断是否设置了元素索引变量
     public boolean hasElementIndexVariable() {
         return StringUtils.isNotEmpty(elementIndexVariableName);
     }
@@ -90,6 +93,7 @@ public class RepetitionRule extends PlanItemRule {
         this.elementIndexVariableName = elementIndexVariableName;
     }
 
+    // 判断是否限制了实例数量
     public boolean hasLimitedInstanceCount() {
         return maxInstanceCount != null && maxInstanceCount > 0;
     }
@@ -110,6 +114,7 @@ public class RepetitionRule extends PlanItemRule {
         this.aggregations = aggregations;
     }
 
+    // 添加变量聚合定义
     public void addAggregation(VariableAggregationDefinition aggregation) {
         if (this.aggregations == null) {
             this.aggregations = new VariableAggregationDefinitions();

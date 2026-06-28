@@ -21,13 +21,18 @@ import java.util.Date;
  */
 public interface CaseInstanceUpdateBuilder {
 
+    // 按业务Key筛选
     CaseInstanceUpdateBuilder businessKey(String businessKey);
 
+    // 按业务Status筛选
     CaseInstanceUpdateBuilder businessStatus(String businessStatus);
 
+    // 按名称筛选
     CaseInstanceUpdateBuilder name(String name);
 
+    // 设置截止日期
     CaseInstanceUpdateBuilder dueDate(Date dueDate);
 
+    // 更新
     void update();
 }

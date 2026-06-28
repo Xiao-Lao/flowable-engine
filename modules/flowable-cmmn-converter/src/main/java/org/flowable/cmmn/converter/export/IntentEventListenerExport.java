@@ -19,16 +19,19 @@ import org.flowable.cmmn.model.IntentEventListener;
 
 public class IntentEventListenerExport extends AbstractPlanItemDefinitionExport<IntentEventListener> {
 
+    // 获取导出able计划项定义Class
     @Override
     protected Class<? extends IntentEventListener> getExportablePlanItemDefinitionClass() {
         return IntentEventListener.class;
     }
 
+    // 获取获取计划项定义XMLElementValue的字符串值
     @Override
     protected String getPlanItemDefinitionXmlElementValue(IntentEventListener intentEventListener) {
         return ELEMENT_GENERIC_EVENT_LISTENER;
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionSpecificAttributes(IntentEventListener intentEventListener, XMLStreamWriter xtw) throws Exception {
         super.writePlanItemDefinitionSpecificAttributes(intentEventListener, xtw);

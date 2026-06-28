@@ -27,11 +27,13 @@ public class CmmnDiWaypointXmlConverter extends BaseCmmnXmlConverter {
         return CmmnXmlConstants.ELEMENT_DI_WAYPOINT;
     }
     
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return false;
     }
 
+    // 转换
     @Override
     protected BaseElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         GraphicInfo graphicInfo = new GraphicInfo();

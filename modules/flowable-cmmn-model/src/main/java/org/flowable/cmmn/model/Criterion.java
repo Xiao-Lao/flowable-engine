@@ -96,6 +96,7 @@ public class Criterion extends CaseElement implements HasAssociations {
     public void setExitEventType(String exitEventType) {
         this.exitEventType = exitEventType;
     }
+    // 添加关联
     @Override
     public void addIncomingAssociation(Association association) {
         this.incomingAssociations.add(association);
@@ -108,6 +109,7 @@ public class Criterion extends CaseElement implements HasAssociations {
     public void setIncomingAssociations(List<Association> incomingAssociations) {
         this.incomingAssociations = incomingAssociations;
     }
+    // 添加关联
     @Override
     public void addOutgoingAssociation(Association association) {
         this.outgoingAssociations.add(association);

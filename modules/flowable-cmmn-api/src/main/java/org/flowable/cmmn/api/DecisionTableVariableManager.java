@@ -21,8 +21,10 @@ import tools.jackson.databind.ObjectMapper;
 
 public interface DecisionTableVariableManager {
 
+    // 将决策表执行结果的变量设置到计划项实例中
     void setVariablesOnPlanItemInstance(List<Map<String, Object>> decisionResult, String externalRef, PlanItemInstance planItemInstance, ObjectMapper objectMapper, boolean multipleResults);
 
+    // 将决策服务执行结果的变量设置到计划项实例中
     void setDecisionServiceVariablesOnPlanItemInstance(Map<String, List<Map<String, Object>>> executionResult, String decisionKey, PlanItemInstance planItemInstance, ObjectMapper objectMapper, boolean multipleResults);
 
 }

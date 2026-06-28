@@ -328,6 +328,7 @@ public interface CmmnManagementService {
      */
     String getExternalWorkerJobErrorDetails(String jobId);
     
+    // 处理历史数据清理定时任务
     void handleHistoryCleanupTimerJob();
 
     /**
@@ -335,6 +336,7 @@ public interface CmmnManagementService {
      */
     BatchQuery createBatchQuery();
 
+    // 创建批处理构建器
     BatchBuilder createBatchBuilder();
 
     /**
@@ -342,8 +344,10 @@ public interface CmmnManagementService {
      */
     BatchPartQuery createBatchPartQuery();
 
+    // 创建批处理分片构建器
     BatchPartBuilder createBatchPartBuilder(Batch batch);
 
+    // 删除指定的批处理
     void deleteBatch(String batchId);
     
     /**

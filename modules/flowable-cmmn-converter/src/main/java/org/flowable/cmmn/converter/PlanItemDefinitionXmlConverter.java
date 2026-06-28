@@ -26,6 +26,7 @@ public abstract class PlanItemDefinitionXmlConverter extends CaseElementXmlConve
     @Override
     public abstract String getXMLElementName();
     
+    // 将XML流解析为CMMN模型对象
     @Override
     public BaseElement convertToCmmnModel(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         PlanItemDefinition planItemDefinition = (PlanItemDefinition) super.convertToCmmnModel(xtr, conversionHelper);

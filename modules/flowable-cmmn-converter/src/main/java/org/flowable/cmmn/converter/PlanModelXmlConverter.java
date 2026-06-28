@@ -27,6 +27,7 @@ public class PlanModelXmlConverter extends StageXmlConverter {
         return CmmnXmlConstants.ELEMENT_PLAN_MODEL;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         Stage planModelStage = (Stage) super.convert(xtr, conversionHelper);

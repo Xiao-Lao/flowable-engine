@@ -72,11 +72,13 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
         return CmmnXmlConstants.ELEMENT_EXTENSION_ELEMENTS;
     }
 
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return false;
     }
 
+    // 转换
     @Override
     protected CmmnElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
 
@@ -158,6 +160,7 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
         return null;
     }
 
+    // 读取完成中立规则
     protected void readCompletionNeutralRule(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         if (conversionHelper.getCurrentCmmnElement() instanceof PlanItemControl planItemControl) {
             CompletionNeutralRule completionNeutralRule = new CompletionNeutralRule();
@@ -203,6 +206,7 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
         }
     }
     
+    // 读取父完成规则
     protected void readParentCompletionRule(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         if (conversionHelper.getCurrentCmmnElement() instanceof PlanItemControl planItemControl) {
             ParentCompletionRule parentCompletionRule = new ParentCompletionRule();
@@ -215,18 +219,21 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
         }
     }
 
+    // 读取重新激活规则
     protected void readReactivationRule(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         if (conversionHelper.getCurrentCmmnElement() instanceof PlanItemControl planItemControl) {
             planItemControl.setReactivationRule(readReactivationRule(xtr));
         }
     }
 
+    // 读取Default重新激活规则
     protected void readDefaultReactivationRule(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         if (conversionHelper.getCurrentCmmnElement() instanceof ReactivateEventListener reactivateEventListener) {
             reactivateEventListener.setDefaultReactivationRule(readReactivationRule(xtr));
         }
     }
 
+    // 读取重新激活规则
     protected ReactivationRule readReactivationRule(XMLStreamReader xtr) {
         ReactivationRule reactivationRule = new ReactivationRule();
         reactivationRule.setName(xtr.getAttributeValue(null, CmmnXmlConstants.ATTRIBUTE_NAME));
@@ -237,6 +244,7 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
         return reactivationRule;
     }
 
+    // 读取字段扩展
     protected void readFieldExtension(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         BaseElement cmmnElement = conversionHelper.getCurrentCmmnElement();
 
@@ -286,6 +294,7 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
         }
     }
 
+    // 读取HttpRequestHandler
     protected void readHttpRequestHandler(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         BaseElement cmmnElement = conversionHelper.getCurrentCmmnElement();
         if (!(cmmnElement instanceof HttpServiceTask)) {
@@ -298,6 +307,7 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
         ((HttpServiceTask) cmmnElement).setHttpRequestHandler(requestHandler);
     }
 
+    // 读取HttpResponseHandler
     protected void readHttpResponseHandler(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         BaseElement cmmnElement = conversionHelper.getCurrentCmmnElement();
         if (!(cmmnElement instanceof HttpServiceTask)) {
@@ -310,6 +320,7 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
         ((HttpServiceTask) cmmnElement).setHttpResponseHandler(responseHandler);
     }
 
+    // 读取InputParameter
     protected void readInputParameter(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         CmmnElement currentCmmnElement = conversionHelper.getCurrentCmmnElement();
         if (currentCmmnElement instanceof HasInParameters hasInParameters) {
@@ -317,6 +328,7 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
         }
     }
 
+    // 读取OutputParameter
     protected void readOutputParameter(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         CmmnElement currentCmmnElement = conversionHelper.getCurrentCmmnElement();
         if (currentCmmnElement instanceof HasOutParameters hasOutParameters) {
@@ -324,6 +336,7 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
         }
     }
 
+    // 读取IoParameter
     protected IOParameter readIoParameter(XMLStreamReader xtr) {
         String source = xtr.getAttributeValue(null, CmmnXmlConstants.ATTRIBUTE_IOPARAMETER_SOURCE);
         String sourceExpression = xtr.getAttributeValue(null, CmmnXmlConstants.ATTRIBUTE_IOPARAMETER_SOURCE_EXPRESSION);
@@ -361,6 +374,7 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
         return parameter;
     }
 
+    // 读取任务Listener
     protected void readTaskListener(XMLStreamReader xtr, ConversionHelper conversionHelper) throws Exception {
         BaseElement currentCmmnElement = conversionHelper.getCurrentCmmnElement(); // needs to be captured before setting the flowable listeners as this will change the current element
 
@@ -376,6 +390,7 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
         conversionHelper.setCurrentCmmnElement(flowableListener);
     }
 
+    // 读取LifecycleListener
     protected void readLifecycleListener(XMLStreamReader xtr, ConversionHelper conversionHelper) throws Exception {
         BaseElement currentCmmnElement = conversionHelper.getCurrentCmmnElement(); // needs to be captured before setting the flowable listeners as this will change the current element
 
@@ -392,6 +407,7 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
 
     }
 
+    // 设置Implementation
     protected void setImplementation(XMLStreamReader xtr, AbstractFlowableHttpHandler handler) {
         if (StringUtils.isNotEmpty(xtr.getAttributeValue(null, ATTRIBUTE_CLASS))) {
             handler.setImplementation(xtr.getAttributeValue(null, ATTRIBUTE_CLASS));
@@ -403,6 +419,7 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
         }
     }
 
+    // 读取EventType
     protected void readEventType(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         CmmnElement currentCmmnElement = conversionHelper.getCurrentCmmnElement();
 
@@ -431,6 +448,7 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
         }
     }
 
+    // 读取变量聚合Definition
     protected void readVariableAggregationDefinition(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         CmmnElement currentCmmnElement = conversionHelper.getCurrentCmmnElement();
 
@@ -478,6 +496,7 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
 
     }
 
+    // 读取ElementName
     protected void readElementName(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         CmmnElement currentCmmnElement = conversionHelper.getCurrentCmmnElement();
 
@@ -496,6 +515,7 @@ public class ExtensionElementsXMLConverter extends CaseElementXmlConverter {
 
     }
 
+    // 读取CommonXMLInfo
     protected void readCommonXmlInfo(BaseElement baseElement, XMLStreamReader xtr) {
         baseElement.setId(xtr.getAttributeValue(null, CmmnXmlConstants.ATTRIBUTE_ID));
         Location location = xtr.getLocation();

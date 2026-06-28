@@ -54,6 +54,7 @@ public class FieldExtension extends BaseElement {
         this.expression = expression;
     }
 
+    // 深拷贝当前对象，用于避免修改原始模型
     @Override
     public FieldExtension clone() {
         FieldExtension clone = new FieldExtension();

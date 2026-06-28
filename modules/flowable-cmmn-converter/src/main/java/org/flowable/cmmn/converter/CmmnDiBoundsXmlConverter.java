@@ -27,11 +27,13 @@ public class CmmnDiBoundsXmlConverter extends BaseCmmnXmlConverter {
         return CmmnXmlConstants.ELEMENT_DI_BOUNDS;
     }
     
+    // 判断该XML元素是否包含子元素
     @Override
     public boolean hasChildElements() {
         return false;
     }
 
+    // 转换
     @Override
     protected BaseElement convert(XMLStreamReader xtr, ConversionHelper conversionHelper) {
         // If this Bounds element is in a Label element, there will be a currentLabelGraphicInfo available

@@ -29,14 +29,19 @@ import org.flowable.cmmn.api.CmmnRepositoryService;
  */
 public interface CmmnDeploymentBuilder {
 
+    // 通过输入流添加部署资源
     CmmnDeploymentBuilder addInputStream(String resourceName, InputStream inputStream);
 
+    // 通过类路径添加部署资源
     CmmnDeploymentBuilder addClasspathResource(String resource);
 
+    // 通过字符串内容添加部署资源
     CmmnDeploymentBuilder addString(String resourceName, String text);
     
+    // 通过字节数组添加部署资源
     CmmnDeploymentBuilder addBytes(String resourceName, byte[] bytes);
 
+    // 通过ZIP输入流批量添加部署资源
     CmmnDeploymentBuilder addZipInputStream(ZipInputStream zipInputStream);
 
     /**

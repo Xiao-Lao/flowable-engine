@@ -25,16 +25,19 @@ import org.flowable.cmmn.model.GenericEventListener;
  */
 public class GenericEventListenerExport extends AbstractPlanItemDefinitionExport<GenericEventListener> {
 
+    // 获取导出able计划项定义Class
     @Override
     protected Class<? extends GenericEventListener> getExportablePlanItemDefinitionClass() {
         return GenericEventListener.class;
     }
 
+    // 获取获取计划项定义XMLElementValue的字符串值
     @Override
     protected String getPlanItemDefinitionXmlElementValue(GenericEventListener planItemDefinition) {
         return ELEMENT_GENERIC_EVENT_LISTENER;
     }
 
+    // 将计划项信息写入XML输出流
     @Override
     protected void writePlanItemDefinitionSpecificAttributes(GenericEventListener genericEventListener, XMLStreamWriter xtw) throws Exception {
         super.writePlanItemDefinitionSpecificAttributes(genericEventListener, xtw);

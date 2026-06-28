@@ -40,6 +40,7 @@ public class IndentingXMLStreamWriter extends DelegatingXMLStreamWriter {
         this.indentStep = s;
     }
 
+    // 处理XML起始元素的缩进
     private void onStartElement() throws XMLStreamException {
         stateStack.push(SEEN_ELEMENT);
         state = SEEN_NOTHING;
@@ -50,6 +51,7 @@ public class IndentingXMLStreamWriter extends DelegatingXMLStreamWriter {
         depth++;
     }
 
+    // 处理XML结束元素的缩进
     private void onEndElement() throws XMLStreamException {
         depth--;
         if (state == SEEN_ELEMENT) {
@@ -59,6 +61,7 @@ public class IndentingXMLStreamWriter extends DelegatingXMLStreamWriter {
         state = stateStack.pop();
     }
 
+    // 处理XML空元素的缩进
     private void onEmptyElement() throws XMLStreamException {
         state = SEEN_ELEMENT;
         if (depth > 0) {
@@ -81,78 +84,91 @@ public class IndentingXMLStreamWriter extends DelegatingXMLStreamWriter {
         }
     }
 
+    // 写入StartDocument
     @Override
     public void writeStartDocument() throws XMLStreamException {
         super.writeStartDocument();
         super.writeCharacters("\n");
     }
 
+    // 写入StartDocument
     @Override
     public void writeStartDocument(String version) throws XMLStreamException {
         super.writeStartDocument(version);
         super.writeCharacters("\n");
     }
 
+    // 写入StartDocument
     @Override
     public void writeStartDocument(String encoding, String version) throws XMLStreamException {
         super.writeStartDocument(encoding, version);
         super.writeCharacters("\n");
     }
 
+    // 写入StartElement
     @Override
     public void writeStartElement(String localName) throws XMLStreamException {
         onStartElement();
         super.writeStartElement(localName);
     }
 
+    // 写入StartElement
     @Override
     public void writeStartElement(String namespaceURI, String localName) throws XMLStreamException {
         onStartElement();
         super.writeStartElement(namespaceURI, localName);
     }
 
+    // 写入StartElement
     @Override
     public void writeStartElement(String prefix, String localName, String namespaceURI) throws XMLStreamException {
         onStartElement();
         super.writeStartElement(prefix, localName, namespaceURI);
     }
 
+    // 写入EmptyElement
     @Override
     public void writeEmptyElement(String namespaceURI, String localName) throws XMLStreamException {
         onEmptyElement();
         super.writeEmptyElement(namespaceURI, localName);
     }
 
+    // 写入EmptyElement
     @Override
     public void writeEmptyElement(String prefix, String localName, String namespaceURI) throws XMLStreamException {
         onEmptyElement();
         super.writeEmptyElement(prefix, localName, namespaceURI);
     }
 
+    // 写入EmptyElement
     @Override
     public void writeEmptyElement(String localName) throws XMLStreamException {
         onEmptyElement();
         super.writeEmptyElement(localName);
     }
 
+    // 写入EndElement
     @Override
     public void writeEndElement() throws XMLStreamException {
         onEndElement();
         super.writeEndElement();
     }
 
+    // 写入Characters
     @Override
     public void writeCharacters(String text) throws XMLStreamException {
         state = SEEN_DATA;
         super.writeCharacters(text);
     }
 
+    // 写入Characters
     @Override
     public void writeCharacters(char[] text, int start, int len) throws XMLStreamException {
         state = SEEN_DATA;
         super.writeCharacters(text, start, len);
     }
 
+    // 写入CData
     @Override
     public void writeCData(String data) throws XMLStreamException {
         state = SEEN_DATA;

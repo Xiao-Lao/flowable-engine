@@ -23,6 +23,7 @@ import org.flowable.cmmn.model.TextAnnotation;
  */
 public class TextAnnotationExport implements CmmnXmlConstants {
     
+    // 将文本注解信息写入XML输出流
     public static void writeTextAnnotations(TextAnnotation textAnnotation, XMLStreamWriter xtw) throws Exception {
         xtw.writeStartElement(ELEMENT_TEXT_ANNOTATION);
 
