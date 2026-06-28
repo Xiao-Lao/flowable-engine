@@ -40,6 +40,7 @@ public class DefaultEventRegistryChangeDetectionManager implements EventRegistry
         this.eventRegistryEngineConfiguration = eventRegistryEngineConfiguration;
     }
 
+    // 检测通道定义变更：部署新版本通道、移除已删除部署的旧版本通道
     @Override
     public void detectChanges() {
         // This query could be optimized in the future by keeping a timestamp of the last query

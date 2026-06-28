@@ -61,6 +61,7 @@ public class OutboundChannelModelProcessor implements ChannelModelProcessor {
         }
     }
 
+    // 根据序列化类型(json/xml/expression)为出站通道组装事件处理管道
     protected void registerChannelModel(OutboundChannelModel outboundChannelModel) {
         if (outboundChannelModel.getOutboundEventProcessingPipeline() == null) {
 

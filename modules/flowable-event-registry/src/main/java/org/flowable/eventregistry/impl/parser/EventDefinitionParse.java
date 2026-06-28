@@ -64,6 +64,7 @@ public class EventDefinitionParse {
         return this;
     }
 
+    // 读取并解析事件JSON资源，创建对应的事件定义实体
     public EventDefinitionParse execute(EventRegistryEngineConfiguration eventEngineConfig) {
         String encoding = eventEngineConfig.getXmlEncoding();
         EventJsonConverter converter = eventEngineConfig.getEventJsonConverter();

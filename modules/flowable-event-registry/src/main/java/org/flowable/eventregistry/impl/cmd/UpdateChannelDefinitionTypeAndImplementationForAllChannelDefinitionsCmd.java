@@ -38,6 +38,7 @@ public class UpdateChannelDefinitionTypeAndImplementationForAllChannelDefinition
         execute(Context.getCommandContext());
     }
 
+    // 数据库升级步骤：从资源JSON中解析通道类型和实现方式，回填到通道定义表
     @Override
     public Void execute(CommandContext commandContext) {
         SchemaManagerDatabaseConfiguration databaseConfiguration = getDatabaseConfiguration(commandContext);

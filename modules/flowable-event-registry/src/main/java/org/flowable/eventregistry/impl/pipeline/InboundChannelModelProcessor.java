@@ -86,6 +86,7 @@ public class InboundChannelModelProcessor implements ChannelModelProcessor {
         }
     }
 
+    // 根据通道配置的反序列化类型(json/xml/expression)组装入站事件处理管道的各组件
     protected void registerChannelModel(InboundChannelModel inboundChannelModel, EventRepositoryService eventRepositoryService,
             boolean fallbackToDefaultTenant) {
         
@@ -115,6 +116,7 @@ public class InboundChannelModelProcessor implements ChannelModelProcessor {
         }
     }
 
+    // 创建JSON格式的入站处理管道，配置反序列化器、key检测器、租户检测器、载荷提取器
     protected InboundEventProcessingPipeline createJsonEventProcessingPipeline(InboundChannelModel channelModel,
             EventRepositoryService eventRepositoryService) {
         
@@ -186,6 +188,7 @@ public class InboundChannelModelProcessor implements ChannelModelProcessor {
                 eventKeyDetector, eventTenantDetector, eventPayloadExtractor, eventTransformer, engineConfiguration);
     }
 
+    // 创建XML格式的入站处理管道，使用XPath进行key和租户检测
     protected InboundEventProcessingPipeline createXmlEventProcessingPipeline(InboundChannelModel channelModel, 
             EventRepositoryService eventRepositoryService) {
         
@@ -256,6 +259,7 @@ public class InboundChannelModelProcessor implements ChannelModelProcessor {
             eventKeyDetector, eventTenantDetector, eventPayloadExtractor, eventTransformer, engineConfiguration);
     }
 
+    // 创建复合载荷提取器，按优先级组合模型级、全局默认和通道类型级提取器
     protected <T> InboundEventPayloadExtractor<T> createInboundEventPayloadExtractor(InboundChannelModel channelModel,
             InboundEventPayloadExtractor<T> payloadExtractorProvider) {
         

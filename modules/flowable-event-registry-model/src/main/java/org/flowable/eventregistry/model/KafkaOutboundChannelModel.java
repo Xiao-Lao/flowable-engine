@@ -121,7 +121,7 @@ public class KafkaOutboundChannelModel extends OutboundChannelModel {
             this.delegateExpression = delegateExpression;
         }
 
-        // backward compatibility
+        // 向后兼容：支持将纯字符串直接反序列化为fixedValue类型的RecordKey
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static RecordKey fromFixedValue(String fixedValue) {
             RecordKey recordKey = new RecordKey();

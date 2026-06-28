@@ -59,6 +59,7 @@ public class DelegateExpressionOutboundChannelModelProcessor implements ChannelM
         }
     }
 
+    // 通过EL表达式解析出站通道适配器并绑定到通道模型
     protected void registerChannelModel(DelegateExpressionOutboundChannelModel channelModel, String tenantId) {
         String delegateExpression = channelModel.getAdapterDelegateExpression();
         if (StringUtils.isNotEmpty(delegateExpression)) {

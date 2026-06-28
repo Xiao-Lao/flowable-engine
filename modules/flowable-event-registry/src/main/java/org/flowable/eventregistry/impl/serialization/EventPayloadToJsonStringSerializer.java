@@ -42,6 +42,7 @@ public class EventPayloadToJsonStringSerializer implements OutboundEventSerializ
         this.objectMapper = objectMapper;
     }
 
+    // 将事件实例的载荷按类型（string/int/double/long/boolean/json）序列化为JSON字符串
     @Override
     public String serialize(EventInstance eventInstance) {
         ObjectNode objectNode = objectMapper.createObjectNode();

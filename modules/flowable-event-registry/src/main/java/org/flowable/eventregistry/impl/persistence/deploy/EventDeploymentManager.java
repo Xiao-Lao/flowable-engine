@@ -56,12 +56,14 @@ public class EventDeploymentManager {
         this.engineConfig = engineConfig;
     }
 
+    // 调用所有已注册的部署器依次处理部署实体
     public void deploy(EventDeploymentEntity deployment) {
         for (Deployer deployer : deployers) {
             deployer.deploy(deployment);
         }
     }
 
+    // 按ID查找已部署的事件定义，优先从缓存获取
     public EventDefinitionEntity findDeployedEventDefinitionById(String eventDefinitionId) {
         if (eventDefinitionId == null) {
             throw new FlowableException("Invalid event definition id : null");
@@ -81,6 +83,7 @@ public class EventDeploymentManager {
         return eventDefinition;
     }
     
+    // 按ID查找已部署的通道定义，优先从缓存获取
     public ChannelDefinitionEntity findDeployedChannelDefinitionById(String channelDefinitionId) {
         if (channelDefinitionId == null) {
             throw new FlowableException("Invalid channel definition id : null");
@@ -217,6 +220,7 @@ public class EventDeploymentManager {
         return cachedChannelDefinition;
     }
 
+    // 删除部署及其关联的事件/通道定义，同时清除缓存和注销通道处理器
     public void removeDeployment(String deploymentId) {
         EventDeploymentEntity deployment = deploymentEntityManager.findById(deploymentId);
         if (deployment == null) {
@@ -243,6 +247,7 @@ public class EventDeploymentManager {
         removeChannelDefinitionFromCache(channelDefinition.getId());
     }
 
+    // 从缓存中移除通道定义，并注销对应的通道模型处理器和入站通道缓存
     public ChannelDefinition removeChannelDefinitionFromCache(String channelDefinitionId) {
         ChannelDefinitionCacheEntry cacheEntry = channelDefinitionCache.get(channelDefinitionId);
         ChannelDefinition channelDefinition = null;

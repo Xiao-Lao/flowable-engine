@@ -39,6 +39,7 @@ public class DefaultOutboundEventProcessor implements OutboundEventProcessor {
         this.fallbackToDefaultTenant = fallbackToDefaultTenant;
     }
     
+    // 遍历所有出站通道，通过管道序列化事件后经适配器发送，同时收集header信息
     @Override
     public void sendEvent(EventInstance eventInstance, Collection<ChannelModel> channelModels) {
         if (channelModels == null || channelModels.isEmpty()) {

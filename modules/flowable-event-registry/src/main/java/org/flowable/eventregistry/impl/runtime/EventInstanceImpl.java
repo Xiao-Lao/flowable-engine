@@ -35,6 +35,7 @@ public class EventInstanceImpl implements EventInstance {
         this(eventKey, payloadInstances, EventRegistryEngineConfiguration.NO_TENANT_ID);
     }
 
+    // 构造事件实例，从载荷列表中自动过滤出header和关联参数分类存储
     public EventInstanceImpl(String eventKey, Collection<EventPayloadInstance> payloadInstances, String tenantId) {  
         this.eventKey = eventKey;
         this.payloadInstances = payloadInstances;

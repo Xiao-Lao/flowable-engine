@@ -125,6 +125,7 @@ public class EventModelBuilderImpl implements EventModelBuilder {
         return buildEventModel();
     }
 
+    // 将构建的事件模型转换为JSON并执行部署
     @Override
     public EventDeployment deploy() {
         if (resourceName == null) {

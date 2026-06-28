@@ -130,6 +130,7 @@ public class InboundChannelDefinitionBuilderImpl implements InboundChannelModelB
         return new InboundKafkaChannelBuilderImpl(channelModel, eventRepository, this);
     }
     
+    // 将构建的入站通道模型转换为JSON并执行部署
     @Override
     public EventDeployment deploy() {
         if (resourceName == null) {

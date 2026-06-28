@@ -53,6 +53,7 @@ public class GetChannelModelCmd implements Command<ChannelModel>, Serializable {
         this.parentDeploymentId = parentDeploymentId;
     }
 
+    // 根据key/id/tenantId/parentDeploymentId多种组合策略查找通道定义，支持默认租户回退
     @Override
     public ChannelModel execute(CommandContext commandContext) {
         EventRegistryEngineConfiguration eventEngineConfiguration = CommandContextUtil.getEventRegistryConfiguration(commandContext);

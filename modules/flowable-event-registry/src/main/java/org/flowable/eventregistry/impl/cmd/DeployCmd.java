@@ -43,6 +43,7 @@ public class DeployCmd<T> implements Command<EventDeployment>, Serializable {
         this.deploymentBuilder = deploymentBuilder;
     }
 
+    // 执行部署：启用重复过滤时检查已有部署资源是否完全相同，相同则复用而不重复部署
     @Override
     public EventDeployment execute(CommandContext commandContext) {
 
@@ -109,6 +110,7 @@ public class DeployCmd<T> implements Command<EventDeployment>, Serializable {
         return deployment;
     }
 
+    // 比较两个部署的资源内容是否有差异，用于重复部署检测
     protected boolean deploymentsDiffer(EventDeploymentEntity deployment, EventDeploymentEntity saved) {
 
         if (deployment.getResources() == null || saved.getResources() == null) {

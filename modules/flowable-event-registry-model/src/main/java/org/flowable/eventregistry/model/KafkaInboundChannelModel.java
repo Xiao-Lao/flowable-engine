@@ -103,6 +103,7 @@ public class KafkaInboundChannelModel extends InboundChannelModel {
         return customProperties;
     }
 
+    // 添加自定义Kafka配置属性，首次调用时延迟初始化列表
     public void addCustomProperty(String name, String value) {
         if (customProperties == null) {
             customProperties = new ArrayList<>();

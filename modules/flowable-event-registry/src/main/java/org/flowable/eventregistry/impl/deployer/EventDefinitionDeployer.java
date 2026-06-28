@@ -42,6 +42,7 @@ public class EventDefinitionDeployer implements Deployer {
     protected CachingAndArtifactsManager cachingAndArtifactsManager;
     protected boolean usePrefixId;
 
+    // 解析部署资源，校验key唯一性，处理版本号分配，持久化定义并更新缓存
     @Override
     public void deploy(EventDeploymentEntity deployment) {
         LOGGER.debug("Processing deployment {}", deployment.getName());

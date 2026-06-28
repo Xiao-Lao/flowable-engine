@@ -21,6 +21,7 @@ import org.flowable.common.engine.api.engine.EngineLifecycleListener;
  */
 public class EventRegistryEnginePostEngineBuildConsumer implements Consumer<EventRegistryEngine> {
 
+    // 引擎构建后触发生命周期回调、部署已有通道定义并启动变更检测定时任务
     @Override
     public void accept(EventRegistryEngine eventRegistryEngine) {
         EventRegistryEngineConfiguration engineConfiguration = eventRegistryEngine.getEventRegistryEngineConfiguration();
