@@ -43,6 +43,7 @@ public class CompositeHistoryManager implements HistoryManager {
         this.historyManagers = new ArrayList<>(historyManagers);
     }
 
+    // 判断是否历史级别
     @Override
     public boolean isHistoryLevelAtLeast(HistoryLevel level) {
         for (HistoryManager historyManager : historyManagers) {
@@ -65,6 +66,7 @@ public class CompositeHistoryManager implements HistoryManager {
         return false;
     }
 
+    // 判断是否HistoryEnabled
     @Override
     public boolean isHistoryEnabled() {
         for (HistoryManager historyManager : historyManagers) {
@@ -87,6 +89,7 @@ public class CompositeHistoryManager implements HistoryManager {
         return false;
     }
 
+    // 记录流程实例结束的历史
     @Override
     public void recordProcessInstanceEnd(ExecutionEntity processInstance, String state, String deleteReason, String activityId, Date endTime) {
         for (HistoryManager historyManager : historyManagers) {
@@ -94,6 +97,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 记录流程实例启动的历史
     @Override
     public void recordProcessInstanceStart(ExecutionEntity processInstance) {
         for (HistoryManager historyManager : historyManagers) {
@@ -141,6 +145,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 记录活动开始的历史
     @Override
     public void recordActivityStart(ActivityInstance activityInstance) {
         for (HistoryManager historyManager : historyManagers) {
@@ -148,6 +153,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 记录活动结束的历史
     @Override
     public void recordActivityEnd(ActivityInstance activityInstance) {
         for (HistoryManager historyManager : historyManagers) {
@@ -155,6 +161,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 查找历史活动实例
     @Override
     public HistoricActivityInstanceEntity findHistoricActivityInstance(ExecutionEntity execution, boolean validateEndTimeNull) {
         for (HistoryManager historyManager : historyManagers) {
@@ -174,6 +181,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 记录任务创建的历史
     @Override
     public void recordTaskCreated(TaskEntity task, ExecutionEntity execution) {
         for (HistoryManager historyManager : historyManagers) {
@@ -181,6 +189,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 记录任务结束的历史
     @Override
     public void recordTaskEnd(TaskEntity task, ExecutionEntity execution, String userId, String deleteReason, Date endTime) {
         for (HistoryManager historyManager : historyManagers) {
@@ -235,6 +244,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 创建身份关联
     @Override
     public void createIdentityLinkComment(TaskEntity task, String userId, String groupId, String type, boolean create) {
         for (HistoryManager historyManager : historyManagers) {
@@ -242,6 +252,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 创建身份关联
     @Override
     public void createUserIdentityLinkComment(TaskEntity task, String userId, String type, boolean create) {
         for (HistoryManager historyManager : historyManagers) {
@@ -249,6 +260,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 创建身份关联
     @Override
     public void createGroupIdentityLinkComment(TaskEntity task, String groupId, String type, boolean create) {
         for (HistoryManager historyManager : historyManagers) {
@@ -270,6 +282,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 创建流程实例
     @Override
     public void createProcessInstanceIdentityLinkComment(ExecutionEntity processInstance, String userId, String groupId, String type, boolean create) {
         for (HistoryManager historyManager : historyManagers) {
@@ -285,6 +298,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 创建附件
     @Override
     public void createAttachmentComment(TaskEntity task, ExecutionEntity processInstance, String attachmentName, boolean create) {
         for (HistoryManager historyManager : historyManagers) {
@@ -334,6 +348,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 更新业务键
     @Override
     public void updateProcessBusinessKeyInHistory(ExecutionEntity processInstance) {
         for (HistoryManager historyManager : historyManagers) {
@@ -341,6 +356,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 更新业务状态
     @Override
     public void updateProcessBusinessStatusInHistory(ExecutionEntity processInstance) {
         for (HistoryManager historyManager : historyManagers) {
@@ -348,6 +364,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
     
+    // 更新到期日期
     @Override
     public void updateProcessDueDateInHistory(ExecutionEntity processInstance) {
         for (HistoryManager historyManager : historyManagers) {
@@ -355,6 +372,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 更新ProcessClaimTimeInHistory
     @Override
     public void updateProcessClaimTimeInHistory(ExecutionEntity processInstance) {
         for (HistoryManager historyManager : historyManagers) {
@@ -362,6 +380,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 更新流程定义
     @Override
     public void updateProcessDefinitionIdInHistory(ProcessDefinitionEntity processDefinitionEntity, ExecutionEntity processInstance) {
         for (HistoryManager historyManager : historyManagers) {
@@ -369,6 +388,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 更新Activity
     @Override
     public void updateActivity(ExecutionEntity executionEntity, String oldActivityId, FlowElement newFlowElement, TaskEntity task, Date updateTime) {
         for (HistoryManager historyManager : historyManagers) {
@@ -376,6 +396,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 更新历史活动实例
     @Override
     public void updateHistoricActivityInstance(ActivityInstance activityInstance) {
         for (HistoryManager historyManager : historyManagers) {
@@ -383,6 +404,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 创建历史活动实例
     @Override
     public void createHistoricActivityInstance(ActivityInstance activityInstance) {
         for (HistoryManager historyManager : historyManagers) {
@@ -397,6 +419,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 删除用户任务
     @Override
     public void deleteHistoryUserTaskLog(long logNumber) {
         for (HistoryManager historyManager : historyManagers) {
@@ -404,6 +427,7 @@ public class CompositeHistoryManager implements HistoryManager {
         }
     }
 
+    // 添加历史管理器
     public void addHistoryManager(HistoryManager historyManager) {
         historyManagers.add(historyManager);
     }

@@ -99,6 +99,7 @@ public class JobTestHelper {
         }
     }
 
+    // 执行作业
     public static void executeJobExecutorForTime(ProcessEngineConfiguration processEngineConfiguration, long maxMillisToWait, long intervalMillis) {
         AsyncExecutor asyncExecutor = processEngineConfiguration.getAsyncExecutor();
         asyncExecutor.start();

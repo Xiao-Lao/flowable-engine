@@ -31,6 +31,7 @@ public class DbIdGenerator implements IdGenerator {
     protected CommandExecutor commandExecutor;
     protected CommandConfig commandConfig;
 
+    // 获取NextId
     @Override
     public synchronized String getNextId() {
         if (lastId < nextId) {
@@ -40,6 +41,7 @@ public class DbIdGenerator implements IdGenerator {
         return Long.toString(_nextId);
     }
 
+    // 委托GetNextIdBlock命令执行
     protected synchronized void getNewBlock() {
         IdBlock idBlock = commandExecutor.execute(commandConfig, new GetNextIdBlockCmd(idBlockSize));
         this.nextId = idBlock.getNextId();

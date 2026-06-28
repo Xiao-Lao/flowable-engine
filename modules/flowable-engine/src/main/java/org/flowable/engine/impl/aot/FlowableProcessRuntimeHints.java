@@ -25,6 +25,7 @@ import org.springframework.aot.hint.RuntimeHintsRegistrar;
  */
 public class FlowableProcessRuntimeHints implements RuntimeHintsRegistrar {
 
+    // 注册Hints
     @Override
     public void registerHints(RuntimeHints hints, ClassLoader classLoader) {
         ResourceHints resourceHints = hints.resources();

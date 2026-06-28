@@ -21,6 +21,7 @@ public class Identity extends AbstractTransformer {
 
     private static Identity instance = new Identity();
 
+    // 获取Instance
     public static synchronized Identity getInstance() {
         if (instance == null) {
             instance = new Identity();

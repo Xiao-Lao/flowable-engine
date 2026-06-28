@@ -39,6 +39,7 @@ public class ExternalWorkerTaskCompleteJobHandler implements JobHandler {
         return TYPE;
     }
 
+    // 执行核心处理逻辑
     @Override
     public void execute(JobEntity job, String configuration, VariableScope variableScope, CommandContext commandContext) {
         ExecutionEntity executionEntity = (ExecutionEntity) variableScope;

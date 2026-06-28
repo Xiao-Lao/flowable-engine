@@ -54,6 +54,7 @@ import org.flowable.form.api.FormRepositoryService;
  */
 public class BaseDynamicSubProcessInjectUtil {
     
+    // 处理流程元素
     public static void processFlowElements(CommandContext commandContext, FlowElementsContainer process, BpmnModel bpmnModel, 
                     ProcessDefinitionEntity originalProcessDefinitionEntity, DeploymentEntity newDeploymentEntity) {
         
@@ -68,6 +69,7 @@ public class BaseDynamicSubProcessInjectUtil {
         }
     }
     
+    // 处理流程元素
     protected static void processSubProcessFlowElements(CommandContext commandContext, String prefix, Process process, BpmnModel bpmnModel, 
                     SubProcess subProcess, BpmnModel subProcessBpmnModel, ProcessDefinition originalProcessDefinition, 
                     DeploymentEntity newDeploymentEntity, Map<String, FlowElement> generatedIds, boolean includeDiInfo) {
@@ -104,6 +106,7 @@ public class BaseDynamicSubProcessInjectUtil {
         }
     }
     
+    // 生成流程元素
     protected static void generateIdForDuplicateFlowElement(String prefix, org.flowable.bpmn.model.Process process, BpmnModel bpmnModel, 
                     BpmnModel subProcessBpmnModel, FlowElement duplicateFlowElement, Map<String, FlowElement> generatedIds, boolean includeDiInfo) {
         
@@ -169,6 +172,7 @@ public class BaseDynamicSubProcessInjectUtil {
         }
     }
     
+    // 处理用户任务
     protected static void processUserTask(FlowElement flowElement, ProcessDefinition originalProcessDefinitionEntity, 
                     DeploymentEntity newDeploymentEntity, CommandContext commandContext) {
         
@@ -197,6 +201,7 @@ public class BaseDynamicSubProcessInjectUtil {
         }
     }
     
+    // 处理任务
     protected static void processDecisionTask(FlowElement flowElement, ProcessDefinition originalProcessDefinitionEntity, 
                     DeploymentEntity newDeploymentEntity, CommandContext commandContext) {
         
@@ -235,6 +240,7 @@ public class BaseDynamicSubProcessInjectUtil {
         }
     }
     
+    // 添加资源
     public static void addResource(CommandContext commandContext, DeploymentEntity deploymentEntity, String resourceName, byte[] bytes) {
         if (!deploymentEntity.getResources().containsKey(resourceName)) { 
             ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -248,6 +254,7 @@ public class BaseDynamicSubProcessInjectUtil {
         }
     }
     
+    // 创建WayPoints
     protected static List<GraphicInfo> createWayPoints(double x1, double y1, double x2, double y2) {
         List<GraphicInfo> wayPoints = new ArrayList<>();
         wayPoints.add(new GraphicInfo(x1, y1));

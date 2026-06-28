@@ -20,6 +20,7 @@ import org.flowable.engine.impl.persistence.entity.ExecutionEntity;
  */
 public class ExecutionsByRootProcessInstanceMatcher extends CachedEntityMatcherAdapter<ExecutionEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(ExecutionEntity entity, Object parameter) {
         return entity.getRootProcessInstanceId() != null && entity.getRootProcessInstanceId().equals(parameter);

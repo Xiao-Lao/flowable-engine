@@ -26,6 +26,7 @@ public class ProcessInstanceEndedEventHandler extends AbstractDatabaseEventLogge
 
     private static final String TYPE = "PROCESSINSTANCE_END";
 
+    // 生成事件
     @Override
     public EventLogEntryEntity generateEventLogEntry(CommandContext commandContext) {
         ExecutionEntity processInstanceEntity = getEntityFromEvent();

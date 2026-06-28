@@ -24,6 +24,7 @@ import org.flowable.task.service.impl.persistence.entity.TaskEntity;
 
 public class DefaultIdentityLinkInterceptor implements IdentityLinkInterceptor {
 
+    // 处理任务
     @Override
     public void handleCompleteTask(TaskEntity task) {
         if (Authentication.getAuthenticatedUserId() != null && task.getProcessInstanceId() != null) {
@@ -33,21 +34,25 @@ public class DefaultIdentityLinkInterceptor implements IdentityLinkInterceptor {
         }
     }
     
+    // 处理身份关联
     @Override
     public void handleAddIdentityLinkToTask(TaskEntity taskEntity, IdentityLinkEntity identityLinkEntity) {
         addUserIdentityLinkToParent(taskEntity, identityLinkEntity.getUserId());
     }
     
+    // 处理身份关联
     @Override
     public void handleAddAssigneeIdentityLinkToTask(TaskEntity taskEntity, String assignee) {
         addUserIdentityLinkToParent(taskEntity, assignee);
     }
     
+    // 处理身份关联
     @Override
     public void handleAddOwnerIdentityLinkToTask(TaskEntity taskEntity, String owner) {
         addUserIdentityLinkToParent(taskEntity, owner);
     }
 
+    // 处理流程实例
     @Override
     public void handleCreateProcessInstance(ExecutionEntity processInstanceExecution) {
         String authenticatedUserId = Authentication.getAuthenticatedUserId();
@@ -56,6 +61,7 @@ public class DefaultIdentityLinkInterceptor implements IdentityLinkInterceptor {
         }
     }
     
+    // 处理流程实例
     @Override
     public void handleCreateSubProcessInstance(ExecutionEntity subProcessInstanceExecution, ExecutionEntity superExecution) {
         String authenticatedUserId = Authentication.getAuthenticatedUserId();
@@ -64,6 +70,7 @@ public class DefaultIdentityLinkInterceptor implements IdentityLinkInterceptor {
         }
     }
     
+    // 添加身份关联
     protected void addUserIdentityLinkToParent(Task task, String userId) {
         if (userId != null && task.getProcessInstanceId() != null) {
             ExecutionEntity processInstanceEntity = CommandContextUtil.getExecutionEntityManager().findById(task.getProcessInstanceId());

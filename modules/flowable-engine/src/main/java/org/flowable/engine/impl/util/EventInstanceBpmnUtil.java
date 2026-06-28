@@ -83,6 +83,7 @@ public class EventInstanceBpmnUtil {
         return eventPayloadInstances;
     }
 
+    // 添加事件
     protected static void addEventPayloadInstance(List<EventPayloadInstance> eventPayloadInstances, String source, String target,
             VariableScope variableScope, ExpressionManager expressionManager, EventModel eventDefinition) {
 

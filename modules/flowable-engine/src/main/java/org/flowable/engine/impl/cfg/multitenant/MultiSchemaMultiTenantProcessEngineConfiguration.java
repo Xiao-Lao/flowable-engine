@@ -62,6 +62,7 @@ public class MultiSchemaMultiTenantProcessEngineConfiguration extends ProcessEng
     protected TenantInfoHolder tenantInfoHolder;
     protected boolean booted;
 
+    // 构造并初始化流程引擎配置
     public MultiSchemaMultiTenantProcessEngineConfiguration(TenantInfoHolder tenantInfoHolder) {
 
         this.tenantInfoHolder = tenantInfoHolder;
@@ -95,6 +96,7 @@ public class MultiSchemaMultiTenantProcessEngineConfiguration extends ProcessEng
         }
     }
 
+    // 初始化异步执行器
     @Override
     public void initAsyncExecutor() {
 
@@ -111,6 +113,7 @@ public class MultiSchemaMultiTenantProcessEngineConfiguration extends ProcessEng
         }
     }
 
+    // 构建流程引擎
     @Override
     public ProcessEngine buildEngine() {
 
@@ -143,6 +146,7 @@ public class MultiSchemaMultiTenantProcessEngineConfiguration extends ProcessEng
         return processEngine;
     }
 
+    // 创建数据库模式
     protected void createTenantSchema(String tenantId) {
         logger.info("creating/validating database schema for tenant {}", tenantId);
         tenantInfoHolder.setCurrentTenantId(tenantId);
@@ -150,10 +154,12 @@ public class MultiSchemaMultiTenantProcessEngineConfiguration extends ProcessEng
         tenantInfoHolder.clearCurrentTenantId();
     }
 
+    // 创建租户
     protected void createTenantAsyncJobExecutor(String tenantId) {
         ((TenantAwareAsyncExecutor) asyncExecutor).addTenantAsyncExecutor(tenantId, isAsyncExecutorActivate() && booted);
     }
 
+    // 创建拦截器
     @Override
     public CommandInterceptor createTransactionInterceptor() {
         return null;
@@ -164,6 +170,7 @@ public class MultiSchemaMultiTenantProcessEngineConfiguration extends ProcessEng
         // empty here. will be done in registerTenant
     }
 
+    // 通过命令模式执行流程实例操作
     @Override
     public Runnable getProcessEngineCloseRunnable() {
         return new Runnable() {
@@ -183,6 +190,7 @@ public class MultiSchemaMultiTenantProcessEngineConfiguration extends ProcessEng
         };
     }
 
+    // 获取流程引擎
     public Command<Void> getProcessEngineCloseCommand() {
         return new Command<>() {
             @Override

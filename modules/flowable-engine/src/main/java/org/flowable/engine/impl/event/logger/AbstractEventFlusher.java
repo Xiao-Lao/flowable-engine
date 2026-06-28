@@ -40,6 +40,7 @@ public abstract class AbstractEventFlusher implements EventFlusher {
         this.eventHandlers = eventHandlers;
     }
 
+    // 添加处理器
     @Override
     public void addEventHandler(EventLoggerEventHandler databaseEventLoggerEventHandler) {
         eventHandlers.add(databaseEventLoggerEventHandler);

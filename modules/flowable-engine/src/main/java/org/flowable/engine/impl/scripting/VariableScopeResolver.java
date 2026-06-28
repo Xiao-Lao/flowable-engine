@@ -47,6 +47,7 @@ public class VariableScopeResolver implements Resolver {
             "identityServiceKey", ProcessEngineConfiguration::getIdentityService
     );
 
+    // 构造并初始化变量
     public VariableScopeResolver(ProcessEngineConfigurationImpl processEngineConfiguration, VariableContainer scopeContainer,
             VariableContainer inputVariableContainer) {
 

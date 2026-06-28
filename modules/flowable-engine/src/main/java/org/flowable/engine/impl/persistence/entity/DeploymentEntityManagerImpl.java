@@ -38,6 +38,7 @@ public class DeploymentEntityManagerImpl
         super(processEngineConfiguration, deploymentDataManager);
     }
 
+    // 插入实体
     @Override
     public void insert(DeploymentEntity deployment) {
         insert(deployment, false);
@@ -48,6 +49,7 @@ public class DeploymentEntityManagerImpl
         }
     }
 
+    // 删除实体并触发相关事件
     @Override
     public void deleteDeployment(String deploymentId, boolean cascade) {
         List<ProcessDefinition> processDefinitions = new ProcessDefinitionQueryImpl().deploymentId(deploymentId).list();
@@ -69,6 +71,7 @@ public class DeploymentEntityManagerImpl
         delete(findById(deploymentId), false);
     }
 
+    // 更新模型
     protected void updateRelatedModels(String deploymentId) {
         // Remove the deployment link from any model.
         // The model will still exists, as a model is a source for a deployment model and has a different lifecycle
@@ -80,27 +83,32 @@ public class DeploymentEntityManagerImpl
         }
     }
 
+    // 删除流程定义
     protected void deleteProcessDefinitionsForDeployment(String deploymentId) {
         getProcessDefinitionEntityManager().deleteProcessDefinitionsByDeploymentId(deploymentId);
     }
 
+    // 删除流程定义
     protected void deleteProcessInstancesForProcessDefinitions(List<ProcessDefinition> processDefinitions) {
         for (ProcessDefinition processDefinition : processDefinitions) {
             getExecutionEntityManager().deleteProcessInstancesByProcessDefinition(processDefinition.getId(), "deleted deployment", true);
         }
     }
 
+    // 删除流程定义
     protected void deleteHistoricTaskEventLogEntriesForProcessDefinitions(List<ProcessDefinition> processDefinitions) {
         for (ProcessDefinition processDefinition : processDefinitions) {
             engineConfiguration.getTaskServiceConfiguration().getHistoricTaskService().deleteHistoricTaskLogEntriesForProcessDefinition(processDefinition.getId());
         }
     }
 
+    // 根据条件统计部署数量
     @Override
     public long findDeploymentCountByQueryCriteria(DeploymentQueryImpl deploymentQuery) {
         return dataManager.findDeploymentCountByQueryCriteria(deploymentQuery);
     }
 
+    // 根据条件查找部署
     @Override
     public List<Deployment> findDeploymentsByQueryCriteria(DeploymentQueryImpl deploymentQuery) {
         return dataManager.findDeploymentsByQueryCriteria(deploymentQuery);
@@ -111,11 +119,13 @@ public class DeploymentEntityManagerImpl
         return dataManager.getDeploymentResourceNames(deploymentId);
     }
 
+    // 根据原生查找部署
     @Override
     public List<Deployment> findDeploymentsByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findDeploymentsByNativeQuery(parameterMap);
     }
 
+    // 根据原生统计部署数量
     @Override
     public long findDeploymentCountByNativeQuery(Map<String, Object> parameterMap) {
         return dataManager.findDeploymentCountByNativeQuery(parameterMap);

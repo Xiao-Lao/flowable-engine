@@ -34,6 +34,7 @@ public class MybatisCommentDataManager extends AbstractProcessDataManager<Commen
         super(processEngineConfiguration);
     }
 
+    // 获取实体
     @Override
     public Class<? extends CommentEntity> getManagedEntityClass() {
         return CommentEntityImpl.class;
@@ -44,12 +45,14 @@ public class MybatisCommentDataManager extends AbstractProcessDataManager<Commen
         return new CommentEntityImpl();
     }
 
+    // 查找评论
     @Override
     @SuppressWarnings("unchecked")
     public List<Comment> findCommentsByTaskId(String taskId) {
         return getDbSqlSession().selectList("selectCommentsByTaskId", taskId);
     }
 
+    // 查找评论
     @Override
     @SuppressWarnings("unchecked")
     public List<Comment> findCommentsByTaskIdAndType(String taskId, String type) {
@@ -59,29 +62,34 @@ public class MybatisCommentDataManager extends AbstractProcessDataManager<Commen
         return getDbSqlSession().selectListWithRawParameter("selectCommentsByTaskIdAndType", params);
     }
 
+    // 查找评论
     @Override
     @SuppressWarnings("unchecked")
     public List<Comment> findCommentsByType(String type) {
         return getDbSqlSession().selectList("selectCommentsByType", type);
     }
 
+    // 查找事件
     @Override
     @SuppressWarnings("unchecked")
     public List<Event> findEventsByTaskId(String taskId) {
         return getDbSqlSession().selectList("selectEventsByTaskId", taskId);
     }
 
+    // 查找流程实例
     @Override
     @SuppressWarnings("unchecked")
     public List<Event> findEventsByProcessInstanceId(String processInstanceId) {
         return getDbSqlSession().selectList("selectEventsByProcessInstanceId", processInstanceId);
     }
 
+    // 删除评论
     @Override
     public void deleteCommentsByTaskId(String taskId) {
         getDbSqlSession().delete("deleteCommentsByTaskId", taskId, CommentEntityImpl.class);
     }
 
+    // 删除流程实例
     @Override
     public void deleteCommentsByProcessInstanceId(String processInstanceId) {
         getDbSqlSession().delete("deleteCommentsByProcessInstanceId", processInstanceId, CommentEntityImpl.class);
@@ -97,6 +105,7 @@ public class MybatisCommentDataManager extends AbstractProcessDataManager<Commen
         getDbSqlSession().delete("bulkDeleteCommentsForProcessInstanceIds", createSafeInValuesList(processInstanceIds), CommentEntityImpl.class);
     }
 
+    // 查找流程实例
     @Override
     @SuppressWarnings("unchecked")
     public List<Comment> findCommentsByProcessInstanceId(String processInstanceId) {
@@ -112,11 +121,13 @@ public class MybatisCommentDataManager extends AbstractProcessDataManager<Commen
         return getDbSqlSession().selectListWithRawParameter("selectCommentsByProcessInstanceIdAndType", params);
     }
 
+    // 查找评论
     @Override
     public Comment findComment(String commentId) {
         return findById(commentId);
     }
 
+    // 查找事件
     @Override
     public Event findEvent(String commentId) {
         return findById(commentId);

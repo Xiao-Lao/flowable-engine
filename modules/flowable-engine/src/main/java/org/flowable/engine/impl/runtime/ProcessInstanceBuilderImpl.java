@@ -208,6 +208,7 @@ public class ProcessInstanceBuilderImpl implements ProcessInstanceBuilder {
         return this;
     }
 
+    // 启动变量
     @Override
     public ProcessInstanceBuilder startFormVariables(Map<String, Object> startFormVariables) {
         if (this.startFormVariables == null) {
@@ -219,6 +220,7 @@ public class ProcessInstanceBuilderImpl implements ProcessInstanceBuilder {
         return this;
     }
 
+    // 启动变量
     @Override
     public ProcessInstanceBuilder startFormVariable(String variableName, Object value) {
         if (this.startFormVariables == null) {

@@ -36,11 +36,13 @@ public class NativeExecutionQueryImpl extends AbstractNativeQuery<NativeExecutio
 
     // results ////////////////////////////////////////////////////////////////
 
+    // 执行List
     @Override
     public List<Execution> executeList(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getExecutionEntityManager(commandContext).findExecutionsByNativeQuery(parameterMap);
     }
 
+    // 执行Count
     @Override
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getExecutionEntityManager(commandContext).findExecutionCountByNativeQuery(parameterMap);

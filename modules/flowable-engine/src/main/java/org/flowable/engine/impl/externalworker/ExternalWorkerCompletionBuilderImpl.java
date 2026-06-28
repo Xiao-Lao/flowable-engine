@@ -60,11 +60,13 @@ public class ExternalWorkerCompletionBuilderImpl implements ExternalWorkerComple
         return this;
     }
 
+    // 完成任务
     @Override
     public void complete() {
         commandExecutor.execute(new ExternalWorkerJobCompleteCmd(externalJobId, workerId, variables, jobServiceConfiguration));
     }
 
+    // 通过命令模式执行外部工作者作业操作
     @Override
     public void bpmnError(String errorCode) {
         commandExecutor.execute(new ExternalWorkerJobBpmnErrorCmd(externalJobId, workerId, variables, errorCode, jobServiceConfiguration));

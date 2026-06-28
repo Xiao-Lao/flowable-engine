@@ -57,6 +57,7 @@ public class DeleteHistoricProcessInstancesUsingBatchesCmd implements Command<St
         this.sequential = sequential;
     }
 
+    // 执行核心处理逻辑
     @Override
     public String execute(CommandContext commandContext) {
         if (historicProcessInstanceQuery == null) {
@@ -119,6 +120,7 @@ public class DeleteHistoricProcessInstancesUsingBatchesCmd implements Command<St
         return batch.getId();
     }
 
+    // 创建执行实例
     protected void createBatchPartsForParallelExecution(ProcessEngineConfigurationImpl engineConfiguration, Batch batch, long numberOfBatchParts) {
         JobService jobService = engineConfiguration.getJobServiceConfiguration()
                 .getJobService();
@@ -155,6 +157,7 @@ public class DeleteHistoricProcessInstancesUsingBatchesCmd implements Command<St
         timerJobService.scheduleTimerJob(timerJob);
     }
 
+    // 创建执行实例
     protected void createBatchPartsForSequentialExecution(ProcessEngineConfigurationImpl engineConfiguration, Batch batch, long numberOfBatchParts) {
         ManagementService managementService = engineConfiguration.getManagementService();
 
@@ -173,6 +176,7 @@ public class DeleteHistoricProcessInstancesUsingBatchesCmd implements Command<St
         jobService.scheduleAsyncJob(job);
     }
 
+    // 填充查询
     protected void populateQueryNode(ObjectNode queryNode, HistoricProcessInstanceQueryImpl query) {
 
         putIfNotNull(queryNode, "processInstanceId", query.getProcessInstanceId());
@@ -253,6 +257,7 @@ public class DeleteHistoricProcessInstancesUsingBatchesCmd implements Command<St
         }
     }
 
+    // 填充变量
     protected void populateQueryVariableValue(ArrayNode queryVariablesArrayNode, QueryVariableValue variableValue) {
         if (variableValue != null) {
             ObjectNode variableNode = queryVariablesArrayNode.addObject();

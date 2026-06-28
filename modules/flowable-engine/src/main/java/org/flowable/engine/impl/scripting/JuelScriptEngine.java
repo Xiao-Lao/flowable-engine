@@ -95,6 +95,7 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
         return eval(readFully(reader), scriptContext);
     }
 
+    // 获取工厂
     @Override
     public ScriptEngineFactory getFactory() {
         synchronized (this) {
@@ -105,11 +106,13 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
         return scriptEngineFactory;
     }
 
+    // 创建Bindings
     @Override
     public Bindings createBindings() {
         return new SimpleBindings();
     }
 
+    // 评估表达式
     private Object evaluateExpression(ValueExpression expr, ScriptContext ctx) throws ScriptException {
         try {
             return expr.getValue(createElContext(ctx));
@@ -118,6 +121,7 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
         }
     }
 
+    // 创建解析器
     private ELResolver createElResolver() {
         CompositeELResolver compositeResolver = new CompositeELResolver();
         compositeResolver.add(new ArrayELResolver());
@@ -153,6 +157,7 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
         }
     }
 
+    // 创建ElContext
     private ELContext createElContext(final ScriptContext scriptCtx) {
         // Check if the ELContext is already stored on the ScriptContext
         Object existingELCtx = scriptCtx.getAttribute("elcontext");
@@ -196,6 +201,7 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
         return elContext;
     }
 
+    // 获取PrintMethod
     private static Method getPrintMethod() {
         try {
             return JuelScriptEngine.class.getMethod("print", new Class[] { Object.class });
@@ -209,6 +215,7 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
         System.out.print(object);
     }
 
+    // 获取ImportMethod
     private static Method getImportMethod() {
         try {
             return JuelScriptEngine.class.getMethod("importFunctions", new Class[] { ScriptContext.class, String.class, Object.class });
@@ -254,6 +261,7 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
             this.valueExpression = valueExpression;
         }
 
+        // 获取流程引擎
         @Override
         public ScriptEngine getEngine() {
             // Return outer class instance
@@ -279,6 +287,7 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
             this.scriptContext = scriptCtx;
         }
 
+        // 解析变量
         @Override
         public ValueExpression resolveVariable(String variableName) {
             int scope = scriptContext.getAttributesScope(variableName);
@@ -295,6 +304,7 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
             return null;
         }
 
+        // 设置变量
         @Override
         public ValueExpression setVariable(String name, ValueExpression value) {
             ValueExpression previousValue = resolveVariable(name);
@@ -316,10 +326,12 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
             this.scriptContext = ctx;
         }
 
+        // 获取FullFunctionName
         private String getFullFunctionName(String prefix, String localName) {
             return prefix + ":" + localName;
         }
 
+        // 解析Function
         @Override
         public Method resolveFunction(String prefix, String localName) {
             String functionName = getFullFunctionName(prefix, localName);

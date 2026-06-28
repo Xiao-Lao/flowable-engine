@@ -26,6 +26,7 @@ import org.flowable.task.service.impl.persistence.entity.TaskEntity;
  */
 public class TaskCompletedEventHandler extends AbstractTaskEventHandler {
 
+    // 生成事件
     @Override
     public EventLogEntryEntity generateEventLogEntry(CommandContext commandContext) {
 

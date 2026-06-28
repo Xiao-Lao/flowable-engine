@@ -44,6 +44,7 @@ public class EvaluateConditionalEventsOperation extends AbstractOperation {
         super(commandContext, execution);
     }
 
+    // 执行议程操作的核心逻辑
     @Override
     public void run() {
         List<ExecutionEntity> allExecutions = new ArrayList<>();
@@ -74,6 +75,7 @@ public class EvaluateConditionalEventsOperation extends AbstractOperation {
         }
     }
     
+    // 评估子流程
     protected void evaluateEventSubProcesses(List<EventSubProcess> eventSubProcesses, ExecutionEntity parentExecution) {
         if (eventSubProcesses != null) {
             for (EventSubProcess eventSubProcess : eventSubProcesses) {

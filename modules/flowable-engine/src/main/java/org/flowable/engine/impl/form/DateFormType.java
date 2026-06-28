@@ -42,11 +42,13 @@ public class DateFormType extends AbstractFormType {
         this.dateFormat = FastDateFormat.getInstance(datePattern);
     }
 
+    // 获取Name
     @Override
     public String getName() {
         return "date";
     }
 
+    // 获取Information
     @Override
     public Object getInformation(String key) {
         if ("datePattern".equals(key)) {
@@ -55,6 +57,7 @@ public class DateFormType extends AbstractFormType {
         return null;
     }
 
+    // 转换模型
     @Override
     public Object convertFormValueToModelValue(String propertyValue) {
         if (StringUtils.isEmpty(propertyValue)) {
@@ -72,6 +75,7 @@ public class DateFormType extends AbstractFormType {
         }
     }
 
+    // 转换模型
     @Override
     public String convertModelValueToFormValue(Object modelValue) {
         if (modelValue == null) {

@@ -41,6 +41,7 @@ public class TimerStartEventJobHandler extends TimerEventHandler implements JobH
         return TYPE;
     }
 
+    // 执行核心处理逻辑
     @Override
     public void execute(JobEntity job, String configuration, VariableScope variableScope, CommandContext commandContext) {
 

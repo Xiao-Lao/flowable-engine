@@ -23,6 +23,7 @@ import org.flowable.engine.impl.persistence.entity.ExecutionEntity;
  */
 public class ExecutionsWithSameRootProcessInstanceIdMatcher implements CachedEntityMatcher<ExecutionEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(Collection<ExecutionEntity> databaseEntities, Collection<CachedEntity> cachedEntities, ExecutionEntity entity, Object param) {
         ExecutionEntity executionEntity = getMatchingExecution(databaseEntities, cachedEntities, (String) param);
@@ -30,6 +31,7 @@ public class ExecutionsWithSameRootProcessInstanceIdMatcher implements CachedEnt
                 && executionEntity.getRootProcessInstanceId().equals(entity.getRootProcessInstanceId()));
     }
 
+    // 获取执行实例
     public ExecutionEntity getMatchingExecution(Collection<ExecutionEntity> databaseEntities, Collection<CachedEntity> cachedEntities, String executionId) {
 
         // Doing some preprocessing here: we need to find the execution that matches the provided execution id,

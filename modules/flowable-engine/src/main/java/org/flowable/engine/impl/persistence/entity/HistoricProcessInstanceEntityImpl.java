@@ -67,6 +67,7 @@ public class HistoricProcessInstanceEntityImpl extends HistoricScopeInstanceEnti
 
     }
 
+    // 构造并初始化历史流程实例
     public HistoricProcessInstanceEntityImpl(ExecutionEntity processInstance) {
         this.id = processInstance.getId();
         this.processInstanceId = processInstance.getId();
@@ -96,6 +97,7 @@ public class HistoricProcessInstanceEntityImpl extends HistoricScopeInstanceEnti
         }
     }
 
+    // 获取PersistentState
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -219,6 +221,7 @@ public class HistoricProcessInstanceEntityImpl extends HistoricScopeInstanceEnti
         this.tenantId = tenantId;
     }
 
+    // 获取Name
     @Override
     public String getName() {
         if (localizedName != null && localizedName.length() > 0) {
@@ -242,6 +245,7 @@ public class HistoricProcessInstanceEntityImpl extends HistoricScopeInstanceEnti
         this.localizedName = localizedName;
     }
 
+    // 获取Description
     @Override
     public String getDescription() {
         if (localizedDescription != null && localizedDescription.length() > 0) {
@@ -395,6 +399,7 @@ public class HistoricProcessInstanceEntityImpl extends HistoricScopeInstanceEnti
         this.claimedBy = claimedBy;
     }
 
+    // 获取变量
     @Override
     public Map<String, Object> getProcessVariables() {
         Map<String, Object> variables = new HashMap<>();
@@ -408,6 +413,7 @@ public class HistoricProcessInstanceEntityImpl extends HistoricScopeInstanceEnti
         return variables;
     }
 
+    // 获取变量
     @Override
     public List<HistoricVariableInstanceEntity> getQueryVariables() {
         if (queryVariables == null && Context.getCommandContext() != null) {

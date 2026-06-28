@@ -95,6 +95,7 @@ public class ProcessInstanceHistoryLogImpl implements ProcessInstanceHistoryLog 
         return historicData;
     }
 
+    // 添加HistoricData
     public void addHistoricData(HistoricData historicEvent) {
         historicData.add(historicEvent);
     }

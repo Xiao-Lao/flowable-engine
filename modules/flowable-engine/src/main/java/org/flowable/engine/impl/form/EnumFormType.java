@@ -31,11 +31,13 @@ public class EnumFormType extends AbstractFormType {
         this.values = values;
     }
 
+    // 获取Name
     @Override
     public String getName() {
         return "enum";
     }
 
+    // 获取Information
     @Override
     public Object getInformation(String key) {
         if ("values".equals(key)) {
@@ -44,12 +46,14 @@ public class EnumFormType extends AbstractFormType {
         return null;
     }
 
+    // 转换模型
     @Override
     public Object convertFormValueToModelValue(String propertyValue) {
         validateValue(propertyValue);
         return propertyValue;
     }
 
+    // 转换模型
     @Override
     public String convertModelValueToFormValue(Object modelValue) {
         if (modelValue != null) {
@@ -61,6 +65,7 @@ public class EnumFormType extends AbstractFormType {
         return (String) modelValue;
     }
 
+    // 校验Value
     protected void validateValue(String value) {
         if (value != null) {
             if (values != null && !values.containsKey(value)) {

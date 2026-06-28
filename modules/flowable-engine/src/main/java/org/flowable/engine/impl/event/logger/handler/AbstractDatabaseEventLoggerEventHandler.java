@@ -42,6 +42,7 @@ public abstract class AbstractDatabaseEventLoggerEventHandler implements EventLo
     public AbstractDatabaseEventLoggerEventHandler() {
     }
 
+    // 创建事件
     protected EventLogEntryEntity createEventLogEntry(Map<String, Object> data) {
         return createEventLogEntry(null, null, null, null, data);
     }
@@ -103,6 +104,7 @@ public abstract class AbstractDatabaseEventLoggerEventHandler implements EventLo
 
     // Helper methods //////////////////////////////////////////////////////
 
+    // 获取实体
     @SuppressWarnings("unchecked")
     public <T> T getEntityFromEvent() {
         return (T) ((FlowableEntityEvent) event).getEntity();

@@ -38,6 +38,7 @@ public class JuelExpression extends org.flowable.common.engine.impl.el.JuelExpre
         this.delegateInterceptor = delegateInterceptor;
     }
     
+    // 解析表达式
     @Override
     protected Object resolveGetValueExpression(ELContext elContext) {
         ExpressionGetInvocation invocation = new ExpressionGetInvocation(valueExpression, elContext);
@@ -45,6 +46,7 @@ public class JuelExpression extends org.flowable.common.engine.impl.el.JuelExpre
         return invocation.getInvocationResult();
     }
     
+    // 解析表达式
     @Override
     protected void resolveSetValueExpression(Object value, ELContext elContext) {
         ExpressionSetInvocation invocation = new ExpressionSetInvocation(valueExpression, elContext, value);

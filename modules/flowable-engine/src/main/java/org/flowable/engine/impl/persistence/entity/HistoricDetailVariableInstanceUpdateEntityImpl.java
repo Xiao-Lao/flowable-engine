@@ -45,6 +45,7 @@ public class HistoricDetailVariableInstanceUpdateEntityImpl extends HistoricDeta
         this.detailType = "VariableUpdate";
     }
 
+    // 获取PersistentState
     @Override
     public Object getPersistentState() {
         // HistoricDetailVariableInstanceUpdateEntity is immutable, so always
@@ -52,6 +53,7 @@ public class HistoricDetailVariableInstanceUpdateEntityImpl extends HistoricDeta
         return HistoricDetailVariableInstanceUpdateEntityImpl.class;
     }
 
+    // 获取Value
     @Override
     public Object getValue() {
         if (!variableType.isCachable() || cachedValue == null) {
@@ -60,11 +62,13 @@ public class HistoricDetailVariableInstanceUpdateEntityImpl extends HistoricDeta
         return cachedValue;
     }
 
+    // 获取变量
     @Override
     public String getVariableTypeName() {
         return (variableType != null ? variableType.getTypeName() : null);
     }
 
+    // 获取RevisionNext
     @Override
     public int getRevisionNext() {
         return revision + 1;
@@ -72,6 +76,7 @@ public class HistoricDetailVariableInstanceUpdateEntityImpl extends HistoricDeta
 
     // byte array value /////////////////////////////////////////////////////////
 
+    // 获取Bytes
     @Override
     public byte[] getBytes() {
         if (byteArrayRef != null) {
@@ -85,6 +90,7 @@ public class HistoricDetailVariableInstanceUpdateEntityImpl extends HistoricDeta
         return byteArrayRef;
     }
 
+    // 设置Bytes
     @Override
     public void setBytes(byte[] bytes) {
         String byteArrayName = "hist.detail.var-" + name;

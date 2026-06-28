@@ -74,6 +74,7 @@ public class CommandContextUtil {
 
     public static final String ATTRIBUTE_INVOLVED_EXECUTIONS = "ctx.attribute.involvedExecutions";
 
+    // 获取流程引擎配置
     public static ProcessEngineConfigurationImpl getProcessEngineConfiguration() {
         return getProcessEngineConfiguration(getCommandContext());
     }
@@ -91,10 +92,12 @@ public class CommandContextUtil {
         return getIdmEngineConfiguration(getCommandContext());
     }
 
+    // 获取IDM引擎配置
     public static IdmEngineConfigurationApi getIdmEngineConfiguration(CommandContext commandContext) {
         return (IdmEngineConfigurationApi) commandContext.getEngineConfigurations().get(EngineConfigurationConstants.KEY_IDM_ENGINE_CONFIG);
     }
 
+    // 获取IDM身份服务
     public static IdmIdentityService getIdmIdentityService() {
         IdmIdentityService idmIdentityService = null;
         IdmEngineConfigurationApi idmEngineConfiguration = getIdmEngineConfiguration();
@@ -111,10 +114,12 @@ public class CommandContextUtil {
         return getEventRegistryEngineConfiguration(getCommandContext());
     }
     
+    // 获取事件注册引擎配置
     public static EventRegistryEngineConfiguration getEventRegistryEngineConfiguration(CommandContext commandContext) {
         return (EventRegistryEngineConfiguration) commandContext.getEngineConfigurations().get(EngineConfigurationConstants.KEY_EVENT_REGISTRY_CONFIG);
     }
     
+    // 获取事件注册表
     public static EventRegistry getEventRegistry() {
         return getEventRegistry(getCommandContext());
     }
@@ -129,6 +134,7 @@ public class CommandContextUtil {
         return eventRegistry;
     }
     
+    // 获取事件仓库服务
     public static EventRepositoryService getEventRepositoryService() {
         return getEventRepositoryService(getCommandContext());
     }
@@ -149,10 +155,12 @@ public class CommandContextUtil {
         return getDmnEngineConfiguration(getCommandContext());
     }
 
+    // 获取DMN引擎配置
     public static DmnEngineConfigurationApi getDmnEngineConfiguration(CommandContext commandContext) {
         return (DmnEngineConfigurationApi) commandContext.getEngineConfigurations().get(EngineConfigurationConstants.KEY_DMN_ENGINE_CONFIG);
     }
 
+    // 获取仓库
     public static DmnRepositoryService getDmnRepositoryService() {
         DmnRepositoryService dmnRepositoryService = null;
         DmnEngineConfigurationApi dmnEngineConfiguration = getDmnEngineConfiguration();
@@ -163,6 +171,7 @@ public class CommandContextUtil {
         return dmnRepositoryService;
     }
 
+    // 获取DMN规则服务
     public static DmnDecisionService getDmnRuleService() {
         DmnDecisionService dmnRuleService = null;
         DmnEngineConfigurationApi dmnEngineConfiguration = getDmnEngineConfiguration();
@@ -173,6 +182,7 @@ public class CommandContextUtil {
         return dmnRuleService;
     }
 
+    // 获取服务
     public static DmnManagementService getDmnManagementService() {
         DmnManagementService dmnManagementService = null;
         DmnEngineConfigurationApi dmnEngineConfiguration = getDmnEngineConfiguration();
@@ -189,10 +199,12 @@ public class CommandContextUtil {
         return getFormEngineConfiguration(getCommandContext());
     }
 
+    // 获取引擎配置
     public static FormEngineConfigurationApi getFormEngineConfiguration(CommandContext commandContext) {
         return (FormEngineConfigurationApi) commandContext.getEngineConfigurations().get(EngineConfigurationConstants.KEY_FORM_ENGINE_CONFIG);
     }
 
+    // 获取仓库
     public static FormRepositoryService getFormRepositoryService() {
         return getFormRepositoryService(getCommandContext());
     }
@@ -207,6 +219,7 @@ public class CommandContextUtil {
         return formRepositoryService;
     }
 
+    // 获取服务
     public static FormService getFormService() {
         return getFormService(getCommandContext());
     }
@@ -221,6 +234,7 @@ public class CommandContextUtil {
         return formService;
     }
 
+    // 获取服务
     public static FormManagementService getFormManagementService() {
         return getFormManagementService(getCommandContext());
     }
@@ -241,10 +255,12 @@ public class CommandContextUtil {
         return getContentEngineConfiguration(getCommandContext());
     }
 
+    // 获取引擎配置
     public static ContentEngineConfigurationApi getContentEngineConfiguration(CommandContext commandContext) {
         return (ContentEngineConfigurationApi) commandContext.getEngineConfigurations().get(EngineConfigurationConstants.KEY_CONTENT_ENGINE_CONFIG);
     }
 
+    // 获取服务
     public static ContentService getContentService() {
         return getContentService(getCommandContext());
     }
@@ -259,6 +275,7 @@ public class CommandContextUtil {
         return contentService;
     }
     
+    // 获取变量
     public static VariableService getVariableService() {
         return getVariableService(getCommandContext());
     }
@@ -267,6 +284,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getVariableServiceConfiguration().getVariableService();
     }
     
+    // 获取变量
     public static HistoricVariableService getHistoricVariableService() {
         return getHistoricVariableService(getCommandContext());
     }
@@ -275,6 +293,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getVariableServiceConfiguration().getHistoricVariableService();
     }
     
+    // 获取身份关联
     public static IdentityLinkService getIdentityLinkService() {
         return getIdentityLinkService(getCommandContext());
     }
@@ -283,6 +302,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getIdentityLinkServiceConfiguration().getIdentityLinkService();
     }
     
+    // 获取身份关联
     public static HistoricIdentityLinkService getHistoricIdentityLinkService() {
         return getHistoricIdentityLinkService(getCommandContext());
     }
@@ -291,6 +311,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getIdentityLinkServiceConfiguration().getHistoricIdentityLinkService();
     }
     
+    // 获取实体关联
     public static EntityLinkService getEntityLinkService() {
         return getEntityLinkService(getCommandContext());
     }
@@ -299,6 +320,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getEntityLinkServiceConfiguration().getEntityLinkService();
     }
     
+    // 获取实体关联
     public static HistoricEntityLinkService getHistoricEntityLinkService() {
         return getHistoricEntityLinkService(getCommandContext());
     }
@@ -307,6 +329,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getEntityLinkServiceConfiguration().getHistoricEntityLinkService();
     }
     
+    // 获取服务
     public static JobService getJobService() {
         return getJobService(getCommandContext());
     }
@@ -315,6 +338,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getJobServiceConfiguration().getJobService();
     }
     
+    // 获取定时作业
     public static TimerJobService getTimerJobService() {
         return getTimerJobService(getCommandContext());
     }
@@ -323,6 +347,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getJobServiceConfiguration().getTimerJobService();
     }
     
+    // 获取服务
     public static TaskService getTaskService() {
         return getTaskService(getCommandContext());
     }
@@ -331,6 +356,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getTaskServiceConfiguration().getTaskService();
     }
     
+    // 获取历史任务服务
     public static HistoricTaskService getHistoricTaskService() {
         return getHistoricTaskService(getCommandContext());
     }
@@ -339,6 +365,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getTaskServiceConfiguration().getHistoricTaskService();
     }
     
+    // 获取事件订阅
     public static EventSubscriptionService getEventSubscriptionService() {
         return getEventSubscriptionService(getCommandContext());
     }
@@ -347,6 +374,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getEventSubscriptionServiceConfiguration().getEventSubscriptionService();
     }
     
+    // 获取服务
     public static BatchService getBatchService() {
         return getBatchService(getCommandContext());
     }
@@ -355,6 +383,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getBatchServiceConfiguration().getBatchService();
     }
 
+    // 获取议程
     public static FlowableEngineAgenda getAgenda() {
         return getAgenda(getCommandContext());
     }
@@ -363,6 +392,7 @@ public class CommandContextUtil {
         return commandContext.getSession(FlowableEngineAgenda.class);
     }
 
+    // 获取数据库SQL会话
     public static DbSqlSession getDbSqlSession() {
         return getDbSqlSession(getCommandContext());
     }
@@ -371,6 +401,7 @@ public class CommandContextUtil {
         return commandContext.getSession(DbSqlSession.class);
     }
 
+    // 获取实体
     public static EntityCache getEntityCache() {
         return getEntityCache(getCommandContext());
     }
@@ -379,6 +410,7 @@ public class CommandContextUtil {
         return commandContext.getSession(EntityCache.class);
     }
 
+    // 添加执行实例
     @SuppressWarnings("unchecked")
     public static void addInvolvedExecution(CommandContext commandContext, ExecutionEntity executionEntity) {
         if (executionEntity.getId() != null) {
@@ -394,6 +426,7 @@ public class CommandContextUtil {
         }
     }
 
+    // 获取执行实例
     @SuppressWarnings("unchecked")
     public static Map<String, ExecutionEntity> getInvolvedExecutions(CommandContext commandContext) {
         Object obj = commandContext.getAttribute(ATTRIBUTE_INVOLVED_EXECUTIONS);
@@ -403,10 +436,12 @@ public class CommandContextUtil {
         return null;
     }
 
+    // 清除执行实例
     public static void clearInvolvedExecutions(CommandContext commandContext) {
         commandContext.removeAttribute(ATTRIBUTE_INVOLVED_EXECUTIONS);
     }
 
+    // 获取数据管理器
     public static TableDataManager getTableDataManager() {
         return getTableDataManager(getCommandContext());
     }
@@ -415,6 +450,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getTableDataManager();
     }
 
+    // 获取实体管理器
     public static ByteArrayEntityManager getByteArrayEntityManager() {
         return getByteArrayEntityManager(getCommandContext());
     }
@@ -423,6 +459,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getByteArrayEntityManager();
     }
 
+    // 获取实体管理器
     public static ResourceEntityManager getResourceEntityManager() {
         return getResourceEntityManager(getCommandContext());
     }
@@ -431,6 +468,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getResourceEntityManager();
     }
 
+    // 获取实体管理器
     public static DeploymentEntityManager getDeploymentEntityManager() {
         return getDeploymentEntityManager(getCommandContext());
     }
@@ -439,6 +477,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getDeploymentEntityManager();
     }
 
+    // 获取实体管理器
     public static PropertyEntityManager getPropertyEntityManager() {
         return getPropertyEntityManager(getCommandContext());
     }
@@ -447,6 +486,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getPropertyEntityManager();
     }
 
+    // 获取流程定义
     public static ProcessDefinitionEntityManager getProcessDefinitionEntityManager() {
         return getProcessDefinitionEntityManager(getCommandContext());
     }
@@ -455,6 +495,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getProcessDefinitionEntityManager();
     }
 
+    // 获取流程定义信息
     public static ProcessDefinitionInfoEntityManager getProcessDefinitionInfoEntityManager() {
         return getProcessDefinitionInfoEntityManager(getCommandContext());
     }
@@ -463,6 +504,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getProcessDefinitionInfoEntityManager();
     }
 
+    // 获取实体管理器
     public static ExecutionEntityManager getExecutionEntityManager() {
         return getExecutionEntityManager(getCommandContext());
     }
@@ -471,6 +513,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getExecutionEntityManager();
     }
 
+    // 获取实体管理器
     public static CommentEntityManager getCommentEntityManager() {
         return getCommentEntityManager(getCommandContext());
     }
@@ -479,6 +522,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getCommentEntityManager();
     }
 
+    // 获取实体管理器
     public static ModelEntityManager getModelEntityManager() {
         return getModelEntityManager(getCommandContext());
     }
@@ -487,10 +531,12 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getModelEntityManager();
     }
 
+    // 获取历史管理器
     public static HistoryManager getHistoryManager() {
         return getHistoryManager(getCommandContext());
     }
 
+    // 获取历史流程实例
     public static HistoricProcessInstanceEntityManager getHistoricProcessInstanceEntityManager() {
         return getHistoricProcessInstanceEntityManager(getCommandContext());
     }
@@ -499,6 +545,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getHistoricProcessInstanceEntityManager();
     }
     
+    // 获取活动实例
     public static ActivityInstanceEntityManager getActivityInstanceEntityManager() {
         return getActivityInstanceEntityManager(getCommandContext());
     }
@@ -507,6 +554,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getActivityInstanceEntityManager();
     }
 
+    // 获取历史活动实例
     public static HistoricActivityInstanceEntityManager getHistoricActivityInstanceEntityManager() {
         return getHistoricActivityInstanceEntityManager(getCommandContext());
     }
@@ -519,6 +567,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getHistoryManager();
     }
 
+    // 获取历史明细
     public static HistoricDetailEntityManager getHistoricDetailEntityManager() {
         return getHistoricDetailEntityManager(getCommandContext());
     }
@@ -527,6 +576,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getHistoricDetailEntityManager();
     }
 
+    // 获取实体管理器
     public static AttachmentEntityManager getAttachmentEntityManager() {
         return getAttachmentEntityManager(getCommandContext());
     }
@@ -535,6 +585,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getAttachmentEntityManager();
     }
 
+    // 获取实体管理器
     public static EventLogEntryEntityManager getEventLogEntryEntityManager() {
         return getEventLogEntryEntityManager(getCommandContext());
     }
@@ -543,6 +594,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getEventLogEntryEntityManager();
     }
 
+    // 获取事件
     public static FlowableEventDispatcher getEventDispatcher() {
         return getEventDispatcher(getCommandContext());
     }
@@ -551,6 +603,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getEventDispatcher();
     }
 
+    // 获取失败作业命令工厂
     public static FailedJobCommandFactory getFailedJobCommandFactory() {
         return getFailedJobCommandFactory(getCommandContext());
     }
@@ -559,6 +612,7 @@ public class CommandContextUtil {
         return getProcessEngineConfiguration(commandContext).getFailedJobCommandFactory();
     }
 
+    // 获取流程实例辅助器
     public static ProcessInstanceHelper getProcessInstanceHelper() {
         return getProcessInstanceHelper(getCommandContext());
     }

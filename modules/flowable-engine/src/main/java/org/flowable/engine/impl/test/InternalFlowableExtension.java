@@ -148,6 +148,7 @@ public abstract class InternalFlowableExtension implements AfterEachCallback, Be
         }
     }
 
+    // 清理TestAndAssertAndEnsureCleanDb
     protected void cleanTestAndAssertAndEnsureCleanDb(ExtensionContext context, ProcessEngine processEngine) {
         AnnotationSupport.findAnnotation(context.getRequiredTestClass(), CleanTest.class)
             .ifPresent(cleanTest -> removeDeployments(getProcessEngine(context).getRepositoryService()));
@@ -170,6 +171,7 @@ public abstract class InternalFlowableExtension implements AfterEachCallback, Be
         );
     }
 
+    // 移除部署
     protected void removeDeployments(RepositoryService repositoryService) {
         for (org.flowable.engine.repository.Deployment deployment : repositoryService.createDeploymentQuery().list()) {
             try {
@@ -181,12 +183,14 @@ public abstract class InternalFlowableExtension implements AfterEachCallback, Be
         }
     }
 
+    // 判断是否支持Parameter
     @Override
     public boolean supportsParameter(ParameterContext parameterContext, ExtensionContext context) {
         Class<?> parameterType = parameterContext.getParameter().getType();
         return ProcessEngine.class.equals(parameterType) || parameterContext.isAnnotated(DeploymentId.class);
     }
 
+    // 解析Parameter
     @Override
     public Object resolveParameter(ParameterContext parameterContext, ExtensionContext context) {
         if (parameterContext.isAnnotated(DeploymentId.class)) {

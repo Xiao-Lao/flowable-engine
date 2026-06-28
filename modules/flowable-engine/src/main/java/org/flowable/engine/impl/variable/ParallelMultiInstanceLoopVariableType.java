@@ -47,11 +47,13 @@ public class ParallelMultiInstanceLoopVariableType implements VariableType {
         return false;
     }
 
+    // 判断是否AbleToStore
     @Override
     public boolean isAbleToStore(Object value) {
         return value instanceof ParallelMultiInstanceLoopVariable;
     }
 
+    // 设置Value
     @Override
     public void setValue(Object value, ValueFields valueFields) {
         if (value instanceof ParallelMultiInstanceLoopVariable) {
@@ -63,6 +65,7 @@ public class ParallelMultiInstanceLoopVariableType implements VariableType {
         }
     }
 
+    // 获取Value
     @Override
     public Object getValue(ValueFields valueFields) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();

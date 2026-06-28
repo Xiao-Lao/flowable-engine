@@ -36,6 +36,7 @@ public class ParallelMultiInstanceLoopVariable {
         return type;
     }
 
+    // 完成d
     public static ParallelMultiInstanceLoopVariable completed(String executionId) {
         return new ParallelMultiInstanceLoopVariable(executionId, COMPLETED_INSTANCES);
     }

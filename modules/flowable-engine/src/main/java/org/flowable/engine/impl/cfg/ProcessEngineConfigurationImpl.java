@@ -897,11 +897,13 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
     // buildProcessEngine
     // ///////////////////////////////////////////////////////
 
+    // 创建流程引擎
     @Override
     protected ProcessEngine createEngine() {
         return new ProcessEngineImpl(this);
     }
 
+    // 创建引擎构建后处理器
     @Override
     protected Consumer<ProcessEngine> createPostEngineBuildConsumer() {
         return new ProcessEnginePostEngineBuildConsumer();
@@ -910,6 +912,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
     // init
     // /////////////////////////////////////////////////////////////////////
 
+    // 初始化组件
     @Override
     public void init() {
         initEngineConfigurations();
@@ -1013,6 +1016,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         initEventInstanceOutParameterHandler();
     }
 
+    // 初始化处理器
     public void initEventInstanceOutParameterHandler() {
         if (bpmnEventInstanceOutParameterHandler == null) {
             bpmnEventInstanceOutParameterHandler = new BpmnEventInstanceOutParameterHandlerImpl();
@@ -1031,6 +1035,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
     // command executors
     // ////////////////////////////////////////////////////////
 
+    // 初始化命令执行器
     @Override
     public void initCommandExecutors() {
         initDefaultCommandConfig();
@@ -1040,6 +1045,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         initCommandExecutor();
     }
 
+    // 初始化命令调用器
     @Override
     public void initCommandInvoker() {
         if (commandInvoker == null) {
@@ -1056,11 +1062,13 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 获取引擎配置键
     @Override
     public String getEngineCfgKey() {
         return EngineConfigurationConstants.KEY_PROCESS_ENGINE_CONFIG;
     }
     
+    // 获取引擎作用域类型
     @Override
     public String getEngineScopeType() {
         return ScopeTypes.BPMN;
@@ -1085,21 +1093,25 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         initService(processInstanceMigrationService);
     }
 
+    // 初始化非关系型数据源
     public void initNonRelationalDataSource() {
         // for subclassing
     }
 
+    // 创建引擎数据库模式管理器
     @Override
     protected SchemaManager createEngineSchemaManager() {
         return new ProcessDbSchemaManager();
     }
 
+    // 初始化处理器
     @Override
     public void initMybatisTypeHandlers(Configuration configuration) {
         super.initMybatisTypeHandlers(configuration);
         configuration.getTypeHandlerRegistry().register(VariableType.class, JdbcType.VARCHAR, new IbatisVariableTypeHandler(variableTypes));
     }
 
+    // 获取配置
     @Override
     public InputStream getMyBatisXmlConfigurationStream() {
         return getResourceAsStream(mybatisMappingFile);
@@ -1119,6 +1131,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
 
     // Data managers ///////////////////////////////////////////////////////////
 
+    // 初始化数据管理器
     @Override
     @SuppressWarnings("rawtypes")
     public void initDataManagers() {
@@ -1169,6 +1182,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
 
     // Entity managers //////////////////////////////////////////////////////////
 
+    // 初始化实体管理器
     @Override
     public void initEntityManagers() {
         super.initEntityManagers();
@@ -1213,6 +1227,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化流程定义
     public void initProcessDefinitionDeploymentDeletionManager() {
         if (processDefinitionDeploymentDeletionManager == null) {
             processDefinitionDeploymentDeletionManager = new DeploymentProcessDefinitionDeletionManagerImpl(this);
@@ -1235,6 +1250,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化作用域
     public void initDependentScopeTypes() {
         this.dependentScopeTypes.add(ScopeTypes.BPMN_VARIABLE_AGGREGATION);
         this.dependentScopeTypes.add(ScopeTypes.BPMN_EXTERNAL_WORKER);
@@ -1249,6 +1265,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化历史管理器
     public void initHistoryManager() {
         if (historyManager == null) {
             historyManager = new DefaultHistoryManager(this);
@@ -1280,6 +1297,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化流程实例
     public void initProcessInstanceMigrationValidationManager() {
         if (processInstanceMigrationManager == null) {
             processInstanceMigrationManager = new ProcessInstanceMigrationManagerImpl();
@@ -1295,6 +1313,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
 
     // session factories ////////////////////////////////////////////////////////
 
+    // 初始化会话工厂
     @Override
     public void initSessionFactories() {
         if (sessionFactories == null) {
@@ -1347,6 +1366,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
 
     }
 
+    // 初始化SQL会话工厂
     @Override
     protected void initDbSqlSessionFactoryEntitySettings() {
         defaultInitDbSqlSessionFactoryEntitySettings(EntityDependencyOrder.INSERT_ORDER, EntityDependencyOrder.DELETE_ORDER, EntityDependencyOrder.IMMUTABLE_ENTITIES);
@@ -1358,6 +1378,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 配置变量服务配置
     public void configureVariableServiceConfiguration() {
         this.variableServiceConfiguration = instantiateVariableServiceConfiguration();
         this.variableServiceConfiguration.setClock(this.clock);
@@ -1378,6 +1399,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         this.variableServiceConfiguration.setConfigurators(variableServiceConfigurators);
     }
 
+    // 初始化变量服务配置
     public void initVariableServiceConfiguration() {
         this.variableServiceConfiguration.setEventDispatcher(this.eventDispatcher);
         this.variableServiceConfiguration.setVariableTypes(this.variableTypes);
@@ -1391,6 +1413,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return new VariableServiceConfiguration(ScopeTypes.BPMN);
     }
 
+    // 初始化身份关联服务配置
     public void initIdentityLinkServiceConfiguration() {
         this.identityLinkServiceConfiguration = instantiateIdentityLinkServiceConfiguration();
         this.identityLinkServiceConfiguration.setClock(this.clock);
@@ -1409,6 +1432,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return new IdentityLinkServiceConfiguration(ScopeTypes.BPMN);
     }
 
+    // 初始化实体关联服务配置
     public void initEntityLinkServiceConfiguration() {
         if (this.enableEntityLinks) {
             this.entityLinkServiceConfiguration = instantiateEntityLinkServiceConfiguration();
@@ -1428,6 +1452,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return new EntityLinkServiceConfiguration(ScopeTypes.BPMN);
     }
     
+    // 初始化事件订阅服务配置
     public void initEventSubscriptionServiceConfiguration() {
         this.eventSubscriptionServiceConfiguration = instantiateEventSubscriptionServiceConfiguration();
         this.eventSubscriptionServiceConfiguration.setClock(this.clock);
@@ -1446,6 +1471,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return new EventSubscriptionServiceConfiguration(ScopeTypes.BPMN);
     }
 
+    // 初始化任务服务配置
     public void initTaskServiceConfiguration() {
         this.taskServiceConfiguration = instantiateTaskServiceConfiguration();
         this.taskServiceConfiguration.setClock(this.clock);
@@ -1503,6 +1529,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return new TaskServiceConfiguration(ScopeTypes.BPMN);
     }
     
+    // 配置作业服务配置
     public void configureJobServiceConfiguration() {
         if (jobServiceConfiguration == null) {
             this.jobServiceConfiguration = instantiateJobServiceConfiguration();
@@ -1562,6 +1589,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化作业服务配置
     public void initJobServiceConfiguration() {
         this.jobServiceConfiguration.setEventDispatcher(this.eventDispatcher);
         this.jobServiceConfiguration.setBusinessCalendarManager(this.businessCalendarManager);
@@ -1588,6 +1616,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return new JobServiceConfiguration(ScopeTypes.BPMN);
     }
 
+    // 添加作业处理器
     public void addJobHandler(JobHandler jobHandler) {
         this.jobHandlers.put(jobHandler.getType(), jobHandler);
         if (this.jobServiceConfiguration != null) {
@@ -1595,6 +1624,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 移除作业处理器
     public void removeJobHandler(String jobHandlerType) {
         this.jobHandlers.remove(jobHandlerType);
         if (this.jobServiceConfiguration != null) {
@@ -1602,6 +1632,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 添加历史作业
     public void addHistoryJobHandler(HistoryJobHandler historyJobHandler) {
         this.historyJobHandlers.put(historyJobHandler.getType(), historyJobHandler);
         if (this.jobServiceConfiguration != null) {
@@ -1609,6 +1640,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
     
+    // 初始化批次服务配置
     public void initBatchServiceConfiguration() {
         if (batchServiceConfiguration == null) {
             this.batchServiceConfiguration = instantiateBatchServiceConfiguration();
@@ -1646,12 +1678,14 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         addEventRegistryEventConsumer(bpmnEventRegistryEventConsumer.getConsumerKey(), bpmnEventRegistryEventConsumer);
     }
     
+    // 初始化管理器
     public void initHistoryCleaningManager() {
         if (historyCleaningManager == null) {
             historyCleaningManager = new DefaultHistoryCleaningManager(this);
         }
     }
 
+    // 移除历史作业
     public void removeHistoryJobHandler(String historyJobHandlerType) {
         this.historyJobHandlers.remove(historyJobHandlerType);
         if (this.jobServiceConfiguration != null) {
@@ -1672,6 +1706,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化流程定义信息
     public void initProcessDefinitionInfoCache() {
         if (processDefinitionInfoCache == null) {
             if (processDefinitionInfoCacheLimit <= 0) {
@@ -1682,6 +1717,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化资源
     public void initAppResourceCache() {
         if (appResourceCache == null) {
             if (appResourceCacheLimit <= 0) {
@@ -1692,6 +1728,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化缓存
     public void initKnowledgeBaseCache() {
         if (knowledgeBaseCache == null) {
             if (knowledgeBaseCacheLimit <= 0) {
@@ -1702,6 +1739,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化部署器
     public void initDeployers() {
         if (this.deployers == null) {
             this.deployers = new ArrayList<>();
@@ -1732,6 +1770,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化BPMN部署器
     public void initBpmnDeployerDependencies() {
 
         if (parsedDeploymentBuilderFactory == null) {
@@ -1754,6 +1793,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 获取部署器
     public Collection<? extends EngineDeployer> getDefaultDeployers() {
         List<EngineDeployer> defaultDeployers = new ArrayList<>();
 
@@ -1781,6 +1821,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return defaultDeployers;
     }
 
+    // 初始化监听器工厂
     public void initListenerFactory() {
         if (listenerFactory == null) {
             DefaultListenerFactory defaultListenerFactory = new DefaultListenerFactory();
@@ -1791,6 +1832,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化工厂
     public void initWsdlImporterFactory() {
         if (wsWsdlImporterFactory == null) {
             DefaultXMLImporterFactory defaultListenerFactory = new DefaultXMLImporterFactory();
@@ -1798,6 +1840,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化工厂
     public void initBehaviorFactory() {
         if (activityBehaviorFactory == null) {
             DefaultActivityBehaviorFactory defaultActivityBehaviorFactory = new DefaultActivityBehaviorFactory();
@@ -1808,6 +1851,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化BPMN解析器
     public void initBpmnParser() {
         if (bpmnParser == null) {
             bpmnParser = new BpmnParser();
@@ -1847,6 +1891,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         bpmnParser.setBpmnParserHandlers(bpmnParseHandlers);
     }
 
+    // 获取处理器
     public List<BpmnParseHandler> getDefaultBpmnParseHandlers() {
 
         // Alphabetic list of default parse handler classes
@@ -1926,12 +1971,14 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return bpmnParserHandlers;
     }
 
+    // 初始化ProcessDiagramGenerator
     public void initProcessDiagramGenerator() {
         if (processDiagramGenerator == null) {
             processDiagramGenerator = new DefaultProcessDiagramGenerator();
         }
     }
 
+    // 初始化作业处理器
     public void initJobHandlers() {
         jobHandlers = new HashMap<>();
 
@@ -2009,6 +2056,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化历史作业
     protected void initHistoryJobHandlers() {
         if (isAsyncHistoryEnabled) {
             historyJobHandlers = new HashMap<>();
@@ -2042,6 +2090,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化异步
     protected void initAsyncTaskInvoker() {
         if (this.asyncTaskInvokerTaskExecutor == null) {
             DefaultAsyncTaskExecutor defaultAsyncTaskInvokerExecutor = new DefaultAsyncTaskExecutor(getOrCreateAsyncTaskInvokerTaskExecutorConfiguration());
@@ -2058,6 +2107,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化异步执行器
     public void initAsyncExecutor() {
         initAsyncTaskExecutor();
         if (asyncExecutor == null) {
@@ -2079,6 +2129,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         jobServiceConfiguration.setAsyncExecutor(asyncExecutor);
     }
 
+    // 初始化异步
     protected void initAsyncHistoryTaskExecutor() {
         if (this.asyncHistoryTaskExecutor == null) {
             DefaultAsyncTaskExecutor defaultAsyncTaskExecutor = new DefaultAsyncTaskExecutor(getOrCreateAsyncHistoryExecutorTaskExecutorConfiguration());
@@ -2095,6 +2146,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化异步
     public void initAsyncHistoryExecutor() {
         if (isAsyncHistoryEnabled) {
             initAsyncHistoryTaskExecutor();
@@ -2136,6 +2188,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 获取配置
     protected AsyncJobExecutorConfiguration getOrCreateAsyncHistoryExecutorConfiguration() {
         if (asyncHistoryExecutorConfiguration == null) {
             asyncHistoryExecutorConfiguration = new AsyncJobExecutorConfiguration();
@@ -2156,6 +2209,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
     // id generator
     // /////////////////////////////////////////////////////////////
 
+    // 初始化ID生成器
     @Override
     public void initIdGenerator() {
         if (idGenerator == null) {
@@ -2180,6 +2234,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
     // OTHER
     // ////////////////////////////////////////////////////////////////////
 
+    // 初始化事务工厂
     @Override
     public void initTransactionFactory() {
         if (transactionFactory == null) {
@@ -2191,6 +2246,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化Helpers
     public void initHelpers() {
         if (processInstanceHelper == null) {
             processInstanceHelper = new ProcessInstanceHelper();
@@ -2203,6 +2259,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化变量类型
     public void initVariableTypes() {
         if (variableTypes == null) {
             variableTypes = new DefaultVariableTypes();
@@ -2269,6 +2326,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化流程引擎
     public void initFormEngines() {
         if (formEngines == null) {
             formEngines = new HashMap<>();
@@ -2284,6 +2342,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化表单类型
     public void initFormTypes() {
         if (formTypes == null) {
             formTypes = new FormTypes();
@@ -2301,6 +2360,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化工厂
     public void initScriptBindingsFactory() {
         if (resolverFactories == null) {
             resolverFactories = new ArrayList<>();
@@ -2318,6 +2378,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化脚本引擎
     public void initScriptingEngines() {
         initScriptEngine();
         if (scriptingEngines == null) {
@@ -2326,12 +2387,14 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化脚本
     protected void initScriptEngine() {
         if (scriptEngine == null) {
             scriptEngine = new JSR223FlowableScriptEngine();
         }
     }
 
+    // 初始化ObjectMapper
     @Override
     public void initObjectMapper() {
         super.initObjectMapper();
@@ -2340,6 +2403,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化表达式管理器
     public void initExpressionManager() {
         if (expressionManager == null) {
             ProcessExpressionManager processExpressionManager = new ProcessExpressionManager(delegateInterceptor, beans);
@@ -2371,6 +2435,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         expressionManager.setAstFunctionCreators(astFunctionCreators);
     }
 
+    // 初始化MailClients
     public void initMailClients() {
         if (mailClientProvider == null) {
             mailClientProvider = new DefaultMailClientProvider();
@@ -2417,6 +2482,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化业务日历管理器
     public void initBusinessCalendarManager() {
         if (businessCalendarManager == null) {
             MapBusinessCalendarManager mapBusinessCalendarManager = new MapBusinessCalendarManager();
@@ -2428,18 +2494,21 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化工厂
     public void initAgendaFactory() {
         if (this.agendaFactory == null) {
             this.agendaFactory = new DefaultFlowableEngineAgendaFactory();
         }
     }
 
+    // 初始化委托拦截器
     public void initDelegateInterceptor() {
         if (delegateInterceptor == null) {
             delegateInterceptor = new DefaultDelegateInterceptor();
         }
     }
 
+    // 初始化处理器
     public void initEventHandlers() {
         if (eventHandlers == null) {
             eventHandlers = new HashMap<>();
@@ -2492,6 +2561,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化流程校验器
     public void initProcessValidator() {
         if (this.processValidator == null) {
             if (customServiceTaskValidator == null) {
@@ -2504,6 +2574,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化事件
     @Override
     protected void initAdditionalEventDispatchActions() {
         if (this.additionalEventDispatchActions == null) {
@@ -2512,12 +2583,14 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化处理器
     public void initFormFieldHandler() {
         if (this.formFieldHandler == null) {
             this.formFieldHandler = new DefaultFormFieldHandler();
         }
     }
 
+    // 初始化委托
     public void initFunctionDelegates() {
         if (this.flowableFunctionDelegates == null) {
             this.flowableFunctionDelegates = new ArrayList<>();
@@ -2551,6 +2624,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化AstFunctionCreators
     public void initAstFunctionCreators() {
         List<FlowableAstFunctionCreator> astFunctionCreators = new ArrayList<>();
         for (FlowableFunctionDelegate flowableFunctionDelegate : flowableFunctionDelegates) {
@@ -2566,6 +2640,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         this.astFunctionCreators = astFunctionCreators;
     }
 
+    // 初始化事件
     public void initDatabaseEventLogging() {
         if (enableDatabaseEventLogging) {
             // Database event logging uses the default logging mechanism and adds
@@ -2574,6 +2649,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 初始化处理器
     public void initFlowable5CompatibilityHandler() {
 
         // If Flowable 5 compatibility is disabled, no need to do anything
@@ -2623,6 +2699,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         }
     }
 
+    // 关闭引擎，停止异步执行器并释放资源
     @Override
     public void close() {
         super.close();
@@ -2646,6 +2723,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
     }
 
 
+    // 通过命令模式执行流程实例操作
     public Runnable getProcessEngineCloseRunnable() {
         return () -> {
 
@@ -2658,6 +2736,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         };
     }
 
+    // 获取流程引擎
     @Override
     protected List<EngineConfigurator> getEngineSpecificEngineConfigurators() {
         if (!disableIdmEngine || !disableEventRegistry) {
@@ -2684,6 +2763,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return Collections.emptyList();
     }
 
+    // 创建事件注册表
     protected EngineConfigurator createDefaultEventRegistryEngineConfigurator() {
         return new EventRegistryEngineConfigurator();
     }
@@ -2694,6 +2774,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 初始化本地化
     public void initLocalizationManagers() {
         if (this.internalProcessLocalizationManager == null) {
             this.setInternalProcessLocalizationManager(new DefaultProcessLocalizationManager(this));
@@ -3076,6 +3157,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 添加身份关联
     public ProcessEngineConfigurationImpl addIdentityLinkServiceConfigurator(ServiceConfigurator<IdentityLinkServiceConfiguration> configurator) {
         if (this.identityLinkServiceConfigurators == null) {
             this.identityLinkServiceConfigurators = new ArrayList<>();
@@ -3103,6 +3185,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 添加实体关联
     public ProcessEngineConfigurationImpl addEntityLinkServiceConfigurator(ServiceConfigurator<EntityLinkServiceConfiguration> configurator) {
         if (this.entityLinkServiceConfigurators == null) {
             this.entityLinkServiceConfigurators = new ArrayList<>();
@@ -3129,6 +3212,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 添加服务
     public ProcessEngineConfigurationImpl addTaskServiceConfigurator(ServiceConfigurator<TaskServiceConfiguration> configurator) {
         if (this.taskServiceConfigurators == null) {
             this.taskServiceConfigurators = new ArrayList<>();
@@ -3152,6 +3236,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 添加变量
     public ProcessEngineConfigurationImpl addVariableServiceConfigurator(ServiceConfigurator<VariableServiceConfiguration> configurator) {
         if (this.variableServiceConfigurators == null) {
             this.variableServiceConfigurators = new ArrayList<>();
@@ -3297,6 +3382,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 添加解析器
     public ProcessEngineConfigurationImpl addPreDefaultELResolver(ELResolver elResolver) {
         if (preDefaultELResolvers == null) {
             preDefaultELResolvers = new ArrayList<>();
@@ -3315,6 +3401,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 添加解析器
     public ProcessEngineConfigurationImpl addPreBeanELResolver(ELResolver elResolver) {
         if (this.preBeanELResolvers == null) {
             this.preBeanELResolvers = new ArrayList<>();
@@ -3333,6 +3420,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 添加解析器
     public ProcessEngineConfigurationImpl addPostDefaultELResolver(ELResolver elResolver) {
         if (this.postDefaultELResolvers == null) {
             this.postDefaultELResolvers = new ArrayList<>();
@@ -3357,6 +3445,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return expressionManagerConfigurers;
     }
 
+    // 添加表达式管理器
     @Override
     public AbstractEngineConfiguration addExpressionManagerConfigurer(Consumer<ExpressionManager> configurer) {
         if (this.expressionManagerConfigurers == null) {
@@ -3606,6 +3695,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 添加作业处理器
     public ProcessEngineConfigurationImpl addCustomJobHandler(JobHandler customJobHandler) {
         if (this.customJobHandlers == null) {
             this.customJobHandlers = new ArrayList<>();
@@ -3704,6 +3794,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 添加CustomChildElementParser
     public ProcessEngineConfigurationImpl addCustomChildElementParser(BaseChildElementParser parser) {
         if (customChildElementParsers == null) {
             customChildElementParsers = new ArrayList<>();
@@ -3721,6 +3812,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 添加事件
     public ProcessEngineConfigurationImpl addCustomEventDefinitionWriter(Class<? extends EventDefinition> eventDefinitionClass, CustomEventDefinitionXmlWriter writer) {
         if (customEventDefinitionWriters == null) {
             customEventDefinitionWriters = new HashMap<>();
@@ -3775,6 +3867,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 添加解析器
     public ProcessEngineConfigurationImpl addPreDefaultResolverFactory(ResolverFactory resolverFactory) {
         if (this.preDefaultResolverFactories == null) {
             this.preDefaultResolverFactories = new ArrayList<>();
@@ -3793,6 +3886,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 添加解析器
     public ProcessEngineConfigurationImpl addPostDefaultResolverFactory(ResolverFactory resolverFactory) {
         if (this.postDefaultResolverFactories == null) {
             this.postDefaultResolverFactories = new ArrayList<>();
@@ -4534,6 +4628,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 设置Clock
     @Override
     public ProcessEngineConfigurationImpl setClock(Clock clock) {
         if (this.clock == null) {
@@ -4548,6 +4643,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 重置Clock
     public void resetClock() {
         if (this.clock != null) {
             clock.reset();
@@ -4776,6 +4872,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 获取配置
     protected AsyncTaskExecutorConfiguration getOrCreateAsyncTaskInvokerTaskExecutorConfiguration() {
         if (asyncTaskInvokerTaskExecutorConfiguration == null) {
             asyncTaskInvokerTaskExecutorConfiguration = new AsyncTaskExecutorConfiguration();
@@ -4794,6 +4891,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 获取异步执行器
     protected AsyncTaskExecutorConfiguration getOrCreateAsyncExecutorTaskExecutorConfiguration() {
         if (asyncExecutorTaskExecutorConfiguration == null) {
             asyncExecutorTaskExecutorConfiguration = new AsyncTaskExecutorConfiguration();
@@ -4811,6 +4909,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 获取异步执行器
     public int getAsyncExecutorCorePoolSize() {
         return getOrCreateAsyncExecutorTaskExecutorConfiguration().getCorePoolSize();
     }
@@ -4838,6 +4937,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 获取异步执行器
     public int getAsyncExecutorMaxPoolSize() {
         return getOrCreateAsyncExecutorTaskExecutorConfiguration().getMaxPoolSize();
     }
@@ -4847,6 +4947,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 获取异步执行器
     public long getAsyncExecutorThreadKeepAliveTime() {
         return getOrCreateAsyncExecutorTaskExecutorConfiguration().getKeepAlive().toMillis();
     }
@@ -4856,6 +4957,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 获取异步执行器
     public int getAsyncExecutorThreadPoolQueueSize() {
         return getOrCreateAsyncExecutorTaskExecutorConfiguration().getQueueSize();
     }
@@ -4874,6 +4976,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 获取异步执行器
     public long getAsyncExecutorSecondsToWaitOnShutdown() {
         return getOrCreateAsyncExecutorTaskExecutorConfiguration().getAwaitTerminationPeriod().getSeconds();
     }
@@ -4883,6 +4986,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 判断是否异步执行器
     public boolean isAsyncExecutorAllowCoreThreadTimeout() {
         return getOrCreateAsyncExecutorTaskExecutorConfiguration().isAllowCoreThreadTimeout();
     }
@@ -5133,6 +5237,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
     
+    // 添加分类
     public ProcessEngineConfigurationImpl addEnabledJobCategory(String jobCategory) {
         if (enabledJobCategories == null) {
             enabledJobCategories = new ArrayList<>();
@@ -5160,6 +5265,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 获取配置
     protected AsyncTaskExecutorConfiguration getOrCreateAsyncHistoryExecutorTaskExecutorConfiguration() {
         if (asyncHistoryExecutorTaskExecutorConfiguration == null) {
             asyncHistoryExecutorTaskExecutorConfiguration = new AsyncTaskExecutorConfiguration();
@@ -5177,6 +5283,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 获取异步
     public int getAsyncHistoryExecutorCorePoolSize() {
         return getOrCreateAsyncHistoryExecutorTaskExecutorConfiguration().getCorePoolSize();
     }
@@ -5186,6 +5293,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 获取异步
     public int getAsyncHistoryExecutorMaxPoolSize() {
         return getOrCreateAsyncHistoryExecutorTaskExecutorConfiguration().getMaxPoolSize();
     }
@@ -5195,6 +5303,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 获取异步
     public long getAsyncHistoryExecutorThreadKeepAliveTime() {
         return getOrCreateAsyncHistoryExecutorTaskExecutorConfiguration().getKeepAlive().toMillis();
     }
@@ -5204,6 +5313,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 获取异步
     public int getAsyncHistoryExecutorThreadPoolQueueSize() {
         return getOrCreateAsyncHistoryExecutorTaskExecutorConfiguration().getQueueSize();
     }
@@ -5222,6 +5332,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 获取异步
     public long getAsyncHistoryExecutorSecondsToWaitOnShutdown() {
         return getOrCreateAsyncHistoryExecutorTaskExecutorConfiguration().getAwaitTerminationPeriod().getSeconds();
     }
@@ -5453,6 +5564,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 添加服务
     public ProcessEngineConfigurationImpl addJobServiceConfigurator(ServiceConfigurator<JobServiceConfiguration> configurator) {
         if (this.jobServiceConfigurators == null) {
             this.jobServiceConfigurators = new ArrayList<>();
@@ -5480,6 +5592,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 添加服务
     public ProcessEngineConfigurationImpl addBatchServiceConfigurator(
                     ServiceConfigurator<BatchServiceConfiguration> configurator) {
         if (this.batchServiceConfigurators == null) {
@@ -5509,6 +5622,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
         return this;
     }
 
+    // 添加事件订阅
     public ProcessEngineConfigurationImpl addEventSubscriptionServiceConfigurator(
                     ServiceConfigurator<EventSubscriptionServiceConfiguration> configurator) {
         if (this.eventSubscriptionServiceConfigurators == null) {

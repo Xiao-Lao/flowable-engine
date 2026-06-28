@@ -65,6 +65,7 @@ public class EventLogger extends AbstractFlowableEventListener {
     // Listeners for new events
     protected List<EventLoggerListener> listeners;
 
+    // 构造并初始化事件
     public EventLogger() {
         initializeDefaultHandlers();
     }
@@ -75,6 +76,7 @@ public class EventLogger extends AbstractFlowableEventListener {
         this.objectMapper = objectMapper;
     }
 
+    // 初始化处理器
     protected void initializeDefaultHandlers() {
         addEventHandler(FlowableEngineEventType.TASK_CREATED, TaskCreatedEventHandler.class);
         addEventHandler(FlowableEngineEventType.TASK_COMPLETED, TaskCompletedEventHandler.class);
@@ -205,10 +207,12 @@ public class EventLogger extends AbstractFlowableEventListener {
         return false;
     }
 
+    // 添加处理器
     public void addEventHandler(FlowableEngineEventType eventType, Class<? extends EventLoggerEventHandler> eventHandlerClass) {
         eventHandlers.put(eventType, eventHandlerClass);
     }
 
+    // 添加监听器
     public void addEventLoggerListener(EventLoggerListener listener) {
         if (listeners == null) {
             listeners = new ArrayList<>(1);

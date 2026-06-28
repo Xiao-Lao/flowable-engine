@@ -127,6 +127,7 @@ public class ProcessInstanceHistoryLogQueryImpl implements ProcessInstanceHistor
         return commandExecutor.execute(this);
     }
 
+    // 执行核心处理逻辑
     @Override
     public ProcessInstanceHistoryLog execute(CommandContext commandContext) {
 

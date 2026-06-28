@@ -37,6 +37,7 @@ public class CommentEntityManagerImpl
         super(processEngineConfiguration, commentDataManager);
     }
 
+    // 插入实体
     @Override
     public void insert(CommentEntity commentEntity) {
         checkHistoryEnabled();
@@ -64,6 +65,7 @@ public class CommentEntityManagerImpl
         }
     }
     
+    // 更新实体
     @Override
     public CommentEntity update(CommentEntity commentEntity) {
         checkHistoryEnabled();
@@ -89,30 +91,35 @@ public class CommentEntityManagerImpl
         return updatedCommentEntity;
     }
 
+    // 根据任务查找评论
     @Override
     public List<Comment> findCommentsByTaskId(String taskId) {
         checkHistoryEnabled();
         return dataManager.findCommentsByTaskId(taskId);
     }
 
+    // 根据任务查找评论
     @Override
     public List<Comment> findCommentsByTaskIdAndType(String taskId, String type) {
         checkHistoryEnabled();
         return dataManager.findCommentsByTaskIdAndType(taskId, type);
     }
 
+    // 查找评论
     @Override
     public List<Comment> findCommentsByType(String type) {
         checkHistoryEnabled();
         return dataManager.findCommentsByType(type);
     }
 
+    // 根据任务查找事件
     @Override
     public List<Event> findEventsByTaskId(String taskId) {
         checkHistoryEnabled();
         return dataManager.findEventsByTaskId(taskId);
     }
 
+    // 根据流程实例查找事件
     @Override
     public List<Event> findEventsByProcessInstanceId(String processInstanceId) {
         checkHistoryEnabled();
@@ -141,6 +148,7 @@ public class CommentEntityManagerImpl
         dataManager.bulkDeleteCommentsForProcessInstanceIds(processInstanceIds);
     }
 
+    // 根据流程实例查找评论
     @Override
     public List<Comment> findCommentsByProcessInstanceId(String processInstanceId) {
         checkHistoryEnabled();
@@ -153,16 +161,19 @@ public class CommentEntityManagerImpl
         return dataManager.findCommentsByProcessInstanceId(processInstanceId, type);
     }
 
+    // 查找评论
     @Override
     public Comment findComment(String commentId) {
         return dataManager.findComment(commentId);
     }
 
+    // 查找事件
     @Override
     public Event findEvent(String commentId) {
         return dataManager.findEvent(commentId);
     }
 
+    // 删除实体并触发相关事件
     @Override
     public void delete(CommentEntity commentEntity) {
         checkHistoryEnabled();
@@ -187,6 +198,7 @@ public class CommentEntityManagerImpl
         }
     }
 
+    // 检查HistoryEnabled
     protected void checkHistoryEnabled() {
         if (!getHistoryManager().isHistoryEnabled()) {
             throw new FlowableException("In order to use comments, history should be enabled");

@@ -37,6 +37,7 @@ public class EventLogEntryEntityImpl extends AbstractBpmnEngineNoRevisionEntity 
     public EventLogEntryEntityImpl() {
     }
 
+    // 获取PersistentState
     @Override
     public Object getPersistentState() {
         return null; // Not updatable

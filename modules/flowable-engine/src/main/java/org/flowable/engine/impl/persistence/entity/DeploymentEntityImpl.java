@@ -57,6 +57,7 @@ public class DeploymentEntityImpl extends AbstractBpmnEngineNoRevisionEntity imp
 
     }
 
+    // 添加资源
     @Override
     public void addResource(ResourceEntity resource) {
         if (resources == null) {
@@ -67,6 +68,7 @@ public class DeploymentEntityImpl extends AbstractBpmnEngineNoRevisionEntity imp
 
     // lazy loading ///////////////////////////////////////////////////////////////
 
+    // 获取资源
     @Override
     public Map<String, EngineResource> getResources() {
         if (resources == null && id != null) {
@@ -79,6 +81,7 @@ public class DeploymentEntityImpl extends AbstractBpmnEngineNoRevisionEntity imp
         return resources;
     }
 
+    // 获取PersistentState
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -91,6 +94,7 @@ public class DeploymentEntityImpl extends AbstractBpmnEngineNoRevisionEntity imp
 
     // Deployed artifacts manipulation ////////////////////////////////////////////
 
+    // 添加DeployedArtifact
     @Override
     public void addDeployedArtifact(Object deployedArtifact) {
         if (deployedArtifacts == null) {
@@ -107,6 +111,7 @@ public class DeploymentEntityImpl extends AbstractBpmnEngineNoRevisionEntity imp
         artifacts.add(deployedArtifact);
     }
 
+    // 获取DeployedArtifacts
     @Override
     @SuppressWarnings("unchecked")
     public <T> List<T> getDeployedArtifacts(Class<T> clazz) {
@@ -121,6 +126,7 @@ public class DeploymentEntityImpl extends AbstractBpmnEngineNoRevisionEntity imp
         return null;
     }
 
+    // 添加流程定义
     @Override
     public void addProcessDefinitionCacheEntry(String processDefinitionId, ProcessDefinitionCacheEntry processDefinitionCacheEntry) {
         processDefinitionCache.put(processDefinitionId, processDefinitionCacheEntry);
@@ -173,6 +179,7 @@ public class DeploymentEntityImpl extends AbstractBpmnEngineNoRevisionEntity imp
         this.tenantId = tenantId;
     }
 
+    // 设置资源
     @Override
     public void setResources(Map<String, EngineResource> resources) {
         this.resources = resources;

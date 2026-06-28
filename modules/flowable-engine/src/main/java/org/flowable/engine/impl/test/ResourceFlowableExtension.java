@@ -61,11 +61,13 @@ public class ResourceFlowableExtension extends InternalFlowableExtension {
         processEngine = null;
     }
 
+    // 获取流程引擎
     @Override
     protected ProcessEngine getProcessEngine(ExtensionContext context) {
         return getStore(context).computeIfAbsent(context.getUniqueId(), key -> initializeProcessEngine(), ProcessEngine.class);
     }
 
+    // 初始化流程引擎
     protected ProcessEngine initializeProcessEngine() {
         ProcessEngineConfiguration config = ProcessEngineConfiguration.createProcessEngineConfigurationFromResource(configurationResource);
         if (processEngineName != null) {

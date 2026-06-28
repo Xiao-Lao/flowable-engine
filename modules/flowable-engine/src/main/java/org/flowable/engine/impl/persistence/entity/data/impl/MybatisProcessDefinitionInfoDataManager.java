@@ -27,6 +27,7 @@ public class MybatisProcessDefinitionInfoDataManager extends AbstractProcessData
         super(processEngineConfiguration);
     }
 
+    // 获取实体
     @Override
     public Class<? extends ProcessDefinitionInfoEntity> getManagedEntityClass() {
         return ProcessDefinitionInfoEntityImpl.class;
@@ -37,6 +38,7 @@ public class MybatisProcessDefinitionInfoDataManager extends AbstractProcessData
         return new ProcessDefinitionInfoEntityImpl();
     }
 
+    // 查找流程定义信息
     @Override
     public ProcessDefinitionInfoEntity findProcessDefinitionInfoByProcessDefinitionId(String processDefinitionId) {
         return (ProcessDefinitionInfoEntity) getDbSqlSession().selectOne("selectProcessDefinitionInfoByProcessDefinitionId", processDefinitionId);

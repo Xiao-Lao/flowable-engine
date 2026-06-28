@@ -31,6 +31,7 @@ public class MybatisAttachmentDataManager extends AbstractProcessDataManager<Att
         super(processEngineConfiguration);
     }
 
+    // 获取实体
     @Override
     public Class<? extends AttachmentEntity> getManagedEntityClass() {
         return AttachmentEntityImpl.class;
@@ -41,12 +42,14 @@ public class MybatisAttachmentDataManager extends AbstractProcessDataManager<Att
         return new AttachmentEntityImpl();
     }
 
+    // 查找流程实例
     @Override
     @SuppressWarnings("unchecked")
     public List<AttachmentEntity> findAttachmentsByProcessInstanceId(String processInstanceId) {
         return getDbSqlSession().selectList("selectAttachmentsByProcessInstanceId", processInstanceId);
     }
 
+    // 查找附件
     @Override
     @SuppressWarnings("unchecked")
     public List<AttachmentEntity> findAttachmentsByTaskId(String taskId) {

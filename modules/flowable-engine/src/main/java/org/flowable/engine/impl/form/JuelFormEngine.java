@@ -30,6 +30,7 @@ import org.flowable.task.service.impl.persistence.entity.TaskEntity;
  */
 public class JuelFormEngine implements FormEngine {
 
+    // 获取Name
     @Override
     public String getName() {
         return "juel";
@@ -70,6 +71,7 @@ public class JuelFormEngine implements FormEngine {
         return scriptingEngines.evaluate(builder.build()).getResult();
     }
 
+    // 获取表单
     protected String getFormTemplateString(FormData formInstance, String formKey) {
         String deploymentId = formInstance.getDeploymentId();
 

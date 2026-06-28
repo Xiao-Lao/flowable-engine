@@ -145,6 +145,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         this.processEngineConfiguration = processEngineConfiguration;
     }
 
+    // 处理InstanceId
     @Override
     public HistoricProcessInstanceQueryImpl processInstanceId(String processInstanceId) {
         if (inOrStatement) {
@@ -155,6 +156,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理InstanceIds
     @Override
     public HistoricProcessInstanceQuery processInstanceIds(Set<String> processInstanceIds) {
         if (processInstanceIds == null) {
@@ -172,6 +174,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理DefinitionId
     @Override
     public HistoricProcessInstanceQueryImpl processDefinitionId(String processDefinitionId) {
         if (inOrStatement) {
@@ -182,6 +185,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理DefinitionKey
     @Override
     public HistoricProcessInstanceQuery processDefinitionKey(String processDefinitionKey) {
         if (inOrStatement) {
@@ -192,6 +196,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理DefinitionKeyIn
     @Override
     public HistoricProcessInstanceQuery processDefinitionKeyIn(List<String> processDefinitionKeys) {
         if (inOrStatement) {
@@ -212,6 +217,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
     
+    // 处理DefinitionKeyLike
     @Override
     public HistoricProcessInstanceQuery processDefinitionKeyLike(String processDefinitionKeyLike) {
         if (inOrStatement) {
@@ -222,6 +228,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
     
+    // 处理DefinitionKeyLikeIgnoreCase
     @Override
     public HistoricProcessInstanceQuery processDefinitionKeyLikeIgnoreCase(String processDefinitionKeyLikeIgnoreCase) {
         if (inOrStatement) {
@@ -232,6 +239,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理分类
     @Override
     public HistoricProcessInstanceQuery processDefinitionCategory(String processDefinitionCategory) {
         if (inOrStatement) {
@@ -242,6 +250,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
     
+    // 处理分类
     @Override
     public HistoricProcessInstanceQuery processDefinitionCategoryLike(String processDefinitionCategoryLike) {
         if (inOrStatement) {
@@ -252,6 +261,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
     
+    // 处理分类
     @Override
     public HistoricProcessInstanceQuery processDefinitionCategoryLikeIgnoreCase(String processDefinitionCategoryLikeIgnoreCase) {
         if (inOrStatement) {
@@ -262,6 +272,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理DefinitionName
     @Override
     public HistoricProcessInstanceQuery processDefinitionName(String processDefinitionName) {
         if (inOrStatement) {
@@ -272,6 +283,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
     
+    // 处理DefinitionNameLike
     @Override
     public HistoricProcessInstanceQuery processDefinitionNameLike(String processDefinitionNameLike) {
         if (inOrStatement) {
@@ -282,6 +294,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
     
+    // 处理DefinitionNameLikeIgnoreCase
     @Override
     public HistoricProcessInstanceQuery processDefinitionNameLikeIgnoreCase(String processDefinitionNameLikeIgnoreCase) {
         if (inOrStatement) {
@@ -292,6 +305,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理DefinitionVersion
     @Override
     public HistoricProcessInstanceQuery processDefinitionVersion(Integer processDefinitionVersion) {
         if (inOrStatement) {
@@ -302,6 +316,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理业务键
     @Override
     public HistoricProcessInstanceQuery processInstanceBusinessKey(String businessKey) {
         if (inOrStatement) {
@@ -312,6 +327,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理业务键
     @Override
     public HistoricProcessInstanceQuery processInstanceBusinessKeyLike(String businessKeyLike) {
         if (inOrStatement) {
@@ -322,6 +338,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
     
+    // 处理业务键
     @Override
     public HistoricProcessInstanceQuery processInstanceBusinessKeyLikeIgnoreCase(String businessKeyLikeIgnoreCase) {
         if (inOrStatement) {
@@ -332,6 +349,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
     
+    // 处理业务状态
     @Override
     public HistoricProcessInstanceQuery processInstanceBusinessStatus(String businessStatus) {
         if (inOrStatement) {
@@ -342,6 +360,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理业务状态
     @Override
     public HistoricProcessInstanceQuery processInstanceBusinessStatusLike(String businessStatusLike) {
         if (inOrStatement) {
@@ -352,6 +371,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
     
+    // 处理业务状态
     @Override
     public HistoricProcessInstanceQuery processInstanceBusinessStatusLikeIgnoreCase(String businessStatusLikeIgnoreCase) {
         if (inOrStatement) {
@@ -362,6 +382,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理作用域
     @Override
     public HistoricProcessInstanceQuery processInstanceRootScopeId(String rootScopeId) {
         if (inOrStatement) {
@@ -372,6 +393,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理作用域
     @Override
     public HistoricProcessInstanceQuery processInstanceRootScopeIds(Set<String> rootScopeIds) {
         if (rootScopeIds == null || rootScopeIds.isEmpty()) {
@@ -385,6 +407,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理作用域
     @Override
     public HistoricProcessInstanceQuery processInstanceParentScopeId(String parentId) {
         if (inOrStatement) {
@@ -395,6 +418,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理作用域
     @Override
     public HistoricProcessInstanceQuery processInstanceParentScopeIds(Set<String> parentScopeIds) {
         if (parentScopeIds == null || parentScopeIds.isEmpty()) {
@@ -408,6 +432,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 部署mentId
     @Override
     public HistoricProcessInstanceQuery deploymentId(String deploymentId) {
         if (inOrStatement) {
@@ -418,6 +443,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 部署mentIdIn
     @Override
     public HistoricProcessInstanceQuery deploymentIdIn(List<String> deploymentIds) {
         if (inOrStatement) {
@@ -448,6 +474,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 删除d
     @Override
     public HistoricProcessInstanceQuery deleted() {
         if (inOrStatement) {
@@ -468,6 +495,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 启动edBy
     @Override
     public HistoricProcessInstanceQuery startedBy(String startedBy) {
         if (inOrStatement) {
@@ -498,6 +526,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理DefinitionKeyNotIn
     @Override
     public HistoricProcessInstanceQuery processDefinitionKeyNotIn(List<String> processDefinitionKeys) {
         if (inOrStatement) {
@@ -508,6 +537,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 启动edAfter
     @Override
     public HistoricProcessInstanceQuery startedAfter(Date startedAfter) {
         if (inOrStatement) {
@@ -518,6 +548,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 启动edBefore
     @Override
     public HistoricProcessInstanceQuery startedBefore(Date startedBefore) {
         if (inOrStatement) {
@@ -674,6 +705,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理租户
     @Override
     public HistoricProcessInstanceQuery processInstanceTenantId(String tenantId) {
         if (tenantId == null) {
@@ -687,6 +719,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理租户
     @Override
     public HistoricProcessInstanceQuery processInstanceTenantIdLike(String tenantIdLike) {
         if (tenantIdLike == null) {
@@ -700,6 +733,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
     
+    // 处理租户
     @Override
     public HistoricProcessInstanceQuery processInstanceTenantIdLikeIgnoreCase(String tenantIdLikeIgnoreCase) {
         if (tenantIdLikeIgnoreCase == null) {
@@ -713,6 +747,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理租户
     @Override
     public HistoricProcessInstanceQuery processInstanceWithoutTenantId() {
         if (inOrStatement) {
@@ -723,6 +758,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理InstanceName
     @Override
     public HistoricProcessInstanceQuery processInstanceName(String name) {
         if (inOrStatement) {
@@ -733,6 +769,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理InstanceNameLike
     @Override
     public HistoricProcessInstanceQuery processInstanceNameLike(String nameLike) {
         if (inOrStatement) {
@@ -743,6 +780,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理InstanceNameLikeIgnoreCase
     @Override
     public HistoricProcessInstanceQuery processInstanceNameLikeIgnoreCase(String nameLikeIgnoreCase) {
         if (inOrStatement) {
@@ -753,6 +791,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
     
+    // 处理回调标识
     @Override
     public HistoricProcessInstanceQuery processInstanceCallbackId(String callbackId) {
         if (inOrStatement) {
@@ -763,6 +802,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理回调标识
     @Override
     public HistoricProcessInstanceQuery processInstanceCallbackIds(Set<String> callbackIds) {
         if (callbackIds == null || callbackIds.isEmpty()) {
@@ -776,6 +816,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
     
+    // 处理回调
     @Override
     public HistoricProcessInstanceQuery processInstanceCallbackType(String callbackType) {
         if (inOrStatement) {
@@ -806,6 +847,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理引用标识
     @Override
     public HistoricProcessInstanceQuery processInstanceReferenceId(String referenceId) {
         if (inOrStatement) {
@@ -816,6 +858,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return this;
     }
 
+    // 处理InstanceReferenceType
     @Override
     public HistoricProcessInstanceQuery processInstanceReferenceType(String referenceType) {
         if (inOrStatement) {
@@ -1172,6 +1215,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return orderBy(HistoricProcessInstanceQueryProperty.TENANT_ID);
     }
 
+    // 执行Count
     @Override
     public long executeCount(CommandContext commandContext) {
         ensureVariablesInitialized();
@@ -1183,6 +1227,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return CommandContextUtil.getHistoricProcessInstanceEntityManager(commandContext).findHistoricProcessInstanceCountByQueryCriteria(this);
     }
 
+    // 执行List
     @Override
     public List<HistoricProcessInstance> executeList(CommandContext commandContext) {
         ensureVariablesInitialized();
@@ -1224,6 +1269,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return results;
     }
 
+    // 添加变量
     protected void addCachedVariableForQueryById(CommandContext commandContext, List<HistoricProcessInstance> results) {
 
         // Unlike the ExecutionEntityImpl, variables are not stored on the HistoricExecutionEntityImpl.
@@ -1266,6 +1312,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         }
     }
 
+    // 确保变量
     @Override
     protected void ensureVariablesInitialized() {
         super.ensureVariablesInitialized();
@@ -1275,6 +1322,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         }
     }
 
+    // 通过命令模式执行历史流程实例操作
     @Override
     public void delete() {
         if (commandExecutor != null) {
@@ -1284,6 +1332,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         }
     }
 
+    // 通过命令模式执行历史流程实例操作
     @Override
     @Deprecated
     public void deleteWithRelatedData() {
@@ -1297,11 +1346,13 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         }
     }
 
+    // 通过命令模式执行历史流程实例操作
     @Override
     public String deleteInParallelUsingBatch(int batchSize, String batchName) {
         return commandExecutor.execute(new DeleteHistoricProcessInstancesUsingBatchesCmd(this, batchSize, batchName, false));
     }
 
+    // 通过命令模式执行历史流程实例操作
     @Override
     public String deleteSequentiallyUsingBatch(int batchSize, String batchName) {
         return commandExecutor.execute(new DeleteHistoricProcessInstancesUsingBatchesCmd(this, batchSize, batchName, true));
@@ -1359,6 +1410,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return excludeProcessDefinitionKeys;
     }
 
+    // 获取流程定义
     public String getProcessDefinitionIdLike() {
         return processDefinitionKey + ":%:%";
     }
@@ -1576,6 +1628,7 @@ public class HistoricProcessInstanceQueryImpl extends AbstractVariableQueryImpl<
         return withLocalizationFallback;
     }
 
+    // 判断是否流程定义
     public boolean isNeedsProcessDefinitionOuterJoin() {
         if (isNeedsPaging()) {
             if (AbstractEngineConfiguration.DATABASE_TYPE_ORACLE.equals(databaseType)

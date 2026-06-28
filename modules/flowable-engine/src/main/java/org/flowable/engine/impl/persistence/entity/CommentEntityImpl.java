@@ -41,16 +41,19 @@ public class CommentEntityImpl extends AbstractBpmnEngineNoRevisionEntity implem
 
     }
 
+    // 获取PersistentState
     @Override
     public Object getPersistentState() {
         return CommentEntityImpl.class;
     }
 
+    // 获取消息
     @Override
     public byte[] getFullMessageBytes() {
         return (fullMessage != null ? fullMessage.getBytes() : null);
     }
 
+    // 设置消息
     @Override
     public void setFullMessageBytes(byte[] fullMessageBytes) {
         fullMessage = (fullMessageBytes != null ? new String(fullMessageBytes) : null);
@@ -59,6 +62,7 @@ public class CommentEntityImpl extends AbstractBpmnEngineNoRevisionEntity implem
     public static final String MESSAGE_PARTS_MARKER = "_|_";
     public static final Pattern MESSAGE_PARTS_MARKER_REGEX = Pattern.compile("_\\|_");
 
+    // 设置消息
     @Override
     public void setMessage(String[] messageParts) {
         StringBuilder stringBuilder = new StringBuilder();
@@ -76,6 +80,7 @@ public class CommentEntityImpl extends AbstractBpmnEngineNoRevisionEntity implem
         message = stringBuilder.toString();
     }
 
+    // 获取消息
     @Override
     public List<String> getMessageParts() {
         if (message == null) {

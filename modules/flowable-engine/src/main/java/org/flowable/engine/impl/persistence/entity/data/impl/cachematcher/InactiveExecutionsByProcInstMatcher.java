@@ -22,6 +22,7 @@ import org.flowable.engine.impl.persistence.entity.ExecutionEntity;
  */
 public class InactiveExecutionsByProcInstMatcher extends CachedEntityMatcherAdapter<ExecutionEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(ExecutionEntity executionEntity, Object parameter) {
         Map<String, Object> paramMap = (Map<String, Object>) parameter;

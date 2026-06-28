@@ -144,6 +144,7 @@ public class EntityToTableMap {
         // here
     }
 
+    // 获取TableName
     public static String getTableName(Class<?> entityClass) {
         if (Entity.class.isAssignableFrom(entityClass)) {
             return entityToTableNameMap.get(entityClass);

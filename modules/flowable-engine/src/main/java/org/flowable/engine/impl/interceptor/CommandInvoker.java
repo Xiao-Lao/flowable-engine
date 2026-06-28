@@ -53,6 +53,7 @@ public class CommandInvoker extends AbstractCommandInterceptor {
         this.agendaOperationExecutionListeners = agendaOperationExecutionListeners;
     }
 
+    // 执行核心处理逻辑
     @Override
     @SuppressWarnings("unchecked")
     public <T> T execute(final CommandConfig config, final Command<T> command, CommandExecutor commandExecutor) {
@@ -119,6 +120,7 @@ public class CommandInvoker extends AbstractCommandInterceptor {
         }
     }
 
+    // 执行操作
     protected void executeOperations(final CommandContext commandContext) {
         FlowableEngineAgenda agenda = CommandContextUtil.getAgenda(commandContext);
         while (!agenda.isEmpty()) {
@@ -134,6 +136,7 @@ public class CommandInvoker extends AbstractCommandInterceptor {
         }
     }
 
+    // 执行执行监听器
     protected void executeExecutionListenersBeforeAll(CommandContext commandContext) {
         if (agendaOperationExecutionListeners != null && !agendaOperationExecutionListeners.isEmpty()) {
             for (AgendaOperationExecutionListener listener : agendaOperationExecutionListeners) {
@@ -142,6 +145,7 @@ public class CommandInvoker extends AbstractCommandInterceptor {
         }
     }
 
+    // 执行执行监听器
     protected void executeExecutionListenersAfterAll(CommandContext commandContext) {
         if (agendaOperationExecutionListeners != null && !agendaOperationExecutionListeners.isEmpty()) {
             for (AgendaOperationExecutionListener listener : agendaOperationExecutionListeners) {
@@ -150,6 +154,7 @@ public class CommandInvoker extends AbstractCommandInterceptor {
         }
     }
 
+    // 执行执行监听器
     protected void executeExecutionListenersBeforeExecute(CommandContext commandContext, Runnable runnable) {
         if (agendaOperationExecutionListeners != null && !agendaOperationExecutionListeners.isEmpty()) {
             for (AgendaOperationExecutionListener listener : agendaOperationExecutionListeners) {
@@ -158,6 +163,7 @@ public class CommandInvoker extends AbstractCommandInterceptor {
         }
     }
 
+    // 执行执行监听器
     protected void executeExecutionListenersAfterExecute(CommandContext commandContext, Runnable runnable) {
         if (agendaOperationExecutionListeners != null && !agendaOperationExecutionListeners.isEmpty()) {
             for (AgendaOperationExecutionListener listener : agendaOperationExecutionListeners) {
@@ -166,6 +172,7 @@ public class CommandInvoker extends AbstractCommandInterceptor {
         }
     }
 
+    // 执行执行监听器
     protected void executeExecutionListenersAfterException(CommandContext commandContext, Runnable runnable, Throwable throwable) {
         if (agendaOperationExecutionListeners != null && !agendaOperationExecutionListeners.isEmpty()) {
             for (AgendaOperationExecutionListener listener : agendaOperationExecutionListeners) {
@@ -174,6 +181,7 @@ public class CommandInvoker extends AbstractCommandInterceptor {
         }
     }
 
+    // 执行操作
     public void executeOperation(CommandContext commandContext, Runnable runnable) {
         if (runnable instanceof AbstractOperation operation) {
 
@@ -204,6 +212,7 @@ public class CommandInvoker extends AbstractCommandInterceptor {
         return null;
     }
 
+    // 设置Next
     @Override
     public void setNext(CommandInterceptor next) {
         throw new UnsupportedOperationException("CommandInvoker must be the last interceptor in the chain");

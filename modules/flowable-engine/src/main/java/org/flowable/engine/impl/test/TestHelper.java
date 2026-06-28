@@ -151,6 +151,7 @@ public abstract class TestHelper {
         handleNoOpServiceTasksAnnotation(mockSupport, method);
     }
 
+    // 处理服务任务
     protected static void handleMockServiceTaskAnnotation(FlowableMockSupport mockSupport, Method method) {
         MockServiceTask mockedServiceTask = method.getAnnotation(MockServiceTask.class);
         if (mockedServiceTask != null) {
@@ -175,6 +176,7 @@ public abstract class TestHelper {
         }
     }
 
+    // 处理服务任务
     protected static void handleMockServiceTasksAnnotation(FlowableMockSupport mockSupport, Method method) {
         MockServiceTasks mockedServiceTasks = method.getAnnotation(MockServiceTasks.class);
         if (mockedServiceTasks != null) {
@@ -184,6 +186,7 @@ public abstract class TestHelper {
         }
     }
 
+    // 处理服务任务
     protected static void handleNoOpServiceTasksAnnotation(FlowableMockSupport mockSupport, Method method) {
         NoOpServiceTasks noOpServiceTasks = method.getAnnotation(NoOpServiceTasks.class);
         if (noOpServiceTasks != null) {

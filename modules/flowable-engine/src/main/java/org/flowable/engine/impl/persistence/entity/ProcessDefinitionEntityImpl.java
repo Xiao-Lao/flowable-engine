@@ -59,6 +59,7 @@ public class ProcessDefinitionEntityImpl extends AbstractBpmnEngineEntity implem
     // Backwards compatibility
     protected String engineVersion;
 
+    // 获取PersistentState
     @Override
     public Object getPersistentState() {
         Map<String, Object> persistentState = new HashMap<>();
@@ -70,6 +71,7 @@ public class ProcessDefinitionEntityImpl extends AbstractBpmnEngineEntity implem
     // getters and setters
     // //////////////////////////////////////////////////////
 
+    // 获取身份关联
     @Override
     public List<IdentityLinkEntity> getIdentityLinks() {
         if (!isIdentityLinksInitialized) {
@@ -92,6 +94,7 @@ public class ProcessDefinitionEntityImpl extends AbstractBpmnEngineEntity implem
         this.key = key;
     }
 
+    // 获取Name
     @Override
     public String getName() {
         if (localizedName != null && localizedName.length() > 0) {
@@ -119,6 +122,7 @@ public class ProcessDefinitionEntityImpl extends AbstractBpmnEngineEntity implem
         this.description = description;
     }
 
+    // 获取Description
     @Override
     public String getDescription() {
         if (localizedDescription != null && localizedDescription.length() > 0) {
@@ -190,6 +194,7 @@ public class ProcessDefinitionEntityImpl extends AbstractBpmnEngineEntity implem
         return variables;
     }
 
+    // 设置变量
     public void setVariables(Map<String, Object> variables) {
         this.variables = variables;
     }
@@ -214,6 +219,7 @@ public class ProcessDefinitionEntityImpl extends AbstractBpmnEngineEntity implem
         this.diagramResourceName = diagramResourceName;
     }
 
+    // 判断是否存在启动表单
     @Override
     public boolean hasStartFormKey() {
         return hasStartFormKey;
@@ -239,6 +245,7 @@ public class ProcessDefinitionEntityImpl extends AbstractBpmnEngineEntity implem
         return isGraphicalNotationDefined;
     }
 
+    // 判断是否存在GraphicalNotation
     @Override
     public boolean hasGraphicalNotation() {
         return isGraphicalNotationDefined;
@@ -267,6 +274,7 @@ public class ProcessDefinitionEntityImpl extends AbstractBpmnEngineEntity implem
         this.suspensionState = suspensionState;
     }
 
+    // 判断是否Suspended
     @Override
     public boolean isSuspended() {
         return suspensionState == SuspensionState.SUSPENDED.getStateCode();

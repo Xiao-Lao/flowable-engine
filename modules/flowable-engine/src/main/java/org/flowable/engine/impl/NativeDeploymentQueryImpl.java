@@ -36,11 +36,13 @@ public class NativeDeploymentQueryImpl extends AbstractNativeQuery<NativeDeploym
 
     // results ////////////////////////////////////////////////////////////////
 
+    // 执行List
     @Override
     public List<Deployment> executeList(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getDeploymentEntityManager(commandContext).findDeploymentsByNativeQuery(parameterMap);
     }
 
+    // 执行Count
     @Override
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getDeploymentEntityManager(commandContext).findDeploymentCountByNativeQuery(parameterMap);

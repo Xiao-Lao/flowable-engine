@@ -30,6 +30,7 @@ public class AcquiredJobs {
         return acquiredJobBatches;
     }
 
+    // 添加批次
     public void addJobIdBatch(List<String> jobIds) {
         acquiredJobBatches.add(jobIds);
         acquiredJobs.addAll(jobIds);

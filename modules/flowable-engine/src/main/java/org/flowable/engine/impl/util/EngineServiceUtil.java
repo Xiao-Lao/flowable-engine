@@ -43,6 +43,7 @@ public class EngineServiceUtil {
         return (IdmEngineConfigurationApi) engineConfiguration.getEngineConfigurations().get(EngineConfigurationConstants.KEY_IDM_ENGINE_CONFIG);
     }
     
+    // 获取IDM身份服务
     public static IdmIdentityService getIdmIdentityService(AbstractEngineConfiguration engineConfiguration) {
         IdmIdentityService idmIdentityService = null;
         IdmEngineConfigurationApi idmEngineConfiguration = getIdmEngineConfiguration(engineConfiguration);
@@ -59,6 +60,7 @@ public class EngineServiceUtil {
         return (EventRegistryEngineConfiguration) engineConfiguration.getEngineConfigurations().get(EngineConfigurationConstants.KEY_EVENT_REGISTRY_CONFIG);
     }
     
+    // 获取事件注册表
     public static EventRegistry getEventRegistry(AbstractEngineConfiguration engineConfiguration) {
         EventRegistry eventRegistry = null;
         EventRegistryEngineConfiguration eventRegistryEngineConfiguration = getEventRegistryEngineConfiguration(engineConfiguration);
@@ -75,6 +77,7 @@ public class EngineServiceUtil {
         return (CmmnEngineConfigurationApi) engineConfiguration.getEngineConfigurations().get(EngineConfigurationConstants.KEY_CMMN_ENGINE_CONFIG);
     }
     
+    // 获取仓库
     public static CmmnRepositoryService getCmmnRepositoryService(AbstractEngineConfiguration engineConfiguration) {
         CmmnRepositoryService cmmnRepositoryService = null;
         CmmnEngineConfigurationApi cmmnEngineConfiguration = getCmmnEngineConfiguration(engineConfiguration);
@@ -85,6 +88,7 @@ public class EngineServiceUtil {
         return cmmnRepositoryService;
     }
     
+    // 获取服务
     public static CmmnRuntimeService getCmmnRuntimeService(AbstractEngineConfiguration engineConfiguration) {
         CmmnRuntimeService cmmnRuntimeService = null;
         CmmnEngineConfigurationApi cmmnEngineConfiguration = getCmmnEngineConfiguration(engineConfiguration);
@@ -95,6 +99,7 @@ public class EngineServiceUtil {
         return cmmnRuntimeService;
     }
     
+    // 获取服务
     public static CmmnHistoryService getCmmnHistoryService(AbstractEngineConfiguration engineConfiguration) {
         CmmnHistoryService cmmnHistoryService = null;
         CmmnEngineConfigurationApi cmmnEngineConfiguration = getCmmnEngineConfiguration(engineConfiguration);
@@ -105,6 +110,7 @@ public class EngineServiceUtil {
         return cmmnHistoryService;
     }
     
+    // 获取服务
     public static CmmnManagementService getCmmnManagementService(AbstractEngineConfiguration engineConfiguration) {
         CmmnManagementService cmmnManagementService = null;
         CmmnEngineConfigurationApi cmmnEngineConfiguration = getCmmnEngineConfiguration(engineConfiguration);
@@ -121,6 +127,7 @@ public class EngineServiceUtil {
         return (DmnEngineConfigurationApi) engineConfiguration.getEngineConfigurations().get(EngineConfigurationConstants.KEY_DMN_ENGINE_CONFIG);
     }
     
+    // 获取仓库
     public static DmnRepositoryService getDmnRepositoryService(AbstractEngineConfiguration engineConfiguration) {
         DmnRepositoryService dmnRepositoryService = null;
         DmnEngineConfigurationApi dmnEngineConfiguration = getDmnEngineConfiguration(engineConfiguration);
@@ -131,6 +138,7 @@ public class EngineServiceUtil {
         return dmnRepositoryService;
     }
     
+    // 获取DMN规则服务
     public static DmnDecisionService getDmnRuleService(AbstractEngineConfiguration engineConfiguration) {
         DmnDecisionService dmnRuleService = null;
         DmnEngineConfigurationApi dmnEngineConfiguration = getDmnEngineConfiguration(engineConfiguration);
@@ -141,6 +149,7 @@ public class EngineServiceUtil {
         return dmnRuleService;
     }
     
+    // 获取服务
     public static DmnManagementService getDmnManagementService(AbstractEngineConfiguration engineConfiguration) {
         DmnManagementService dmnManagementService = null;
         DmnEngineConfigurationApi dmnEngineConfiguration = getDmnEngineConfiguration(engineConfiguration);
@@ -157,6 +166,7 @@ public class EngineServiceUtil {
         return (FormEngineConfigurationApi) engineConfiguration.getEngineConfigurations().get(EngineConfigurationConstants.KEY_FORM_ENGINE_CONFIG);
     }
     
+    // 获取仓库
     public static FormRepositoryService getFormRepositoryService(ProcessEngineConfiguration processEngineConfiguration) {
         FormRepositoryService formRepositoryService = null;
         FormEngineConfigurationApi formEngineConfiguration = getFormEngineConfiguration(processEngineConfiguration);
@@ -167,6 +177,7 @@ public class EngineServiceUtil {
         return formRepositoryService;
     }
     
+    // 获取服务
     public static FormService getFormService(AbstractEngineConfiguration engineConfiguration) {
         FormService formService = null;
         FormEngineConfigurationApi formEngineConfiguration = getFormEngineConfiguration(engineConfiguration);
@@ -177,6 +188,7 @@ public class EngineServiceUtil {
         return formService;
     }
     
+    // 获取服务
     public static FormManagementService getFormManagementService(AbstractEngineConfiguration engineConfiguration) {
         FormManagementService formManagementService = null;
         FormEngineConfigurationApi formEngineConfiguration = getFormEngineConfiguration(engineConfiguration);
@@ -193,6 +205,7 @@ public class EngineServiceUtil {
         return (ContentEngineConfigurationApi) engineConfiguration.getEngineConfigurations().get(EngineConfigurationConstants.KEY_CONTENT_ENGINE_CONFIG);
     }
     
+    // 获取服务
     public static ContentService getContentService(AbstractEngineConfiguration engineConfiguration) {
         ContentService contentService = null;
         ContentEngineConfigurationApi contentEngineConfiguration = getContentEngineConfiguration(engineConfiguration);

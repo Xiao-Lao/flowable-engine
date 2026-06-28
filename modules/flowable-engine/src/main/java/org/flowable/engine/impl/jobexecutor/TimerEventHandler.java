@@ -25,6 +25,7 @@ public class TimerEventHandler {
     public static final String PROPERTYNAME_END_DATE_EXPRESSION = "timerEndDate";
     public static final String PROPERTYNAME_CALENDAR_NAME_EXPRESSION = "calendarName";
 
+    // 创建配置
     public static String createConfiguration(String id, String endDate, String calendarName) {
         ObjectNode cfgJson = createObjectNode();
         cfgJson.put(PROPERTYNAME_TIMER_ACTIVITY_ID, id);
@@ -37,6 +38,7 @@ public class TimerEventHandler {
         return cfgJson.toString();
     }
 
+    // 设置配置
     public static String setActivityIdToConfiguration(String jobHandlerConfiguration, String activityId) {
         try {
             ObjectNode cfgJson = readJsonValueAsObjectNode(jobHandlerConfiguration);
@@ -47,6 +49,7 @@ public class TimerEventHandler {
         }
     }
 
+    // 获取配置
     public static String getActivityIdFromConfiguration(String jobHandlerConfiguration) {
         try {
             JsonNode cfgJson = readJsonValue(jobHandlerConfiguration);
@@ -62,6 +65,7 @@ public class TimerEventHandler {
         }
     }
 
+    // 获取配置
     public static String getCalendarNameFromConfiguration(String jobHandlerConfiguration) {
         try {
             JsonNode cfgJson = readJsonValue(jobHandlerConfiguration);
@@ -78,6 +82,7 @@ public class TimerEventHandler {
         }
     }
 
+    // 设置配置
     public static String setEndDateToConfiguration(String jobHandlerConfiguration, String endDate) {
         ObjectNode cfgJson = null;
         try {
@@ -95,6 +100,7 @@ public class TimerEventHandler {
         return cfgJson.toString();
     }
 
+    // 获取配置
     public static String getEndDateFromConfiguration(String jobHandlerConfiguration) {
         try {
             JsonNode cfgJson = readJsonValue(jobHandlerConfiguration);
@@ -110,6 +116,7 @@ public class TimerEventHandler {
         }
     }
     
+    // 创建ObjectNode
     protected static ObjectNode createObjectNode() {
         return CommandContextUtil.getProcessEngineConfiguration().getObjectMapper().createObjectNode();
     }

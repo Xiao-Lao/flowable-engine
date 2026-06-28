@@ -20,6 +20,7 @@ import org.flowable.common.engine.impl.interceptor.CommandInterceptor;
  */
 public class StandaloneProcessEngineConfiguration extends ProcessEngineConfigurationImpl {
 
+    // 创建拦截器
     @Override
     public CommandInterceptor createTransactionInterceptor() {
         return null;

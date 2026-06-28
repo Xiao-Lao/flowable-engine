@@ -68,6 +68,7 @@ public class ProcessInstanceStartEventSubscriptionDeletionBuilderImpl implements
         return tenantId;
     }
 
+    // 判断是否存在关联
     public boolean hasCorrelationParameterValues() {
         return correlationParameterValues.size() > 0;
     }
@@ -76,12 +77,14 @@ public class ProcessInstanceStartEventSubscriptionDeletionBuilderImpl implements
         return correlationParameterValues;
     }
 
+    // 删除Subscriptions
     @Override
     public void deleteSubscriptions() {
         checkValidInformation();
         runtimeService.deleteProcessInstanceStartEventSubscriptions(this);
     }
 
+    // 检查ValidInformation
     protected void checkValidInformation() {
         if (StringUtils.isEmpty(processDefinitionId)) {
             throw new FlowableIllegalArgumentException("The process definition must be provided using the exact id of the version the subscription was registered for.");

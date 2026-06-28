@@ -44,6 +44,7 @@ public class ComputeDeleteHistoricProcessInstanceStatusJobHandler implements Job
         return TYPE;
     }
 
+    // 执行核心处理逻辑
     @Override
     public void execute(JobEntity job, String configuration, VariableScope variableScope, CommandContext commandContext) {
         ProcessEngineConfigurationImpl engineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -112,12 +113,14 @@ public class ComputeDeleteHistoricProcessInstanceStatusJobHandler implements Job
 
     }
 
+    // 创建Status查询对象
     protected BatchPartQuery createStatusQuery(Batch batch, ManagementService managementService) {
         return managementService.createBatchPartQuery()
                 .batchId(batch.getId())
                 .type(DeleteProcessInstanceBatchConstants.BATCH_PART_COMPUTE_IDS_TYPE);
     }
 
+    // 完成批次
     protected void completeBatch(Batch batch, String status, ProcessEngineConfigurationImpl engineConfiguration) {
         engineConfiguration.getBatchServiceConfiguration()
                 .getBatchService()

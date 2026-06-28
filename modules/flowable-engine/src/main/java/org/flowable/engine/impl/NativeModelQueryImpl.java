@@ -36,11 +36,13 @@ public class NativeModelQueryImpl extends AbstractNativeQuery<NativeModelQuery, 
 
     // results ////////////////////////////////////////////////////////////////
 
+    // 执行List
     @Override
     public List<Model> executeList(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getModelEntityManager(commandContext).findModelsByNativeQuery(parameterMap);
     }
 
+    // 执行Count
     @Override
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
         return CommandContextUtil.getModelEntityManager(commandContext).findModelCountByNativeQuery(parameterMap);

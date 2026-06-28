@@ -18,6 +18,7 @@ import org.flowable.engine.FlowableEngineAgendaFactory;
 
 public class DefaultFlowableEngineAgendaFactory implements FlowableEngineAgendaFactory {
 
+    // 创建议程
     @Override
     public FlowableEngineAgenda createAgenda(CommandContext commandContext) {
         return new DefaultFlowableEngineAgenda(commandContext);

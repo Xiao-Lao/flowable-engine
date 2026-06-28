@@ -22,6 +22,7 @@ import org.flowable.engine.impl.persistence.entity.ActivityInstanceEntity;
  */
 public class UnfinishedActivityInstanceMatcher extends CachedEntityMatcherAdapter<ActivityInstanceEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(ActivityInstanceEntity entity, Object parameter) {
         Map<String, String> paramMap = (Map<String, String>) parameter;

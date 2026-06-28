@@ -62,6 +62,7 @@ public class BpmnEventInstanceOutParameterHandlerImpl implements BpmnEventInstan
         }
     }
 
+    // 设置变量
     protected void setEventParameterVariable(String source, String target, boolean isTransient,
             Map<String, EventPayloadInstance> payloadInstances, VariableContainer variableContainer) {
 

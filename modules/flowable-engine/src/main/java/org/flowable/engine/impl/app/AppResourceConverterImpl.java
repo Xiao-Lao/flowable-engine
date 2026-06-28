@@ -26,6 +26,7 @@ public class AppResourceConverterImpl implements AppResourceConverter {
         this.objectMapper = objectMapper;
     }
 
+    // 转换资源
     @Override
     public AppModel convertAppResourceToModel(byte[] appResourceBytes) {
         AppModel appModel;

@@ -26,6 +26,7 @@ public class TaskBuilderImpl extends BaseTaskBuilderImpl {
         super(commandExecutor);
     }
 
+    // 通过命令模式执行任务操作
     @Override
     public Task create() {
         return commandExecutor.execute(new CreateTaskCmd(this));

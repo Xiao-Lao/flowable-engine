@@ -20,6 +20,7 @@ import org.flowable.engine.impl.persistence.entity.HistoricDetailEntity;
  */
 public class HistoricDetailsByTaskInstanceIdEntityMatcher extends CachedEntityMatcherAdapter<HistoricDetailEntity> {
 
+    // 判断是否Retained
     @Override
     public boolean isRetained(HistoricDetailEntity entity, Object parameter) {
         // parameter = task id

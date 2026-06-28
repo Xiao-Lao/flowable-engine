@@ -84,6 +84,7 @@ public class EndExecutionOperation extends AbstractOperation {
         }
     }
 
+    // 处理流程实例
     protected void handleProcessInstanceExecution(ExecutionEntity processInstanceExecution) {
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager(commandContext);
 
@@ -146,6 +147,7 @@ public class EndExecutionOperation extends AbstractOperation {
         }
     }
     
+    // 判断是否异步
     protected boolean isAsyncCompleteCallActivity(ExecutionEntity superExecution) {
         if (superExecution != null) {
             FlowNode superExecutionFlowNode = (FlowNode) superExecution.getCurrentFlowElement();
@@ -156,6 +158,7 @@ public class EndExecutionOperation extends AbstractOperation {
         return false;
     }
     
+    // 调度异步
     protected void scheduleAsyncCompleteCallActivity(ExecutionEntity superExecutionEntity, ExecutionEntity childProcessInstanceExecutionEntity) {
         JobService jobService = CommandContextUtil.getJobService(commandContext);
         
@@ -179,6 +182,7 @@ public class EndExecutionOperation extends AbstractOperation {
         jobService.scheduleAsyncJob(job);
     }
 
+    // 处理执行实例
     protected void handleRegularExecution() {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         ExecutionEntityManager executionEntityManager = processEngineConfiguration.getExecutionEntityManager();
@@ -311,6 +315,7 @@ public class EndExecutionOperation extends AbstractOperation {
         }
     }
 
+    // 处理子流程
     protected ExecutionEntity handleSubProcessEnd(ExecutionEntityManager executionEntityManager, ExecutionEntity parentExecution, SubProcess subProcess) {
 
         ExecutionEntity executionToContinue = null;
@@ -357,6 +362,7 @@ public class EndExecutionOperation extends AbstractOperation {
         return executionToContinue;
     }
 
+    // 处理执行实例
     protected ExecutionEntity handleRegularExecutionEnd(ExecutionEntityManager executionEntityManager, ExecutionEntity parentExecution) {
         ExecutionEntity executionToContinue = null;
 
@@ -391,6 +397,7 @@ public class EndExecutionOperation extends AbstractOperation {
         return executionToContinue;
     }
 
+    // 处理多实例
     protected void handleMultiInstanceSubProcess(ProcessEngineConfigurationImpl processEngineConfiguration, ExecutionEntityManager executionEntityManager,
             ExecutionEntity parentExecution, ExecutionEntity currentExecution) {
 
@@ -432,6 +439,7 @@ public class EndExecutionOperation extends AbstractOperation {
         }
     }
 
+    // 判断是否多实例
     protected boolean isEndEventOrImpliedEndEventInMultiInstanceSubprocess(ExecutionEntity executionEntity) {
         FlowElement currentFlowElement = executionEntity.getCurrentFlowElement();
         if (currentFlowElement instanceof EndEvent || isFlowNodeWithoutOutgoingSequenceFlow(currentFlowElement)) {
@@ -445,6 +453,7 @@ public class EndExecutionOperation extends AbstractOperation {
         return false;
     }
 
+    // 判断是否顺序流
     protected boolean isFlowNodeWithoutOutgoingSequenceFlow(FlowElement flowElement) {
         if (flowElement instanceof FlowNode flowNode) {
             return flowNode.getOutgoingFlows() == null || flowNode.getOutgoingFlows().isEmpty();
@@ -452,6 +461,7 @@ public class EndExecutionOperation extends AbstractOperation {
         return false;
     }
 
+    // 获取流程实例
     protected int getNumberOfActiveChildExecutionsForProcessInstance(ExecutionEntityManager executionEntityManager, String processInstanceId) {
         Collection<ExecutionEntity> executions = executionEntityManager.findChildExecutionsByProcessInstanceId(processInstanceId);
         int activeExecutions = 0;
@@ -463,6 +473,7 @@ public class EndExecutionOperation extends AbstractOperation {
         return activeExecutions;
     }
 
+    // 获取执行实例
     protected int getNumberOfActiveChildExecutionsForExecution(ExecutionEntityManager executionEntityManager, String executionId) {
         List<ExecutionEntity> executions = executionEntityManager.findChildExecutionsByParentExecutionId(executionId);
         int activeExecutions = 0;
@@ -477,6 +488,7 @@ public class EndExecutionOperation extends AbstractOperation {
         return activeExecutions;
     }
 
+    // 获取执行实例
     protected List<ExecutionEntity> getActiveChildExecutionsForExecution(ExecutionEntityManager executionEntityManager, String executionId) {
         List<ExecutionEntity> activeChildExecutions = new ArrayList<>();
         List<ExecutionEntity> executions = executionEntityManager.findChildExecutionsByParentExecutionId(executionId);
@@ -490,6 +502,7 @@ public class EndExecutionOperation extends AbstractOperation {
         return activeChildExecutions;
     }
 
+    // 获取执行实例
     protected List<ExecutionEntity> getEventScopeExecutions(ExecutionEntityManager executionEntityManager, ExecutionEntity parentExecution) {
         List<ExecutionEntity> eventScopeExecutions = new ArrayList<>(1);
         List<ExecutionEntity> executions = executionEntityManager.findChildExecutionsByParentExecutionId(parentExecution.getId());
@@ -518,6 +531,7 @@ public class EndExecutionOperation extends AbstractOperation {
         return true;
     }
     
+    // 判断是否子流程
     protected boolean isInEventSubProcess(ExecutionEntity executionEntity) {
         ExecutionEntity currentExecutionEntity = executionEntity;
         while (currentExecutionEntity != null) {

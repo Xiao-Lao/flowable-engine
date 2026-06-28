@@ -34,6 +34,7 @@ import org.flowable.engine.repository.ProcessDefinition;
  */
 public class ProcessDefinitionUtil {
 
+    // 获取部署
     public static String getDefinitionDeploymentId(String processDefinitionId) {
         return getDefinitionDeploymentId(processDefinitionId, CommandContextUtil.getProcessEngineConfiguration());
     }
@@ -56,6 +57,7 @@ public class ProcessDefinitionUtil {
         return null;
     }
 
+    // 获取流程定义
     public static ProcessDefinition getProcessDefinition(String processDefinitionId) {
         return getProcessDefinition(processDefinitionId, false);
     }
@@ -78,6 +80,7 @@ public class ProcessDefinitionUtil {
         }
     }
 
+    // 获取Process
     public static Process getProcess(String processDefinitionId) {
         if (Context.getCommandContext() == null) {
             throw new FlowableException("Cannot get process model: no current command context is active");
@@ -94,6 +97,7 @@ public class ProcessDefinitionUtil {
         }
     }
 
+    // 获取BPMN模型
     public static BpmnModel getBpmnModel(String processDefinitionId) {
         if (CommandContextUtil.getProcessEngineConfiguration() == null) {
             return Flowable5Util.getFlowable5CompatibilityHandler().getProcessDefinitionBpmnModel(processDefinitionId);
@@ -107,6 +111,7 @@ public class ProcessDefinitionUtil {
         }
     }
 
+    // 获取BPMN模型
     public static BpmnModel getBpmnModelFromCache(String processDefinitionId) {
         ProcessDefinitionCacheEntry cacheEntry = CommandContextUtil.getProcessEngineConfiguration().getProcessDefinitionCache().get(processDefinitionId);
         if (cacheEntry != null) {
@@ -115,11 +120,13 @@ public class ProcessDefinitionUtil {
         return null;
     }
 
+    // 判断是否流程定义
     public static boolean isProcessDefinitionSuspended(String processDefinitionId) {
         ProcessDefinitionEntity processDefinition = getProcessDefinitionFromDatabase(processDefinitionId);
         return processDefinition.isSuspended();
     }
 
+    // 获取流程定义
     public static ProcessDefinitionEntity getProcessDefinitionFromDatabase(String processDefinitionId) {
         ProcessDefinitionEntityManager processDefinitionEntityManager = CommandContextUtil.getProcessEngineConfiguration().getProcessDefinitionEntityManager();
         ProcessDefinitionEntity processDefinition = processDefinitionEntityManager.findById(processDefinitionId);

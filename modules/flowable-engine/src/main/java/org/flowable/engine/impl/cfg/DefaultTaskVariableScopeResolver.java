@@ -30,6 +30,7 @@ public class DefaultTaskVariableScopeResolver implements InternalTaskVariableSco
         this.processEngineConfiguration = processEngineConfiguration;
     }
 
+    // 解析变量
     @Override
     public VariableScopeImpl resolveParentVariableScope(TaskEntity task) {
         if (task.getExecutionId() != null) {

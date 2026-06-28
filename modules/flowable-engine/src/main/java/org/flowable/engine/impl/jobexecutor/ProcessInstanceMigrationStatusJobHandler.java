@@ -34,6 +34,7 @@ public class ProcessInstanceMigrationStatusJobHandler extends AbstractProcessIns
         return TYPE;
     }
 
+    // 执行核心处理逻辑
     @Override
     public void execute(JobEntity job, String configuration, VariableScope variableScope, CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -71,6 +72,7 @@ public class ProcessInstanceMigrationStatusJobHandler extends AbstractProcessIns
         }
     }
     
+    // 更新批次
     protected void updateBatchStatus(Batch batch, String status, BatchService batchService) {
         ((BatchEntity) batch).setStatus(ProcessInstanceBatchMigrationResult.STATUS_COMPLETED);
         batchService.updateBatch(batch);

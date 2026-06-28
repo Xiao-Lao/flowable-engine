@@ -44,6 +44,7 @@ public class EventSubscriptionUtil {
         }
     }
     
+    // 处理PayloadMap
     public static void processPayloadMap(Object payload, ExecutionEntity execution, FlowNode currentFlowElement, CommandContext commandContext) {
         if (payload instanceof Map) {
             
@@ -66,6 +67,7 @@ public class EventSubscriptionUtil {
         }
     }
 
+    // 处理事件
     protected static void processEventSync(EventSubscriptionEntity eventSubscriptionEntity, Object payload) {
         // A compensate event needs to be deleted before the handlers are called
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
@@ -81,6 +83,7 @@ public class EventSubscriptionUtil {
         eventHandler.handleEvent(eventSubscriptionEntity, payload, CommandContextUtil.getCommandContext());
     }
 
+    // 调度事件
     protected static void scheduleEventAsync(EventSubscriptionEntity eventSubscriptionEntity, Object payload) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
         JobService jobService = CommandContextUtil.getJobService(commandContext);

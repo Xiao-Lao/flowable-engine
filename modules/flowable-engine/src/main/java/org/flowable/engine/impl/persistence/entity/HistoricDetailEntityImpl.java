@@ -31,6 +31,7 @@ public abstract class HistoricDetailEntityImpl extends AbstractBpmnEngineNoRevis
     protected Date time;
     protected String detailType;
 
+    // 获取PersistentState
     @Override
     public Object getPersistentState() {
         // details are not updatable so we always provide the same object as the state

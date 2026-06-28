@@ -29,6 +29,7 @@ import org.flowable.engine.repository.ProcessDefinition;
  */
 public class DefaultStartFormHandler extends DefaultFormHandler implements StartFormHandler {
 
+    // 解析配置
     @Override
     public void parseConfiguration(List<FormProperty> formProperties, String formKey, DeploymentEntity deployment, ProcessDefinition processDefinition) {
         super.parseConfiguration(formProperties, formKey, deployment, processDefinition);
@@ -37,6 +38,7 @@ public class DefaultStartFormHandler extends DefaultFormHandler implements Start
         }
     }
 
+    // 创建启动表单
     @Override
     public StartFormData createStartFormData(ProcessDefinition processDefinition) {
         StartFormDataImpl startFormData = new StartFormDataImpl();
@@ -49,6 +51,7 @@ public class DefaultStartFormHandler extends DefaultFormHandler implements Start
         return startFormData;
     }
 
+    // 提交启动表单
     public ExecutionEntity submitStartFormData(ExecutionEntity processInstance, Map<String, String> properties) {
         submitFormProperties(properties, processInstance);
         return processInstance;

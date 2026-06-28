@@ -46,6 +46,7 @@ import org.flowable.task.service.impl.persistence.entity.TaskEntity;
  */
 public class DynamicSubProcessJoinInjectUtil extends BaseDynamicSubProcessInjectUtil {
     
+    // 注入子流程
     public static void injectSubProcessWithJoin(String taskId, Process process, BpmnModel bpmnModel, DynamicEmbeddedSubProcessBuilder dynamicEmbeddedSubProcessBuilder,
                     ProcessDefinitionEntity originalProcessDefinitionEntity, DeploymentEntity newDeploymentEntity, CommandContext commandContext) {
         

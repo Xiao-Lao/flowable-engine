@@ -101,6 +101,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
     Predicate<ExecutionEntity> isActiveExecution = ExecutionEntity::isActive;
     Predicate<ExecutionEntity> executionHasCurrentActivityId = executionEntity -> executionEntity.getCurrentActivityId() != null;
 
+    // 校验流程定义
     @Override
     public ProcessInstanceMigrationValidationResult validateMigrateProcessInstancesOfProcessDefinition(String procDefKey, int procDefVer, String procDefTenantId, ProcessInstanceMigrationDocument document, CommandContext commandContext) {
         ProcessDefinition processDefinition = resolveProcessDefinition(procDefKey, procDefVer, procDefTenantId, commandContext);
@@ -138,6 +139,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
         return validationResult;
     }
 
+    // 校验流程实例
     @Override
     public ProcessInstanceMigrationValidationResult validateMigrateProcessInstance(String processInstanceId, ProcessInstanceMigrationDocument document, CommandContext commandContext) {
         ProcessInstanceMigrationValidationResult validationResult = new ProcessInstanceMigrationValidationResult();
@@ -386,6 +388,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
         return batch;
     }
 
+    // 迁移流程定义
     @Override
     public void migrateProcessInstancesOfProcessDefinition(String procDefKey, int procDefVer, String procDefTenantId, ProcessInstanceMigrationDocument document, CommandContext commandContext) {
         ProcessDefinition processDefinition = resolveProcessDefinition(procDefKey, procDefVer, procDefTenantId, commandContext);
@@ -413,6 +416,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
         }
     }
 
+    // 迁移流程实例
     @Override
     public void migrateProcessInstance(String processInstanceId, ProcessInstanceMigrationDocument document, CommandContext commandContext) {
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager(commandContext);
@@ -508,6 +512,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
         LOGGER.debug("Process migration ended for process instance with Id:'{}'", processInstance.getId());
     }
 
+    // 解析子流程
     @Override
     protected Map<String, List<ExecutionEntity>> resolveActiveEmbeddedSubProcesses(String processInstanceId, CommandContext commandContext) {
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager(commandContext);
@@ -521,6 +526,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
         return activeSubProcessesByActivityId;
     }
 
+    // 判断是否流程元素
     @Override
     protected boolean isDirectFlowElementExecutionMigration(FlowElement currentFlowElement, FlowElement newFlowElement) {
         //Activities inside or that are MultiInstance cannot be migrated directly, as it is better to trigger the MultiInstanceBehavior using the agenda, directMigration skips the agenda
@@ -533,6 +539,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
                 (getFlowElementMultiInstanceParentId(currentFlowElement) == null && getFlowElementMultiInstanceParentId(newFlowElement) == null);
     }
 
+    // 判断是否执行实例
     protected boolean isDirectCallActivityExecutionMigration(FlowElement currentFlowElement, FlowElement newFlowElement) {
         return currentFlowElement instanceof CallActivity &&
                 newFlowElement instanceof CallActivity &&
@@ -540,6 +547,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
                 ((CallActivity) newFlowElement).getLoopCharacteristics() == null;
     }
 
+    // 判断是否执行实例
     protected boolean isDirectUserTaskExecutionMigration(FlowElement currentFlowElement, FlowElement newFlowElement) {
         return currentFlowElement instanceof UserTask &&
                 newFlowElement instanceof UserTask &&
@@ -547,6 +555,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
                 ((Task) newFlowElement).getLoopCharacteristics() == null;
     }
     
+    // 判断是否服务任务
     protected boolean isDirectAsyncServiceTaskExecutionMigration(FlowElement currentFlowElement, FlowElement newFlowElement) {
         return currentFlowElement instanceof ServiceTask &&
                 newFlowElement instanceof ServiceTask &&
@@ -558,6 +567,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
                 ((ServiceTask) newFlowElement).isAsynchronousLeave()));
     }
 
+    // 判断是否执行实例
     protected boolean isDirectReceiveTaskExecutionMigration(FlowElement currentFlowElement, FlowElement newFlowElement) {
         return currentFlowElement instanceof ReceiveTask &&
                 newFlowElement instanceof ReceiveTask &&
@@ -565,6 +575,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
                 ((Task) newFlowElement).getLoopCharacteristics() == null;
     }
 
+    // 判断是否服务任务
     protected boolean isDirectExternalWorkerServiceTaskExecutionMigration(FlowElement currentFlowElement, FlowElement newFlowElement) {
         //The current and new external worker service task must be equal to support direct execution migration
         if (currentFlowElement instanceof ExternalWorkerServiceTask currentExternalWorkerServiceTask && newFlowElement instanceof ExternalWorkerServiceTask newExternalWorkerServiceTask) {
@@ -581,6 +592,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
         return false;
     }
 
+    // 执行脚本
     protected void executeScript(ProcessInstance processInstance, ProcessDefinition procDefToMigrateTo, Script script, CommandContext commandContext) {
         ScriptingEngines scriptingEngines = CommandContextUtil.getProcessEngineConfiguration(commandContext).getScriptingEngines();
 
@@ -596,6 +608,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
         }
     }
 
+    // 执行委托
     protected void executeJavaDelegate(ProcessInstance processInstance, ProcessDefinition procDefToMigrateTo, 
             String preUpgradeJavaDelegate, CommandContext commandContext) {
         
@@ -604,6 +617,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
                 (ExecutionEntityImpl) processInstance));
     }
 
+    // 执行表达式
     protected void executeExpression(ProcessInstance processInstance, ProcessDefinition procDefToMigrateTo, 
             String preUpgradeJavaDelegateExpression, CommandContext commandContext) {
         
@@ -619,6 +633,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
         }
     }
 
+    // 准备构建器
     protected List<ChangeActivityStateBuilderImpl> prepareChangeStateBuilders(ExecutionEntity processInstanceExecution, ProcessDefinition procDefToMigrateTo, ProcessInstanceMigrationDocument document, CommandContext commandContext) {
         ExecutionEntityManager executionEntityManager = CommandContextUtil.getExecutionEntityManager(commandContext);
 
@@ -863,6 +878,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
         return changeActivityStateBuilders;
     }
 
+    // 判断是否租户
     protected boolean isSameOrDefaultTenant(String processInstanceTenantId, String processDefinitionKey, 
             String processDefinitionTenantId, ProcessEngineConfigurationImpl processEngineConfiguration) {
         
@@ -880,6 +896,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
         return false;
     }
 
+    // 变更流程定义
     protected void changeProcessDefinitionReferenceOfHistory(ProcessInstance processInstance, ProcessDefinition processDefinition, CommandContext commandContext) {
         HistoryLevel currentHistoryLevel = CommandContextUtil.getProcessEngineConfiguration(commandContext).getHistoryLevel();
         if (currentHistoryLevel.isAtLeast(HistoryLevel.ACTIVITY)) {
@@ -888,6 +905,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
         }
     }
 
+    // 解析流程定义
     protected ProcessDefinition resolveProcessDefinition(ProcessInstanceMigrationDocument document, CommandContext commandContext) {
         if (document.getMigrateToProcessDefinitionId() != null) {
             ProcessDefinitionEntityManager processDefinitionEntityManager = CommandContextUtil.getProcessDefinitionEntityManager(commandContext);
@@ -899,6 +917,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
         }
     }
 
+    // 判断是否流程定义
     protected boolean isActivityIdInProcessDefinitionModel(String activityId, BpmnModel bpmnModel) {
         return bpmnModel.getFlowElement(activityId) != null;
     }
@@ -930,6 +949,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
         return calledElement1.equals(calledElement2) && !isExpression(calledElement1);
     }
     
+    // 判断是否存在SameLoopCharacteristics
     protected boolean hasSameLoopCharacteristics(Activity currentActivity, Activity newActivity) {
     	boolean hasSameMI = false;
     	MultiInstanceLoopCharacteristics currentMIConfig = currentActivity.getLoopCharacteristics();
@@ -949,6 +969,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
     	return hasSameMI;
     }
     
+    // 判断是否存在子流程
     protected boolean hasSameSubProcessContent(SubProcess currentSubProcess, SubProcess newSubProcess) {
     	if (currentSubProcess.getFlowElements().size() != newSubProcess.getFlowElements().size()) {
     		return false;
@@ -983,6 +1004,7 @@ public class ProcessInstanceMigrationManagerImpl extends AbstractDynamicStateMan
         }
     }
 
+    // 判断是否存在SameStringValue
     protected boolean hasSameStringValue(String currentValue, String newValue) {
     	boolean sameValue = false;
     	if ((currentValue == null && newValue == null) ||

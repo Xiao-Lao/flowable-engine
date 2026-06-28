@@ -66,6 +66,7 @@ public class BatchDeleteProcessConfig {
         return error;
     }
 
+    // 判断是否存在Error
     public boolean hasError() {
         return error != null;
     }
@@ -121,6 +122,7 @@ public class BatchDeleteProcessConfig {
         return config;
     }
 
+    // 创建查询
     protected static HistoricProcessInstanceQuery createQuery(JsonNode queryNode, ProcessEngineConfigurationImpl engineConfiguration) {
         HistoricProcessInstanceQuery query = engineConfiguration.getHistoryService()
                 .createHistoricProcessInstanceQuery();
@@ -138,6 +140,7 @@ public class BatchDeleteProcessConfig {
         return query;
     }
 
+    // 填充查询
     protected static void populateQuery(JsonNode queryNode, HistoricProcessInstanceQuery query, ProcessEngineConfigurationImpl engineConfiguration) {
         for (Map.Entry<String, JsonNode> propertyEntry : queryNode.properties()) {
             String property = propertyEntry.getKey();
@@ -326,6 +329,7 @@ public class BatchDeleteProcessConfig {
         }
     }
 
+    // 填充查询
     protected static void populateOrQueryObjects(JsonNode orQueryObjectsNode, HistoricProcessInstanceQuery query,
             ProcessEngineConfigurationImpl engineConfiguration) {
         if (orQueryObjectsNode.isArray()) {
@@ -337,6 +341,7 @@ public class BatchDeleteProcessConfig {
         }
     }
 
+    // 填充变量
     protected static void populateQueryVariableValues(JsonNode variableValuesNode, HistoricProcessInstanceQuery query,
             ProcessEngineConfigurationImpl engineConfiguration) {
         if (variableValuesNode.isArray()) {
@@ -399,6 +404,7 @@ public class BatchDeleteProcessConfig {
 
     }
 
+    // 提取变量
     protected static Object extractVariableValue(JsonNode variableValueNode, ProcessEngineConfigurationImpl engineConfiguration) {
         String type = variableValueNode.path("type").stringValue(null);
         if (type == null) {
@@ -434,11 +440,13 @@ public class BatchDeleteProcessConfig {
         return null;
     }
 
+    // 获取配置
     protected static JsonNode getBatchConfiguration(Batch batch, ProcessEngineConfigurationImpl engineConfiguration) {
         return engineConfiguration.getObjectMapper()
                 .readTree(batch.getBatchDocumentJson(EngineConfigurationConstants.KEY_PROCESS_ENGINE_CONFIG));
     }
 
+    // 准备FailedResultAsJsonString
     protected static String prepareFailedResultAsJsonString(String errorMessage, ProcessEngineConfigurationImpl engineConfiguration) {
         return prepareFailedResultAsJsonString(errorMessage, null, engineConfiguration);
     }
@@ -467,31 +475,37 @@ public class BatchDeleteProcessConfig {
             return node.path("name").stringValue();
         }
 
+        // 获取流程实例
         @Override
         public String getProcessInstanceId() {
             throw new UnsupportedOperationException("Not supported to get process instance id");
         }
 
+        // 获取执行实例
         @Override
         public String getExecutionId() {
             throw new UnsupportedOperationException("Not supported to get execution id");
         }
 
+        // 获取作用域
         @Override
         public String getScopeId() {
             throw new UnsupportedOperationException("Not supported to get scope id");
         }
 
+        // 获取作用域
         @Override
         public String getSubScopeId() {
             throw new UnsupportedOperationException("Not supported to get sub scope id");
         }
 
+        // 获取作用域
         @Override
         public String getScopeType() {
             throw new UnsupportedOperationException("Not supported to scope type");
         }
 
+        // 获取任务
         @Override
         public String getTaskId() {
             throw new UnsupportedOperationException("Not supported to get task id");
@@ -502,6 +516,7 @@ public class BatchDeleteProcessConfig {
             return node.path("textValue").stringValue(null);
         }
 
+        // 设置TextValue
         @Override
         public void setTextValue(String textValue) {
             throw new UnsupportedOperationException("Not supported to set text value");
@@ -512,11 +527,13 @@ public class BatchDeleteProcessConfig {
             return node.path("textValues").stringValue(null);
         }
 
+        // 设置TextValue2
         @Override
         public void setTextValue2(String textValue2) {
             throw new UnsupportedOperationException("Not supported to set text value2");
         }
 
+        // 获取LongValue
         @Override
         public Long getLongValue() {
             JsonNode longNode = node.path("longValue");
@@ -526,11 +543,13 @@ public class BatchDeleteProcessConfig {
             return null;
         }
 
+        // 设置LongValue
         @Override
         public void setLongValue(Long longValue) {
             throw new UnsupportedOperationException("Not supported to set long value");
         }
 
+        // 获取DoubleValue
         @Override
         public Double getDoubleValue() {
             JsonNode doubleNode = node.path("doubleValue");
@@ -540,26 +559,31 @@ public class BatchDeleteProcessConfig {
             return null;
         }
 
+        // 设置DoubleValue
         @Override
         public void setDoubleValue(Double doubleValue) {
             throw new UnsupportedOperationException("Not supported to set double value");
         }
 
+        // 获取Bytes
         @Override
         public byte[] getBytes() {
             throw new UnsupportedOperationException("Not supported to get bytes");
         }
 
+        // 设置Bytes
         @Override
         public void setBytes(byte[] bytes) {
             throw new UnsupportedOperationException("Not supported to set bytes");
         }
 
+        // 获取缓存
         @Override
         public Object getCachedValue() {
             throw new UnsupportedOperationException("Not supported to set get cached value");
         }
 
+        // 设置缓存
         @Override
         public void setCachedValue(Object cachedValue) {
             throw new UnsupportedOperationException("Not supported to set cached value");

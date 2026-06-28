@@ -37,6 +37,7 @@ public class DefaultHistoryTaskManager implements InternalHistoryTaskManager {
         getActivityInstanceEntityManager().recordTaskInfoChange(taskEntity, changeTime);
     }
 
+    // 记录任务创建的历史
     @Override
     public void recordTaskCreated(TaskEntity taskEntity) {
         CommandContextUtil.getHistoryManager().recordTaskCreated(taskEntity, null);
@@ -47,6 +48,7 @@ public class DefaultHistoryTaskManager implements InternalHistoryTaskManager {
         CommandContextUtil.getHistoryManager().recordHistoricUserTaskLogEntry(taskLogEntryBuilder);
     }
 
+    // 删除用户任务
     @Override
     public void deleteHistoryUserTaskLog(long logNumber) {
         CommandContextUtil.getHistoryManager().deleteHistoryUserTaskLog(logNumber);
