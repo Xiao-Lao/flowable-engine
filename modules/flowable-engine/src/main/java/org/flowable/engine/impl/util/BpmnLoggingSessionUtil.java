@@ -50,6 +50,7 @@ import tools.jackson.databind.node.ObjectNode;
 
 public class BpmnLoggingSessionUtil {
     
+    // 添加LoggingData
     public static void addLoggingData(String type, String message, DelegateExecution execution) {
         FlowElement flowElement = execution.getCurrentFlowElement();
         String activityId = null;
@@ -86,6 +87,7 @@ public class BpmnLoggingSessionUtil {
         LoggingSessionUtil.addLoggingData(type, loggingNode, ScopeTypes.BPMN);
     }
     
+    // 添加活动行为
     public static void addExecuteActivityBehaviorLoggingData(String type, ActivityBehavior activityBehavior, FlowNode flowNode, ExecutionEntity execution) {
         String message = "In " + flowNode.getClass().getSimpleName() + ", executing " + activityBehavior.getClass().getSimpleName();
         
@@ -102,6 +104,7 @@ public class BpmnLoggingSessionUtil {
         LoggingSessionUtil.addLoggingData(type, loggingNode, ScopeTypes.BPMN);
     }
     
+    // 添加异步
     public static void addAsyncActivityLoggingData(String message, String type, JobEntity jobEntity, FlowElement flowElement, ExecutionEntity execution) {
         ObjectNode loggingNode = LoggingSessionUtil.fillLoggingData(message, execution.getProcessInstanceId(), execution.getId(), ScopeTypes.BPMN, getObjectMapper());
         loggingNode.put("scopeDefinitionId", execution.getProcessDefinitionId());
@@ -116,6 +119,7 @@ public class BpmnLoggingSessionUtil {
         LoggingSessionUtil.addLoggingData(type, loggingNode, ScopeTypes.BPMN);
     }
     
+    // 添加顺序流
     public static void addSequenceFlowLoggingData(String type, ExecutionEntity execution) {
         String message = null;
         FlowElement flowElement = execution.getCurrentFlowElement();
@@ -158,6 +162,7 @@ public class BpmnLoggingSessionUtil {
         return loggingNode;
     }
     
+    // 添加ErrorLoggingData
     public static void addErrorLoggingData(String type, String message, Throwable t, DelegateExecution execution) {
         FlowElement flowElement = execution.getCurrentFlowElement();
         String activityId = null;
@@ -194,6 +199,7 @@ public class BpmnLoggingSessionUtil {
         }
     }
     
+    // 添加身份关联
     public static void addTaskIdentityLinkData(String type, String message, boolean isUser, List<IdentityLinkEntity> identityLinkEntities, 
                     TaskEntity task, DelegateExecution execution) {
         
@@ -219,6 +225,7 @@ public class BpmnLoggingSessionUtil {
         LoggingSessionUtil.addLoggingData(type, loggingNode, ScopeTypes.BPMN);
     }
     
+    // 获取事件
     public static String getBoundaryCreateEventType(BoundaryEvent boundaryEvent) {
         List<EventDefinition> eventDefinitions = boundaryEvent.getEventDefinitions();
         if (eventDefinitions != null && !eventDefinitions.isEmpty()) {
@@ -243,6 +250,7 @@ public class BpmnLoggingSessionUtil {
         return LoggingSessionConstants.TYPE_BOUNDARY_EVENT_CREATE;
     }
     
+    // 获取边界事件
     public static String getBoundaryEventType(BoundaryEvent boundaryEvent) {
         List<EventDefinition> eventDefinitions = boundaryEvent.getEventDefinitions();
         if (eventDefinitions != null && !eventDefinitions.isEmpty()) {
@@ -253,6 +261,7 @@ public class BpmnLoggingSessionUtil {
         return "unknown";
     }
     
+    // 获取ActivitySubType
     protected static String getActivitySubType(FlowElement flowElement) {
         String activitySubType = null;
         if (flowElement instanceof Event event) {

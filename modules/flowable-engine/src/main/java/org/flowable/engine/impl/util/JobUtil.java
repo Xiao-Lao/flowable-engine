@@ -29,6 +29,7 @@ import org.flowable.job.service.impl.persistence.entity.JobEntity;
  */
 public class JobUtil {
 
+    // 创建作业
     public static JobEntity createJob(ExecutionEntity execution, String jobHandlerType, ProcessEngineConfigurationImpl processEngineConfiguration) {
         return createJob(execution, execution.getCurrentFlowElement(), jobHandlerType, processEngineConfiguration);
     }

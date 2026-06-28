@@ -27,6 +27,7 @@ import org.flowable.eventregistry.impl.EventRegistryEngineConfiguration;
 
 public class CorrelationUtil {
 
+    // 获取关联
     public static String getCorrelationKey(String elementName, CommandContext commandContext, ExecutionEntity executionEntity) {
         return getCorrelationKey(elementName, commandContext, executionEntity.getCurrentFlowElement(), executionEntity);
     }

@@ -29,6 +29,7 @@ import org.flowable.variable.service.impl.persistence.entity.VariableInstanceEnt
  */
 public class CountingEntityUtil {
 
+    // 处理变量实例
     public static void handleDeleteVariableInstanceEntityCount(VariableInstanceEntity variableInstance, boolean fireDeleteEvent) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -54,6 +55,7 @@ public class CountingEntityUtil {
         }
     }
     
+    // 处理变量实例
     public static void handleInsertVariableInstanceEntityCount(VariableInstanceEntity variableInstance) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -76,6 +78,7 @@ public class CountingEntityUtil {
         }
     }
     
+    // 处理事件订阅
     public static void handleInsertEventSubscriptionEntityCount(EventSubscription eventSubscription) {
         if (eventSubscription.getExecutionId() != null && CountingEntityUtil.isExecutionRelatedEntityCountEnabledGlobally()) {
             CountingExecutionEntity executionEntity = (CountingExecutionEntity) CommandContextUtil.getExecutionEntityManager().findById(
@@ -87,6 +90,7 @@ public class CountingEntityUtil {
         }
     }
     
+    // 处理事件订阅
     public static void handleDeleteEventSubscriptionEntityCount(EventSubscription eventSubscription) {
         if (eventSubscription.getExecutionId() != null && CountingEntityUtil.isExecutionRelatedEntityCountEnabledGlobally()) {
             CountingExecutionEntity executionEntity = (CountingExecutionEntity) CommandContextUtil.getExecutionEntityManager().findById(
@@ -111,6 +115,7 @@ public class CountingEntityUtil {
         return CommandContextUtil.getProcessEngineConfiguration().getPerformanceSettings().isEnableTaskRelationshipCounts();
     }
 
+    // 判断是否执行实例
     public static boolean isExecutionRelatedEntityCountEnabled(ExecutionEntity executionEntity) {
         if (executionEntity.isProcessInstanceType() || executionEntity instanceof CountingExecutionEntity) {
             return isExecutionRelatedEntityCountEnabled((CountingExecutionEntity) executionEntity);
@@ -118,6 +123,7 @@ public class CountingEntityUtil {
         return false;
     }
 
+    // 判断是否实体
     public static boolean isTaskRelatedEntityCountEnabled(TaskEntity taskEntity) {
         if (taskEntity instanceof CountingTaskEntity) {
             return isTaskRelatedEntityCountEnabled((CountingTaskEntity) taskEntity);

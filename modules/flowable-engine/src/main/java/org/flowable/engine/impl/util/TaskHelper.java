@@ -67,6 +67,7 @@ import tools.jackson.databind.node.ObjectNode;
  */
 public class TaskHelper {
 
+    // 完成任务
     public static void completeTask(TaskEntity taskEntity, String userId, Map<String, Object> variables, Map<String, Object> localVariables,
             Map<String, Object> transientVariables, Map<String, Object> localTransientVariables, CommandContext commandContext) {
 
@@ -184,6 +185,7 @@ public class TaskHelper {
         }
     }
 
+    // 记录用户任务
     protected static void logUserTaskCompleted(TaskEntity taskEntity) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
         TaskServiceConfiguration taskServiceConfiguration = processEngineConfiguration.getTaskServiceConfiguration();
@@ -216,6 +218,7 @@ public class TaskHelper {
         }
     }
     
+    // 更新任务
     public static void updateTask(TaskEntity taskEntity, String name, Integer priority, String category, Date dueDate, String formKey) {
         if ((name != null && !name.equals(taskEntity.getName())) || 
                 (priority != null && !priority.equals(taskEntity.getPriority())) ||
@@ -255,6 +258,7 @@ public class TaskHelper {
         }
     }
 
+    // 变更受理人
     public static void changeTaskAssignee(TaskEntity taskEntity, String assignee) {
         if ((taskEntity.getAssignee() != null && !taskEntity.getAssignee().equals(assignee)) || 
                 (taskEntity.getAssignee() == null && assignee != null)) {
@@ -269,6 +273,7 @@ public class TaskHelper {
         }
     }
 
+    // 变更拥有者
     public static void changeTaskOwner(TaskEntity taskEntity, String owner) {
         if ((taskEntity.getOwner() != null && !taskEntity.getOwner().equals(owner)) || 
                 (taskEntity.getOwner() == null && owner != null)) {
@@ -281,6 +286,7 @@ public class TaskHelper {
         }
     }
     
+    // 变更候选
     public static void changeTaskCandidates(TaskEntity taskEntity, List<String> candidateUsers, List<String> candidateGroups) {
         if ((candidateUsers != null && !candidateUsers.isEmpty()) || (candidateGroups != null && !candidateGroups.isEmpty())) {
             ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
@@ -314,6 +320,7 @@ public class TaskHelper {
         }
     }
 
+    // 插入任务
     public static void insertTask(TaskEntity taskEntity, ExecutionEntity execution, boolean fireCreateEvent, boolean addEntityLinks) {
         // Inherit tenant id (if applicable)
         if (execution != null && execution.getTenantId() != null) {
@@ -366,6 +373,7 @@ public class TaskHelper {
         processEngineConfiguration.getTaskServiceConfiguration().getTaskService().insertTask(taskEntity, fireCreateEvent);
     }
 
+    // 添加身份关联
     public static void addAssigneeIdentityLinks(TaskEntity taskEntity) {
         if (taskEntity.getAssignee() == null) {
             return;
@@ -376,6 +384,7 @@ public class TaskHelper {
         }
     }
 
+    // 添加身份关联
     public static void addOwnerIdentityLink(TaskEntity taskEntity, String owner) {
         if (owner == null && taskEntity.getOwner() == null) {
             return;
@@ -467,6 +476,7 @@ public class TaskHelper {
         }
     }
 
+    // 处理RelatedEntities
     protected static void handleRelatedEntities(TaskEntity task, String deleteReason, boolean cascade,
             boolean fireTaskListener, boolean fireEvents, FlowableEventDispatcher eventDispatcher, CommandContext commandContext) {
         
@@ -527,6 +537,7 @@ public class TaskHelper {
         }
     }
 
+    // 处理任务
     protected static void handleTaskHistory(TaskEntity task, String userId, String deleteReason, boolean cascade, CommandContext commandContext) {
         if (cascade) {
             deleteHistoricTask(task.getId());
@@ -540,6 +551,7 @@ public class TaskHelper {
         }
     }
 
+    // 执行任务
     protected static void executeTaskDelete(TaskEntity task, CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         processEngineConfiguration.getTaskServiceConfiguration().getTaskService().deleteTask(task, false); // false: event will be sent out later
@@ -553,6 +565,7 @@ public class TaskHelper {
         }
     }
 
+    // 触发事件
     protected static void fireTaskDeletedEvent(TaskEntity task, CommandContext commandContext, FlowableEventDispatcher eventDispatcher) {
         if (eventDispatcher != null && eventDispatcher.isEnabled()) {
             ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -562,6 +575,7 @@ public class TaskHelper {
         }
     }
 
+    // 删除任务
     public static void deleteTask(String taskId, String deleteReason, boolean cascade) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -587,6 +601,7 @@ public class TaskHelper {
         }
     }
 
+    // 删除流程实例
     public static void deleteTasksByProcessInstanceId(String processInstanceId, String deleteReason, boolean cascade) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
         List<TaskEntity> tasks = processEngineConfiguration.getTaskServiceConfiguration().getTaskService().findTasksByProcessInstanceId(processInstanceId);
@@ -609,6 +624,7 @@ public class TaskHelper {
         }
     }
 
+    // 删除历史任务实例
     public static void deleteHistoricTaskInstancesByProcessInstanceId(String processInstanceId) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
         if (processEngineConfiguration.getHistoryManager().isHistoryLevelAtLeast(HistoryLevel.AUDIT)) {
@@ -632,6 +648,7 @@ public class TaskHelper {
         }
     }
 
+    // 删除任务
     public static void deleteHistoricTask(String taskId) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
         if (processEngineConfiguration.getHistoryManager().isHistoryEnabled()) {
@@ -671,6 +688,7 @@ public class TaskHelper {
         deleteHistoricTaskEventLogEntries(taskId);
     }
 
+    // 删除事件
     public static void deleteHistoricTaskEventLogEntries(String taskId) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
         TaskServiceConfiguration taskServiceConfiguration = processEngineConfiguration.getTaskServiceConfiguration();
@@ -679,6 +697,7 @@ public class TaskHelper {
         }
     }
 
+    // 判断是否表单
     public static boolean isFormFieldValidationEnabled(VariableContainer variableContainer,
             ProcessEngineConfigurationImpl processEngineConfiguration, String formFieldValidationExpression) {
 
@@ -726,6 +745,7 @@ public class TaskHelper {
         historicTaskService.bulkDeleteHistoricTaskLogEntriesForTaskIds(taskIds);
     }
 
+    // 获取Boolean
     protected static Boolean getBoolean(Object booleanObject) {
         if (booleanObject instanceof Boolean) {
             return (Boolean) booleanObject;
@@ -741,6 +761,7 @@ public class TaskHelper {
         return null;
     }
 
+    // 触发事件
     protected static void fireAssignmentEvents(TaskEntity taskEntity) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
         try {

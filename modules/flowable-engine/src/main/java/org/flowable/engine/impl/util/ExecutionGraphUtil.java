@@ -69,6 +69,7 @@ public class ExecutionGraphUtil {
         return isReachable(process, sourceElement, targetElement, visitedElements);
     }
 
+    // 判断是否Reachable
     public static boolean isReachable(Process process, FlowNode sourceElement, FlowNode targetElement, Set<String> visitedElements) {
         
         // Special case: start events in an event subprocess might exist as an execution and are most likely be able to reach the target
@@ -116,6 +117,7 @@ public class ExecutionGraphUtil {
         return false;
     }
 
+    // 判断是否事件
     protected static boolean isInEventSubprocess(FlowNode flowNode) {
         FlowElementsContainer flowElementsContainer = flowNode.getParentContainer();
         while (flowElementsContainer != null) {
@@ -132,6 +134,7 @@ public class ExecutionGraphUtil {
         return false;
     }
 
+    // 获取多实例
     public static DelegateExecution getMultiInstanceRootExecution(ExecutionEntity execution) {
         ExecutionEntity multiInstanceRootExecution = null;
         ExecutionEntity currentExecution = execution;
@@ -145,6 +148,7 @@ public class ExecutionGraphUtil {
         return multiInstanceRootExecution;
     }
 
+    // 获取多实例
     public static DelegateExecution getParentInstanceExecutionInMultiInstance(ExecutionEntity execution) {
         ExecutionEntity instanceExecution = null;
         ExecutionEntity currentExecution = execution;
