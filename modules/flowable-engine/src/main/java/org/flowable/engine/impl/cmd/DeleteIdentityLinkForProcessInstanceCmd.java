@@ -49,6 +49,7 @@ public class DeleteIdentityLinkForProcessInstanceCmd implements Command<Object>,
         this.type = type;
     }
 
+    // 校验 - 确保操作前置条件满足
     protected void validateParams(String userId, String groupId, String processInstanceId, String type) {
         if (processInstanceId == null) {
             throw new FlowableIllegalArgumentException("processInstanceId is null");
@@ -63,6 +64,7 @@ public class DeleteIdentityLinkForProcessInstanceCmd implements Command<Object>,
         }
     }
 
+    // 执行删除身份关联 - 查找目标实体、记录历史、兼容Flowable5旧版本
     @Override
     public Void execute(CommandContext commandContext) {
         ExecutionEntity processInstance = CommandContextUtil.getExecutionEntityManager(commandContext).findById(processInstanceId);

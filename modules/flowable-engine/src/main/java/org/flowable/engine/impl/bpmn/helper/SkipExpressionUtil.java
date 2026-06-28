@@ -27,6 +27,7 @@ import tools.jackson.databind.node.ObjectNode;
 
 public class SkipExpressionUtil {
 
+    // 判断跳过表达式是否已配置启用
     public static boolean isSkipExpressionEnabled(String skipExpression, String activityId, DelegateExecution execution, CommandContext commandContext) {
         if (skipExpression == null) {
             ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -45,6 +46,7 @@ public class SkipExpressionUtil {
         return checkSkipExpressionVariable(activityId, execution, commandContext);
     }
 
+    // 检查变量 - 根据不同条件分支处理
     protected static boolean checkSkipExpressionVariable(String activityId, DelegateExecution execution, CommandContext commandContext) {
         if (CommandContextUtil.getProcessEngineConfiguration(commandContext).isEnableProcessDefinitionInfoCache()) {
             ObjectNode globalProperties = BpmnOverrideContext.getBpmnOverrideElementProperties(
@@ -75,6 +77,7 @@ public class SkipExpressionUtil {
         }
     }
 
+    // 评估跳过表达式 - 计算结果决定是否跳过当前流程元素
     public static boolean shouldSkipFlowElement(String skipExpressionString, String activityId, DelegateExecution execution, CommandContext commandContext) {
         ExpressionManager expressionManager = CommandContextUtil.getProcessEngineConfiguration(commandContext).getExpressionManager();
         Expression skipExpression = expressionManager.createExpression(resolveActiveSkipExpression(skipExpressionString, activityId, 
@@ -90,6 +93,7 @@ public class SkipExpressionUtil {
         }
     }
     
+    // 判断
     protected static boolean isEnableSkipExpression(ObjectNode globalProperties) {
         if (globalProperties != null) {
             JsonNode overrideValueNode = globalProperties.get(DynamicBpmnConstants.ENABLE_SKIP_EXPRESSION);
@@ -100,6 +104,7 @@ public class SkipExpressionUtil {
         return false;
     }
     
+    // 解析表达式 - 评估EL表达式获取运行时值
     protected static String resolveActiveSkipExpression(String skipExpression, String activityId, String processDefinitionId, CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
         

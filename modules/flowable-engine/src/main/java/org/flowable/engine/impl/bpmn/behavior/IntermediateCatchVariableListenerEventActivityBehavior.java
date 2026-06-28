@@ -40,6 +40,7 @@ public class IntermediateCatchVariableListenerEventActivityBehavior extends Inte
         this.variableListenerEventDefinition = variableListenerEventDefinition;
     }
 
+    // 执行中间变量监听捕获的运行时行为 - 注册事件订阅等待触发
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = Context.getCommandContext();
@@ -71,12 +72,14 @@ public class IntermediateCatchVariableListenerEventActivityBehavior extends Inte
         executionEntity.getEventSubscriptions().add(eventSubscription);
     }
 
+    // 事件触发回调 - 当中间变量监听捕获收到外部事件通知后继续执行
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
         ExecutionEntity executionEntity = deleteEventSubscription(execution);
         leaveIntermediateCatchEvent(executionEntity);
     }
 
+    // 事件
     @Override
     public void eventCancelledByEventGateway(DelegateExecution execution) {
         deleteEventSubscription(execution);
@@ -84,6 +87,7 @@ public class IntermediateCatchVariableListenerEventActivityBehavior extends Inte
                 DeleteReason.EVENT_BASED_GATEWAY_CANCEL, false);
     }
 
+    // 删除事件订阅 - 节点完成或中断时清理已注册的事件监听
     protected ExecutionEntity deleteEventSubscription(DelegateExecution execution) {
         ExecutionEntity executionEntity = (ExecutionEntity) execution;
 

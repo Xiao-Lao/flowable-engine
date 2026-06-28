@@ -33,6 +33,7 @@ public class GetTaskAttachmentsCmd implements Command<List<? extends Attachment>
         this.taskId = taskId;
     }
 
+    // 执行获取任务
     @Override
     public List<? extends Attachment> execute(CommandContext commandContext) {
         return CommandContextUtil.getAttachmentEntityManager().findAttachmentsByTaskId(taskId);

@@ -36,6 +36,7 @@ public class GetEntityLinkChildrenForTaskCmd implements Command<List<EntityLink>
         this.taskId = taskId;
     }
 
+    // 执行获取实体关联的子级
     @Override
     public List<EntityLink> execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

@@ -52,6 +52,7 @@ public abstract class AbstractProcessStartEventSubscriptionCmd {
         return CommandContextUtil.getEventRegistry().generateKey(correlationParameters);
     }
 
+    // 校验模型 - 确保操作前置条件满足
     protected void checkEventModelCorrelationParameter(EventModel eventModel, String correlationParameterName) {
         Collection<EventPayload> correlationParameters = eventModel.getCorrelationParameters();
         for (EventPayload correlationParameter : correlationParameters) {
@@ -63,6 +64,7 @@ public abstract class AbstractProcessStartEventSubscriptionCmd {
             + "with key '" + eventModel.getKey() + "'. You can only subscribe for an event with a combination of valid correlation parameters.");
     }
 
+    // 获取流程定义 - 按key或id查找并校验流程定义
     protected ProcessDefinition getLatestProcessDefinitionByKey(String processDefinitionKey, String tenantId, CommandContext commandContext) {
         ProcessDefinitionEntityManager processDefinitionEntityManager = CommandContextUtil.getProcessDefinitionEntityManager(commandContext);
         ProcessDefinition processDefinition = null;
@@ -108,6 +110,7 @@ public abstract class AbstractProcessStartEventSubscriptionCmd {
         return processDefinition;
     }
 
+    // 获取流程定义 - 按key或id查找并校验流程定义
     protected ProcessDefinition getProcessDefinitionById(String processDefinitionId, CommandContext commandContext) {
         RepositoryService repositoryService = CommandContextUtil.getProcessEngineConfiguration(commandContext).getRepositoryService();
 
@@ -121,12 +124,14 @@ public abstract class AbstractProcessStartEventSubscriptionCmd {
         return processDefinition;
     }
 
+    // 获取流程
     protected Process getProcess(String processDefinitionId, CommandContext commandContext) {
         RepositoryService repositoryService = CommandContextUtil.getProcessEngineConfiguration(commandContext).getRepositoryService();
         BpmnModel bpmnModel = repositoryService.getBpmnModel(processDefinitionId);
         return bpmnModel.getMainProcess();
     }
 
+    // 获取模型
     protected EventModel getEventModel(String eventDefinitionKey, String tenantId, CommandContext commandContext) {
         EventModel eventModel = CommandContextUtil.getEventRepositoryService(commandContext).getEventModelByKey(eventDefinitionKey, tenantId);
         if (eventModel == null) {

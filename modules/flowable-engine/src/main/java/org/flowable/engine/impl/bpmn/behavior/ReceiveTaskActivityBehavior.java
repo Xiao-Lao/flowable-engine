@@ -38,6 +38,7 @@ public class ReceiveTaskActivityBehavior extends TaskActivityBehavior {
         this.skipExpression = skipExpression;
     }
 
+    // 执行接收任务的运行时行为
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();

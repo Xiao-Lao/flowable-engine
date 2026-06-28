@@ -38,6 +38,7 @@ public class GetTaskVariableInstanceCmd implements Command<VariableInstance>, Se
         this.isLocal = isLocal;
     }
 
+    // 执行获取任务变量 - 校验参数
     @Override
     public VariableInstance execute(CommandContext commandContext) {
         if (taskId == null) {

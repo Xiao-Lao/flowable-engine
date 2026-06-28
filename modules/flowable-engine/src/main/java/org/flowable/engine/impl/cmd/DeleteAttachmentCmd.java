@@ -41,6 +41,7 @@ public class DeleteAttachmentCmd implements Command<Object>, Serializable {
         this.attachmentId = attachmentId;
     }
 
+    // 执行删除附件 - 查找目标实体、执行删除操作、发布引擎事件
     @Override
     public Object execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

@@ -62,6 +62,7 @@ public class MessageEventReceivedCmd extends NeedsActiveExecutionCmd<Void> {
         this.async = async;
     }
 
+    // 执行触发消息事件 - 校验参数、兼容Flowable5旧版本
     @Override
     protected Void execute(CommandContext commandContext, ExecutionEntity execution) {
         if (messageName == null) {

@@ -30,6 +30,7 @@ public class BulkDeleteHistoricProcessInstancesCmd implements Command<Object>, S
         this.processInstanceIds = processInstanceIds;
     }
 
+    // 执行删除历史流程实例 - 校验参数、记录历史
     @Override
     public Object execute(CommandContext commandContext) {
         if (processInstanceIds == null) {

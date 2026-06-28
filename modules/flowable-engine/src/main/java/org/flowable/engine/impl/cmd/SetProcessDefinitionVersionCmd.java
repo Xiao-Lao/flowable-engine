@@ -74,6 +74,7 @@ public class SetProcessDefinitionVersionCmd implements Command<Void>, Serializab
         this.processDefinitionVersion = processDefinitionVersion;
     }
 
+    // 执行设置流程定义 - 校验参数、查找目标实体、记录历史
     @Override
     public Void execute(CommandContext commandContext) {
         // check that the new process definition is just another version of the same
@@ -113,6 +114,7 @@ public class SetProcessDefinitionVersionCmd implements Command<Void>, Serializab
         return null;
     }
 
+    // 校验执行实例 - 确保操作前置条件满足
     protected void validateAndSwitchVersionOfExecution(CommandContext commandContext, ExecutionEntity execution, ProcessDefinition newProcessDefinition) {
         // check that the new process definition version contains the current activity
         org.flowable.bpmn.model.Process process = ProcessDefinitionUtil.getProcess(newProcessDefinition.getId());

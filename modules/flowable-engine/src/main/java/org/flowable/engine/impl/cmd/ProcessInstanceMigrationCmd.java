@@ -70,6 +70,7 @@ public class ProcessInstanceMigrationCmd implements Command<Void> {
         this.processInstanceMigrationDocument = processInstanceMigrationDocument;
     }
 
+    // 执行处理实例
     @Override
     public Void execute(CommandContext commandContext) {
         ProcessInstanceMigrationManager migrationManager = CommandContextUtil.getProcessEngineConfiguration(commandContext).getProcessInstanceMigrationManager();

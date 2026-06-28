@@ -33,6 +33,7 @@ public class GetAppResourceObjectCmd implements Command<Object>, Serializable {
         this.deploymentId = deploymentId;
     }
 
+    // 执行获取资源 - 校验参数
     @Override
     public Object execute(CommandContext commandContext) {
         if (deploymentId == null) {

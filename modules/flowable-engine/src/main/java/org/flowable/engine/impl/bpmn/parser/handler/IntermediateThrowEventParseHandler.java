@@ -32,6 +32,7 @@ public class IntermediateThrowEventParseHandler extends AbstractActivityBpmnPars
         return ThrowEvent.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, ThrowEvent intermediateEvent) {
         if (intermediateEvent.getEventDefinitions().isEmpty()) {

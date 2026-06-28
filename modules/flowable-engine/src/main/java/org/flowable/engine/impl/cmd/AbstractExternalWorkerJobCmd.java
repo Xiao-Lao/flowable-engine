@@ -43,6 +43,7 @@ public abstract class AbstractExternalWorkerJobCmd implements Command<Void> {
         this.jobServiceConfiguration = jobServiceConfiguration;
     }
 
+    // 执行命令的核心逻辑
     @Override
     public final Void execute(CommandContext commandContext) {
         ExternalWorkerJobEntity externalWorkerJob = resolveJob(commandContext);
@@ -60,8 +61,10 @@ public abstract class AbstractExternalWorkerJobCmd implements Command<Void> {
         return null;
     }
 
+    // 作业
     protected abstract void runJobLogic(ExternalWorkerJobEntity externalWorkerJob, CommandContext commandContext);
 
+    // 迁移作业
     protected void moveExternalWorkerJobToExecutableJob(ExternalWorkerJobEntity externalWorkerJob, CommandContext commandContext) {
         jobServiceConfiguration.getJobManager().moveExternalWorkerJobToExecutableJob(externalWorkerJob);
 
@@ -70,6 +73,7 @@ public abstract class AbstractExternalWorkerJobCmd implements Command<Void> {
                 .deleteIdentityLinksByScopeIdAndType(externalWorkerJob.getCorrelationId(), ScopeTypes.EXTERNAL_WORKER);
     }
 
+    // 解析作业 - 获取运行时值
     protected ExternalWorkerJobEntity resolveJob(CommandContext commandContext) {
         if (StringUtils.isEmpty(externalJobId)) {
             throw new FlowableIllegalArgumentException("externalJobId must not be empty");

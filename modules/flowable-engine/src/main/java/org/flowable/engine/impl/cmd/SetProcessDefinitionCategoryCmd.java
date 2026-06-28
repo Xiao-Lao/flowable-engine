@@ -41,6 +41,7 @@ public class SetProcessDefinitionCategoryCmd implements Command<Void> {
         this.category = category;
     }
 
+    // 执行设置流程定义分类 - 校验参数、查找目标实体、发布引擎事件
     @Override
     public Void execute(CommandContext commandContext) {
 

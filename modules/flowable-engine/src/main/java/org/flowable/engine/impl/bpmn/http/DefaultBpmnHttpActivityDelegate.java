@@ -68,12 +68,14 @@ public class DefaultBpmnHttpActivityDelegate extends BaseHttpActivityDelegate im
         super(httpClient);
     }
 
+    // 创建HttpClient
     @Override
     protected FlowableHttpClient createHttpClient() {
         HttpClientConfig config = CommandContextUtil.getProcessEngineConfiguration().getHttpClientConfig();
         return config.determineHttpClient();
     }
 
+    // 执行HTTP服务任务 - 构建HTTP请求、发送并处理响应结果
     @Override
     public CompletableFuture<ExecutionData> execute(DelegateExecution execution, AsyncTaskInvoker taskInvoker) {
         RequestData request;
@@ -110,6 +112,7 @@ public class DefaultBpmnHttpActivityDelegate extends BaseHttpActivityDelegate im
         return prepareAndExecuteRequest(request, parallelInSameTransaction, taskInvoker);
     }
 
+    // 执行实例 - 根据不同条件分支处理
     @Override
     public void afterExecution(DelegateExecution execution, ExecutionData result) {
 
@@ -153,6 +156,7 @@ public class DefaultBpmnHttpActivityDelegate extends BaseHttpActivityDelegate im
         }
     }
 
+    // 创建HttpRequestHandler
     protected HttpRequestHandler createHttpRequestHandler(FlowableHttpRequestHandler handler, ProcessEngineConfigurationImpl processEngineConfiguration) {
         HttpRequestHandler requestHandler = null;
 
@@ -174,10 +178,12 @@ public class DefaultBpmnHttpActivityDelegate extends BaseHttpActivityDelegate im
         return requestHandler;
     }
 
+    // 创建Expression
     protected Expression createExpression(ExpressionManager expManager, Object value) {
         return value instanceof String ? expManager.createExpression((String) value) : new FixedValue(value);
     }
 
+    // 创建HttpResponseHandler
     protected HttpResponseHandler createHttpResponseHandler(FlowableHttpResponseHandler handler, ProcessEngineConfigurationImpl processEngineConfiguration) {
         HttpResponseHandler responseHandler = null;
 
@@ -199,6 +205,7 @@ public class DefaultBpmnHttpActivityDelegate extends BaseHttpActivityDelegate im
         return responseHandler;
     }
 
+    // 创建ScriptHttpHandler
     protected ScriptHttpHandler createScriptHttpHandler(ExpressionManager expressionManager, ScriptInfo scriptInfo) {
         ScriptHttpHandler scriptHttpHandler = new ScriptHttpHandler(createExpression(expressionManager, scriptInfo.getLanguage()), scriptInfo.getScript());
         if (scriptInfo.getResultVariable() != null) {
@@ -207,6 +214,7 @@ public class DefaultBpmnHttpActivityDelegate extends BaseHttpActivityDelegate im
         return scriptHttpHandler;
     }
 
+    // 创建FieldDeclarations
     protected List<FieldDeclaration> createFieldDeclarations(List<FieldExtension> fieldList, ProcessEngineConfigurationImpl processEngineConfiguration) {
         List<FieldDeclaration> fieldDeclarations = new ArrayList<>();
 

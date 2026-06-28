@@ -37,6 +37,7 @@ public class BoundaryTimerEventActivityBehavior extends BoundaryEventActivityBeh
         this.timerEventDefinition = timerEventDefinition;
     }
 
+    // 执行边界定时器的运行时行为 - 创建定时器作业
     @Override
     public void execute(DelegateExecution execution) {
 

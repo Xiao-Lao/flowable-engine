@@ -77,11 +77,13 @@ public class WebServiceActivityBehavior extends AbstractBpmnActivityBehavior {
     protected Map<String, ItemDefinition> itemDefinitionMap = new HashMap<>();
     protected Map<String, MessageDefinition> messageDefinitionMap = new HashMap<>();
 
+    // 活动
     public WebServiceActivityBehavior(BpmnModel bpmnModel) {
         itemDefinitionMap.put("http://www.w3.org/2001/XMLSchema:string", new ItemDefinition("http://www.w3.org/2001/XMLSchema:string", new ClassStructureDefinition(String.class)));
         fillDefinitionMaps(bpmnModel);
     }
 
+    // 执行Web服务的运行时行为 - 传播错误事件
     @Override
     public void execute(DelegateExecution execution) {
         BpmnModel bpmnModel = ProcessDefinitionUtil.getBpmnModel(execution.getProcessDefinitionId());
@@ -168,6 +170,7 @@ public class WebServiceActivityBehavior extends AbstractBpmnActivityBehavior {
         }
     }
 
+    // 初始化执行所需的上下文和资源
     protected void initializeIoSpecification(IOSpecification activityIoSpecification, DelegateExecution execution, BpmnModel bpmnModel) {
 
         for (DataSpec dataSpec : activityIoSpecification.getDataInputs()) {
@@ -181,6 +184,7 @@ public class WebServiceActivityBehavior extends AbstractBpmnActivityBehavior {
         }
     }
 
+    // 定义
     protected void fillDefinitionMaps(BpmnModel bpmnModel) {
 
         for (Import theImport : bpmnModel.getImports()) {
@@ -192,6 +196,7 @@ public class WebServiceActivityBehavior extends AbstractBpmnActivityBehavior {
         createOperations(bpmnModel);
     }
 
+    // 创建定义实例
     protected void createItemDefinitions(BpmnModel bpmnModel) {
 
         for (org.flowable.bpmn.model.ItemDefinition itemDefinitionElement : bpmnModel.getItemDefinitions().values()) {
@@ -218,6 +223,7 @@ public class WebServiceActivityBehavior extends AbstractBpmnActivityBehavior {
         }
     }
 
+    // 创建消息实例
     public void createMessages(BpmnModel bpmnModel) {
         for (Message messageElement : bpmnModel.getMessages()) {
             if (!messageDefinitionMap.containsKey(messageElement.getId())) {
@@ -234,6 +240,7 @@ public class WebServiceActivityBehavior extends AbstractBpmnActivityBehavior {
         }
     }
 
+    // 创建Operations
     protected void createOperations(BpmnModel bpmnModel) {
         for (Interface interfaceObject : bpmnModel.getInterfaces()) {
             BpmnInterface bpmnInterface = new BpmnInterface(interfaceObject.getId(), interfaceObject.getName());
@@ -288,6 +295,7 @@ public class WebServiceActivityBehavior extends AbstractBpmnActivityBehavior {
         }
     }
 
+    // 消息
     protected void returnMessage(List<DataAssociation> dataOutputAssociations, DelegateExecution execution) {
         for (DataAssociation dataAssociationElement : dataOutputAssociations) {
             AbstractDataAssociation dataAssociation = createDataOutputAssociation(dataAssociationElement);
@@ -295,6 +303,7 @@ public class WebServiceActivityBehavior extends AbstractBpmnActivityBehavior {
         }
     }
 
+    // 消息
     protected void fillMessage(List<DataAssociation> dataInputAssociations, DelegateExecution execution) {
         for (DataAssociation dataAssociationElement : dataInputAssociations) {
             AbstractDataAssociation dataAssociation = createDataInputAssociation(dataAssociationElement);
@@ -302,6 +311,7 @@ public class WebServiceActivityBehavior extends AbstractBpmnActivityBehavior {
         }
     }
 
+    // 创建数据InputAssociation
     protected AbstractDataAssociation createDataInputAssociation(DataAssociation dataAssociationElement) {
         if (dataAssociationElement.getAssignments().isEmpty()) {
             return new MessageImplicitDataInputAssociation(dataAssociationElement.getSourceRef(), dataAssociationElement.getTargetRef());
@@ -321,6 +331,7 @@ public class WebServiceActivityBehavior extends AbstractBpmnActivityBehavior {
         }
     }
 
+    // 创建数据OutputAssociation
     protected AbstractDataAssociation createDataOutputAssociation(DataAssociation dataAssociationElement) {
         if (StringUtils.isNotEmpty(dataAssociationElement.getSourceRef())) {
             return new MessageImplicitDataOutputAssociation(dataAssociationElement.getTargetRef(), dataAssociationElement.getSourceRef());

@@ -41,6 +41,7 @@ public class SetAsyncExecutionVariablesCmd extends NeedsActiveExecutionCmd<Objec
         this.isLocal = isLocal;
     }
 
+    // 执行设置执行实例
     @Override
     protected Object execute(CommandContext commandContext, ExecutionEntity execution) {
         if (variables != null && !variables.isEmpty()) {
@@ -59,6 +60,7 @@ public class SetAsyncExecutionVariablesCmd extends NeedsActiveExecutionCmd<Objec
         return null;
     }
     
+    // 添加变量
     protected void addVariable(boolean isLocal, String scopeId, String subScopeId, String varName, Object varValue, 
             String tenantId, VariableService variableService) {
         
@@ -73,6 +75,7 @@ public class SetAsyncExecutionVariablesCmd extends NeedsActiveExecutionCmd<Objec
         CountingEntityUtil.handleInsertVariableInstanceEntityCount(variableInstance);
     }
     
+    // 创建作业实例
     protected void createSetAsyncVariablesJob(ExecutionEntity execution, ProcessEngineConfigurationImpl processEngineConfiguration) {
         JobServiceConfiguration jobServiceConfiguration = processEngineConfiguration.getJobServiceConfiguration();
         JobService jobService = jobServiceConfiguration.getJobService();

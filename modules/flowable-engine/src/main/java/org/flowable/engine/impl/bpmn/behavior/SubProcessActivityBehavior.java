@@ -46,6 +46,7 @@ public class SubProcessActivityBehavior extends AbstractBpmnActivityBehavior {
         this.isOnlyNoneStartEventAllowed = true;
     }
 
+    // 执行子流程的运行时行为 - 创建子执行、调度后续节点执行
     @Override
     public void execute(DelegateExecution execution) {
         SubProcess subProcess = getSubProcessFromExecution(execution);
@@ -76,6 +77,7 @@ public class SubProcessActivityBehavior extends AbstractBpmnActivityBehavior {
         CommandContextUtil.getAgenda().planContinueProcessOperation(startSubProcessExecution);
     }
   
+    // 获取启动元素
     protected FlowElement getStartElement(SubProcess subProcess) {
         if (CollectionUtil.isNotEmpty(subProcess.getFlowElements())) {
             for (FlowElement subElement : subProcess.getFlowElements()) {
@@ -94,6 +96,7 @@ public class SubProcessActivityBehavior extends AbstractBpmnActivityBehavior {
         return null;
     }
 
+    // 获取执行实例 - 包含查找或计算逻辑
     protected SubProcess getSubProcessFromExecution(DelegateExecution execution) {
         FlowElement flowElement = execution.getCurrentFlowElement();
         SubProcess subProcess = null;
@@ -107,6 +110,7 @@ public class SubProcessActivityBehavior extends AbstractBpmnActivityBehavior {
         return subProcess;
     }
 
+    // 处理数据对象 - 将BPMN数据对象转换为流程变量
     protected Map<String, Object> processDataObjects(Collection<ValuedDataObject> dataObjects) {
         Map<String, Object> variablesMap = new HashMap<>();
         // convert data objects to process variables

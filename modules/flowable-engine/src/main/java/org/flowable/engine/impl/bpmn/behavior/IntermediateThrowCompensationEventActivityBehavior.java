@@ -50,6 +50,7 @@ public class IntermediateThrowCompensationEventActivityBehavior extends FlowNode
         this.compensateEventDefinition = compensateEventDefinition;
     }
 
+    // 执行中间补偿抛出的运行时行为 - 触发补偿处理
     @Override
     public void execute(DelegateExecution execution) {
         ThrowEvent throwEvent = (ThrowEvent) execution.getCurrentFlowElement();

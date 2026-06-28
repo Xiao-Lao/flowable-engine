@@ -47,6 +47,7 @@ public class SetProcessInstanceDueDateCmd implements Command<Void>, Serializable
         this.dueDate = dueDate;
     }
 
+    // 执行设置流程实例 - 校验参数、查找目标实体
     @Override
     public Void execute(CommandContext commandContext) {
         ExecutionEntityManager executionManager = CommandContextUtil.getExecutionEntityManager(commandContext);

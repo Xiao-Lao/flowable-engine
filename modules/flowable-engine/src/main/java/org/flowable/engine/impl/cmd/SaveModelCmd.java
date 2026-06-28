@@ -33,6 +33,7 @@ public class SaveModelCmd implements Command<Void>, Serializable {
         this.model = model;
     }
 
+    // 执行保存流程模型 - 校验参数、持久化新实体
     @Override
     public Void execute(CommandContext commandContext) {
         if (model == null) {

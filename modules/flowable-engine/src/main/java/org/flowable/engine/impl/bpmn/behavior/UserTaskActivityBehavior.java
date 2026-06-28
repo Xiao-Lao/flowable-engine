@@ -83,6 +83,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         execute(execution, null);
     }
     
+    // 执行用户任务的运行时行为 - 发布引擎事件、传播错误事件
     @Override
     public void execute(DelegateExecution execution, MigrationContext migrationContext) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
@@ -205,6 +206,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
 
     }
 
+    // 处理名称的逻辑
     protected void handleName(CreateUserTaskBeforeContext beforeContext, ExpressionManager expressionManager, TaskEntity task, DelegateExecution execution) {
         if (StringUtils.isNotEmpty(beforeContext.getName())) {
             String name = null;
@@ -221,6 +223,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         }
     }
 
+    // 处理Description逻辑
     protected void handleDescription(CreateUserTaskBeforeContext beforeContext, ExpressionManager expressionManager, TaskEntity task,
             DelegateExecution execution) {
         if (StringUtils.isNotEmpty(beforeContext.getDescription())) {
@@ -238,6 +241,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         }
     }
 
+    // 处理DueDate逻辑
     protected void handleDueDate(CreateUserTaskBeforeContext beforeContext, ExpressionManager expressionManager, TaskEntity task, DelegateExecution execution,
             ProcessEngineConfigurationImpl processEngineConfiguration, String activeTaskDueDate) {
         if (StringUtils.isNotEmpty(beforeContext.getDueDate())) {
@@ -271,6 +275,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         }
     }
 
+    // 处理Priority逻辑
     protected void handlePriority(CreateUserTaskBeforeContext beforeContext, ExpressionManager expressionManager, TaskEntity task, DelegateExecution execution,
             String activeTaskPriority) {
         if (StringUtils.isNotEmpty(beforeContext.getPriority())) {
@@ -291,6 +296,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         }
     }
 
+    // 处理分类的逻辑
     protected void handleCategory(CreateUserTaskBeforeContext beforeContext, ExpressionManager expressionManager, TaskEntity task,
             DelegateExecution execution) {
         if (StringUtils.isNotEmpty(beforeContext.getCategory())) {
@@ -308,6 +314,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         }
     }
 
+    // 处理表单的逻辑
     protected void handleFormKey(CreateUserTaskBeforeContext beforeContext, ExpressionManager expressionManager, TaskEntity task, DelegateExecution execution) {
         if (StringUtils.isNotEmpty(beforeContext.getFormKey())) {
             String formKey = null;
@@ -324,6 +331,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         }
     }
 
+    // 触发回调 - 用户任务等待条件满足后继续流程执行
     @Override
     public void trigger(DelegateExecution execution, String signalName, Object signalData) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
@@ -338,6 +346,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         leave(execution);
     }
 
+    // 处理Assignments逻辑
     @SuppressWarnings({ "unchecked", "rawtypes" })
     protected void handleAssignments(TaskService taskService, String assignee, String owner, List<String> candidateUsers,
             List<String> candidateGroups, TaskEntity task, ExpressionManager expressionManager, DelegateExecution execution, 
@@ -490,6 +499,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         return CandidateUtil.extractCandidates(value);
     }
     
+    // 获取名称 - 包含查找或计算逻辑
     protected String getNameValue(UserTask userTask, MigrationContext migrationContext, ObjectNode taskElementProperties) {
         if (migrationContext != null && migrationContext.getActivityOptions() != null && migrationContext.getActivityOptions().getWithNewName() != null) {
             return migrationContext.getActivityOptions().getWithNewName();
@@ -502,6 +512,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         }
     }
     
+    // 获取DueDateValue
     protected String getDueDateValue(UserTask userTask, MigrationContext migrationContext, ObjectNode taskElementProperties) {
         if (migrationContext != null && migrationContext.getActivityOptions() != null && migrationContext.getActivityOptions().getWithNewDueDate() != null) {
             return migrationContext.getActivityOptions().getWithNewDueDate();
@@ -514,6 +525,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         }
     }
     
+    // 获取PriorityValue
     protected String getPriorityValue(UserTask userTask, MigrationContext migrationContext, ObjectNode taskElementProperties) {
         if (migrationContext != null && migrationContext.getActivityOptions() != null && migrationContext.getActivityOptions().getWithNewPriority() != null) {
             return migrationContext.getActivityOptions().getWithNewPriority();
@@ -526,6 +538,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         }
     }
     
+    // 获取分类 - 包含查找或计算逻辑
     protected String getCategoryValue(UserTask userTask, MigrationContext migrationContext, ObjectNode taskElementProperties) {
         if (migrationContext != null && migrationContext.getActivityOptions() != null && migrationContext.getActivityOptions().getWithNewCategory() != null) {
             return migrationContext.getActivityOptions().getWithNewCategory();
@@ -538,6 +551,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         }
     }
     
+    // 获取表单 - 包含查找或计算逻辑
     protected String getFormKeyValue(UserTask userTask, MigrationContext migrationContext, ObjectNode taskElementProperties) {
         if (migrationContext != null && migrationContext.getActivityOptions() != null && migrationContext.getActivityOptions().getWithNewFormKey() != null) {
             return migrationContext.getActivityOptions().getWithNewFormKey();
@@ -550,6 +564,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         }
     }
     
+    // 获取办理人 - 包含查找或计算逻辑
     protected String getAssigneeValue(UserTask userTask, MigrationContext migrationContext, ObjectNode taskElementProperties) {
         if (migrationContext != null && migrationContext.getActivityOptions() != null && migrationContext.getActivityOptions().getWithNewAssignee() != null) {
             return migrationContext.getActivityOptions().getWithNewAssignee();
@@ -562,6 +577,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         }
     }
 
+    // 获取所有者 - 包含查找或计算逻辑
     protected String getOwnerValue(UserTask userTask, MigrationContext migrationContext, ObjectNode taskElementProperties) {
         if (migrationContext != null && migrationContext.getActivityOptions() != null && migrationContext.getActivityOptions().getWithNewOwner() != null) {
             return migrationContext.getActivityOptions().getWithNewOwner();
@@ -574,6 +590,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         }
     }
     
+    // 获取候选人 - 包含查找或计算逻辑
     protected List<String> getCandidateUsersValue(UserTask userTask, MigrationContext migrationContext, ObjectNode taskElementProperties) {
         if (migrationContext != null && migrationContext.getActivityOptions() != null && migrationContext.getActivityOptions().getWithNewCandidateUsers() != null) {
             return migrationContext.getActivityOptions().getWithNewCandidateUsers();
@@ -586,6 +603,7 @@ public class UserTaskActivityBehavior extends TaskActivityBehavior implements Ac
         }
     }
     
+    // 获取候选人 - 包含查找或计算逻辑
     protected List<String> getCandidateGroupsValue(UserTask userTask, MigrationContext migrationContext, ObjectNode taskElementProperties) {
         if (migrationContext != null && migrationContext.getActivityOptions() != null && migrationContext.getActivityOptions().getWithNewCandidateGroups() != null) {
             return migrationContext.getActivityOptions().getWithNewCandidateGroups();

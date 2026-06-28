@@ -192,11 +192,13 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return new ManualTaskActivityBehavior();
     }
 
+    // 根据解析结果创建任务对象
     @Override
     public ReceiveTaskActivityBehavior createReceiveTaskActivityBehavior(ReceiveTask receiveTask) {
         return new ReceiveTaskActivityBehavior(receiveTask.getId(), receiveTask.getSkipExpression());
     }
 
+    // 根据解析结果创建任务对象
     @Override
     public ReceiveEventTaskActivityBehavior createReceiveEventTaskActivityBehavior(ReceiveTask receiveTask, String eventDefinitionKey) {
         return new ReceiveEventTaskActivityBehavior(eventDefinitionKey, receiveTask.getId(), receiveTask.getSkipExpression());
@@ -213,6 +215,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return createExpression(serviceTask.getSkipExpression());
     }
 
+    // 根据解析结果创建模型对象
     protected Expression createExpression(String expressionValue) {
         Expression expression = null;
         if (StringUtils.isNotEmpty(expressionValue)) {
@@ -222,6 +225,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return expression;
     }
 
+    // 根据解析结果创建任务对象
     @Override
     public ClassDelegate createClassDelegateServiceTask(ServiceTask serviceTask) {
         return classDelegateFactory.create(serviceTask.getId(), serviceTask.getImplementation(),
@@ -230,6 +234,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
                 getSkipExpressionFromServiceTask(serviceTask), serviceTask.getMapExceptions());
     }
 
+    // 根据解析结果创建任务对象
     @Override
     public ServiceTaskDelegateExpressionActivityBehavior createServiceTaskDelegateExpressionActivityBehavior(ServiceTask serviceTask) {
         Expression delegateExpression = expressionManager.createExpression(serviceTask.getImplementation());
@@ -238,6 +243,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
                 serviceTask.getMapExceptions(), serviceTask.isTriggerable());
     }
 
+    // 根据解析结果创建任务对象
     @Override
     public ServiceTaskExpressionActivityBehavior createServiceTaskExpressionActivityBehavior(ServiceTask serviceTask) {
         Expression expression = expressionManager.createExpression(serviceTask.getImplementation());
@@ -254,6 +260,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return new WebServiceActivityBehavior(bpmnModel);
     }
 
+    // 根据解析结果创建活动对象
     @Override
     public ActivityBehavior createMailActivityBehavior(ServiceTask serviceTask) {
         return classDelegateFactory.create(serviceTask.getId(), BpmnMailActivityDelegate.class.getName(),
@@ -262,6 +269,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
                 getSkipExpressionFromServiceTask(serviceTask), serviceTask.getMapExceptions());
     }
 
+    // 根据解析结果创建活动对象
     @Override
     public ActivityBehavior createMailActivityBehavior(SendTask sendTask) {
         return classDelegateFactory.create(BpmnMailActivityDelegate.class.getName(), createFieldDeclarations(sendTask.getFieldExtensions()));
@@ -284,11 +292,13 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return createCamelActivityBehavior(serviceTask, serviceTask.getFieldExtensions());
     }
 
+    // 根据解析结果创建活动对象
     @Override
     public ActivityBehavior createCamelActivityBehavior(SendTask sendTask) {
         return createCamelActivityBehavior(sendTask, sendTask.getFieldExtensions());
     }
 
+    // 根据解析结果创建活动对象
     protected ActivityBehavior createCamelActivityBehavior(TaskWithFieldExtensions task, List<FieldExtension> fieldExtensions) {
         try {
             Class<?> theClass = null;
@@ -324,12 +334,14 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
 		return "org.flowable.camel.impl.CamelBehaviorDefaultImpl";
 	}
 
+    // 添加ExceptionMapAsFieldDeclaration
     private void addExceptionMapAsFieldDeclaration(List<FieldDeclaration> fieldDeclarations, List<MapExceptionEntry> mapExceptions) {
         FieldDeclaration exceptionMapsFieldDeclaration = new FieldDeclaration(EXCEPTION_MAP_FIELD, mapExceptions.getClass().toString(), mapExceptions);
         fieldDeclarations.add(exceptionMapsFieldDeclaration);
 
     }
 
+    // 根据解析结果创建活动对象
     @Override
     public ShellActivityBehavior createShellActivityBehavior(ServiceTask serviceTask) {
         List<FieldDeclaration> fieldDeclarations = createFieldDeclarations(serviceTask.getFieldExtensions());
@@ -337,6 +349,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
                 ShellActivityBehavior.class, fieldDeclarations);
     }
 
+    // 根据解析结果创建活动对象
     @Override
     public ActivityBehavior createHttpActivityBehavior(ServiceTask serviceTask) {
         try {
@@ -368,6 +381,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         }
     }
 
+    // 根据解析结果创建活动对象
     protected ActivityBehavior createDefaultActivityBehaviour(ServiceTask serviceTask) {
         if (ImplementationType.IMPLEMENTATION_TYPE_CLASS.equals(serviceTask.getImplementationType())) {
             return createClassDelegateServiceTask(serviceTask);
@@ -381,6 +395,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         }
     }
 
+    // 根据解析结果创建任务对象
     @Override
     public ActivityBehavior createBusinessRuleTaskActivityBehavior(BusinessRuleTask businessRuleTask) {
         BusinessRuleTaskDelegate ruleActivity = null;
@@ -431,6 +446,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return new SendEventTaskActivityBehavior(sendEventServiceTask);
     }
 
+    // 根据解析结果创建任务对象
     @Override
     public ExternalWorkerTaskActivityBehavior createExternalWorkerTaskBehavior(ExternalWorkerServiceTask externalWorkerServiceTask) {
         Expression topicExpression = createExpression(externalWorkerServiceTask.getTopic());
@@ -484,6 +500,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return new EventSubProcessActivityBehavior();
     }
     
+    // 根据解析结果创建活动对象
     @Override
     public EventSubProcessConditionalStartEventActivityBehavior createEventSubProcessConditionalStartEventActivityBehavior(StartEvent startEvent,
                     ConditionalEventDefinition conditionalEventDefinition, String conditionExpression) {
@@ -557,6 +574,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return new IntermediateCatchEventActivityBehavior();
     }
     
+    // 根据解析结果创建活动对象
     @Override
     public IntermediateCatchConditionalEventActivityBehavior createIntermediateCatchConditionalEventActivityBehavior(IntermediateCatchEvent intermediateCatchEvent, 
                     ConditionalEventDefinition conditionalEventDefinition, String conditionExpression, String conditionLanguage) {
@@ -579,6 +597,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return new IntermediateCatchEventRegistryEventActivityBehavior(eventDefinitionKey);
     }
 
+    // 根据解析结果创建活动对象
     @Override
     public IntermediateCatchSignalEventActivityBehavior createIntermediateCatchSignalEventActivityBehavior(IntermediateCatchEvent intermediateCatchEvent, 
                     SignalEventDefinition signalEventDefinition, Signal signal) {
@@ -586,6 +605,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return new IntermediateCatchSignalEventActivityBehavior(signalEventDefinition, signal);
     }
     
+    // 根据解析结果创建变量对象
     @Override
     public IntermediateCatchVariableListenerEventActivityBehavior createIntermediateCatchVariableListenerEventActivityBehavior(IntermediateCatchEvent intermediateCatchEvent, 
             VariableListenerEventDefinition variableListenerEventDefinition) {
@@ -598,6 +618,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return new IntermediateThrowNoneEventActivityBehavior();
     }
 
+    // 根据解析结果创建活动对象
     @Override
     public IntermediateThrowSignalEventActivityBehavior createIntermediateThrowSignalEventActivityBehavior(ThrowEvent throwEvent, 
                     SignalEventDefinition signalEventDefinition, Signal signal) {
@@ -605,6 +626,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return new IntermediateThrowSignalEventActivityBehavior(throwEvent, signalEventDefinition, signal);
     }
     
+    // 根据解析结果创建活动对象
     @Override
     public IntermediateThrowEscalationEventActivityBehavior createIntermediateThrowEscalationEventActivityBehavior(ThrowEvent throwEvent, 
                     EscalationEventDefinition escalationEventDefinition, Escalation escalation) {
@@ -624,6 +646,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return new NoneEndEventActivityBehavior();
     }
 
+    // 根据解析结果创建活动对象
     @Override
     public ErrorEndEventActivityBehavior createErrorEndEventActivityBehavior(EndEvent endEvent, ErrorEventDefinition errorEventDefinition) {
         return new ErrorEndEventActivityBehavior(errorEventDefinition.getErrorCode(), endEvent.getOutParameters());
@@ -639,6 +662,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return new CancelEndEventActivityBehavior();
     }
 
+    // 根据解析结果创建活动对象
     @Override
     public TerminateEndEventActivityBehavior createTerminateEndEventActivityBehavior(EndEvent endEvent) {
         boolean terminateAll = false;
@@ -669,6 +693,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return new BoundaryCancelEventActivityBehavior();
     }
 
+    // 根据解析结果创建活动对象
     @Override
     public BoundaryCompensateEventActivityBehavior createBoundaryCompensateEventActivityBehavior(BoundaryEvent boundaryEvent,
             CompensateEventDefinition compensateEventDefinition, boolean interrupting) {
@@ -676,6 +701,7 @@ public class DefaultActivityBehaviorFactory extends AbstractBehaviorFactory impl
         return new BoundaryCompensateEventActivityBehavior(compensateEventDefinition, interrupting);
     }
     
+    // 根据解析结果创建活动对象
     @Override
     public BoundaryConditionalEventActivityBehavior createBoundaryConditionalEventActivityBehavior(BoundaryEvent boundaryEvent,
             ConditionalEventDefinition conditionalEventDefinition, String conditionExpression, String conditionLanguage, boolean interrupting) {

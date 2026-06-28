@@ -38,6 +38,7 @@ public class GetExecutionVariableInstanceCmd implements Command<VariableInstance
         this.isLocal = isLocal;
     }
 
+    // 执行获取执行实例 - 校验参数、查找目标实体、兼容Flowable5旧版本
     @Override
     public VariableInstance execute(CommandContext commandContext) {
         if (executionId == null) {

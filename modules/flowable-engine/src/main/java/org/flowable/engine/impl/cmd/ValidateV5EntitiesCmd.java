@@ -33,6 +33,7 @@ public class ValidateV5EntitiesCmd implements Command<Void> {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ValidateV5EntitiesCmd.class);
 
+    // 执行校验操作 - 兼容Flowable5旧版本
     @Override
     public Void execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

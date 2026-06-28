@@ -52,6 +52,7 @@ public class ParallelGatewayActivityBehavior extends GatewayActivityBehavior {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ParallelGatewayActivityBehavior.class);
 
+    // 执行并行网关的运行时行为 - 将当前执行设为非活动状态、等待所有分支到达后合并、触发出口顺序流
     @Override
     public void execute(DelegateExecution execution) {
 
@@ -122,6 +123,7 @@ public class ParallelGatewayActivityBehavior extends GatewayActivityBehavior {
 
     }
 
+    // 过滤已到达的执行 - 仅保留属于同一多实例父执行的分支
     protected Collection<ExecutionEntity> cleanJoinedExecutions(Collection<ExecutionEntity> joinedExecutions, DelegateExecution multiInstanceExecution) {
         List<ExecutionEntity> cleanedExecutions = new ArrayList<>();
         for (ExecutionEntity executionEntity : joinedExecutions) {
@@ -132,6 +134,7 @@ public class ParallelGatewayActivityBehavior extends GatewayActivityBehavior {
         return cleanedExecutions;
     }
 
+    // 递归判断执行是否属于指定多实例父执行的子孙节点
     protected boolean isChildOfMultiInstanceExecution(DelegateExecution executionEntity, DelegateExecution multiInstanceExecution) {
         boolean isChild = false;
         DelegateExecution parentExecution = executionEntity.getParent();
@@ -149,6 +152,7 @@ public class ParallelGatewayActivityBehavior extends GatewayActivityBehavior {
         return isChild;
     }
 
+    // 递归判断流程节点是否嵌套在多实例子流程内
     protected boolean hasMultiInstanceParent(FlowNode flowNode) {
         boolean hasMultiInstanceParent = false;
         if (flowNode.getSubProcess() != null) {
@@ -165,6 +169,7 @@ public class ParallelGatewayActivityBehavior extends GatewayActivityBehavior {
         return hasMultiInstanceParent;
     }
 
+    // 沿执行树向上查找多实例父执行 - 递归查找具有循环特征的祖先执行
     protected DelegateExecution findMultiInstanceParentExecution(DelegateExecution execution) {
         DelegateExecution multiInstanceExecution = null;
         DelegateExecution parentExecution = execution.getParent();

@@ -47,18 +47,21 @@ public class ClassDelegateHttpHandler extends AbstractClassDelegate implements H
         super(clazz, fieldDeclarations);
     }
 
+    // 处理HttpRequest逻辑
     @Override
     public void handleHttpRequest(VariableContainer execution, HttpRequest httpRequest, FlowableHttpClient client) {
         HttpRequestHandler httpRequestHandler = getHttpRequestHandlerInstance();
         CommandContextUtil.getProcessEngineConfiguration().getDelegateInterceptor().handleInvocation(new HttpRequestHandlerInvocation(httpRequestHandler, execution, httpRequest, client));
     }
 
+    // 处理HttpResponse逻辑
     @Override
     public void handleHttpResponse(VariableContainer execution, HttpResponse httpResponse) {
         HttpResponseHandler httpResponseHandler = getHttpResponseHandlerInstance();
         CommandContextUtil.getProcessEngineConfiguration().getDelegateInterceptor().handleInvocation(new HttpResponseHandlerInvocation(httpResponseHandler, execution, httpResponse));
     }
 
+    // 获取实例 - 包含查找或计算逻辑
     protected HttpRequestHandler getHttpRequestHandlerInstance() {
         Object delegateInstance = instantiateDelegate(className, fieldDeclarations);
         if (delegateInstance instanceof HttpRequestHandler) {
@@ -68,6 +71,7 @@ public class ClassDelegateHttpHandler extends AbstractClassDelegate implements H
         }
     }
 
+    // 获取实例 - 包含查找或计算逻辑
     protected HttpResponseHandler getHttpResponseHandlerInstance() {
         Object delegateInstance = instantiateDelegate(className, fieldDeclarations);
         if (delegateInstance instanceof HttpResponseHandler) {

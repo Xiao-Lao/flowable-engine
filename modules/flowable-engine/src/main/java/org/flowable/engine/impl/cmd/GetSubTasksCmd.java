@@ -34,6 +34,7 @@ public class GetSubTasksCmd implements Command<List<Task>>, Serializable {
         this.parentTaskId = parentTaskId;
     }
 
+    // 执行获取任务
     @Override
     public List<Task> execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

@@ -43,6 +43,7 @@ public class DeleteTaskCmd implements Command<Void>, Serializable {
         this.deleteReason = deleteReason;
     }
 
+    // 执行删除任务 - 校验参数
     @Override
     public Void execute(CommandContext commandContext) {
         if (taskId != null) {

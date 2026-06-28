@@ -32,6 +32,7 @@ public class GetModelCmd implements Command<ModelEntity>, Serializable {
         this.modelId = modelId;
     }
 
+    // 执行获取流程模型 - 查找目标实体
     @Override
     public ModelEntity execute(CommandContext commandContext) {
         return CommandContextUtil.getModelEntityManager(commandContext).findById(modelId);

@@ -43,6 +43,7 @@ public class GetExecutionVariablesCmd implements Command<Map<String, Object>>, S
         this.isLocal = isLocal;
     }
 
+    // 执行获取执行实例 - 校验参数、查找目标实体、兼容Flowable5旧版本
     @Override
     public Map<String, Object> execute(CommandContext commandContext) {
 

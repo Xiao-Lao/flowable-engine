@@ -66,6 +66,7 @@ public class SignalEventReceivedCmd implements Command<Void> {
         this.tenantId = tenantId;
     }
 
+    // 执行触发信号事件 - 查找目标实体、检查挂起状态、发布引擎事件
     @Override
     public Void execute(CommandContext commandContext) {
 

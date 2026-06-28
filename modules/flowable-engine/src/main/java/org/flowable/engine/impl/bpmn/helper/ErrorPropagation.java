@@ -83,6 +83,7 @@ public class ErrorPropagation {
         propagateError(new BpmnErrorVariableContainer(errorCode, exception, execution.getTenantId()), execution);
     }
 
+    // 传播错误 - 沿执行树向上查找匹配的错误捕获器
     protected static void propagateError(BpmnErrorVariableContainer errorVariableContainer, DelegateExecution execution) {
         Map<String, List<Event>> eventMap = new HashMap<>();
         Set<String> rootProcessDefinitionIds = new HashSet<>();
@@ -148,6 +149,7 @@ public class ErrorPropagation {
         }
     }
 
+    // 执行Catch
     protected static void executeCatch(Map<String, List<Event>> eventMap, DelegateExecution delegateExecution,
             BpmnErrorVariableContainer errorVariableContainer) {
         Set<String> toDeleteProcessInstanceIds = new HashSet<>();
@@ -264,6 +266,7 @@ public class ErrorPropagation {
         }
     }
 
+    // 执行事件处理器 - 激活捕获到的事件节点并继续流程执行
     protected static void executeEventHandler(Event event, ExecutionEntity parentExecution, ExecutionEntity currentExecution,
             BpmnErrorVariableContainer errorVariableContainer) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
@@ -343,6 +346,7 @@ public class ErrorPropagation {
         }
     }
 
+    // 查找能捕获该事件的边界事件或事件子流程定义
     protected static Map<String, List<Event>> findCatchingEventsForProcess(String processDefinitionId, String errorCode) {
         Map<String, List<Event>> eventMap = new HashMap<>();
         Process process = ProcessDefinitionUtil.getProcess(processDefinitionId);
@@ -390,6 +394,7 @@ public class ErrorPropagation {
         return eventMap;
     }
 
+    // 映射Exception - 根据不同条件分支处理
     public static boolean mapException(Exception e, ExecutionEntity execution, List<MapExceptionEntry> exceptionMap) {
         String errorCode = findMatchingExceptionMapping(e, exceptionMap);
         if (errorCode != null) {
@@ -425,6 +430,7 @@ public class ErrorPropagation {
         }
     }
 
+    // 查找匹配的ExceptionMapping
     public static String findMatchingExceptionMapping(Exception e, List<MapExceptionEntry> exceptionMap) {
         String defaultExceptionMapping = null;
 
@@ -479,6 +485,7 @@ public class ErrorPropagation {
         return defaultExceptionMapping;
     }
 
+    // 获取事件 - 包含查找或计算逻辑
     protected static Event getCatchEventFromList(List<Event> events, ExecutionEntity parentExecution) {
         Event selectedEvent = null;
         String selectedEventErrorCode = null;
@@ -499,6 +506,7 @@ public class ErrorPropagation {
         return selectedEvent;
     }
 
+    // 获取事件 - 包含查找或计算逻辑
     protected static String getErrorCodeFromErrorEventDefinition(Event event) {
         for (EventDefinition eventDefinition : event.getEventDefinitions()) {
             if (eventDefinition instanceof ErrorEventDefinition) {
@@ -509,6 +517,7 @@ public class ErrorPropagation {
         return null;
     }
 
+    // 错误
     protected static String retrieveErrorCode(BpmnModel bpmnModel, String errorCode) {
         String finalErrorCode = null;
         if (errorCode != null && bpmnModel.containsErrorRef(errorCode)) {
@@ -519,6 +528,7 @@ public class ErrorPropagation {
         return finalErrorCode;
     }
 
+    // 处理执行异常 - 记录日志并决定异常传播策略
     public static <E extends Throwable> void handleException(Throwable exc, ExecutionEntity execution, List<MapExceptionEntry> exceptionMap) throws E {
         Throwable cause = exc;
         BusinessError error = null;
@@ -541,6 +551,7 @@ public class ErrorPropagation {
         }
     }
 
+    // 错误 - 根据不同条件分支处理
     protected static void injectErrorContext(Event event, ExecutionEntity execution, BpmnErrorVariableContainer errorSourceContainer,
             ExpressionManager expressionManager) {
 
@@ -615,6 +626,7 @@ public class ErrorPropagation {
             this.errorCode = errorCode;
         }
 
+        // 判断是否存在变量
         @Override
         public boolean hasVariable(String variableName) {
             if (ERROR_CODE_VARIABLE_NAME.equals(variableName) || ERROR_VARIABLE_NAME.equals(variableName) || ERROR_MESSAGE_VARIABLE_NAME.equals(variableName)) {
@@ -625,6 +637,7 @@ public class ErrorPropagation {
             return false;
         }
 
+        // 获取变量 - 包含查找或计算逻辑
         @Override
         public Object getVariable(String variableName) {
             if (ERROR_CODE_VARIABLE_NAME.equals(variableName)) {
@@ -655,6 +668,7 @@ public class ErrorPropagation {
             return tenantId;
         }
 
+        // 获取变量 - 包含查找或计算逻辑
         @Override
         public Set<String> getVariableNames() {
             if (additionalDataContainer == null) {

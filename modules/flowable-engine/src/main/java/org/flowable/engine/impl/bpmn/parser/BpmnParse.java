@@ -131,6 +131,7 @@ public class BpmnParse implements BpmnXMLConstants {
         return this;
     }
 
+    // 执行核心处理逻辑
     public BpmnParse execute() {
         try {
 
@@ -235,6 +236,7 @@ public class BpmnParse implements BpmnXMLConstants {
         return this;
     }
 
+    // 校验前置条件 - 不满足时抛出异常
     public BpmnParse sourceUrl(String url) {
         try {
             return sourceUrl(new URL(url));
@@ -243,6 +245,7 @@ public class BpmnParse implements BpmnXMLConstants {
         }
     }
 
+    // 资源
     public BpmnParse sourceResource(String resource, ClassLoader classLoader) {
         if (name == null) {
             name(resource);
@@ -259,6 +262,7 @@ public class BpmnParse implements BpmnXMLConstants {
         return this;
     }
 
+    // 设置StreamSource
     protected void setStreamSource(StreamSource streamSource) {
         if (this.streamSource != null) {
             throw new FlowableIllegalArgumentException("invalid: multiple sources " + this.streamSource + " and " + streamSource);
@@ -284,6 +288,7 @@ public class BpmnParse implements BpmnXMLConstants {
         }
     }
 
+    // 处理
     public void processFlowElements(Collection<FlowElement> flowElements) {
 
         // Parsing the elements is done in a strict order of types,
@@ -387,6 +392,7 @@ public class BpmnParse implements BpmnXMLConstants {
         }
     }
 
+    // 根据解析结果创建模型对象
     public void createBPMNEdge(String key, List<GraphicInfo> graphicList) {
         FlowElement flowElement = bpmnModel.getFlowElement(key);
         if (flowElement instanceof SequenceFlow sequenceFlow) {
@@ -404,6 +410,7 @@ public class BpmnParse implements BpmnXMLConstants {
         }
     }
 
+    // 获取流程定义 - 根据调用配置解析目标流程定义实例
     public ProcessDefinitionEntity getProcessDefinition(String processDefinitionKey) {
         for (ProcessDefinitionEntity processDefinition : processDefinitions) {
             if (processDefinition.getKey().equals(processDefinitionKey)) {

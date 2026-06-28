@@ -51,6 +51,7 @@ public class GetFormKeyCmd implements Command<String> {
         this.taskDefinitionKey = taskDefinitionKey;
     }
 
+    // 设置流程定义
     protected void setProcessDefinitionId(String processDefinitionId) {
         if (processDefinitionId == null || processDefinitionId.length() < 1) {
             throw new FlowableIllegalArgumentException("The process definition id is mandatory, but '" + processDefinitionId + "' has been provided.");
@@ -58,6 +59,7 @@ public class GetFormKeyCmd implements Command<String> {
         this.processDefinitionId = processDefinitionId;
     }
 
+    // 执行获取表单 - 兼容Flowable5旧版本
     @Override
     public String execute(CommandContext commandContext) {
         ProcessDefinition processDefinition = ProcessDefinitionUtil.getProcessDefinition(processDefinitionId);

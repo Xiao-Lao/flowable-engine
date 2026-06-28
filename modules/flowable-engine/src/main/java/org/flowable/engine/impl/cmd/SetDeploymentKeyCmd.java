@@ -39,6 +39,7 @@ public class SetDeploymentKeyCmd implements Command<Void> {
         this.key = key;
     }
 
+    // 执行设置部署 - 校验参数、查找目标实体、发布引擎事件
     @Override
     public Void execute(CommandContext commandContext) {
 

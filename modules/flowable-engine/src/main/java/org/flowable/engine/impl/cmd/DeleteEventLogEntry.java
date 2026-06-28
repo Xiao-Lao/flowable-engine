@@ -27,6 +27,7 @@ public class DeleteEventLogEntry implements Command<Void> {
         this.logNr = logNr;
     }
 
+    // 执行删除事件
     @Override
     public Void execute(CommandContext commandContext) {
         CommandContextUtil.getEventLogEntryEntityManager(commandContext).deleteEventLogEntry(logNr);

@@ -62,6 +62,7 @@ public class StartProcessInstanceByMessageCmd implements Command<ProcessInstance
         this.assigneeId = assigneeId;
     }
 
+    // 流程实例
     public StartProcessInstanceByMessageCmd(ProcessInstanceBuilderImpl processInstanceBuilder) {
         this(processInstanceBuilder.getMessageName(),
                 processInstanceBuilder.getBusinessKey(),
@@ -77,6 +78,7 @@ public class StartProcessInstanceByMessageCmd implements Command<ProcessInstance
         this.businessStatus = processInstanceBuilder.getBusinessStatus();
     }
 
+    // 执行启动流程实例 - 校验参数、委托ProcessInstanceHelper创建执行树
     @Override
     public ProcessInstance execute(CommandContext commandContext) {
 

@@ -120,6 +120,7 @@ public class StartProcessInstanceCmd<T> implements Command<ProcessInstance>, Ser
         this.businessStatus = processInstanceBuilder.getBusinessStatus();
     }
 
+    // 执行启动流程实例 - 委托ProcessInstanceHelper创建执行树
     @Override
     public ProcessInstance execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -136,6 +137,7 @@ public class StartProcessInstanceCmd<T> implements Command<ProcessInstance>, Ser
         return processInstance;
     }
 
+    // 处理流程实例逻辑
     protected ProcessInstance handleProcessInstanceWithForm(CommandContext commandContext, ProcessDefinition processDefinition, 
                     ProcessEngineConfigurationImpl processEngineConfiguration) {
         
@@ -217,6 +219,7 @@ public class StartProcessInstanceCmd<T> implements Command<ProcessInstance>, Ser
         return processInstance;
     }
 
+    // 解析表单 - 获取运行时值
     protected FormInfo resolveFormInfo(StartEvent startEvent, ProcessDefinition processDefinition, FormRepositoryService formRepositoryService,
             ProcessEngineConfigurationImpl processEngineConfiguration) {
         String formKey = startEvent.getFormKey();
@@ -240,6 +243,7 @@ public class StartProcessInstanceCmd<T> implements Command<ProcessInstance>, Ser
 
         return formInfo;
     }
+    // 判断表单
     protected boolean isFormFieldValidationEnabled(ProcessEngineConfigurationImpl processEngineConfiguration, StartEvent startEvent) {
         if (processEngineConfiguration.isFormFieldValidationEnabled()) {
             return TaskHelper.isFormFieldValidationEnabled(NoExecutionVariableScope.getSharedInstance() // process instance does not exist yet
@@ -248,6 +252,7 @@ public class StartProcessInstanceCmd<T> implements Command<ProcessInstance>, Ser
         return false;
     }
 
+    // 启动流程实例
     protected ProcessInstance startProcessInstance(ProcessDefinition processDefinition) {
         return processInstanceHelper.createProcessInstance(processDefinition, businessKey, businessStatus, processInstanceName,
             startEventId, overrideDefinitionTenantId, predefinedProcessInstanceId, variables, transientVariables,
@@ -262,6 +267,7 @@ public class StartProcessInstanceCmd<T> implements Command<ProcessInstance>, Ser
         return hasStartFormData() || extraFormInfo != null;
     }
 
+    // 获取流程定义 - 按key或id查找并校验流程定义
     protected ProcessDefinition getProcessDefinition(ProcessEngineConfigurationImpl processEngineConfiguration, CommandContext commandContext) {
         // Find the process definition
         ProcessDefinition processDefinition = null;
@@ -290,6 +296,7 @@ public class StartProcessInstanceCmd<T> implements Command<ProcessInstance>, Ser
         return processDefinition;
     }
 
+    // 处理数据对象
     protected Map<String, Object> processDataObjects(Collection<ValuedDataObject> dataObjects) {
         Map<String, Object> variablesMap = new HashMap<>();
         // convert data objects to process variables

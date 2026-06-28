@@ -60,6 +60,7 @@ public class JobRetryCmd implements Command<Object> {
         this.exception = exception;
     }
 
+    // 执行命令 - 发布引擎事件
     @Override
     public Object execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfig = CommandContextUtil.getProcessEngineConfiguration(commandContext);
@@ -176,12 +177,14 @@ public class JobRetryCmd implements Command<Object> {
         return newDateCal.getTime();
     }
 
+    // 获取ExceptionStacktrace
     protected String getExceptionStacktrace() {
         StringWriter stringWriter = new StringWriter();
         exception.printStackTrace(new PrintWriter(stringWriter));
         return stringWriter.toString();
     }
 
+    // 执行实例
     protected ExecutionEntity fetchExecutionEntity(CommandContext commandContext, String executionId) {
         if (executionId == null) {
             return null;

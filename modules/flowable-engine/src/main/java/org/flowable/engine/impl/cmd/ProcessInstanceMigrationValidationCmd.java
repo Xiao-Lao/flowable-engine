@@ -71,6 +71,7 @@ public class ProcessInstanceMigrationValidationCmd implements Command<ProcessIns
         this.processDefinitionTenantId = processDefinitionTenantId;
     }
 
+    // 执行处理实例 - 校验参数
     @Override
     public ProcessInstanceMigrationValidationResult execute(CommandContext commandContext) {
 

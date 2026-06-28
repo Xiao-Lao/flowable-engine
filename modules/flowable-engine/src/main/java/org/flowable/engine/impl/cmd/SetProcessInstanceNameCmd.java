@@ -37,6 +37,7 @@ public class SetProcessInstanceNameCmd implements Command<Void>, Serializable {
         this.name = name;
     }
 
+    // 执行设置流程实例名称 - 校验参数、查找目标实体、检查挂起状态
     @Override
     public Void execute(CommandContext commandContext) {
         if (processInstanceId == null) {

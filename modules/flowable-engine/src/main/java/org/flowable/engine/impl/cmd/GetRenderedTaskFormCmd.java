@@ -44,6 +44,7 @@ public class GetRenderedTaskFormCmd implements Command<Object>, Serializable {
         this.formEngineName = formEngineName;
     }
 
+    // 执行获取渲染后的任务表单 - 校验参数
     @Override
     public Object execute(CommandContext commandContext) {
 

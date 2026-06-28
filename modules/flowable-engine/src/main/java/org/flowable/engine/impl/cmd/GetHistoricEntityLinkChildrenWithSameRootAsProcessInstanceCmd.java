@@ -37,6 +37,7 @@ public class GetHistoricEntityLinkChildrenWithSameRootAsProcessInstanceCmd imple
         this.processInstanceId = processInstanceId;
     }
 
+    // 执行获取流程实例
     @Override
     public List<HistoricEntityLink> execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

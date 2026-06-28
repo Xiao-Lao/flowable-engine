@@ -53,6 +53,7 @@ public class AddCommentCmd implements Command<Comment> {
         this.message = message;
     }
 
+    // 执行添加批注 - 校验参数、查找目标实体、检查挂起状态
     @Override
     public Comment execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

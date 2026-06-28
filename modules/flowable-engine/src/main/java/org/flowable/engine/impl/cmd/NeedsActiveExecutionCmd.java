@@ -36,6 +36,7 @@ public abstract class NeedsActiveExecutionCmd<T> implements Command<T>, Serializ
         this.executionId = executionId;
     }
 
+    // 执行命令 - 校验参数、查找目标实体、检查挂起状态
     @Override
     public T execute(CommandContext commandContext) {
         if (executionId == null) {

@@ -97,6 +97,7 @@ public class ProcessDiagramLayoutFactory {
         return new DiagramLayout(listOfBoundsForImage);
     }
 
+    // 解析Xml
     protected Document parseXml(InputStream bpmnXmlStream) {
         // Initiate DocumentBuilderFactory
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
@@ -116,6 +117,7 @@ public class ProcessDiagramLayoutFactory {
         return bpmnModel;
     }
 
+    // 获取DiagramBoundsFromBpmnDi
     protected DiagramNode getDiagramBoundsFromBpmnDi(Document bpmnModel) {
         Double minX = null;
         Double minY = null;
@@ -184,6 +186,7 @@ public class ProcessDiagramLayoutFactory {
         return getDiagramBoundsFromImage(imageStream, 0, 0);
     }
 
+    // 获取DiagramBoundsFromImage
     protected DiagramNode getDiagramBoundsFromImage(InputStream imageStream, int offsetTop, int offsetBottom) {
         BufferedImage image;
         try {
@@ -195,6 +198,7 @@ public class ProcessDiagramLayoutFactory {
         return diagramBoundsImage;
     }
 
+    // 获取DiagramBoundsFromImage
     protected DiagramNode getDiagramBoundsFromImage(BufferedImage image, int offsetTop, int offsetBottom) {
         int width = image.getWidth();
         int height = image.getHeight();
@@ -274,6 +278,7 @@ public class ProcessDiagramLayoutFactory {
         return diagramBoundsImage;
     }
 
+    // 获取元素BoundsFromBpmnDi
     protected Map<String, DiagramNode> getElementBoundsFromBpmnDi(Document bpmnModel) {
         Map<String, DiagramNode> listOfBounds = new HashMap<>();
         // iterate over all DI shapes
@@ -296,6 +301,7 @@ public class ProcessDiagramLayoutFactory {
         return listOfBounds;
     }
 
+    // 解析Bounds
     protected DiagramNode parseBounds(Element boundsElement) {
         DiagramNode bounds = new DiagramNode();
         bounds.setX(Double.valueOf(boundsElement.getAttribute("x")));
@@ -325,6 +331,7 @@ public class ProcessDiagramLayoutFactory {
         return elementBoundsForImage;
     }
 
+    // 模型
     protected Map<String, DiagramNode> fixFlowNodePositionsIfModelFromAdonis(Document bpmnModel, Map<String, DiagramNode> elementBoundsFromBpmnDi) {
         if (isExportedFromAdonis50(bpmnModel)) {
             Map<String, DiagramNode> mapOfFixedBounds = new HashMap<>();

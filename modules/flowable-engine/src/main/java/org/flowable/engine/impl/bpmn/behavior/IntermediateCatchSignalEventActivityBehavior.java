@@ -45,6 +45,7 @@ public class IntermediateCatchSignalEventActivityBehavior extends IntermediateCa
         this.signal = signal;
     }
 
+    // 执行中间信号捕获的运行时行为 - 发布引擎事件、注册事件订阅等待触发
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = Context.getCommandContext();
@@ -77,12 +78,14 @@ public class IntermediateCatchSignalEventActivityBehavior extends IntermediateCa
         }
     }
 
+    // 事件触发回调 - 当中间信号捕获收到外部事件通知后继续执行
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
         ExecutionEntity executionEntity = deleteSignalEventSubscription(execution);
         leaveIntermediateCatchEvent(executionEntity);
     }
 
+    // 事件
     @Override
     public void eventCancelledByEventGateway(DelegateExecution execution) {
         deleteSignalEventSubscription(execution);
@@ -90,6 +93,7 @@ public class IntermediateCatchSignalEventActivityBehavior extends IntermediateCa
                 DeleteReason.EVENT_BASED_GATEWAY_CANCEL, false);
     }
 
+    // 删除事件订阅 - 节点完成或中断时清理已注册的事件监听
     protected ExecutionEntity deleteSignalEventSubscription(DelegateExecution execution) {
         ExecutionEntity executionEntity = (ExecutionEntity) execution;
 

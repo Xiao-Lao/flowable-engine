@@ -50,6 +50,7 @@ public class Operation {
         setInMessage(inMessage);
     }
 
+    // 发送消息 - 向目标接收者投递消息
     public MessageInstance sendMessage(MessageInstance message, ConcurrentMap<QName, URL> overridenEndpointAddresses) throws Exception {
         return this.implementation.sendFor(message, this, overridenEndpointAddresses);
     }

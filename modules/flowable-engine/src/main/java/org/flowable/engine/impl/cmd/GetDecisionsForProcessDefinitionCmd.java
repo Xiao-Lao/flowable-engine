@@ -47,6 +47,7 @@ public class GetDecisionsForProcessDefinitionCmd implements Command<List<DmnDeci
         this.processDefinitionId = processDefinitionId;
     }
 
+    // 执行获取流程定义
     @Override
     public List<DmnDecision> execute(CommandContext commandContext) {
         ProcessDefinition processDefinition = ProcessDefinitionUtil.getProcessDefinition(processDefinitionId);
@@ -71,6 +72,7 @@ public class GetDecisionsForProcessDefinitionCmd implements Command<List<DmnDeci
         return decisions;
     }
 
+    // 获取模型
     protected List<DmnDecision> getDecisionsFromModel(BpmnModel bpmnModel, ProcessDefinition processDefinition) {
         Set<String> decisionKeys = new HashSet<>();
         List<DmnDecision> decisions = new ArrayList<>();
@@ -96,6 +98,7 @@ public class GetDecisionsForProcessDefinitionCmd implements Command<List<DmnDeci
         return decisions;
     }
 
+    // 添加DecisionToCollection - 根据不同条件分支处理
     protected void addDecisionToCollection(List<DmnDecision> decisions, String decisionKey, ProcessDefinition processDefinition) {
         DmnDecisionQuery definitionQuery = dmnRepositoryService.createDecisionQuery().decisionKey(decisionKey);
         Deployment deployment = CommandContextUtil.getDeploymentEntityManager().findById(processDefinition.getDeploymentId());

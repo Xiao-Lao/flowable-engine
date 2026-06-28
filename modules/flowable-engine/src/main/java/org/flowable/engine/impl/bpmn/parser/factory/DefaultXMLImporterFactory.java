@@ -28,6 +28,7 @@ public class DefaultXMLImporterFactory implements XMLImporterFactory {
     // Name of the default XML Importer, provided by flowable-cxf
     private static final String DEFAULT_XML_IMPORTER_FACTORY_CLASSNAME = "org.flowable.engine.impl.webservice.CxfWSDLImporter";
 
+    // 根据解析结果创建模型对象
     @Override
     public XMLImporter createXMLImporter(Import theImport) throws FlowableException {
 

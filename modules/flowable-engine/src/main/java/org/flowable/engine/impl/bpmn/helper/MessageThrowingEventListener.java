@@ -36,6 +36,7 @@ public class MessageThrowingEventListener extends BaseDelegateEventListener {
     protected String messageName;
     protected Class<?> entityClass;
 
+    // 监听引擎事件并发送BPMN消息
     @Override
     public void onEvent(FlowableEvent event) {
         if (isValidEvent(event) && event instanceof FlowableEngineEvent engineEvent) {

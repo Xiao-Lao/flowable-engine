@@ -52,6 +52,7 @@ public class CaseTaskActivityBehavior extends AbstractBpmnActivityBehavior imple
 
     private static final long serialVersionUID = 1L;
 
+    // 执行CMMN Case任务的运行时行为 - 传播错误事件、继承父流程变量、处理输入输出参数映射
     @Override
     public void execute(DelegateExecution execution) {
 
@@ -134,6 +135,7 @@ public class CaseTaskActivityBehavior extends AbstractBpmnActivityBehavior imple
         executionEntity.setReferenceType(ReferenceTypes.EXECUTION_CHILD_CASE);
     }
 
+    // 获取定义 - 包含查找或计算逻辑
     protected String getCaseDefinitionKey(String caseDefinitionKeyExpression, VariableContainer variableContainer, ExpressionManager expressionManager) {
         if (StringUtils.isNotEmpty(caseDefinitionKeyExpression)) {
             return (String) expressionManager.createExpression(caseDefinitionKeyExpression).getValue(variableContainer);
@@ -152,11 +154,13 @@ public class CaseTaskActivityBehavior extends AbstractBpmnActivityBehavior imple
         // not used
     }
     
+    // 触发任务
     public void triggerCaseTaskAndLeave(DelegateExecution execution, Map<String, Object> variables) {
         triggerCaseTask(execution, variables);
         leave(execution);
     }
 
+    // 触发任务
     public void triggerCaseTask(DelegateExecution execution, Map<String, Object> variables) {
         execution.setVariables(variables);
         ExecutionEntity executionEntity = (ExecutionEntity) execution;

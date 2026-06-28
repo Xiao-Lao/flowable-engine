@@ -39,6 +39,7 @@ public class CancelEndEventActivityBehavior extends FlowNodeActivityBehavior {
 
     private static final long serialVersionUID = 1L;
 
+    // 执行取消结束事件的运行时行为 - 终止所有执行
     @Override
     public void execute(DelegateExecution execution) {
 
@@ -134,6 +135,7 @@ public class CancelEndEventActivityBehavior extends FlowNodeActivityBehavior {
         CommandContextUtil.getAgenda(commandContext).planTriggerExecutionOperation(executionEntity);
     }
 
+    // 删除执行实例及其关联数据
     protected void deleteChildExecutions(ExecutionEntity parentExecution, ExecutionEntity notToDeleteExecution,
             CommandContext commandContext, String deleteReason) {
         // Delete all child executions

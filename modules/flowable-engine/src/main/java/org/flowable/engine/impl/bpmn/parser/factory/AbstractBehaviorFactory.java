@@ -29,6 +29,7 @@ public abstract class AbstractBehaviorFactory {
 
     protected ExpressionManager expressionManager;
 
+    // 根据解析结果创建模型对象
     public List<FieldDeclaration> createFieldDeclarations(List<FieldExtension> fieldList) {
         List<FieldDeclaration> fieldDeclarations = new ArrayList<>();
 

@@ -30,6 +30,7 @@ public class MessageDefinition {
         this.id = id;
     }
 
+    // 创建实例实例
     public MessageInstance createInstance() {
         return new MessageInstance(this, this.itemDefinition.createInstance());
     }

@@ -38,6 +38,7 @@ public class SetTaskVariablesCmd extends NeedsActiveTaskCmd<Object> {
         this.isLocal = isLocal;
     }
 
+    // 执行设置任务变量 - 兼容Flowable5旧版本、设置流程变量
     @Override
     protected Object execute(CommandContext commandContext, TaskEntity task) {
 

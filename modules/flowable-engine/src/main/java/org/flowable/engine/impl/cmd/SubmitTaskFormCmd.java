@@ -45,6 +45,7 @@ public class SubmitTaskFormCmd extends NeedsActiveTaskCmd<Void> {
         this.completeTask = completeTask;
     }
 
+    // 执行提交任务表单 - 查找目标实体、委托TaskHelper处理任务完成、记录历史
     @Override
     protected Void execute(CommandContext commandContext, TaskEntity task) {
 

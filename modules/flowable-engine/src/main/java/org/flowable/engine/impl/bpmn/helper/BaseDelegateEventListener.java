@@ -34,6 +34,7 @@ public abstract class BaseDelegateEventListener extends AbstractFlowableEventLis
         this.entityClass = entityClass;
     }
     
+    // 判断事件是否匹配配置的事件类型过滤条件
     protected boolean isValidEvent(FlowableEvent event) {
         boolean valid = false;
         if (entityClass != null) {

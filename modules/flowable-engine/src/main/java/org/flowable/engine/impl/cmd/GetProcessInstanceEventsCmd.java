@@ -33,6 +33,7 @@ public class GetProcessInstanceEventsCmd implements Command<List<Event>>, Serial
         this.processInstanceId = processInstanceId;
     }
 
+    // 执行获取流程实例
     @Override
     public List<Event> execute(CommandContext commandContext) {
         return CommandContextUtil.getCommentEntityManager(commandContext).findEventsByProcessInstanceId(processInstanceId);

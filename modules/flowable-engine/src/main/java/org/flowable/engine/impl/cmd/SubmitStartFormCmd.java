@@ -45,6 +45,7 @@ public class SubmitStartFormCmd extends NeedsActiveProcessDefinitionCmd<ProcessI
         this.properties = properties;
     }
 
+    // 执行提交启动表单 - 委托ProcessInstanceHelper创建执行树、记录历史、兼容Flowable5旧版本
     @Override
     protected ProcessInstance execute(CommandContext commandContext, ProcessDefinitionEntity processDefinition) {
         if (Flowable5Util.isFlowable5ProcessDefinition(processDefinition, commandContext)) {
@@ -75,6 +76,7 @@ public class SubmitStartFormCmd extends NeedsActiveProcessDefinitionCmd<ProcessI
         return processInstance;
     }
 
+    // 转换变量
     protected Map<String, Object> convertPropertiesToVariablesMap() {
         Map<String, Object> vars = new HashMap<>(properties.size());
         for (String key : properties.keySet()) {

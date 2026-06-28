@@ -211,6 +211,7 @@ public class BpmnDeploymentHelper {
                         process, bpmnModel, startEvent, processEngineConfiguration, commandContext)));
     }
 
+    // 删除事件订阅 - 遍历并清理关联数据
     protected void deleteObsoleteEventSubscriptions(ProcessDefinitionEntity processDefinition, Collection<String> eventHandlerTypes,
             ProcessEngineConfigurationImpl processEngineConfiguration) {
 
@@ -224,6 +225,7 @@ public class BpmnDeploymentHelper {
         }
     }
 
+    // 取消作业 - 遍历并清理关联数据
     protected void cancelObsoleteTimerJobs(ProcessDefinitionEntity processDefinition, String timerJobHandlerType,
             ProcessEngineConfigurationImpl processEngineConfiguration, CommandContext commandContext) {
 
@@ -244,6 +246,7 @@ public class BpmnDeploymentHelper {
         }
     }
 
+    // 事件
     protected void forEachTopLevelStartEventBehavior(Process process, StartEventBehaviorVisitor visitor) {
         if (process == null || process.getFlowElements() == null) {
             return;
@@ -275,6 +278,7 @@ public class BpmnDeploymentHelper {
         addAuthorizationsFromIterator(commandContext, process.getCandidateStarterGroups(), processDefinition, ExpressionType.GROUP);
     }
 
+    // 添加部署关联数据
     protected void addAuthorizationsFromIterator(CommandContext commandContext, List<String> expressions,
             ProcessDefinitionEntity processDefinition, ExpressionType expressionType) {
 

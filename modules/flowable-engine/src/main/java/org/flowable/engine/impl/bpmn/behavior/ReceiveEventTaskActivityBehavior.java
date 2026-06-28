@@ -50,6 +50,7 @@ public class ReceiveEventTaskActivityBehavior extends AbstractBpmnActivityBehavi
         this.skipExpression = skipExpression;
     }
 
+    // 执行接收事件的运行时行为 - 注册事件订阅等待触发
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = Context.getCommandContext();
@@ -81,6 +82,7 @@ public class ReceiveEventTaskActivityBehavior extends AbstractBpmnActivityBehavi
         executionEntity.getEventSubscriptions().add(eventSubscription);
     }
 
+    // 事件触发回调 - 当接收事件收到外部事件通知后继续执行
     @Override
     public void trigger(DelegateExecution execution, String signalName, Object signalData) {
         ExecutionEntity executionEntity = (ExecutionEntity) execution;
@@ -106,6 +108,7 @@ public class ReceiveEventTaskActivityBehavior extends AbstractBpmnActivityBehavi
         super.leave(execution);
     }
 
+    // 获取事件 - 包含查找或计算逻辑
     protected String getEventDefinitionKey(CommandContext commandContext, ExecutionEntity executionEntity) {
         Object key = null;
 

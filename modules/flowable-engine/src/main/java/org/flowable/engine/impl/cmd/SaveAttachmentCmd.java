@@ -40,6 +40,7 @@ public class SaveAttachmentCmd implements Command<Object>, Serializable {
         this.attachment = attachment;
     }
 
+    // 执行保存附件 - 查找目标实体、发布引擎事件、兼容Flowable5旧版本
     @Override
     public Object execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

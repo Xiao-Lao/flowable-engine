@@ -36,6 +36,7 @@ public class SetDeploymentParentDeploymentIdCmd implements Command<Void>, Serial
         this.newParentDeploymentId = newParentDeploymentId;
     }
 
+    // 执行设置部署 - 校验参数、查找目标实体
     @Override
     public Void execute(CommandContext commandContext) {
         if (deploymentId == null) {

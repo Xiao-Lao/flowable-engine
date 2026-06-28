@@ -30,6 +30,7 @@ public class DelegateExpressionUtil {
         return resolveDelegateExpression(expression, variableScope, null);
     }
 
+    // 解析表达式 - 评估EL表达式获取运行时值
     public static Object resolveDelegateExpression(Expression expression,
                                                    VariableContainer variableScope, List<FieldDeclaration> fieldDeclarations) {
 

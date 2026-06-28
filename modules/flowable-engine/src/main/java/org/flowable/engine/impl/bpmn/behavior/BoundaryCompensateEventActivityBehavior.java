@@ -46,6 +46,7 @@ public class BoundaryCompensateEventActivityBehavior extends BoundaryEventActivi
         this.compensateEventDefinition = compensateEventDefinition;
     }
 
+    // 执行边界补偿的运行时行为 - 注册事件订阅等待触发
     @Override
     public void execute(DelegateExecution execution) {
         ExecutionEntity executionEntity = (ExecutionEntity) execution;
@@ -109,6 +110,7 @@ public class BoundaryCompensateEventActivityBehavior extends BoundaryEventActivi
         CountingEntityUtil.handleInsertEventSubscriptionEntityCount(eventSubscription);
     }
 
+    // 事件触发回调 - 当边界补偿收到外部事件通知后继续执行
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
         ExecutionEntity executionEntity = (ExecutionEntity) execution;

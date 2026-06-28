@@ -36,6 +36,7 @@ public class GetActiveAdhocSubProcessesCmd implements Command<List<Execution>>, 
         this.processInstanceId = processInstanceId;
     }
 
+    // 执行获取子流程
     @Override
     public List<Execution> execute(CommandContext commandContext) {
         List<Execution> adhocExecutions = new ArrayList<>();

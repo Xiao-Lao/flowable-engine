@@ -41,6 +41,7 @@ public class GetRenderedStartFormCmd implements Command<Object>, Serializable {
         this.formEngineName = formEngineName;
     }
 
+    // 执行获取渲染后的启动表单 - 兼容Flowable5旧版本
     @Override
     public Object execute(CommandContext commandContext) {
         ProcessDefinition processDefinition = CommandContextUtil.getProcessEngineConfiguration(commandContext).getDeploymentManager().findDeployedProcessDefinitionById(processDefinitionId);

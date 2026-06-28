@@ -57,6 +57,7 @@ public class TerminateEndEventActivityBehavior extends FlowNodeActivityBehavior 
 
     }
 
+    // 执行终止结束事件的运行时行为 - 终止所有执行
     @Override
     public void execute(DelegateExecution execution) {
 
@@ -76,6 +77,7 @@ public class TerminateEndEventActivityBehavior extends FlowNodeActivityBehavior 
         }
     }
 
+    // 终止AllBehaviour - 强制结束并清理所有子执行
     protected void terminateAllBehaviour(ExecutionEntity execution, CommandContext commandContext, ExecutionEntityManager executionEntityManager) {
         ExecutionEntity rootExecutionEntity = executionEntityManager.findByRootProcessInstanceId(execution.getRootProcessInstanceId());
         String deleteReason = createDeleteReason(execution.getCurrentActivityId());
@@ -85,6 +87,7 @@ public class TerminateEndEventActivityBehavior extends FlowNodeActivityBehavior 
                 deleteReason, execution.getCurrentActivityId(), CommandContextUtil.getProcessEngineConfiguration(commandContext).getClock().getCurrentTime());
     }
 
+    // 事件 - 根据不同条件分支处理
     protected void defaultTerminateEndEventBehaviour(ExecutionEntity execution, CommandContext commandContext,
             ExecutionEntityManager executionEntityManager) {
 
@@ -160,6 +163,7 @@ public class TerminateEndEventActivityBehavior extends FlowNodeActivityBehavior 
         }
     }
 
+    // 活动 - 触发监听器并分发引擎事件
     protected void endAllHistoricActivities(String processInstanceId, String deleteReason) {
 
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
@@ -187,6 +191,7 @@ public class TerminateEndEventActivityBehavior extends FlowNodeActivityBehavior 
 
     }
 
+    // 终止实例 - 强制结束并清理所有子执行
     protected void terminateMultiInstanceRoot(ExecutionEntity execution, CommandContext commandContext,
             ExecutionEntityManager executionEntityManager) {
 
@@ -206,6 +211,7 @@ public class TerminateEndEventActivityBehavior extends FlowNodeActivityBehavior 
         }
     }
 
+    // 删除执行实例及其关联数据
     protected void deleteExecutionEntities(ExecutionEntityManager executionEntityManager, ExecutionEntity rootExecutionEntity,
                     ExecutionEntity executionAtTerminateEndEvent, String deleteReason) {
 
@@ -223,6 +229,7 @@ public class TerminateEndEventActivityBehavior extends FlowNodeActivityBehavior 
         executionEntityManager.deleteExecutionAndRelatedData(rootExecutionEntity, deleteReason, false);
     }
 
+    // 发送流程实例事件通知 - 触发监听器并分发引擎事件
     protected void sendProcessInstanceCompletedEvent(ExecutionEntity execution, FlowElement terminateEndEvent) {
         Process process = ProcessDefinitionUtil.getProcess(execution.getProcessDefinitionId());
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();
@@ -251,6 +258,7 @@ public class TerminateEndEventActivityBehavior extends FlowNodeActivityBehavior 
         }
     }
     
+    // 获取事件 - 沿父容器向上查找所属流程定义
     protected Process getProcessForTerminateEndEvent(FlowElement terminateEndEvent) {
         FlowElementsContainer parent = terminateEndEvent.getParentContainer();
         while (!(parent instanceof Process)) {

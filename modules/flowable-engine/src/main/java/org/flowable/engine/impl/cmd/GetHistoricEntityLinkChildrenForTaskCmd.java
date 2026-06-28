@@ -39,6 +39,7 @@ public class GetHistoricEntityLinkChildrenForTaskCmd implements Command<List<His
         this.taskId = taskId;
     }
 
+    // 执行获取任务
     @Override
     public List<HistoricEntityLink> execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

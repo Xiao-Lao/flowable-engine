@@ -41,6 +41,7 @@ public class IntermediateCatchMessageEventActivityBehavior extends IntermediateC
         this.messageEventDefinition = messageEventDefinition;
     }
 
+    // 执行中间消息捕获的运行时行为 - 发布引擎事件、注册事件订阅等待触发
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = Context.getCommandContext();
@@ -70,12 +71,14 @@ public class IntermediateCatchMessageEventActivityBehavior extends IntermediateC
         }
     }
 
+    // 触发回调 - 中间消息捕获等待条件满足后继续流程执行
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
         ExecutionEntity executionEntity = deleteMessageEventSubScription(execution);
         leaveIntermediateCatchEvent(executionEntity);
     }
 
+    // 事件
     @Override
     public void eventCancelledByEventGateway(DelegateExecution execution) {
         deleteMessageEventSubScription(execution);
@@ -83,6 +86,7 @@ public class IntermediateCatchMessageEventActivityBehavior extends IntermediateC
                 DeleteReason.EVENT_BASED_GATEWAY_CANCEL, false);
     }
 
+    // 删除消息
     protected ExecutionEntity deleteMessageEventSubScription(DelegateExecution execution) {
         CommandContext commandContext = Context.getCommandContext();
         ExecutionEntity executionEntity = (ExecutionEntity) execution;

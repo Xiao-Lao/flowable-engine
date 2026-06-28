@@ -27,6 +27,7 @@ public class ClearProcessInstanceLockTimesCmd implements Command<Void> {
         this.lockOwner = lockOwner;
     }
 
+    // 执行命令的核心逻辑
     @Override
     public Void execute(CommandContext commandContext) {
         CommandContextUtil.getExecutionEntityManager(commandContext).clearAllProcessInstanceLockTimes(lockOwner);

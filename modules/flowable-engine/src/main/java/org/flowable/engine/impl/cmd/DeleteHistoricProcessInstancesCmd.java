@@ -30,6 +30,7 @@ public class DeleteHistoricProcessInstancesCmd implements Command<Object>, Seria
         this.historicProcessInstanceQuery = historicProcessInstanceQuery;
     }
 
+    // 执行删除历史流程实例 - 校验参数
     @Override
     public Object execute(CommandContext commandContext) {
         if (historicProcessInstanceQuery == null) {

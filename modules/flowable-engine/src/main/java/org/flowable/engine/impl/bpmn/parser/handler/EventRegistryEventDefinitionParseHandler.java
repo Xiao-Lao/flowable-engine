@@ -34,6 +34,7 @@ public class EventRegistryEventDefinitionParseHandler extends AbstractBpmnParseH
         return EventRegistryEventDefinition.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, EventRegistryEventDefinition eventDefinition) {
         FlowElement currentFlowElement = bpmnParse.getCurrentFlowElement();
@@ -59,12 +60,14 @@ public class EventRegistryEventDefinitionParseHandler extends AbstractBpmnParseH
         }
     }
 
+    // 判断
     protected static boolean isManualCorrelation(StartEvent startEvent) {
         List<ExtensionElement> correlationConfiguration = startEvent.getExtensionElements().get(BpmnXMLConstants.START_EVENT_CORRELATION_CONFIGURATION);
         return correlationConfiguration != null && !correlationConfiguration.isEmpty()
                 && BpmnXMLConstants.START_EVENT_CORRELATION_MANUAL.equals(correlationConfiguration.get(0).getElementText());
     }
 
+    // 事件
     private static String requireEventDefinitionKey(EventRegistryEventDefinition eventRegistry, String elementId) {
         String key = eventRegistry.getEventDefinitionKey();
         if (StringUtils.isEmpty(key)) {

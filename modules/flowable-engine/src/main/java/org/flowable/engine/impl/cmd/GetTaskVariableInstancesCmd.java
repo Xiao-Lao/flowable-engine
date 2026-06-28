@@ -40,6 +40,7 @@ public class GetTaskVariableInstancesCmd implements Command<Map<String, Variable
         this.isLocal = isLocal;
     }
 
+    // 执行获取任务变量 - 校验参数
     @Override
     public Map<String, VariableInstance> execute(CommandContext commandContext) {
         if (taskId == null) {

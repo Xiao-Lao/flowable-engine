@@ -50,6 +50,7 @@ public class HandleCaseTaskErrorCmd implements Command<Void>, Serializable {
         this.error = error;
     }
 
+    // 执行处理任务 - 查找目标实体
     @Override
     public Void execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

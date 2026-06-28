@@ -46,6 +46,7 @@ import org.flowable.task.service.impl.persistence.entity.TaskEntity;
  */
 public class ListenerNotificationHelper {
 
+    // 执行监听器 - 触发配置的执行或任务监听器
     public void executeExecutionListeners(HasExecutionListeners elementWithExecutionListeners, DelegateExecution execution, String eventType) {
         List<FlowableListener> listeners = elementWithExecutionListeners.getExecutionListeners();
         if (listeners != null && listeners.size() > 0) {
@@ -88,6 +89,7 @@ public class ListenerNotificationHelper {
         }
     }
 
+    // 调度后续操作到引擎议程(Agenda) - 异步执行下一步
     protected void planTransactionDependentExecutionListener(ListenerFactory listenerFactory, DelegateExecution execution, 
                     TransactionDependentExecutionListener executionListener, FlowableListener listener) {
         
@@ -102,6 +104,7 @@ public class ListenerNotificationHelper {
                         CommandContextUtil.getProcessEngineConfiguration().getCommandExecutor()));
     }
 
+    // 执行监听器 - 触发配置的执行或任务监听器
     public void executeTaskListeners(TaskEntity taskEntity, String eventType) {
         if (taskEntity.getProcessDefinitionId() != null) {
             org.flowable.bpmn.model.Process process = ProcessDefinitionUtil.getProcess(taskEntity.getProcessDefinitionId());
@@ -112,6 +115,7 @@ public class ListenerNotificationHelper {
         }
     }
 
+    // 执行监听器 - 触发配置的执行或任务监听器
     public void executeTaskListeners(UserTask userTask, TaskEntity taskEntity, String eventType) {
         for (FlowableListener listener : userTask.getTaskListeners()) {
             String event = listener.getEvent();
@@ -140,6 +144,7 @@ public class ListenerNotificationHelper {
         }
     }
 
+    // 创建任务实例
     protected BaseTaskListener createTaskListener(FlowableListener listener) {
         BaseTaskListener taskListener = null;
 
@@ -166,6 +171,7 @@ public class ListenerNotificationHelper {
         return taskListener;
     }
 
+    // 调度后续操作到引擎议程(Agenda) - 异步执行下一步
     protected void planTransactionDependentTaskListener(DelegateExecution execution, TransactionDependentTaskListener taskListener, FlowableListener listener) {
         Map<String, Object> executionVariablesToUse = execution.getVariables();
         CustomPropertiesResolver customPropertiesResolver = createCustomPropertiesResolver(listener);
@@ -177,6 +183,7 @@ public class ListenerNotificationHelper {
                         CommandContextUtil.getProcessEngineConfiguration().getCommandExecutor()));
     }
 
+    // 创建CustomPropertiesResolver
     protected CustomPropertiesResolver createCustomPropertiesResolver(FlowableListener listener) {
         CustomPropertiesResolver customPropertiesResolver = null;
         ListenerFactory listenerFactory = CommandContextUtil.getProcessEngineConfiguration().getListenerFactory();
@@ -198,6 +205,7 @@ public class ListenerNotificationHelper {
         return customPropertiesMapToUse;
     }
 
+    // 添加TransactionListener - 根据不同条件分支处理
     protected void addTransactionListener(FlowableListener listener, TransactionListener transactionListener) {
         TransactionContext transactionContext = Context.getTransactionContext();
         if (TransactionDependentExecutionListener.ON_TRANSACTION_BEFORE_COMMIT.equals(listener.getOnTransaction())) {

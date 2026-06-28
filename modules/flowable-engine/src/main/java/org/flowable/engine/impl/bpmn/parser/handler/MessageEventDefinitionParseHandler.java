@@ -36,6 +36,7 @@ public class MessageEventDefinitionParseHandler extends AbstractBpmnParseHandler
         return MessageEventDefinition.class;
     }
 
+    // 执行Parse
     @Override
     protected void executeParse(BpmnParse bpmnParse, MessageEventDefinition messageDefinition) {
         BpmnModel bpmnModel = bpmnParse.getBpmnModel();

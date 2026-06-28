@@ -71,6 +71,7 @@ public class SendEventTaskActivityBehavior extends AbstractBpmnActivityBehavior 
         this.sendEventServiceTask = sendEventServiceTask;
     }
 
+    // 执行发送事件任务的运行时行为 - 注册事件订阅等待触发
     @Override
     public void execute(DelegateExecution execution) {
         CommandContext commandContext = CommandContextUtil.getCommandContext();
@@ -151,6 +152,7 @@ public class SendEventTaskActivityBehavior extends AbstractBpmnActivityBehavior 
         }
     }
 
+    // 获取模型 - 包含查找或计算逻辑
     protected EventModel getEventModel(CommandContext commandContext, DelegateExecution execution) {
         EventModel eventModel = null;
         if (Objects.equals(ProcessEngineConfiguration.NO_TENANT_ID, execution.getTenantId())) {
@@ -172,6 +174,7 @@ public class SendEventTaskActivityBehavior extends AbstractBpmnActivityBehavior 
         return !systemChannels.isEmpty();
     }
 
+    // 获取模型 - 包含查找或计算逻辑
     protected List<ChannelModel> getChannelModels(CommandContext commandContext, DelegateExecution execution, boolean sendOnSystemChannel) {
         List<String> channelKeys = new ArrayList<>();
 
@@ -227,6 +230,7 @@ public class SendEventTaskActivityBehavior extends AbstractBpmnActivityBehavior 
         return channelModels;
     }
 
+    // 事件触发回调 - 当发送事件任务收到外部事件通知后继续执行
     @Override
     public void trigger(DelegateExecution execution, String signalName, Object signalData) {
         if (sendEventServiceTask.isTriggerable()) {

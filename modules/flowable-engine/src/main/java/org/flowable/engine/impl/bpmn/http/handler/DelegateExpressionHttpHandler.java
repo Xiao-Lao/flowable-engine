@@ -41,6 +41,7 @@ public class DelegateExpressionHttpHandler implements HttpRequestHandler, HttpRe
         this.fieldDeclarations = fieldDeclarations;
     }
 
+    // 处理HttpRequest逻辑
     @Override
     public void handleHttpRequest(VariableContainer execution, HttpRequest httpRequest, FlowableHttpClient client) {
         Object delegate = DelegateExpressionUtil.resolveDelegateExpression(expression, execution, fieldDeclarations);
@@ -52,6 +53,7 @@ public class DelegateExpressionHttpHandler implements HttpRequestHandler, HttpRe
         }
     }
 
+    // 处理HttpResponse逻辑
     @Override
     public void handleHttpResponse(VariableContainer execution, HttpResponse httpResponse) {
         Object delegate = DelegateExpressionUtil.resolveDelegateExpression(expression, execution, fieldDeclarations);

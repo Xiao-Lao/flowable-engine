@@ -36,6 +36,7 @@ public class IntermediateCatchConditionalEventActivityBehavior extends Intermedi
         this.conditionLanguage = conditionLanguage;
     }
 
+    // 执行中间条件捕获的运行时行为 - 发布引擎事件
     @Override
     public void execute(DelegateExecution execution) {
         ExecutionEntity executionEntity = (ExecutionEntity) execution;
@@ -50,6 +51,7 @@ public class IntermediateCatchConditionalEventActivityBehavior extends Intermedi
         }
     }
 
+    // 触发回调 - 中间条件捕获等待条件满足后继续流程执行
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration();

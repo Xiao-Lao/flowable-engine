@@ -32,6 +32,7 @@ public class GetDeploymentProcessDefinitionCmd implements Command<ProcessDefinit
         this.processDefinitionId = processDefinitionId;
     }
 
+    // 执行获取流程定义
     @Override
     public ProcessDefinition execute(CommandContext commandContext) {
         return CommandContextUtil.getProcessEngineConfiguration(commandContext).getDeploymentManager().findDeployedProcessDefinitionById(processDefinitionId);

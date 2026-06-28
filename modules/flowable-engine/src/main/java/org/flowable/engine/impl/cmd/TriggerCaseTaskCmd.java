@@ -48,6 +48,7 @@ public class TriggerCaseTaskCmd implements Command<Void>, Serializable {
         this.variables = variables;
     }
 
+    // 执行触发等待中的执行继续 - 查找目标实体
     @Override
     public Void execute(CommandContext commandContext) {
         ProcessEngineConfigurationImpl processEngineConfiguration = CommandContextUtil.getProcessEngineConfiguration(commandContext);

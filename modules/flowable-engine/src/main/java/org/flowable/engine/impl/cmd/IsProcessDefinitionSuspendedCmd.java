@@ -33,6 +33,7 @@ public class IsProcessDefinitionSuspendedCmd implements Command<Boolean>, Serial
         this.processDefinitionId = processDefinitionId;
     }
 
+    // 执行判断是否流程定义 - 兼容Flowable5旧版本
     @Override
     public Boolean execute(CommandContext commandContext) {
         // Backwards compatibility

@@ -41,6 +41,7 @@ public class IOSpecification {
         this.dataOutputRefs = new ArrayList<>();
     }
 
+    // 初始化执行所需的上下文和资源
     public void initialize(DelegateExecution execution) {
         for (Data data : this.dataInputs) {
             execution.setTransientVariable(data.getName(), data.getDefinition().createInstance());
@@ -79,6 +80,7 @@ public class IOSpecification {
         return this.dataInputs.get(0).getName();
     }
 
+    // 获取名称 - 包含查找或计算逻辑
     public String getFirstDataOutputName() {
         if (this.dataOutputs != null && !this.dataOutputs.isEmpty()) {
             return this.dataOutputs.get(0).getName();

@@ -43,6 +43,7 @@ public class GetDeploymentProcessDiagramCmd implements Command<InputStream>, Ser
         this.processDefinitionId = processDefinitionId;
     }
 
+    // 执行获取部署
     @Override
     public InputStream execute(CommandContext commandContext) {
         ProcessDefinition processDefinition = CommandContextUtil.getProcessEngineConfiguration(commandContext).getDeploymentManager().findDeployedProcessDefinitionById(processDefinitionId);
